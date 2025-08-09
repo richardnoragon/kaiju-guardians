@@ -1,0 +1,18 @@
+# Kaiju Guardians: Earth's Protectors - Development Dependencies
+# Include production dependencies
+-r requirements.txt
+
+# Testing framework
+pytest==8.4.1
+
+# Code quality and formatting
+black==25.1.0
+pylint==3.3.8
+mypy==1.17.1
+isort==6.0.1
+
+# Pre-commit hooks for code quality
+pre-commit==4.2.0
+
+# Additional development utilities
+colorama==0.4.6
