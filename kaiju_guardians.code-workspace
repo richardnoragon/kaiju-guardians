@@ -1,0 +1,157 @@
+{
+    "folders": [
+        {
+            "name": "Kaiju Guardians",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "./venv/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.linting.mypyEnabled": true,
+        "python.formatting.provider": "black",
+        "python.sortImports.args": ["--profile", "black"],
+        "files.exclude": {
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            ".mypy_cache": true,
+            ".pytest_cache": true,
+            "build": true,
+            "dist": true,
+            "*.egg-info": true
+        },
+        "search.exclude": {
+            "**/node_modules": true,
+            "**/bower_components": true,
+            "**/*.code-search": true,
+            "build": true,
+            "dist": true,
+            "reports": true
+        },
+        "files.associations": {
+            "*.md": "markdown",
+            "*.yaml": "yaml",
+            "*.yml": "yaml",
+            "*.json": "json"
+        },
+        "markdown.preview.breaks": true,
+        "markdown.preview.linkify": true,
+        "editor.rulers": [88],
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        },
+        "python.analysis.extraPaths": [
+            "./src"
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.black-formatter",
+            "ms-python.isort",
+            "ms-python.pylint",
+            "ms-python.mypy-type-checker",
+            "yzhang.markdown-all-in-one",
+            "redhat.vscode-yaml",
+            "ms-vscode.test-adapter-converter"
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Run Tests",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "pytest"],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Run Game",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "kaiju_guardians"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Format Code",
+                "type": "shell",
+                "command": "black",
+                "args": ["src", "tests"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Lint Code",
+                "type": "shell",
+                "command": "pylint",
+                "args": ["src/kaiju_guardians"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Create Directory Structure",
+                "type": "shell",
+                "command": "python",
+                "args": ["scripts/setup/create_directories.py"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Migrate Files",
+                "type": "shell",
+                "command": "python",
+                "args": ["scripts/setup/migrate_files.py"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Validate Structure",
+                "type": "shell",
+                "command": "python",
+                "args": ["scripts/validation/validate_all.py"],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            }
+        ]
+    }
+}

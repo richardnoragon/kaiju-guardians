@@ -1,0 +1,702 @@
+# 🎮 Character Factory System Configuration
+# Kaiju Guardians: Earth's Protectors
+# Configuration Version: 1.0
+# Last Updated: 2025-08-11
+
+# ========================================
+# CHARACTER TEMPLATES
+# ========================================
+character_templates:
+  godzilla:
+    name: "Godzilla"
+    character_type: "GODZILLA"
+    base_stats:
+      max_health: 800.0
+      max_energy: 200.0
+      attack_power: 85.0
+      defense: 70.0
+      speed: 45.0
+    default_abilities:
+      - "atomic_breath"
+      - "tail_whip"
+      - "regenerative_healing"
+    elemental_affinity: "atomic"
+    combat_style: "Area Control & Elemental Burst"
+    size_category: "colossal"
+    movement_type: "ground_heavy"
+    special_traits:
+      - "radiation_immunity"
+      - "aquatic_adaptation"
+      - "territorial_dominance"
+
+  kong:
+    name: "Kong"
+    character_type: "KONG"
+    base_stats:
+      max_health: 750.0
+      max_energy: 180.0
+      attack_power: 90.0
+      defense: 65.0
+      speed: 55.0
+    default_abilities:
+      - "thunderclap"
+      - "ground_pound"
+      - "primal_rage"
+    elemental_affinity: "lightning"
+    combat_style: "Aggressive Melee & Mobility"
+    size_category: "large"
+    movement_type: "ground_agile"
+    special_traits:
+      - "climbing_mastery"
+      - "tool_usage"
+      - "pack_leadership"
+
+  suko:
+    name: "Suko"
+    character_type: "SUKO"
+    base_stats:
+      max_health: 600.0
+      max_energy: 220.0
+      attack_power: 75.0
+      defense: 55.0
+      speed: 70.0
+    default_abilities:
+      - "crystal_shard"
+      - "agility_burst"
+      - "energy_drain"
+    elemental_affinity: "crystal"
+    combat_style: "Hit & Run & Support"
+    size_category: "medium"
+    movement_type: "ground_swift"
+    special_traits:
+      - "energy_manipulation"
+      - "stealth_capability"
+      - "support_synergy"
+
+# ========================================
+# ABILITY TEMPLATES
+# ========================================
+ability_templates:
+  # Godzilla Abilities
+  atomic_breath:
+    name: "Atomic Breath"
+    character_types: ["GODZILLA"]
+    tier: "LEGENDARY"
+    base_damage: 120.0
+    base_cooldown: 8.0
+    base_energy_cost: 40.0
+    base_range: 6.0
+    damage_type: "atomic"
+    targeting: "line"
+    scaling_factors:
+      damage: 1.2
+      cooldown: 0.95
+      energy_cost: 0.98
+      range: 1.05
+    effects:
+      - type: "damage_over_time"
+        duration: 3.0
+        damage_per_second: 15.0
+      - type: "armor_penetration"
+        percentage: 0.3
+    unlock_level: 1
+    max_level: 20
+
+  tail_whip:
+    name: "Tail Whip"
+    character_types: ["GODZILLA"]
+    tier: "EPIC"
+    base_damage: 80.0
+    base_cooldown: 5.0
+    base_energy_cost: 25.0
+    base_range: 3.0
+    damage_type: "physical"
+    targeting: "cone"
+    scaling_factors:
+      damage: 1.15
+      cooldown: 0.96
+      energy_cost: 0.97
+    effects:
+      - type: "knockback"
+        distance: 2.0
+      - type: "stun"
+        duration: 1.5
+    unlock_level: 1
+    max_level: 15
+
+  regenerative_healing:
+    name: "Regenerative Healing"
+    character_types: ["GODZILLA"]
+    tier: "RARE"
+    base_healing: 100.0
+    base_cooldown: 12.0
+    base_energy_cost: 30.0
+    healing_type: "instant"
+    targeting: "self"
+    scaling_factors:
+      healing: 1.25
+      cooldown: 0.92
+    effects:
+      - type: "heal_over_time"
+        duration: 5.0
+        healing_per_second: 20.0
+      - type: "status_cleanse"
+        removes: ["poison", "burn", "slow"]
+    unlock_level: 3
+    max_level: 12
+
+  # Kong Abilities
+  thunderclap:
+    name: "Thunderclap"
+    character_types: ["KONG"]
+    tier: "LEGENDARY"
+    base_damage: 100.0
+    base_cooldown: 10.0
+    base_energy_cost: 35.0
+    base_range: 5.0
+    damage_type: "lightning"
+    targeting: "area"
+    scaling_factors:
+      damage: 1.18
+      cooldown: 0.94
+      range: 1.08
+    effects:
+      - type: "chain_lightning"
+        max_targets: 3
+        damage_reduction: 0.25
+      - type: "paralysis"
+        duration: 2.0
+    unlock_level: 1
+    max_level: 18
+
+  ground_pound:
+    name: "Ground Pound"
+    character_types: ["KONG"]
+    tier: "EPIC"
+    base_damage: 90.0
+    base_cooldown: 6.0
+    base_energy_cost: 28.0
+    base_range: 4.0
+    damage_type: "earth"
+    targeting: "area"
+    scaling_factors:
+      damage: 1.12
+      range: 1.06
+    effects:
+      - type: "terrain_damage"
+        duration: 8.0
+      - type: "movement_slow"
+        percentage: 0.4
+        duration: 3.0
+    unlock_level: 2
+    max_level: 14
+
+  primal_rage:
+    name: "Primal Rage"
+    character_types: ["KONG"]
+    tier: "RARE"
+    base_duration: 8.0
+    base_cooldown: 20.0
+    base_energy_cost: 40.0
+    buff_type: "self_enhancement"
+    targeting: "self"
+    scaling_factors:
+      duration: 1.1
+      cooldown: 0.9
+    effects:
+      - type: "attack_boost"
+        percentage: 0.5
+      - type: "speed_boost"
+        percentage: 0.3
+      - type: "damage_reduction"
+        percentage: 0.2
+    unlock_level: 5
+    max_level: 10
+
+  # Suko Abilities
+  crystal_shard:
+    name: "Crystal Shard"
+    character_types: ["SUKO"]
+    tier: "EPIC"
+    base_damage: 70.0
+    base_cooldown: 4.0
+    base_energy_cost: 20.0
+    base_range: 7.0
+    damage_type: "crystal"
+    targeting: "projectile"
+    scaling_factors:
+      damage: 1.14
+      range: 1.1
+    effects:
+      - type: "piercing"
+        max_targets: 2
+      - type: "crystal_mark"
+        duration: 6.0
+        damage_amplification: 0.15
+    unlock_level: 1
+    max_level: 16
+
+  agility_burst:
+    name: "Agility Burst"
+    character_types: ["SUKO"]
+    tier: "RARE"
+    base_duration: 6.0
+    base_cooldown: 15.0
+    base_energy_cost: 25.0
+    buff_type: "mobility"
+    targeting: "self"
+    scaling_factors:
+      duration: 1.15
+      cooldown: 0.93
+    effects:
+      - type: "speed_boost"
+        percentage: 0.6
+      - type: "dodge_chance"
+        percentage: 0.3
+      - type: "energy_regeneration"
+        bonus: 0.5
+    unlock_level: 3
+    max_level: 12
+
+  energy_drain:
+    name: "Energy Drain"
+    character_types: ["SUKO"]
+    tier: "RARE"
+    base_drain: 40.0
+    base_cooldown: 8.0
+    base_energy_cost: 15.0
+    base_range: 5.0
+    targeting: "single_target"
+    scaling_factors:
+      drain: 1.2
+      cooldown: 0.95
+    effects:
+      - type: "energy_steal"
+        efficiency: 0.7
+      - type: "slow"
+        percentage: 0.25
+        duration: 4.0
+    unlock_level: 4
+    max_level: 14
+
+# ========================================
+# PROGRESSION CURVES
+# ========================================
+progression_curves:
+  godzilla:
+    level_cap: 50
+    stat_scaling:
+      health:
+        type: "exponential"
+        base_multiplier: 1.08
+        cap_multiplier: 3.5
+      energy:
+        type: "linear"
+        base_multiplier: 1.05
+        cap_multiplier: 2.8
+      attack_power:
+        type: "exponential"
+        base_multiplier: 1.06
+        cap_multiplier: 3.2
+      defense:
+        type: "exponential"
+        base_multiplier: 1.05
+        cap_multiplier: 2.9
+      speed:
+        type: "linear"
+        base_multiplier: 1.03
+        cap_multiplier: 1.8
+    experience_curve:
+      type: "exponential"
+      base_experience: 100
+      multiplier: 1.15
+      level_thresholds:
+        - level: 1
+          experience: 0
+        - level: 5
+          experience: 500
+        - level: 10
+          experience: 1500
+        - level: 15
+          experience: 3500
+        - level: 20
+          experience: 7000
+        - level: 25
+          experience: 12000
+        - level: 30
+          experience: 20000
+        - level: 35
+          experience: 32000
+        - level: 40
+          experience: 50000
+        - level: 45
+          experience: 75000
+        - level: 50
+          experience: 100000
+    ability_unlocks:
+      - level: 1
+        abilities: ["atomic_breath", "tail_whip"]
+      - level: 3
+        abilities: ["regenerative_healing"]
+      - level: 7
+        abilities: ["tectonic_roar"]
+      - level: 12
+        abilities: ["abyssal_rage"]
+      - level: 18
+        abilities: ["void_breaker"]
+      - level: 25
+        abilities: ["atomic_nova"]
+      - level: 35
+        abilities: ["dimensional_rift"]
+      - level: 45
+        abilities: ["omega_beam"]
+
+  kong:
+    level_cap: 50
+    stat_scaling:
+      health:
+        type: "exponential"
+        base_multiplier: 1.07
+        cap_multiplier: 3.3
+      energy:
+        type: "linear"
+        base_multiplier: 1.04
+        cap_multiplier: 2.6
+      attack_power:
+        type: "exponential"
+        base_multiplier: 1.07
+        cap_multiplier: 3.4
+      defense:
+        type: "linear"
+        base_multiplier: 1.04
+        cap_multiplier: 2.7
+      speed:
+        type: "exponential"
+        base_multiplier: 1.05
+        cap_multiplier: 2.2
+    experience_curve:
+      type: "exponential"
+      base_experience: 90
+      multiplier: 1.12
+    ability_unlocks:
+      - level: 1
+        abilities: ["thunderclap"]
+      - level: 2
+        abilities: ["ground_pound"]
+      - level: 5
+        abilities: ["primal_rage"]
+      - level: 8
+        abilities: ["lightning_strike"]
+      - level: 14
+        abilities: ["storm_call"]
+      - level: 22
+        abilities: ["titan_leap"]
+      - level: 32
+        abilities: ["thunder_god_mode"]
+      - level: 42
+        abilities: ["apex_dominance"]
+
+  suko:
+    level_cap: 50
+    stat_scaling:
+      health:
+        type: "linear"
+        base_multiplier: 1.06
+        cap_multiplier: 2.8
+      energy:
+        type: "exponential"
+        base_multiplier: 1.08
+        cap_multiplier: 3.2
+      attack_power:
+        type: "linear"
+        base_multiplier: 1.05
+        cap_multiplier: 2.9
+      defense:
+        type: "linear"
+        base_multiplier: 1.04
+        cap_multiplier: 2.5
+      speed:
+        type: "exponential"
+        base_multiplier: 1.06
+        cap_multiplier: 2.5
+    experience_curve:
+      type: "exponential"
+      base_experience: 80
+      multiplier: 1.1
+    ability_unlocks:
+      - level: 1
+        abilities: ["crystal_shard"]
+      - level: 3
+        abilities: ["agility_burst"]
+      - level: 4
+        abilities: ["energy_drain"]
+      - level: 9
+        abilities: ["crystal_barrier"]
+      - level: 15
+        abilities: ["phase_shift"]
+      - level: 23
+        abilities: ["energy_overload"]
+      - level: 33
+        abilities: ["crystal_storm"]
+      - level: 43
+        abilities: ["quantum_leap"]
+
+# ========================================
+# SYNERGY DEFINITIONS
+# ========================================
+synergy_definitions:
+  titan_resonance:
+    name: "Titan Resonance"
+    description: "Ancient titans fighting together amplify each other's power"
+    required_characters: ["GODZILLA", "KONG"]
+    min_characters: 2
+    bonuses:
+      attack_power: 0.15
+      defense: 0.10
+      energy_regeneration: 0.20
+    special_effects:
+      - type: "shared_damage_reduction"
+        percentage: 0.05
+      - type: "ability_cooldown_reduction"
+        percentage: 0.10
+
+  kaiju_dominance:
+    name: "Kaiju Dominance"
+    description: "All three guardians together create overwhelming presence"
+    required_characters: ["GODZILLA", "KONG", "SUKO"]
+    min_characters: 3
+    bonuses:
+      attack_power: 0.25
+      defense: 0.20
+      speed: 0.15
+      max_health: 0.30
+    special_effects:
+      - type: "area_intimidation"
+        radius: 8.0
+        enemy_debuff: 0.15
+      - type: "ultimate_ability_unlock"
+        ability: "trinity_strike"
+
+  core_overload:
+    name: "Core Overload"
+    description: "Energy-based characters create feedback loops"
+    required_characters: ["GODZILLA", "SUKO"]
+    min_characters: 2
+    bonuses:
+      max_energy: 0.25
+      energy_regeneration: 0.40
+      ability_damage: 0.20
+    special_effects:
+      - type: "energy_sharing"
+        efficiency: 0.3
+      - type: "overcharge_mode"
+        trigger_threshold: 0.8
+        bonus_multiplier: 1.5
+
+  primal_bond:
+    name: "Primal Bond"
+    description: "Kong and Suko's agility creates tactical advantages"
+    required_characters: ["KONG", "SUKO"]
+    min_characters: 2
+    bonuses:
+      speed: 0.30
+      dodge_chance: 0.15
+      critical_strike_chance: 0.20
+    special_effects:
+      - type: "coordinated_attacks"
+        damage_bonus: 0.25
+      - type: "mobility_enhancement"
+        movement_range: 1.5
+
+# ========================================
+# EQUIPMENT DEFINITIONS
+# ========================================
+equipment_definitions:
+  # Godzilla Equipment
+  abyssal_plating_mk1:
+    name: "Abyssal Plating Mk1"
+    type: "armor_plating"
+    character_types: ["GODZILLA"]
+    rarity: "rare"
+    level_requirement: 1
+    stat_bonuses:
+      defense: 15.0
+      max_health: 50.0
+    special_effects:
+      - type: "damage_reduction"
+        percentage: 0.05
+        damage_types: ["physical", "fire"]
+
+  abyssal_plating_mk2:
+    name: "Abyssal Plating Mk2"
+    type: "armor_plating"
+    character_types: ["GODZILLA"]
+    rarity: "epic"
+    level_requirement: 15
+    stat_bonuses:
+      defense: 25.0
+      max_health: 80.0
+      energy_resistance: 10.0
+    special_effects:
+      - type: "damage_reduction"
+        percentage: 0.08
+        damage_types: ["physical", "fire", "ice"]
+      - type: "reflect_damage"
+        percentage: 0.15
+
+  oceanic_core:
+    name: "Oceanic Core"
+    type: "core_enhancement"
+    character_types: ["GODZILLA"]
+    rarity: "legendary"
+    level_requirement: 10
+    stat_bonuses:
+      max_energy: 30.0
+      energy_regeneration: 0.25
+      ability_damage: 15.0
+    special_effects:
+      - type: "aquatic_bonus"
+        damage_multiplier: 1.2
+        terrain_types: ["water", "underwater"]
+      - type: "radiation_aura"
+        radius: 3.0
+        damage_per_second: 5.0
+
+  # Kong Equipment
+  ridge_gauntlets:
+    name: "Ridge Gauntlets"
+    type: "armor_plating"
+    character_types: ["KONG"]
+    rarity: "rare"
+    level_requirement: 1
+    stat_bonuses:
+      attack_power: 12.0
+      defense: 8.0
+    special_effects:
+      - type: "critical_strike_bonus"
+        percentage: 0.10
+      - type: "climbing_enhancement"
+        speed_multiplier: 1.3
+
+  storm_core:
+    name: "Storm Core"
+    type: "core_enhancement"
+    character_types: ["KONG"]
+    rarity: "epic"
+    level_requirement: 12
+    stat_bonuses:
+      max_energy: 25.0
+      attack_power: 18.0
+      speed: 10.0
+    special_effects:
+      - type: "lightning_infusion"
+        chance: 0.25
+        bonus_damage: 20.0
+      - type: "storm_resistance"
+        immunity: ["lightning", "wind"]
+
+  # Suko Equipment
+  crystal_focus:
+    name: "Crystal Focus"
+    type: "core_enhancement"
+    character_types: ["SUKO"]
+    rarity: "rare"
+    level_requirement: 5
+    stat_bonuses:
+      max_energy: 35.0
+      ability_damage: 20.0
+      energy_regeneration: 0.30
+    special_effects:
+      - type: "crystal_resonance"
+        ability_cooldown_reduction: 0.15
+      - type: "energy_efficiency"
+        cost_reduction: 0.10
+
+  phase_cloak:
+    name: "Phase Cloak"
+    type: "armor_plating"
+    character_types: ["SUKO"]
+    rarity: "epic"
+    level_requirement: 18
+    stat_bonuses:
+      speed: 15.0
+      dodge_chance: 0.20
+      stealth_duration: 2.0
+    special_effects:
+      - type: "phase_dodge"
+        chance: 0.15
+        invulnerability_duration: 0.5
+      - type: "stealth_attack_bonus"
+        damage_multiplier: 1.5
+
+# ========================================
+# FACTORY SETTINGS
+# ========================================
+factory_settings:
+  performance:
+    enable_caching: true
+    cache_size_limit: 1000
+    enable_pooling: true
+    pool_size_limit: 50
+    enable_statistics: true
+    statistics_interval: 60 # seconds
+
+  validation:
+    strict_mode: true
+    validate_templates: true
+    validate_abilities: true
+    validate_equipment: true
+    log_validation_errors: true
+
+  creation_limits:
+    max_characters_per_session: 100
+    max_abilities_per_character: 12
+    max_equipment_per_character: 6
+    character_name_max_length: 50
+
+  defaults:
+    default_character_level: 1
+    default_position: [0, 0]
+    enable_auto_abilities: true
+    enable_auto_equipment: false
+
+  logging:
+    log_level: "INFO"
+    log_character_creation: true
+    log_ability_creation: true
+    log_equipment_changes: true
+    log_performance_metrics: true
+
+# ========================================
+# ENVIRONMENT CONFIGURATIONS
+# ========================================
+environments:
+  development:
+    factory_settings:
+      validation:
+        strict_mode: false
+      logging:
+        log_level: "DEBUG"
+      creation_limits:
+        max_characters_per_session: 1000
+
+  testing:
+    factory_settings:
+      performance:
+        enable_caching: false
+        enable_statistics: false
+      validation:
+        strict_mode: true
+        log_validation_errors: false
+
+  production:
+    factory_settings:
+      performance:
+        enable_caching: true
+        cache_size_limit: 5000
+        enable_pooling: true
+        pool_size_limit: 200
+      validation:
+        strict_mode: true
+      logging:
+        log_level: "WARN"

@@ -51,7 +51,7 @@ Repository = "https://github.com/kaiju-guardians/earth-protectors.git"
 Issues = "https://github.com/kaiju-guardians/earth-protectors/issues"
 
 [project.scripts]
-kaiju-guardians = "src.main:main"
+kaiju-guardians = "kaiju_guardians.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -83,7 +83,7 @@ extend-exclude = '''
 profile = "black"
 multi_line_output = 3
 line_length = 88
-known_first_party = ["src"]
+known_first_party = ["kaiju_guardians"]
 
 # mypy configuration
 [tool.mypy]
