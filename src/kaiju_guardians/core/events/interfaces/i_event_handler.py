@@ -37,6 +37,16 @@ class IEventHandler(ABC):
         pass
 
     @property
+    def handled_types(self) -> List[str]:
+        """
+        Alias for handled_event_types for backward compatibility.
+
+        Returns:
+            List of event type identifiers
+        """
+        return self.handled_event_types
+
+    @property
     @abstractmethod
     def handler_name(self) -> str:
         """

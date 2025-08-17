@@ -15,54 +15,50 @@ Version: 1.0.0
 Date: 2025-08-10
 """
 
-# Core components
-from .master_container import MasterContainer
-from .dependency_injection import ServiceRegistry, ServiceLifetime, ServiceDescriptor
+# Builders
+from .builders.registration_builder import RegistrationBuilder
+
+# Decorators
+from .decorators import inject_method, inject_property, injectable
+
+# Exceptions
+from .exceptions import (
+    CircularDependencyException,
+    DIException,
+    InvalidRegistrationException,
+    LifetimeException,
+    ServiceNotFoundException,
+)
+
+# Game system containers
+from .game_systems import (
+    CharacterContainer,
+    CombatContainer,
+    GameSystemComponentBase,
+    GameSystemContainer,
+    IGameSystemComponent,
+    PuzzleContainer,
+)
 
 # Interfaces
 from .interfaces.i_container import IContainer, Lifetime
-from .interfaces.i_registration_builder import IRegistrationBuilder
 from .interfaces.i_lifetime_manager import ILifetimeManager
-
-# Builders
-from .builders.registration_builder import RegistrationBuilder
+from .interfaces.i_registration_builder import IRegistrationBuilder
 
 # Lifetime management
 from .lifetime.lifetime_manager import LifetimeManager
 from .lifetime.lifetime_scope import LifetimeScope
 
+# Core components
+from .master_container import MasterContainer
+
 # Performance components
-from .performance.lazy_proxy import LazyProxy, Lazy
+from .performance.lazy_proxy import Lazy, LazyProxy
 from .performance.performance_monitor import PerformanceMonitor
-
-# Game system containers
-from .game_systems import (
-    GameSystemContainer,
-    CharacterContainer,
-    PuzzleContainer,
-    CombatContainer,
-    IGameSystemComponent,
-    GameSystemComponentBase,
-)
-
-# Exceptions
-from .exceptions import (
-    DIException,
-    ServiceNotFoundException,
-    CircularDependencyException,
-    InvalidRegistrationException,
-    LifetimeException,
-)
-
-# Decorators
-from .decorators import injectable, inject_property, inject_method
 
 __all__ = [
     # Core components
     "MasterContainer",
-    "ServiceRegistry",
-    "ServiceLifetime",
-    "ServiceDescriptor",
     # Interfaces
     "IContainer",
     "IRegistrationBuilder",

@@ -1,0 +1,82 @@
+{
+  "test_execution": {
+    "timestamp": "2025-08-17T18:42:03.302965",
+    "platform_info": {
+      "os_name": "Windows",
+      "os_version": "10.0.26100",
+      "python_version": "3.13.5",
+      "architecture": "64bit",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+    },
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "success_rate": 1.0,
+    "total_execution_time_ms": 0.2308999974047765,
+    "total_memory_usage_mb": 4.0,
+    "mock_mode": true
+  },
+  "coverage": {
+    "characters_tested": 3,
+    "abilities_tested": 6,
+    "synergies_tested": 4,
+    "edge_cases_tested": 0,
+    "performance_benchmarks": {
+      "character_creation_ms": 0.012900010915473104,
+      "all_abilities_test_ms": 0.05119999696034938,
+      "synergy_test_ms": 0.04709999484475702,
+      "combat_integration_ms": 0.044800006435252726,
+      "ability_execution_ms": 0.0006999907782301307,
+      "synergy_calculation_ms": 0.000600004568696022,
+      "event_dispatch_ms": 0.0011999945854768157
+    }
+  },
+  "test_results": [
+    {
+      "test_name": "character_creation_comprehensive",
+      "success": true,
+      "execution_time_ms": 0.07239999831654131,
+      "memory_usage_mb": 1.0,
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "test_name": "all_abilities_comprehensive",
+      "success": true,
+      "execution_time_ms": 0.05119999696034938,
+      "memory_usage_mb": 1.0,
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "test_name": "character_synergies_comprehensive",
+      "success": true,
+      "execution_time_ms": 0.04709999484475702,
+      "memory_usage_mb": 1.0,
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "test_name": "combat_integration_comprehensive",
+      "success": true,
+      "execution_time_ms": 0.044800006435252726,
+      "memory_usage_mb": 1.0,
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "test_name": "performance_benchmarks_comprehensive",
+      "success": true,
+      "execution_time_ms": 0.015400000847876072,
+      "memory_usage_mb": 0.0,
+      "error_count": 0,
+      "warning_count": 0
+    }
+  ],
+  "issues": {
+    "total_errors": 0,
+    "total_warnings": 0,
+    "errors": [],
+    "warnings": []
+  }
+}
