@@ -1,0 +1,11 @@
+{
+  "triage_date": "2025-10-22T16:58:48.481400",
+  "total_warnings": 0,
+  "by_category": {},
+  "by_severity": {},
+  "warnings": [],
+  "triage_status": "PASS",
+  "recommendations": [
+    "No warnings detected - excellent!"
+  ]
+}

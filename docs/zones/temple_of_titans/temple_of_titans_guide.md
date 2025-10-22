@@ -289,6 +289,223 @@ while running:
 5. **Weather**: Occasional rain visible through openings
 6. **Animation**: Moving vines, dripping water
 
+## Telemetry & Performance Baseline
+
+### Capturing Fresh Telemetry
+
+**Purpose**: Maintain accurate performance baselines for regression detection
+
+#### Collection Workflow
+
+1. **Prepare Environment**
+
+   ```powershell
+   # Activate virtual environment
+   & venv\Scripts\Activate.ps1
+
+   # Ensure dependencies installed
+   pip install -r requirements-dev.txt
+   ```
+
+2. **Run Telemetry Collection**
+
+   ```powershell
+   # Collect 30-run metrics for Temple of Titans
+   python scripts/performance/collect_zone_metrics.py `
+       --zone temple_of_titans `
+       --runs 30 `
+       --output reports/performance/zones/2025-10-09/
+   ```
+
+3. **Review Results**
+   - Check `reports/performance/zones/2025-10-09/telemetry_temple_of_titans_<date>.json`
+   - Verify P50/P90/P99 percentiles meet targets
+   - Compare against previous baselines
+
+#### Telemetry Metrics
+
+The collection script captures:
+
+- **Zone Load Time**: Time to load all assets and initialize zone
+- **Update Time**: Per-frame logic update performance (avg/max)
+- **Render Time**: Per-frame rendering performance (avg/max)
+- **Frame Time**: Combined update + render (avg)
+- **FPS Estimate**: Frames per second based on frame time
+- **Transition Time**: Zone transition/loading screen duration
+
+#### Performance Targets
+
+| Metric          | P50 Target | P90 Target | P99 Target |
+| --------------- | ---------- | ---------- | ---------- |
+| Zone Load Time  | < 150ms    | < 200ms    | < 250ms    |
+| Update Time     | < 1.0ms    | < 1.5ms    | < 2.0ms    |
+| Render Time     | < 3.0ms    | < 4.0ms    | < 5.0ms    |
+| Frame Time      | < 10ms     | < 14ms     | < 16ms     |
+| FPS Estimate    | > 60       | > 55       | > 50       |
+| Transition Time | < 1.0s     | < 1.5s     | < 2.0s     |
+
+### Updating Test Baselines
+
+#### Integration Test Baselines
+
+Location: `tests/data/performance/zones/temple_of_titans_baseline.json`
+
+**Update Process**:
+
+1. Copy P90 values from fresh telemetry capture
+2. Update baseline JSON with new values
+3. Set tolerance windows (±5% recommended)
+4. Document baseline update date and reason
+
+**Example Baseline Format**:
+
+```json
+{
+  "zone_id": "temple_of_titans",
+  "baseline_date": "2025-10-09",
+  "metrics": {
+    "zone_load_time": {
+      "p50": 0.145,
+      "p90": 0.185,
+      "p99": 0.22,
+      "tolerance_pct": 5.0
+    },
+    "fps_estimate": {
+      "p50": 62.5,
+      "p90": 58.2,
+      "p99": 54.1,
+      "tolerance_pct": 5.0
+    }
+  },
+  "source_report": "reports/performance/zones/2025-10-09/telemetry_temple_of_titans_2025-10-09.json"
+}
+```
+
+#### Tolerance Windows
+
+**Philosophy**: Baselines should detect meaningful regressions while tolerating normal variance.
+
+**Recommended Tolerances**:
+
+- **Load Time**: ±5% (environmental factors acceptable)
+- **Update/Render Time**: ±5% (GC and OS scheduling variance)
+- **Frame Time**: ±3% (stricter for player experience)
+- **FPS**: ±5% (accounts for frame timing variance)
+
+**Adjusting Tolerances**:
+
+```python
+# In test files, load baseline with custom tolerance
+baseline = load_baseline(
+    "temple_of_titans",
+    tolerance_overrides={
+        "zone_load_time": 8.0,  # Allow 8% variance for load time
+        "fps_estimate": 3.0      # Tighter 3% for FPS
+    }
+)
+```
+
+### Running Baseline Validation Tests
+
+#### Integration Tests
+
+```powershell
+# Run zone integration tests with baseline validation
+pytest tests/integration/p1/zones/ -v
+```
+
+#### Performance Tests
+
+```powershell
+# Run zone performance threshold tests
+pytest tests/performance/p0/zones/ --durations=25
+```
+
+#### Combined Validation
+
+```powershell
+# Run both suites together
+pytest tests/integration/p1/zones/ tests/performance/p0/zones/ --durations=25
+```
+
+### Baseline Freshness Policy
+
+**Requirement**: Telemetry data should be < 30 days old
+
+**Enforcement**:
+
+- Tests check `baseline_date` and warn if > 30 days
+- CI pipeline fails if baseline is stale
+- Zone owners responsible for refreshing baselines
+
+**Refresh Triggers**:
+
+- Major engine changes (physics, rendering)
+- Zone content updates (new elements, larger areas)
+- Performance optimization work
+- Monthly scheduled refresh (even if no changes)
+
+### Troubleshooting Performance Issues
+
+#### Load Time Regressions
+
+**Symptoms**: Zone load time > 200ms (P90)
+
+**Investigation**:
+
+1. Check asset loading (images, sounds)
+2. Review element creation overhead
+3. Profile navigation graph generation
+4. Verify async loading efficiency
+
+#### Frame Time Regressions
+
+**Symptoms**: FPS < 55 (P90) or frame time > 14ms
+
+**Investigation**:
+
+1. Profile update logic (collision, physics)
+2. Check render layer complexity
+3. Review element count and culling
+4. Test with camera at different positions
+
+#### Transition Time Issues
+
+**Symptoms**: Transition > 1.5s (P90)
+
+**Investigation**:
+
+1. Check zone unload cleanup
+2. Review asset preloading
+3. Profile transition animation overhead
+4. Verify memory cleanup between zones
+
+### Performance Optimization Guidelines
+
+**Zone Owners Should**:
+
+- Run telemetry collection before major changes
+- Compare results against previous baseline
+- Update tests when intentional changes affect performance
+- Document optimization work in zone guide
+- Keep baselines fresh (< 30 days)
+
+**When to Re-baseline**:
+
+- Performance optimizations that intentionally change metrics
+- Engine upgrades that affect all zones
+- Test suite shows consistent variance outside tolerance
+- After significant zone content updates
+
+**Do Not Re-baseline For**:
+
+- Individual test failures (investigate first)
+- Small transient variations
+- Developer machine differences (use CI metrics)
+- Quick fixes without root cause analysis
+
 ## Conclusion
 
 Temple of Titans successfully demonstrates the Zone System's capabilities while providing an engaging first experience for players. Its progressive difficulty and clear objectives make it an effective tutorial zone.
+
+The telemetry capture and baseline validation workflow ensures that zone performance remains consistent and regressions are detected early. Zone owners should maintain fresh baselines and investigate any performance deviations promptly.

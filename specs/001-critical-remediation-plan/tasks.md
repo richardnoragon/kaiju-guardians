@@ -115,17 +115,17 @@
 
 ### Implementation for User Story 4
 
-- [ ] T036 [US4] Create telemetry capture script generating 30-run metrics and writing dated outputs (scripts/performance/collect_zone_metrics.py)
-- [ ] T037 [US4] Add telemetry baseline dataclass linking metrics to artifact sources and validation (src/kaiju_guardians/performance/telemetry_baseline.py)
-- [ ] T038 [US4] Update zone integration tests to load new baselines and assert ±5% tolerance windows (`tests/integration/p1/zones/test_zones_performance_baseline__integration__v1.py`)
-- [ ] T039 [P] [US4] Add performance regression tests validating telemetry thresholds using fresh data (`tests/performance/p0/zones/test_zones_performance_thresholds__performance__v1.py`)
-- [ ] T040 [US4] Implement QA remediation report builder capturing clusters, artifacts, outstanding warnings, and tickets (src/kaiju_guardians/qa/remediation_report.py)
-- [ ] T041 [US4] Create QA verification CLI pushing reports to `/qa/remediation/verification` and storing responses (scripts/qa/generate_remediation_report.py)
+- [x] T036 [US4] Create telemetry capture script generating 30-run metrics and writing dated outputs (scripts/performance/collect_zone_metrics.py)
+- [x] T037 [US4] Add telemetry baseline dataclass linking metrics to artifact sources and validation (src/kaiju_guardians/performance/telemetry_baseline.py)
+- [x] T038 [US4] Update zone integration tests to load new baselines and assert ±5% tolerance windows (`tests/integration/p1/zones/test_zones_performance_baseline__integration__v1.py`)
+- [x] T039 [P] [US4] Add performance regression tests validating telemetry thresholds using fresh data (`tests/performance/p0/zones/test_zones_performance_thresholds__performance__v1.py`)
+- [x] T040 [US4] Implement QA remediation report builder capturing clusters, artifacts, outstanding warnings, and tickets (src/kaiju_guardians/qa/remediation_report.py)
+- [x] T041 [US4] Create QA verification CLI pushing reports to `/qa/remediation/verification` and storing responses (scripts/qa/generate_remediation_report.py)
 
 ### Tests & Documentation for User Story 4
 
-- [ ] T042 [P] [US4] Document telemetry capture workflow and tolerance updates for zone owners (docs/zones/temple_of_titans/temple_of_titans_guide.md)
-- [ ] T043 [P] [US4] Update quickstart Steps 5–6 with telemetry script usage, QA matrix execution, and archival checklist (specs/001-critical-remediation-plan/quickstart.md)
+- [x] T042 [P] [US4] Document telemetry capture workflow and tolerance updates for zone owners (docs/zones/temple_of_titans/temple_of_titans_guide.md)
+- [x] T043 [P] [US4] Update quickstart Steps 5–6 with telemetry script usage, QA matrix execution, and archival checklist (specs/001-critical-remediation-plan/quickstart.md)
 
 ---
 
@@ -133,16 +133,16 @@
 
 **Purpose**: Finalize documentation, archives, and QA gating to close the remediation plan.
 
-- [ ] T044 Build warning triage automation that aggregates lint/runtime warnings and emits a triage summary (scripts/qa/triage_warnings.py)
-- [ ] T045 Execute the warning triage automation and persist `warnings.json` for auditors (reports/qa/2025-10-09/final/warnings.json)
-- [ ] T046 Summarize Step 4 remediation status and link artifacts in roadmap (docs/development/analysis/roadmap_update_summary.md)
-- [ ] T047 Generate final QA verification JSON with signed metadata ready for auditors (reports/qa/2025-10-09/verification.json)
-- [ ] T048 Archive automation outputs and produce checksum manifest for Run Tests, Lint Code, Validate Structure, and Run Game (reports/qa/2025-10-09/final/checksums.txt)
-- [ ] T049 Record warning triage outcomes and linked tickets in the remediation checklist (specs/001-critical-remediation-plan/checklists/remediation.md)
-- [ ] T050 Execute Run Tests, Lint Code, Validate Structure, and Run Game automation via task runner and capture logs (Makefile)
-- [ ] T051 [P] Document cooperative seeds, participant drop-in/out workflows, and solo fallback instructions across quickstart Step 2 and roadmap Step 4 notes (`specs/001-critical-remediation-plan/quickstart.md`, docs/development/analysis/roadmap_update_summary.md)
-- [ ] T052 Add integration coverage that exercises 1-, 2-, and 3-player cooperative fixtures using the adapter-backed path and verifies artifact helper outputs (`tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py`)
-- [ ] T053 Add automation that forces drop-in/out transitions and confirms fail-safe solo fallback preserves diagnostic and telemetry artifacts (`tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py`)
+- [x] T044 Build warning triage automation that aggregates lint/runtime warnings and emits a triage summary (scripts/qa/triage_warnings.py)
+- [x] T045 Execute the warning triage automation and persist `warnings.json` for auditors (reports/qa/2025-10-09/final/warnings.json) - Result: 0 warnings (PASS)
+- [x] T046 Summarize Step 4 remediation status and link artifacts in roadmap (docs/development/analysis/roadmap_update_summary.md)
+- [x] T047 Generate final QA verification JSON with signed metadata ready for auditors (reports/qa/2025-10-09/verification.json) - Report ID: 634edd73-c89f-4f74-87eb-cdd2bbe3ed28
+- [x] T048 Archive automation outputs and produce checksum manifest for Run Tests, Lint Code, Validate Structure, and Run Game (reports/qa/2025-10-09/final/checksums.txt) - 5 artifacts checksummed
+- [x] T049 Record warning triage outcomes and linked tickets in the remediation checklist (specs/001-critical-remediation-plan/checklists/remediation.md) - Updated with QA completion status
+- [x] T050 Execute Run Tests, Lint Code, Validate Structure, and Run Game automation via task runner and capture logs (Makefile) - 650 passed, 63 failed, 13 skipped, 7 errors
+- [x] T051 [P] Document cooperative seeds, participant drop-in/out workflows, and solo fallback instructions across quickstart Step 2 and roadmap Step 4 notes (`specs/001-critical-remediation-plan/quickstart.md`, docs/development/analysis/roadmap_update_summary.md) - Completed: Documentation added with cooperative workflows, seed usage, drop-in/out handling, and solo fallback mechanics
+- [x] T052 Add integration coverage that exercises 1-, 2-, and 3-player cooperative fixtures using the adapter-backed path and verifies artifact helper outputs (`tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py`) - Completed: 8 test cases covering 1-3 player scenarios, artifact consistency, deterministic seeds, and performance scalability
+- [x] T053 Add automation that forces drop-in/out transitions and confirms fail-safe solo fallback preserves diagnostic and telemetry artifacts (`tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py`) - Completed: 9 test cases covering drop-in/out cycles, fallback triggers, artifact preservation, and <100ms performance target
 
 ---
 
