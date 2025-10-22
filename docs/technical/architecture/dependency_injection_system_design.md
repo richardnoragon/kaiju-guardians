@@ -1,4 +1,5 @@
 # 🏗️ Dependency Injection System Architecture Design
+
 ## Kaiju Guardians: Earth's Protectors - Comprehensive DI Framework
 
 > **Document Version**: 1.0  
@@ -14,13 +15,13 @@ This document outlines the comprehensive dependency injection system architectur
 
 ### 🎯 Key Design Goals
 
-| Goal | Description | Implementation Strategy |
-|------|-------------|------------------------|
-| **Modular Architecture** | Each game system has its own container | Hierarchical container system |
-| **Full Feature Set** | All injection types and lifetime scopes | Comprehensive implementation from start |
-| **Performance Optimized** | Fast object instantiation | Compiled expression trees |
-| **Game-Specific** | Tailored for Pygame and game development | Custom factory patterns and hooks |
-| **Developer Friendly** | Intuitive API and excellent error messages | Fluent API with descriptive diagnostics |
+| Goal                      | Description                                | Implementation Strategy                 |
+| ------------------------- | ------------------------------------------ | --------------------------------------- |
+| **Modular Architecture**  | Each game system has its own container     | Hierarchical container system           |
+| **Full Feature Set**      | All injection types and lifetime scopes    | Comprehensive implementation from start |
+| **Performance Optimized** | Fast object instantiation                  | Compiled expression trees               |
+| **Game-Specific**         | Tailored for Pygame and game development   | Custom factory patterns and hooks       |
+| **Developer Friendly**    | Intuitive API and excellent error messages | Fluent API with descriptive diagnostics |
 
 ---
 
@@ -36,7 +37,7 @@ graph TB
         LM[LifetimeManager]
         CD[CircularDependencyDetector]
     end
-    
+
     subgraph "Game System Containers"
         CC[CharacterContainer]
         PC[PuzzleContainer]
@@ -45,37 +46,37 @@ graph TB
         UC[UIContainer]
         NC[NetworkContainer]
     end
-    
+
     subgraph "Core Services"
         IF[InjectionFactory]
         EH[ErrorHandler]
         PO[PerformanceOptimizer]
         AS[AssemblyScanner]
     end
-    
+
     subgraph "Game Factories"
         KF[KaijuFactory]
         AF[AbilityFactory]
         PF[PuzzleFactory]
         EF[EnemyFactory]
     end
-    
+
     MC --> CC
     MC --> PC
     MC --> CBC
     MC --> AC
     MC --> UC
     MC --> NC
-    
+
     MC --> SR
     MC --> LM
     MC --> CD
-    
+
     SR --> IF
     SR --> EH
     SR --> PO
     SR --> AS
-    
+
     CC --> KF
     CC --> AF
     PC --> PF
@@ -85,17 +86,20 @@ graph TB
 ### 🔧 Core Components
 
 #### 1. Master Container System
+
 - **[`MasterContainer`](src/kaiju_guardians/core/dependency_injection/master_container.py)**: Central orchestrator
 - **[`ServiceRegistry`](src/kaiju_guardians/core/dependency_injection/service_registry.py)**: Service registration and resolution
 - **[`LifetimeManager`](src/kaiju_guardians/core/dependency_injection/lifetime_manager.py)**: Instance lifecycle management
 - **[`CircularDependencyDetector`](src/kaiju_guardians/core/dependency_injection/circular_dependency_detector.py)**: Dependency cycle prevention
 
 #### 2. Injection System
+
 - **[`ConstructorInjector`](src/kaiju_guardians/core/dependency_injection/injectors/constructor_injector.py)**: Constructor parameter injection
 - **[`PropertyInjector`](src/kaiju_guardians/core/dependency_injection/injectors/property_injector.py)**: Property-based injection
 - **[`MethodInjector`](src/kaiju_guardians/core/dependency_injection/injectors/method_injector.py)**: Method parameter injection
 
 #### 3. Performance Optimization
+
 - **[`ExpressionCompiler`](src/kaiju_guardians/core/dependency_injection/performance/expression_compiler.py)**: Fast object instantiation
 - **[`LazyProxy`](src/kaiju_guardians/core/dependency_injection/performance/lazy_proxy.py)**: Lazy loading implementation
 - **[`InstanceCache`](src/kaiju_guardians/core/dependency_injection/performance/instance_cache.py)**: Optimized caching
@@ -117,7 +121,7 @@ class CharacterContainer(GameSystemContainer):
         self.register(IProgressionFactory, ProgressionFactory, lifetime=Lifetime.SINGLETON)
         self.register(ISynergyFactory, SynergyFactory, lifetime=Lifetime.SINGLETON)
 
-# Puzzle System Container  
+# Puzzle System Container
 class PuzzleContainer(GameSystemContainer):
     def configure_services(self):
         self.register(IPuzzleFactory, PuzzleFactory, lifetime=Lifetime.SINGLETON)
@@ -147,10 +151,11 @@ graph TD
 ### 1. Injection Types
 
 #### Constructor Injection
+
 ```python
 @injectable
 class KaijuFactory:
-    def __init__(self, 
+    def __init__(self,
                  ability_factory: IAbilityFactory,
                  progression_factory: IProgressionFactory,
                  event_dispatcher: IEventDispatcher):
@@ -160,45 +165,83 @@ class KaijuFactory:
 ```
 
 #### Property Injection
+
 ```python
 @injectable
 class PuzzleManager:
     @inject_property
     def puzzle_factory(self) -> IPuzzleFactory:
         pass
-    
-    @inject_property  
+
+    @inject_property
     def difficulty_scaler(self) -> IDifficultyScaler:
         pass
 ```
 
 #### Method Injection
+
 ```python
 @injectable
 class CombatSystem:
     @inject_method
-    def initialize(self, 
+    def initialize(self,
                    enemy_factory: IEnemyFactory,
                    ai_factory: IAIFactory):
         self._enemy_factory = enemy_factory
         self._ai_factory = ai_factory
 ```
 
+## ♻️ Legacy Adapter Compatibility (Remediation 2025-10-21)
+
+To support the Critical Failure Remediation Plan, the dependency injection stack
+introduces a compatibility adapter that defaults legacy fixtures to the
+`LegacyServiceRegistryAdapter` while preserving the existing `MasterContainer`
+path behind an explicit toggle.
+
+- **Container mode resolver**: `resolve_container_mode()` inspects
+  `dependency_injection.container_mode` and the `KJ_DI_CONTAINER_MODE`
+  environment variable. The adapter-backed path is the default; setting the
+  toggle to `master` restores the MasterContainer-only workflow for audits or
+  regression analysis.
+- **Diagnostics toggle**: `ConfigurationProvider.get_legacy_adapter_diagnostics_enabled()`
+  resolves the `KJ_DIAG_ENABLE` switch. When disabled, diagnostics remain
+  functional but skip artifact emission and annotate diagnostics entries with a
+  `diagnostics_disabled_via_toggle` warning.
+- **Structured telemetry**: `LegacyAdapterDiagnostics` captures the adapter ID,
+  formatted registration ID, resolved binding, toggle state, warnings, and
+  optional artifact metadata. Entries are accessible through
+  `LegacyServiceRegistryAdapter.iter_legacy_diagnostics()`.
+- **Artifact emission**: Diagnostics write to
+  `reports/di/service_graph_<timestamp>.json` via `ArtifactHelper`, providing
+  deterministic naming and checksums for governance reviews.
+- **Automation tooling**: `scripts/diagnostics/export_legacy_adapter_diagnostics.py`
+  emits the local artifact and can optionally invoke the internal diagnostics
+  REST endpoint. The supporting `DiagnosticsClient` handles bearer token
+  resolution, exponential backoff, and JSON parsing for
+  `/diagnostics/service-registry/adapter`.
+
+These additions ensure the remediation workflow exports auditable artifacts
+without breaking legacy fixtures, while still allowing engineers to opt into
+the modern container path when validation requires it.
+
 ### 2. Lifetime Scopes
 
 #### Singleton Lifetime
+
 ```python
 # Single instance shared across entire application
 container.register(IGameStateManager, GameStateManager, lifetime=Lifetime.SINGLETON)
 ```
 
 #### Transient Lifetime
+
 ```python
 # New instance created for each request
 container.register(IPuzzleElement, GravityStabilizer, lifetime=Lifetime.TRANSIENT)
 ```
 
 #### Scoped Lifetime
+
 ```python
 # Single instance per scope (e.g., per game session, per zone)
 container.register(IZoneManager, ZoneManager, lifetime=Lifetime.SCOPED)
@@ -211,7 +254,7 @@ graph LR
     A[Service A] --> B[Service B]
     B --> C[Service C]
     C --> A
-    
+
     D[Detector] --> E[Build Dependency Graph]
     E --> F[Detect Cycles]
     F --> G{Cycle Found?}
@@ -226,7 +269,7 @@ graph LR
 class ExpensiveService:
     def __init__(self, lazy_dependency: Lazy[IExpensiveDependency]):
         self._lazy_dependency = lazy_dependency
-    
+
     def use_dependency(self):
         # Dependency is created only when accessed
         return self._lazy_dependency.value.do_something()
@@ -249,11 +292,11 @@ class ExpressionCompiler:
 
 ### 2. Instance Caching Strategy
 
-| Lifetime | Caching Strategy | Performance Impact |
-|----------|------------------|-------------------|
-| **Singleton** | Global cache with weak references | Highest performance |
-| **Scoped** | Scope-specific cache | High performance |
-| **Transient** | No caching | Standard performance |
+| Lifetime      | Caching Strategy                  | Performance Impact   |
+| ------------- | --------------------------------- | -------------------- |
+| **Singleton** | Global cache with weak references | Highest performance  |
+| **Scoped**    | Scope-specific cache              | High performance     |
+| **Transient** | No caching                        | Standard performance |
 
 ### 3. Lazy Proxy Implementation
 
@@ -263,7 +306,7 @@ class LazyProxy:
         self._factory = factory
         self._instance = None
         self._created = False
-    
+
     @property
     def value(self):
         if not self._created:
@@ -330,10 +373,10 @@ service = container.resolve(IService, parameters={"config": config})
 class AssemblyScanner:
     def scan_assembly(self, module_path: str) -> List[ServiceDescriptor]:
         """Automatically discover services with @injectable decorator."""
-        
+
     def scan_interfaces(self, module_path: str) -> List[Type]:
         """Discover interface types for automatic registration."""
-        
+
     def scan_factories(self, module_path: str) -> List[Type]:
         """Discover factory classes for game systems."""
 ```
@@ -359,13 +402,13 @@ container.scan("kaiju_guardians.characters")\
 class KaijuFactory(IKaijuFactory):
     def __init__(self, container: IContainer):
         self._container = container
-    
+
     def create_godzilla(self) -> IGodzilla:
         return self._container.resolve(IGodzilla, name="godzilla")
-    
+
     def create_kong(self) -> IKong:
         return self._container.resolve(IKong, name="kong")
-    
+
     def create_suko(self) -> ISuko:
         return self._container.resolve(ISuko, name="suko")
 ```
@@ -377,7 +420,7 @@ class PuzzleFactory:
     @factory_method
     def create_gravity_puzzle(self, difficulty: int) -> IGravityPuzzle:
         return GravityCollapsePuzzle(difficulty=difficulty)
-    
+
     @factory_method
     def create_temporal_puzzle(self, time_limit: float) -> ITemporalPuzzle:
         return TemporalDistortionPuzzle(time_limit=time_limit)
@@ -413,12 +456,12 @@ class ErrorMessageBuilder:
     def build_service_not_found_message(self, service_type: Type, container_name: str) -> str:
         return f"""
         Service '{service_type.__name__}' not found in container '{container_name}'.
-        
+
         Suggestions:
         1. Register the service: container.register({service_type.__name__}, Implementation)
         2. Check if service is registered in parent container
         3. Verify interface spelling and imports
-        
+
         Available services:
         {self._list_available_services()}
         """
@@ -434,13 +477,13 @@ class ErrorMessageBuilder:
 class PygameIntegration:
     def __init__(self, container: IContainer):
         self._container = container
-    
+
     def integrate_event_system(self):
         """Integrate DI with Pygame event handling."""
-        
+
     def integrate_sprite_system(self):
         """Integrate DI with Pygame sprite management."""
-        
+
     def integrate_sound_system(self):
         """Integrate DI with Pygame sound system."""
 ```
@@ -451,7 +494,7 @@ class PygameIntegration:
 class GameLoopIntegration:
     def setup_game_services(self, container: IContainer):
         """Configure services for game loop."""
-        
+
     def handle_scene_transitions(self, from_scene: str, to_scene: str):
         """Manage service scopes during scene changes."""
 ```
@@ -467,14 +510,14 @@ class DITestBase:
     def setUp(self):
         self.container = TestContainer()
         self.configure_test_services()
-    
+
     def configure_test_services(self):
         """Override to configure test-specific services."""
         pass
-    
+
     def assert_service_registered(self, service_type: Type):
         """Assert that service is properly registered."""
-        
+
     def assert_dependency_injected(self, instance, dependency_name: str):
         """Assert that dependency was properly injected."""
 ```
@@ -485,10 +528,10 @@ class DITestBase:
 class GameSystemIntegrationTest(DITestBase):
     def test_character_system_integration(self):
         """Test complete character system with DI."""
-        
+
     def test_puzzle_system_integration(self):
         """Test complete puzzle system with DI."""
-        
+
     def test_cross_system_dependencies(self):
         """Test dependencies between different game systems."""
 ```
@@ -499,12 +542,12 @@ class GameSystemIntegrationTest(DITestBase):
 
 ### Target Performance Metrics
 
-| Operation | Target Time | Measurement |
-|-----------|-------------|-------------|
-| **Service Resolution** | < 1μs | Cached singleton |
-| **First-time Resolution** | < 100μs | With compilation |
-| **Container Startup** | < 10ms | Full system scan |
-| **Memory Overhead** | < 5MB | For 1000 services |
+| Operation                 | Target Time | Measurement       |
+| ------------------------- | ----------- | ----------------- |
+| **Service Resolution**    | < 1μs       | Cached singleton  |
+| **First-time Resolution** | < 100μs     | With compilation  |
+| **Container Startup**     | < 10ms      | Full system scan  |
+| **Memory Overhead**       | < 5MB       | For 1000 services |
 
 ### Benchmark Implementation
 
@@ -512,10 +555,10 @@ class GameSystemIntegrationTest(DITestBase):
 class PerformanceBenchmark:
     def benchmark_service_resolution(self):
         """Measure service resolution performance."""
-        
+
     def benchmark_container_startup(self):
         """Measure container initialization time."""
-        
+
     def benchmark_memory_usage(self):
         """Measure memory overhead."""
 ```
@@ -572,30 +615,35 @@ src/kaiju_guardians/core/dependency_injection/
 ## 🎯 Implementation Phases
 
 ### Phase 1: Core Foundation (Days 1-3)
+
 - [ ] Core interfaces and base classes
 - [ ] Master container implementation
 - [ ] Basic service registry
 - [ ] Constructor injection
 
 ### Phase 2: Advanced Features (Days 4-6)
+
 - [ ] All injection types
 - [ ] Lifetime management
 - [ ] Circular dependency detection
 - [ ] Error handling system
 
 ### Phase 3: Performance & Optimization (Days 7-9)
+
 - [ ] Expression compilation
 - [ ] Lazy loading
 - [ ] Instance caching
 - [ ] Performance benchmarks
 
 ### Phase 4: Game Integration (Days 10-12)
+
 - [ ] Modular containers
 - [ ] Assembly scanning
 - [ ] Pygame integration
 - [ ] Factory patterns
 
 ### Phase 5: Testing & Documentation (Days 13-15)
+
 - [ ] Comprehensive test suite
 - [ ] Integration tests
 - [ ] Documentation
@@ -606,6 +654,7 @@ src/kaiju_guardians/core/dependency_injection/
 ## 🏆 Success Criteria
 
 ### Functional Requirements
+
 - ✅ All injection types working (constructor, property, method)
 - ✅ All lifetime scopes implemented (singleton, transient, scoped)
 - ✅ Circular dependency detection and prevention
@@ -614,12 +663,14 @@ src/kaiju_guardians/core/dependency_injection/
 - ✅ Performance optimizations active
 
 ### Performance Requirements
+
 - ✅ Service resolution < 1μs for cached services
 - ✅ Container startup < 10ms
 - ✅ Memory overhead < 5MB for typical game
 - ✅ Zero performance impact on game loop
 
 ### Integration Requirements
+
 - ✅ Seamless Pygame integration
 - ✅ All game factories using DI
 - ✅ Cross-system dependencies working
@@ -635,4 +686,4 @@ src/kaiju_guardians/core/dependency_injection/
 
 ---
 
-*Architecture design completed on 2025-08-10 | Ready for implementation | Estimated effort: 15 days*
+_Architecture design completed on 2025-08-10 | Ready for implementation | Estimated effort: 15 days_

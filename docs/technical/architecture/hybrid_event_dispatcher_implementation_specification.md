@@ -478,11 +478,11 @@ jobs:
           pip install -r requirements-dev.txt
       - name: Run Python event system tests
         run: |
-          python -m pytest tests/unit/core/events/ -v
+          python -m pytest tests/unit/p0/core/events/ -v
           python -m pytest tests/integration/events/ -v
       - name: Run performance tests
         run: |
-          python -m pytest tests/performance/events/ -v
+          python -m pytest tests/performance/p0/events/ -v
 
   typescript-tests:
     runs-on: ubuntu-latest
@@ -645,7 +645,7 @@ CMD ["python", "-m", "kaiju_guardians.core.events.server"]
 **Code Repositories:**
 - [`src/kaiju_guardians/core/events/`](../../../src/kaiju_guardians/core/events/) - Python implementation
 - [`src/systems/event-dispatcher/`](../../../src/systems/event-dispatcher/) - TypeScript implementation
-- [`tests/unit/core/events/`](../../../tests/unit/core/events/) - Python tests
+- [`tests/unit/p0/core/events/`](../../../tests/unit/p0/core/events/) - Python tests
 - [`tests/unit/systems/event-dispatcher/`](../../../tests/unit/systems/event-dispatcher/) - TypeScript tests
 
 ---

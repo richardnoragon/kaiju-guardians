@@ -301,7 +301,7 @@ class TestKaijuFactory(FactoryTestBase):
 
 **Puzzle Factory Tests:**
 ```python
-# tests/unit/puzzles/test_puzzle_factory.py
+# tests/unit/p2/puzzles/test_puzzle_factory.py
 from tests.framework.factory_test_base import FactoryTestBase
 from src.kaiju_guardians.gameplay.puzzles.factories.puzzle_factory import PuzzleFactory
 from src.kaiju_guardians.gameplay.puzzles.interfaces import IPuzzle

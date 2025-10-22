@@ -885,7 +885,7 @@ __description__ = "Comprehensive dependency injection container wrapper for game
 
 ## 🧪 Comprehensive Testing Framework
 
-### 10. Core Container Tests (`tests/unit/core/test_di_container.py`)
+### 10. Core Container Tests (`tests/unit/p0/core/test_di_container.py`)
 
 ```python
 #!/usr/bin/env python3

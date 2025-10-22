@@ -22,7 +22,9 @@ from ..dependency_injection.master_container import (
 )
 from .bridge.schema_mapper import SchemaMapper, TypeConverter
 from .bridge.websocket_bridge import WebSocketEventBridge
+from .fixtures.handler_doubles import HandlerDoubleRegistry
 from .implementations.event_dispatcher import EventDispatcher
+from .implementations.event_dispatcher_facade import AsyncEventDispatcherFacade
 from .interfaces.i_event_dispatcher import (
     EventDispatcherConfig,
     IEventDispatcher,
@@ -89,6 +91,7 @@ class EventSystemDIRegistration:
             max_processing_time_ms=config.get("max_processing_time_ms", 1000),
             worker_threads=config.get("worker_threads", 4),
             batch_size=config.get("batch_size", 50),
+            event_type_aliases=config.get("event_type_aliases"),
         )
 
         # Register dispatcher configuration using factory
@@ -99,9 +102,30 @@ class EventSystemDIRegistration:
             EventDispatcherConfig, config_factory, lifetime=Lifetime.SINGLETON
         )
 
-        # Register event dispatcher as singleton
+        # Register handler double registry for fixtures
         container.register(
-            IEventDispatcher, EventDispatcher, lifetime=Lifetime.SINGLETON
+            HandlerDoubleRegistry,
+            HandlerDoubleRegistry,
+            lifetime=Lifetime.SINGLETON,
+        )
+
+        auto_register = config.get("auto_register_handler_doubles", True)
+
+        def dispatcher_factory() -> AsyncEventDispatcherFacade:
+            registry = container.resolve(HandlerDoubleRegistry)
+            default_handlers = (
+                registry.build_default_handlers() if auto_register else {}
+            )
+            core_dispatcher = EventDispatcher(
+                dispatcher_config,
+                default_handlers=default_handlers,
+            )
+            return AsyncEventDispatcherFacade(core_dispatcher)
+
+        container.register_factory(
+            IEventDispatcher,
+            dispatcher_factory,
+            lifetime=Lifetime.SINGLETON,
         )
 
     @staticmethod
@@ -456,7 +480,9 @@ class EventSystemContainer:
         self,
         handler_class: Type,
         interface_type: Optional[Type] = None,
-        lifetime: str = "singleton",
+        lifetime: Optional[str] = None,
+        *,
+        singleton: Optional[bool] = None,
     ) -> bool:
         """
         Register a custom event handler with the container.
@@ -472,7 +498,13 @@ class EventSystemContainer:
         try:
             interface_type = interface_type or handler_class
 
-            if lifetime == "singleton":
+            resolved_lifetime = lifetime or "singleton"
+            if singleton is not None:
+                resolved_lifetime = "singleton" if singleton else "transient"
+
+            normalized = resolved_lifetime.lower()
+
+            if normalized == "singleton":
                 self._container.register(
                     interface_type, handler_class, lifetime=Lifetime.SINGLETON
                 )

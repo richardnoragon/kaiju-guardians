@@ -12,21 +12,24 @@ import inspect
 import logging
 import threading
 import time
-from typing import Type, TypeVar, Optional, List, Dict, Any, Callable, get_type_hints
+from typing import Any, Callable, Dict, List, Optional, Type, TypeVar, get_type_hints
 
-from .interfaces.i_container import IContainer, Lifetime
-from .interfaces.i_registration_builder import IRegistrationBuilder
-from .interfaces.i_lifetime_manager import ILifetimeScope
 from .builders.registration_builder import (
     RegistrationBuilder,
     ServiceRegistrationDescriptor,
 )
-from .lifetime.lifetime_manager import LifetimeManager
 from .exceptions import (
-    ServiceNotFoundException,
     CircularDependencyException,
+    ServiceNotFoundException,
     ServiceResolutionException,
 )
+from .interfaces.i_container import IContainer, Lifetime
+from .interfaces.i_lifetime_manager import ILifetimeScope
+from .interfaces.i_registration_builder import IRegistrationBuilder
+from .lifetime.lifetime_manager import LifetimeManager
+
+# pylint: disable=line-too-long
+
 
 T = TypeVar("T")
 logger = logging.getLogger(__name__)
@@ -69,6 +72,8 @@ class MasterContainer(IContainer):
         self._service_descriptors: Dict[str, ServiceRegistrationDescriptor] = {}
 
         logger.info(f"MasterContainer '{name}' initialized")
+
+        self._register_core_services()
 
     def register(
         self,
@@ -497,3 +502,12 @@ class MasterContainer(IContainer):
             f"services={len(self._service_descriptors)}, "
             f"children={len(self._child_containers)})"
         )
+
+    def _register_core_services(self) -> None:
+        """Register foundational services that ship with the container."""
+
+        # Local import to avoid circular dependency during module import.
+        from ..artifacts import ArtifactHelper
+
+        if not self.is_registered(ArtifactHelper):
+            self.register(ArtifactHelper, ArtifactHelper, lifetime=Lifetime.SINGLETON)

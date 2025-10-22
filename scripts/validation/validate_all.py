@@ -3,8 +3,8 @@
 Master validation script that runs all validation checks.
 """
 
-import sys
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -27,7 +27,7 @@ def run_validation_script(script_name: str) -> bool:
         return False
 
 
-def main():
+def main() -> bool:
     """Run all validation checks."""
     print("🚀 COMPREHENSIVE PROJECT VALIDATION")
     print("=" * 60)
@@ -51,20 +51,29 @@ def main():
     passed = 0
     total = len(results)
 
-    for description, success in results.items():
-        status = "✅ PASS" if success else "❌ FAIL"
+    for description, outcome in results.items():
+        status = "✅ PASS" if outcome else "❌ FAIL"
         print(f"{description:.<40} {status}")
-        if success:
+        if outcome:
             passed += 1
 
     print(f"\nResults: {passed}/{total} validations passed")
 
-    if passed == total:
-        print("🎉 All validations passed! Project structure is ready.")
-        return True
+    final_success = passed == total
+
+    if final_success:
+        print("🎉 All branch validations passed. Project structure is ready.")
+        print("\n🔁 Running multiplayer configuration validation CLI...")
+        cli_success = run_validation_script("validate_multiplayer_config.py")
+        if cli_success:
+            print("✅ Multiplayer configuration CLI completed successfully.")
+        else:
+            print("❌ Multiplayer configuration CLI failed; see details above.")
+        final_success = final_success and cli_success
     else:
         print("⚠️ Some validations failed. Please review and fix issues.")
-        return False
+
+    return final_success
 
 
 if __name__ == "__main__":

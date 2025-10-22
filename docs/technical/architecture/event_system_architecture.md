@@ -887,7 +887,7 @@ class EventDispatcherPerformanceTest(unittest.TestCase):
 
 **Code Repositories:**
 - [`src/kaiju_guardians/core/events/`](../../../src/kaiju_guardians/core/events/) - Implementation location
-- [`tests/unit/core/events/`](../../../tests/unit/core/events/) - Test suite location
+- [`tests/unit/p0/core/events/`](../../../tests/unit/p0/core/events/) - Test suite location
 - [`docs/examples/event_system/`](../../examples/event_system/) - Usage examples
 
 ---

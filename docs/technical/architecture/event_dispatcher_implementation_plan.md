@@ -245,7 +245,7 @@ class BridgePerformanceTracker:
 
 ### 1. Unit Tests Implementation
 
-**Python Tests** (`tests/unit/core/events/`):
+**Python Tests** (`tests/unit/p0/core/events/`):
 ```python
 class TestSchemaMapper(unittest.TestCase):
     """Test schema conversion between Python and universal formats."""

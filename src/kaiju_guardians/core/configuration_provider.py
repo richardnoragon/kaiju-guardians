@@ -17,11 +17,13 @@ Version: 1.0.0
 Date: 2025-08-10
 """
 
-import os
 import json
+import logging
+import os
+import sys
 import threading
 import time
-import logging
+from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -31,15 +33,13 @@ from typing import (
     Dict,
     List,
     Optional,
+    Protocol,
     Type,
     TypeVar,
     Union,
-    Protocol,
-    get_origin,
     get_args,
+    get_origin,
 )
-from copy import deepcopy
-import sys
 
 # Optional YAML support
 try:
@@ -1382,6 +1382,72 @@ class ConfigurationProvider:
         if self._cache_enabled and self._cache:
             self._cache.invalidate()
             logger.debug("Configuration cache cleared")
+
+    @staticmethod
+    def _coerce_bool_toggle(value: Any, default: bool) -> bool:
+        """Coerce a configuration toggle into a boolean with sane defaults."""
+
+        if isinstance(value, bool):
+            return value
+
+        if isinstance(value, (int, float)):
+            return bool(value)
+
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if not normalized:
+                return default
+
+            true_tokens = {"1", "true", "yes", "on", "enabled"}
+            false_tokens = {"0", "false", "no", "off", "disabled"}
+
+            if normalized in true_tokens:
+                return True
+            if normalized in false_tokens:
+                return False
+
+        return default
+
+    def get_boolean_toggle(
+        self,
+        *,
+        env_var: str,
+        config_key: Optional[str] = None,
+        default: bool = False,
+    ) -> bool:
+        """Resolve a boolean toggle using configuration sources and environment."""
+
+        # Configuration value wins if present and coercible.
+        if config_key:
+            try:
+                value = self.get(config_key)
+                coerced = self._coerce_bool_toggle(value, default)
+                return coerced
+            except (ConfigurationNotFoundError, ConfigurationTypeError):
+                logger.debug(
+                    "Boolean toggle '%s' not present or invalid; falling back to env '%s'",
+                    config_key,
+                    env_var,
+                )
+            except Exception as exc:  # pragma: no cover - defensive
+                logger.warning(
+                    "Unexpected error resolving toggle '%s': %s", config_key, exc
+                )
+
+        env_value = os.environ.get(env_var)
+        if env_value is not None:
+            return self._coerce_bool_toggle(env_value, default)
+
+        return default
+
+    def get_legacy_adapter_diagnostics_enabled(self, default: bool = True) -> bool:
+        """Return whether legacy adapter diagnostics should be active."""
+
+        return self.get_boolean_toggle(
+            env_var="KJ_DIAG_ENABLE",
+            config_key="diagnostics.legacy_adapter.enabled",
+            default=default,
+        )
 
     def __enter__(self):
         """Context manager entry."""

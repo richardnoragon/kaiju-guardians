@@ -94,13 +94,33 @@ class UniversalEventSchema:
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "UniversalEventSchema":
         """Create from dictionary representation."""
+        identifier = data.get("id") or data.get("event_id") or data.get("eventId")
+        if identifier is None:
+            raise KeyError("id")
+
+        event_type = data.get("type") or data.get("event_type") or data.get("eventType")
+        if event_type is None:
+            raise KeyError("type")
+
+        timestamp = data.get("timestamp") or data.get("time") or data.get("created_at")
+        if timestamp is None:
+            raise KeyError("timestamp")
+
+        priority_value = data.get("priority") or data.get("priority_level")
+        if isinstance(priority_value, str):
+            priority_value = priority_value.upper()
+        elif isinstance(priority_value, Enum):
+            priority_value = priority_value.name
+        elif priority_value is None:
+            priority_value = "NORMAL"
+
         return cls(
-            id=data["id"],
-            type=data["type"],
-            timestamp=data["timestamp"],
-            priority=data["priority"],
-            source=data.get("source"),
-            target=data.get("target"),
+            id=identifier,
+            type=event_type,
+            timestamp=timestamp,
+            priority=priority_value,
+            source=data.get("source") or data.get("origin"),
+            target=data.get("target") or data.get("destination"),
             data=data.get("data", {}),
             metadata=data.get("metadata", {}),
         )

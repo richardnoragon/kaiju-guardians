@@ -8,7 +8,6 @@ Version: 1.0.0
 Date: 2025-08-16
 """
 
-import json
 import logging
 import time
 from enum import Enum
@@ -153,6 +152,30 @@ class SchemaMapper(ISchemaMapper):
 
         logger.info("SchemaMapper initialized")
 
+    def _normalize_event_payload(self, payload: Any) -> Dict[str, Any]:
+        """Flatten nested payload sections such as stats for transport."""
+        if not isinstance(payload, dict):
+            return payload
+
+        normalized = dict(payload)
+        stats_section = normalized.get("stats")
+        if isinstance(stats_section, dict):
+            for key, value in stats_section.items():
+                normalized.setdefault(key, value)
+
+        return normalized
+
+    def _restore_nested_payload(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Restore nested payload sections that were flattened."""
+        restored = dict(payload)
+        stats_section = restored.get("stats")
+        if isinstance(stats_section, dict):
+            for key in stats_section:
+                if key in restored and restored[key] == stats_section[key]:
+                    del restored[key]
+
+        return restored
+
     def python_to_universal(self, event: IEvent) -> UniversalEventSchema:
         """
         Convert a Python IEvent to universal schema.
@@ -176,6 +199,7 @@ class SchemaMapper(ISchemaMapper):
 
             # Convert event data to JSON-safe format
             safe_data = self._type_converter.python_to_json_safe(event.data)
+            normalized_data = self._normalize_event_payload(safe_data)
 
             # Build metadata
             metadata = {
@@ -207,7 +231,7 @@ class SchemaMapper(ISchemaMapper):
                 priority=priority_str,
                 source=getattr(event, "source", None),
                 target=getattr(event, "target", None),
-                data=safe_data,
+                data=normalized_data,
                 metadata=metadata,
             )
 
@@ -246,6 +270,8 @@ class SchemaMapper(ISchemaMapper):
                 priority = EventPriority.NORMAL
                 logger.warning(f"Unknown priority '{schema.priority}', using NORMAL")
 
+            payload = self._restore_nested_payload(schema.data)
+
             # Get event mapping
             event_mapping = self._event_mappings.get(schema.type, {})
             python_class = event_mapping.get("python_class", "GameEvent")
@@ -256,7 +282,7 @@ class SchemaMapper(ISchemaMapper):
                 event = GameEvent(
                     event_type=schema.type,
                     source=schema.source or "unknown",
-                    data=schema.data,
+                    data=payload,
                     priority=priority,
                 )
             else:
@@ -266,7 +292,7 @@ class SchemaMapper(ISchemaMapper):
                     event = GameEvent(
                         event_type=schema.type,
                         source=schema.source or "unknown",
-                        data=schema.data,
+                        data=payload,
                         priority=priority,
                     )
                 except Exception as e:
@@ -276,7 +302,7 @@ class SchemaMapper(ISchemaMapper):
                     event = GameEvent(
                         event_type=schema.type,
                         source=schema.source or "unknown",
-                        data=schema.data,
+                        data=payload,
                         priority=priority,
                     )
 
@@ -383,7 +409,12 @@ class SchemaMapper(ISchemaMapper):
             SchemaConversionError: If conversion fails
         """
         universal_schema = self.python_to_universal(event)
-        return universal_schema.to_dict()
+        payload = universal_schema.to_dict()
+
+        payload.setdefault("event_type", payload.get("type"))
+        payload.setdefault("event_id", payload.get("id"))
+
+        return payload
 
     def from_universal(self, data: Dict[str, Any]) -> IEvent:
         """

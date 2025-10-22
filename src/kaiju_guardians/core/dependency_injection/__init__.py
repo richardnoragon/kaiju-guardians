@@ -15,6 +15,10 @@ Version: 1.0.0
 Date: 2025-08-10
 """
 
+# Legacy module compatibility
+from importlib import util as _importlib_util
+from pathlib import Path as _Path
+
 # Builders
 from .builders.registration_builder import RegistrationBuilder
 
@@ -56,9 +60,30 @@ from .master_container import MasterContainer
 from .performance.lazy_proxy import Lazy, LazyProxy
 from .performance.performance_monitor import PerformanceMonitor
 
+_legacy_path = _Path(__file__).resolve().parent.parent / "dependency_injection.py"
+_legacy_spec = _importlib_util.spec_from_file_location(
+    "kaiju_guardians.core._dependency_injection_legacy",
+    _legacy_path,
+)
+if _legacy_spec is None or _legacy_spec.loader is None:
+    raise ImportError("Legacy dependency_injection module could not be loaded")
+_legacy_module = _importlib_util.module_from_spec(_legacy_spec)
+_legacy_spec.loader.exec_module(_legacy_module)
+
+ServiceRegistry = _legacy_module.ServiceRegistry
+ServiceLifetime = _legacy_module.ServiceLifetime
+ServiceDescriptor = _legacy_module.ServiceDescriptor
+ServiceRegistrationError = _legacy_module.ServiceRegistrationError
+ServiceResolutionError = _legacy_module.ServiceResolutionError
+CircularDependencyError = _legacy_module.CircularDependencyError
+ConcurrentServiceContainer = _legacy_module.ConcurrentServiceContainer
+get_current_scope = _legacy_module.get_current_scope
+set_current_scope = _legacy_module.set_current_scope
+
 __all__ = [
     # Core components
     "MasterContainer",
+    "ServiceRegistry",
     # Interfaces
     "IContainer",
     "IRegistrationBuilder",
@@ -80,6 +105,15 @@ __all__ = [
     "CharacterContainer",
     "PuzzleContainer",
     "CombatContainer",
+    # Legacy module exports
+    "ServiceLifetime",
+    "ServiceDescriptor",
+    "ServiceRegistrationError",
+    "ServiceResolutionError",
+    "CircularDependencyError",
+    "ConcurrentServiceContainer",
+    "get_current_scope",
+    "set_current_scope",
     # Exceptions
     "DIException",
     "ServiceNotFoundException",

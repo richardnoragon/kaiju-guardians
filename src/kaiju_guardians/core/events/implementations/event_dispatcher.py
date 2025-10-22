@@ -24,6 +24,9 @@ from ..interfaces.i_event_dispatcher import (
 from ..interfaces.i_event_handler import EventHandlerBase, IEventHandler
 from .event_queue import PriorityEventQueue
 
+# pylint: disable=too-many-branches,too-many-locals
+# pylint: disable=too-many-return-statements,too-many-statements
+
 logger = logging.getLogger(__name__)
 
 
@@ -97,7 +100,11 @@ class EventDispatcher(IEventDispatcher):
     - Error recovery and resilience
     """
 
-    def __init__(self, config: Optional[EventDispatcherConfig] = None):
+    def __init__(
+        self,
+        config: Optional[EventDispatcherConfig] = None,
+        default_handlers: Optional[Dict[str, List[tuple[IEventHandler, int]]]] = None,
+    ):
         """
         Initialize the event dispatcher.
 
@@ -105,9 +112,13 @@ class EventDispatcher(IEventDispatcher):
             config: Configuration for the dispatcher
         """
         self._config = config or EventDispatcherConfig()
+        self._event_type_aliases = {
+            key: list(values) for key, values in self._config.event_type_aliases.items()
+        }
 
         # Handler management
         self._handlers: Dict[str, List[tuple[IEventHandler, int, str]]] = {}
+        self._handler_metadata: Dict[str, Dict[str, Dict[str, Any]]] = {}
         self._handler_lock = threading.RLock()
         self._subscription_counter = 0
 
@@ -138,10 +149,53 @@ class EventDispatcher(IEventDispatcher):
         }
         self._stats_lock = threading.RLock()
 
+        self._default_handlers = default_handlers or {}
+
         logger.info("EventDispatcher initialized with configuration")
 
+        if self._default_handlers:
+            self._register_default_handlers()
+
+    def _resolve_event_type_keys(self, event_type: str) -> List[str]:
+        """Return event type keys including registered aliases."""
+        keys = [event_type]
+        alias_map = self._event_type_aliases
+        alias_candidates = set(alias_map.get(event_type, []))
+
+        for canonical, aliases in alias_map.items():
+            if event_type == canonical:
+                alias_candidates.update(aliases)
+                continue
+            if event_type in aliases:
+                alias_candidates.add(canonical)
+                alias_candidates.update(aliases)
+
+        for alias in alias_candidates:
+            if alias not in keys:
+                keys.append(alias)
+
+        return keys
+
+    def _apply_alias_metadata(self, handler: IEventHandler, event_type: str) -> None:
+        """Expand handler metadata so it recognizes alias event types."""
+        if not isinstance(handler, EventHandlerBase):
+            return
+
+        expanded_types = self._resolve_event_type_keys(event_type)
+        existing = handler.handled_event_types
+        combined: List[str] = []
+
+        for key in existing + expanded_types:
+            if key not in combined:
+                combined.append(key)
+
+        handler._handled_types = combined  # type: ignore[attr-defined]
+
     def subscribe(
-        self, event_type: str, handler: IEventHandler, priority: int = 0
+        self,
+        event_type: str,
+        handler: IEventHandler | Callable[[IEvent], Any],
+        priority: int = 0,
     ) -> str:
         """
         Subscribe a handler to an event type.
@@ -154,6 +208,14 @@ class EventDispatcher(IEventDispatcher):
         Returns:
             Subscription ID for later unsubscription
         """
+        handler_obj = (
+            handler
+            if isinstance(handler, IEventHandler)
+            else self._wrap_callable_handler(event_type, handler)
+        )
+
+        self._apply_alias_metadata(handler_obj, event_type)
+
         with self._handler_lock:
             # Check handler limit
             if event_type in self._handlers:
@@ -175,7 +237,7 @@ class EventDispatcher(IEventDispatcher):
             if event_type not in self._handlers:
                 self._handlers[event_type] = []
 
-            handler_tuple = (handler, priority, subscription_id)
+            handler_tuple = (handler_obj, priority, subscription_id)
             self._handlers[event_type].append(handler_tuple)
 
             # Sort by priority (higher priority first)
@@ -186,8 +248,17 @@ class EventDispatcher(IEventDispatcher):
                 self._stats["handlers_registered"] += 1
 
             logger.debug(
-                f"Subscribed handler '{handler.handler_name}' to "
-                f"'{event_type}' with priority {priority} (ID: {subscription_id})"
+                "Subscribed handler '%s' to '%s' with priority %s (ID: %s)",
+                handler_obj.handler_name,
+                event_type,
+                priority,
+                subscription_id,
+            )
+
+            self._record_handler_metadata(
+                event_type,
+                handler_obj,
+                subscription_id,
             )
 
             return subscription_id
@@ -211,7 +282,11 @@ class EventDispatcher(IEventDispatcher):
         Returns:
             Subscription ID for later unsubscription
         """
-        wrapper = SyncFunctionEventHandler(handler_func, handler_name, [event_type])
+        wrapper = SyncFunctionEventHandler(
+            handler_func,
+            handler_name,
+            [event_type],
+        )
         return self.subscribe(event_type, wrapper, priority)
 
     def subscribe_async_function(
@@ -233,7 +308,11 @@ class EventDispatcher(IEventDispatcher):
         Returns:
             Subscription ID for later unsubscription
         """
-        wrapper = AsyncFunctionEventHandler(handler_func, handler_name, [event_type])
+        wrapper = AsyncFunctionEventHandler(
+            handler_func,
+            handler_name,
+            [event_type],
+        )
         return self.subscribe(event_type, wrapper, priority)
 
     def unsubscribe(self, subscription_id: str) -> bool:
@@ -252,15 +331,109 @@ class EventDispatcher(IEventDispatcher):
                     if sub_id == subscription_id:
                         del handlers[i]
 
+                        self._remove_handler_metadata(event_type, sub_id)
+
                         # Clean up empty handler lists
                         if not handlers:
                             del self._handlers[event_type]
 
-                        logger.debug(f"Unsubscribed handler with ID: {subscription_id}")
+                        logger.debug(
+                            "Unsubscribed handler subscription id=%s",
+                            subscription_id,
+                        )
                         return True
 
             logger.warning(f"Subscription ID not found: {subscription_id}")
             return False
+
+    def _record_handler_metadata(
+        self,
+        event_type: str,
+        handler: IEventHandler,
+        subscription_id: str,
+    ) -> None:
+        """Track metadata for registered handlers."""
+        handler_name = getattr(
+            handler,
+            "handler_name",
+            handler.__class__.__name__,
+        )
+        supports_async = getattr(handler, "supports_async", handler.is_async)
+
+        metadata_value = getattr(handler, "metadata", None)
+        if callable(metadata_value):
+            try:
+                metadata_value = metadata_value()
+            except TypeError:
+                pass
+
+        if hasattr(metadata_value, "to_dict"):
+            metadata_payload = getattr(metadata_value, "to_dict")()
+        elif isinstance(metadata_value, dict):
+            metadata_payload = metadata_value
+        else:
+            metadata_payload = None
+
+        entry = {
+            "handlerName": handler_name,
+            "supportsAsync": bool(supports_async),
+            "subscriptionId": subscription_id,
+        }
+        if metadata_payload is not None:
+            entry["metadata"] = metadata_payload
+
+        with self._handler_lock:
+            event_entries = self._handler_metadata.setdefault(event_type, {})
+            event_entries[subscription_id] = entry
+
+    def _remove_handler_metadata(
+        self,
+        event_type: str,
+        subscription_id: str,
+    ) -> None:
+        """Remove metadata entries after unsubscription."""
+        with self._handler_lock:
+            event_entries = self._handler_metadata.get(event_type)
+            if not event_entries:
+                return
+            event_entries.pop(subscription_id, None)
+            if not event_entries:
+                del self._handler_metadata[event_type]
+
+    def _register_default_handlers(self) -> None:
+        """Register handler doubles provided during construction."""
+        for event_type, registrations in self._default_handlers.items():
+            for handler, priority in registrations:
+                self.subscribe(event_type, handler, priority)
+
+    def _wrap_callable_handler(
+        self,
+        event_type: str,
+        handler_func: Callable[[IEvent], Any],
+        handler_name: Optional[str] = None,
+        is_async_override: Optional[bool] = None,
+    ) -> IEventHandler:
+        """Wrap bare callables in the appropriate handler implementation."""
+
+        if not callable(handler_func):
+            raise TypeError("Handler must be callable or an IEventHandler instance")
+
+        inferred_async = asyncio.iscoroutinefunction(handler_func)
+        if is_async_override is not None and is_async_override != inferred_async:
+            if is_async_override and not inferred_async:
+                # Allow forcing async wrappers for explicitly async contracts
+                inferred_async = True
+            elif not is_async_override and inferred_async:
+                raise TypeError(
+                    "Async handler function cannot be wrapped as synchronous"
+                )
+
+        name = handler_name or getattr(handler_func, "__name__", "handler")
+
+        if inferred_async:
+            return AsyncFunctionEventHandler(handler_func, name, [event_type])
+
+        return SyncFunctionEventHandler(handler_func, name, [event_type])
 
     def unsubscribe_handler(self, handler: IEventHandler) -> int:
         """
@@ -275,14 +448,21 @@ class EventDispatcher(IEventDispatcher):
         removed_count = 0
 
         with self._handler_lock:
-            for event_type, handlers in list(self._handlers.items()):
-                original_length = len(handlers)
+            for event_type in tuple(self._handlers):
+                handlers = self._handlers[event_type]
+                retained: List[tuple[IEventHandler, int, str]] = []
+                removed_ids: List[str] = []
+                for registered_handler, priority, sub_id in handlers:
+                    if registered_handler == handler:
+                        removed_ids.append(sub_id)
+                    else:
+                        retained.append((registered_handler, priority, sub_id))
 
-                # Remove all instances of this handler
-                filtered_handlers = [(h, p, s) for h, p, s in handlers if h != handler]
-                self._handlers[event_type] = filtered_handlers
+                self._handlers[event_type] = retained
+                removed_count += len(removed_ids)
 
-                removed_count += original_length - len(filtered_handlers)
+                for sub_id in removed_ids:
+                    self._remove_handler_metadata(event_type, sub_id)
 
                 # Clean up empty handler lists
                 if not self._handlers[event_type]:
@@ -290,7 +470,9 @@ class EventDispatcher(IEventDispatcher):
 
         handler_name = handler.handler_name
         logger.debug(
-            f"Removed {removed_count} subscriptions for " f"handler: {handler_name}"
+            "Removed %s subscriptions for handler %s",
+            removed_count,
+            handler_name,
         )
         return removed_count
 
@@ -316,7 +498,10 @@ class EventDispatcher(IEventDispatcher):
             handlers = self.get_handlers(event.event_type)
 
             if not handlers:
-                logger.debug(f"No handlers found for event type: {event.event_type}")
+                logger.debug(
+                    "No handlers found for event type %s",
+                    event.event_type,
+                )
                 return False
 
             # Process handlers in priority order
@@ -343,8 +528,9 @@ class EventDispatcher(IEventDispatcher):
                         if processing_time > max_time:
                             handler_name = handler.handler_name
                             logger.warning(
-                                f"Handler '{handler_name}' exceeded "
-                                f"processing time limit: {processing_time:.2f}ms"
+                                "Handler %s exceeded processing time %.2fms",
+                                handler_name,
+                                processing_time,
                             )
 
                     if success:
@@ -389,7 +575,11 @@ class EventDispatcher(IEventDispatcher):
 
         except Exception as e:
             processing_time = (time.perf_counter() - start_time) * 1000
-            logger.error(f"Event dispatch failed after {processing_time:.2f}ms: {e}")
+            logger.error(
+                "Event dispatch failed after %.2fms: %s",
+                processing_time,
+                e,
+            )
 
             with self._stats_lock:
                 self._stats["events_failed"] += 1
@@ -421,7 +611,10 @@ class EventDispatcher(IEventDispatcher):
             handlers = self.get_handlers(event.event_type)
 
             if not handlers:
-                logger.debug(f"No handlers found for event type: {event.event_type}")
+                logger.debug(
+                    "No handlers found for event type %s",
+                    event.event_type,
+                )
                 return False
 
             # Process handlers concurrently
@@ -488,7 +681,11 @@ class EventDispatcher(IEventDispatcher):
 
         except Exception as e:
             elapsed = (time.perf_counter() - start_time) * 1000
-            logger.error(f"Async event dispatch failed after {elapsed:.2f}ms: {e}")
+            logger.error(
+                "Async event dispatch failed after %.2fms: %s",
+                elapsed,
+                e,
+            )
             with self._stats_lock:
                 self._stats["events_failed"] += 1
 
@@ -497,7 +694,11 @@ class EventDispatcher(IEventDispatcher):
 
             return False
 
-    async def _handle_async(self, handler: IEventHandler, event: IEvent) -> bool:
+    async def _handle_async(
+        self,
+        handler: IEventHandler,
+        event: IEvent,
+    ) -> bool:
         """Handle an event asynchronously with timeout protection."""
         try:
             if self._config.max_processing_time_ms > 0:
@@ -542,7 +743,10 @@ class EventDispatcher(IEventDispatcher):
                 self._stats["events_queued"] += 1
             logger.debug(f"Queued event {event.event_id}")
         else:
-            logger.warning(f"Failed to queue event {event.event_id} - queue full")
+            logger.warning(
+                "Failed to queue event %s because the queue is full",
+                event.event_id,
+            )
 
         return success
 
@@ -650,11 +854,27 @@ class EventDispatcher(IEventDispatcher):
             List of handlers for the event type
         """
         with self._handler_lock:
-            if event_type not in self._handlers:
+            handlers_list: List[tuple[IEventHandler, int, str]] = []
+            seen_ids: set[str] = set()
+
+            for key in self._resolve_event_type_keys(event_type):
+                for handler_entry in self._handlers.get(key, []):
+                    if handler_entry[2] in seen_ids:
+                        continue
+                    handlers_list.append(handler_entry)
+                    seen_ids.add(handler_entry[2])
+
+            wildcard_handlers = self._handlers.get("*", [])
+            for handler_entry in wildcard_handlers:
+                if handler_entry[2] in seen_ids:
+                    continue
+                handlers_list.append(handler_entry)
+                seen_ids.add(handler_entry[2])
+
+            if not handlers_list:
                 return []
 
-            # Return handlers sorted by priority (already sorted)
-            handlers_list = self._handlers[event_type]
+            handlers_list.sort(key=lambda item: item[1], reverse=True)
             return [handler for handler, _, _ in handlers_list]
 
     def get_subscribed_types(self) -> List[str]:
@@ -678,10 +898,11 @@ class EventDispatcher(IEventDispatcher):
             True if handlers exist for the event type
         """
         with self._handler_lock:
-            has_type = event_type in self._handlers
-            if not has_type:
-                return False
-            return len(self._handlers[event_type]) > 0
+            for key in self._resolve_event_type_keys(event_type):
+                if key in self._handlers and self._handlers[key]:
+                    return True
+
+            return bool(self._handlers.get("*"))
 
     def clear_handlers(self, event_type: Optional[str] = None) -> int:
         """
@@ -701,11 +922,13 @@ class EventDispatcher(IEventDispatcher):
                 for handlers in self._handlers.values():
                     removed_count += len(handlers)
                 self._handlers.clear()
+                self._handler_metadata.clear()
             else:
                 # Clear handlers for specific event type
                 if event_type in self._handlers:
                     removed_count = len(self._handlers[event_type])
                     del self._handlers[event_type]
+                    self._handler_metadata.pop(event_type, None)
 
         logger.info(f"Cleared {removed_count} handlers")
         return removed_count
@@ -730,6 +953,10 @@ class EventDispatcher(IEventDispatcher):
             handler_count = sum(len(h) for h in all_handlers)
             stats["total_handlers"] = handler_count
             stats["subscribed_event_types"] = len(self._handlers)
+            stats["handler_metadata"] = {
+                event_type: list(entries.values())
+                for event_type, entries in self._handler_metadata.items()
+            }
 
         # Calculate derived statistics
         if stats["events_dispatched"] > 0:
@@ -753,6 +980,14 @@ class EventDispatcher(IEventDispatcher):
         stats["config"] = self._config.to_dict()
 
         return stats
+
+    def get_handler_metadata(self) -> Dict[str, List[Dict[str, Any]]]:
+        """Return a copy of handler metadata grouped by event type."""
+        with self._handler_lock:
+            return {
+                event_type: list(entries.values())
+                for event_type, entries in self._handler_metadata.items()
+            }
 
     def start(self) -> bool:
         """

@@ -28,7 +28,7 @@ The EventDispatcher hybrid system requires a multi-layered testing approach that
 
 ### Unit Test Specifications
 
-**Schema Mapper Tests** (`tests/unit/core/events/test_schema_mapper.py`):
+**Schema Mapper Tests** (`tests/unit/p0/core/events/test_schema_mapper.py`):
 ```python
 class TestSchemaMapper(unittest.TestCase):
     """Comprehensive schema mapper testing."""
@@ -58,7 +58,7 @@ class TestSchemaMapper(unittest.TestCase):
         # Test invalid schemas, missing required fields, type mismatches
 ```
 
-**Event Bridge Tests** (`tests/unit/core/events/test_event_bridge.py`):
+**Event Bridge Tests** (`tests/unit/p0/core/events/test_event_bridge.py`):
 ```python
 class TestWebSocketEventBridge(unittest.TestCase):
     """WebSocket bridge functionality testing."""
@@ -80,7 +80,7 @@ class TestWebSocketEventBridge(unittest.TestCase):
         # Test multiple simultaneous events, thread safety
 ```
 
-**DI Integration Tests** (`tests/unit/core/events/test_di_integration.py`):
+**DI Integration Tests** (`tests/unit/p0/core/events/test_di_integration.py`):
 ```python
 class TestEventSystemDIIntegration(unittest.TestCase):
     """Test dependency injection container integration."""
@@ -415,13 +415,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Python Unit Tests
-        run: pytest tests/unit/core/events/ -v --cov=src/kaiju_guardians/core/events
+        run: pytest tests/unit/p0/core/events/ -v --cov=src/kaiju_guardians/core/events
       
       - name: Run Python Integration Tests  
         run: pytest tests/integration/events/ -v
         
       - name: Run Python Performance Tests
-        run: pytest tests/performance/events/ -v
+        run: pytest tests/performance/p0/events/ -v
 
   typescript-tests:
     runs-on: ubuntu-latest

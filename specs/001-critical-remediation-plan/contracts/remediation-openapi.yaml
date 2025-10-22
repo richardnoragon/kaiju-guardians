@@ -1,0 +1,177 @@
+openapi: 3.1.0
+info:
+  title: Critical Failure Remediation Services
+  version: "0.1.0"
+  description: |
+    APIs supporting the Step 4 remediation workflow. Endpoints are exposed via internal tooling to
+    validate diagnostics, multiplayer configuration, event handler compliance, and QA verification artifacts.
+servers:
+  - url: https://internal.kaiju-guardians.local/api
+    description: Internal automation gateway
+paths:
+  /diagnostics/service-registry/adapter:
+    post:
+      summary: Generate legacy adapter diagnostics
+      description: >-
+        Triggers the compatibility adapter to emit a JSON diagnostic payload capturing service
+        bindings and lifetimes for auditing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [adapterId, diagnosticsEnabled]
+              properties:
+                adapterId:
+                  type: string
+                  format: uuid
+                diagnosticsEnabled:
+                  type: boolean
+                includeWarnings:
+                  type: boolean
+                  default: true
+      responses:
+        "202":
+          description: Diagnostics generation started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reportPath:
+                    type: string
+                  warningsCount:
+                    type: integer
+        "400":
+          description: Invalid adapter identifier or adapter not registered
+  /qa/multiplayer/configuration/validate:
+    post:
+      summary: Validate multiplayer overrides
+      description: Validates host, port, and protocol overrides against schema and returns normalized payloads.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sessionId, baseConfig]
+              properties:
+                sessionId:
+                  type: string
+                  format: uuid
+                baseConfig:
+                  type: object
+                hostOverride:
+                  type: string
+                portOverride:
+                  type: integer
+                  minimum: 1
+                  maximum: 65535
+                protocolOverride:
+                  type: string
+                  enum: [tcp, udp]
+      responses:
+        "200":
+          description: Configuration validated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  normalizedConfig:
+                    type: object
+                  validationWarnings:
+                    type: array
+                    items:
+                      type: string
+        "422":
+          description: Schema validation failure
+  /qa/events/handlers/scan:
+    post:
+      summary: Scan event handler fixtures
+      description: Scans shared fixtures to ensure doubles inherit from EventHandlerBase and expose required metadata.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                paths:
+                  type: array
+                  items:
+                    type: string
+                strict:
+                  type: boolean
+                  default: true
+      responses:
+        "200":
+          description: Scan completed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  compliantHandlers:
+                    type: integer
+                  violations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        fixture:
+                          type: string
+                        issue:
+                          type: string
+        "400":
+          description: Invalid request payload
+  /qa/remediation/verification:
+    post:
+      summary: Record QA verification results
+      description: Persists the consolidated QA remediation report after the automation matrix completes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reportId, cycleDate, clustersClosed, artifacts]
+              properties:
+                reportId:
+                  type: string
+                  format: uuid
+                cycleDate:
+                  type: string
+                  format: date
+                clustersClosed:
+                  type: array
+                  items:
+                    type: string
+                artifacts:
+                  type: array
+                  items:
+                    type: string
+                outstandingWarnings:
+                  type: integer
+                  maximum: 5
+                tickets:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "201":
+          description: Verification report stored
+        "409":
+          description: Duplicate report for cycle
+components:
+  securitySchemes:
+    internalToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Unauthorized:
+      description: Missing or invalid credentials
+security:
+  - internalToken: []

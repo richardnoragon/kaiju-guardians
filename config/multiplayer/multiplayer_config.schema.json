@@ -1,0 +1,287 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kaiju Guardians Multiplayer Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["network", "sync", "session", "lobby"],
+  "properties": {
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_port",
+        "connection_timeout_seconds",
+        "heartbeat_interval_seconds",
+        "heartbeat_timeout_seconds",
+        "max_message_size_bytes",
+        "message_queue_size",
+        "retry_attempts",
+        "retry_delay_seconds",
+        "send_buffer_size",
+        "receive_buffer_size",
+        "max_connections",
+        "enable_encryption",
+        "enable_compression",
+        "compression_threshold_bytes"
+      ],
+      "properties": {
+        "default_port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "connection_timeout_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "heartbeat_interval_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "heartbeat_timeout_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_message_size_bytes": {
+          "type": "integer",
+          "minimum": 1024
+        },
+        "message_queue_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retry_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_delay_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "send_buffer_size": {
+          "type": "integer",
+          "minimum": 1024
+        },
+        "receive_buffer_size": {
+          "type": "integer",
+          "minimum": 1024
+        },
+        "max_connections": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "enable_encryption": {
+          "type": "boolean"
+        },
+        "enable_compression": {
+          "type": "boolean"
+        },
+        "compression_threshold_bytes": {
+          "type": "integer",
+          "minimum": 256
+        }
+      }
+    },
+    "sync": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full_sync_rate_hz",
+        "delta_sync_rate_hz",
+        "position_sync_rate_hz",
+        "enable_interpolation",
+        "interpolation_delay_ms",
+        "extrapolation_limit_ms",
+        "enable_client_prediction",
+        "reconciliation_threshold",
+        "delta_compression_enabled",
+        "state_history_size"
+      ],
+      "properties": {
+        "full_sync_rate_hz": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delta_sync_rate_hz": {
+          "type": "number",
+          "minimum": 0
+        },
+        "position_sync_rate_hz": {
+          "type": "number",
+          "minimum": 0
+        },
+        "enable_interpolation": {
+          "type": "boolean"
+        },
+        "interpolation_delay_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "extrapolation_limit_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "enable_client_prediction": {
+          "type": "boolean"
+        },
+        "reconciliation_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delta_compression_enabled": {
+          "type": "boolean"
+        },
+        "state_history_size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_players_default",
+        "max_players_max",
+        "session_timeout_minutes",
+        "enable_lan_discovery",
+        "discovery_broadcast_interval_seconds",
+        "discovery_port",
+        "lobby_ready_timeout_seconds",
+        "character_selection_timeout_seconds",
+        "save_session_state",
+        "auto_save_interval_seconds"
+      ],
+      "properties": {
+        "max_players_default": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "max_players_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "session_timeout_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "enable_lan_discovery": {
+          "type": "boolean"
+        },
+        "discovery_broadcast_interval_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "discovery_port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "lobby_ready_timeout_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "character_selection_timeout_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "save_session_state": {
+          "type": "boolean"
+        },
+        "auto_save_interval_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "lobby": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_chat_message_length",
+        "chat_history_size",
+        "chat_spam_threshold_messages_per_minute",
+        "allow_duplicate_characters",
+        "require_character_selection",
+        "require_all_ready",
+        "host_can_force_start"
+      ],
+      "properties": {
+        "max_chat_message_length": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 1024
+        },
+        "chat_history_size": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 1000
+        },
+        "chat_spam_threshold_messages_per_minute": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "allow_duplicate_characters": {
+          "type": "boolean"
+        },
+        "require_character_selection": {
+          "type": "boolean"
+        },
+        "require_all_ready": {
+          "type": "boolean"
+        },
+        "host_can_force_start": {
+          "type": "boolean"
+        }
+      }
+    },
+    "custom_settings": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": true
+    },
+    "host_override": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "port_override": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "protocol_override": {
+      "type": ["string", "null"],
+      "enum": ["tcp", "udp", null]
+    },
+    "source_fixture": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "protocol": {
+          "type": ["string", "null"],
+          "enum": ["tcp", "udp", null]
+        }
+      }
+    }
+  }
+}
