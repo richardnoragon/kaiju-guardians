@@ -1,0 +1,35 @@
+# Template for scripts/ux/bootstrap_beta_profile.py
+# Generated file will mirror this shape and be validated by tests in T012.
+profile:
+  id: ux_beta
+  version: 1
+  generated_at: "2025-10-26T11:05:01Z" # placeholder replaced at runtime
+  seed_user:
+    display_name: Example Tester
+    locale: en-US
+    input_profile: gamepad
+  feature_flags:
+    onboarding_ftue_enabled: true
+    telemetry_batch_uploads: true
+    accessibility_preview: true
+settings:
+  video:
+    resolution: 1920x1080
+    fullscreen: false
+    vsync: true
+  audio:
+    master_volume: 0.85
+    music_volume: 0.75
+    sfx_volume: 0.8
+  accessibility:
+    colorblind_mode: "off"
+    text_scale: 1.0
+    motion_reduction: medium
+  controls:
+    invert_y_axis: false
+    sensitivity: 1.0
+telemetry:
+  exporter_interval_minutes: 15
+  session_tags:
+    - ux-beta
+    - onboarding
