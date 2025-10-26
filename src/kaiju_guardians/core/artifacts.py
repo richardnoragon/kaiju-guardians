@@ -30,12 +30,22 @@ class ArtifactHelper:
         self,
         base_directory: PathLike = Path("reports"),
         *,
+        base_dir: Optional[PathLike] = None,
+        project_name: Optional[str] = None,
         clock: Optional[Callable[[], datetime]] = None,
         chunk_size: int = _DEFAULT_CHUNK_SIZE,
     ) -> None:
+        if base_dir is not None:
+            if base_directory != Path("reports"):
+                raise ValueError(
+                    "Specify either base_directory or base_dir, not both",
+                )
+            base_directory = base_dir
+
         self._base_directory = Path(base_directory)
         self._clock = clock or self._utc_now
         self._chunk_size = max(1, chunk_size)
+        self._project_name = project_name or "kaiju_guardians"
 
     @staticmethod
     def _utc_now() -> datetime:
@@ -135,6 +145,31 @@ class ArtifactHelper:
             checksum=checksum,
             created_at=created_at,
         )
+
+    def create_artifact_path(
+        self,
+        prefix: str,
+        extension: str = "json",
+    ) -> Path:
+        """Legacy helper for creating an empty artifact path."""
+
+        filename = self.timestamped_name(prefix, extension=extension)
+        path = self.build_artifact_path(
+            self._project_name,
+            prefix,
+            filename=filename,
+            create_dirs=True,
+        )
+        path.touch(exist_ok=True)
+        return path
+
+    def generate_checksum(self, path: PathLike) -> str:
+        """Legacy alias for computing a checksum for an artifact file."""
+
+        target = Path(path)
+        if not target.exists():
+            raise FileNotFoundError(target)
+        return self.compute_checksum_for_path(target)
 
     def compute_checksum_for_path(self, path: Path) -> str:
         """Compute a SHA-256 checksum for an existing file."""

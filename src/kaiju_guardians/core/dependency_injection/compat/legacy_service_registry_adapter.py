@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib
 import json
 import logging
+import os
 import sys
 import time
 import warnings
@@ -97,6 +98,15 @@ class LegacyAdapterDiagnostics:
 
 
 @dataclass(frozen=True)
+class AdapterDiagnosticsSnapshot:
+    """Lightweight view used by integration tests for adapter metadata."""
+
+    adapter_id: str
+    diagnostics_enabled: bool
+    seed: Optional[str]
+
+
+@dataclass(frozen=True)
 class ResolutionRecord:
     """Data captured for each service resolution attempt."""
 
@@ -171,6 +181,7 @@ class LegacyServiceRegistryAdapter:
         configuration_provider: Optional[ConfigurationProvider] = None,
         artifact_helper: Optional[ArtifactHelper] = None,
         adapter_id: Optional[str] = None,
+        seed: Optional[str] = None,
         enable_diagnostics: bool = False,
         emit_deprecation_warning: bool = True,
     ) -> None:
@@ -185,15 +196,20 @@ class LegacyServiceRegistryAdapter:
             "legacy_service_registry_adapter"
         )
         self._adapter_id = adapter_id or "legacy-service-adapter"
-        self._configuration_provider = configuration_provider or ConfigurationProvider()
+        self._seed = seed
+        resolved_provider = (
+            configuration_provider or self._resolve_configuration_provider()
+        )
+        self._configuration_provider = resolved_provider or ConfigurationProvider()
         self._artifact_helper_override = artifact_helper
         self._last_artifact_metadata: Optional[ArtifactMetadata] = None
         self._diagnostic_entries: List[LegacyAdapterDiagnostics] = []
         self._initial_diagnostics_enabled = enable_diagnostics
         self._cached_diagnostics_state = enable_diagnostics
-        self._descriptors: Dict[Type[Any], Dict[Optional[str], ServiceDescriptor]] = (
-            defaultdict(dict)
-        )
+        self._descriptors: Dict[
+            Type[Any],
+            Dict[Optional[str], ServiceDescriptor],
+        ] = defaultdict(dict)
         self._named_descriptors: Dict[str, ServiceDescriptor] = {}
         self._singleton_cache: Dict[Tuple[Type[Any], Optional[str]], Any] = {}
         self._resolution_times: List[int] = []
@@ -204,8 +220,9 @@ class LegacyServiceRegistryAdapter:
         self._active_scopes: Dict[str, ILifetimeScope] = {}
         self._diagnostics = ServiceRegistryDiagnostics()
 
-        if enable_diagnostics:
-            self._diagnostics.enable()
+        self._seed_diagnostics_toggle(enable_diagnostics)
+
+        self._sync_diagnostics_state()
 
     @property
     def diagnostics(self) -> ServiceRegistryDiagnostics:
@@ -214,6 +231,52 @@ class LegacyServiceRegistryAdapter:
     @property
     def container(self) -> MasterContainer:
         return self._container
+
+    def _resolve_configuration_provider(
+        self,
+    ) -> Optional[ConfigurationProvider]:
+        """Reuse a configuration provider registered in the container."""
+
+        candidates = (ConfigurationProvider, "config_provider")
+
+        for token in candidates:
+            try:
+                if not self._container.is_registered(token):
+                    continue
+                resolved = self._container.resolve(token)
+            except Exception as exc:  # pragma: no cover - defensive
+                logger.debug(
+                    "Configuration provider lookup failed for %r: %s",
+                    token,
+                    exc,
+                )
+                continue
+
+            if resolved is not None:
+                return resolved
+
+        return None
+
+    def _seed_diagnostics_toggle(self, enable_diagnostics: bool) -> None:
+        """Ensure diagnostics toggle key exists to avoid noisy logs."""
+
+        key = "diagnostics.legacy_adapter.enabled"
+        env_value = os.environ.get("KJ_DIAG_ENABLE")
+        seeded = enable_diagnostics
+        if env_value is not None:
+            seeded = self._configuration_provider._coerce_bool_toggle(  # type: ignore[attr-defined]
+                env_value,
+                enable_diagnostics,
+            )
+        try:
+            if not self._configuration_provider.has(key):
+                self._configuration_provider.set(key, seeded)
+        except Exception as exc:  # pragma: no cover - defensive
+            logger.debug(
+                "Unable to seed diagnostics toggle '%s': %s",
+                key,
+                exc,
+            )
 
     @property
     def _services(self) -> Dict[Type[Any], ServiceDescriptor]:
@@ -426,6 +489,16 @@ class LegacyServiceRegistryAdapter:
         if descriptor.service_name:
             self._named_descriptors[descriptor.service_name] = descriptor
 
+    def get_diagnostics(self) -> AdapterDiagnosticsSnapshot:
+        """Return summary diagnostics used by cooperative tests."""
+
+        diagnostics_enabled = self._is_diagnostics_enabled()
+        return AdapterDiagnosticsSnapshot(
+            adapter_id=self._adapter_id,
+            diagnostics_enabled=diagnostics_enabled,
+            seed=self._seed,
+        )
+
     def _resolve_internal(
         self,
         service_type: Type[T],
@@ -436,8 +509,19 @@ class LegacyServiceRegistryAdapter:
             raise ServiceResolutionError(f"Service '{service_type}' is not registered")
 
         cache_key = (service_type, service_name)
-        start_time = time.perf_counter_ns()
         diagnostics_enabled = self._is_diagnostics_enabled()
+
+        cache_hit = False
+        if descriptor.lifetime == ServiceLifetime.SINGLETON:
+            cached_instance = self._singleton_cache.get(cache_key)
+            if cached_instance is not None:
+                cache_hit = True
+                self._cache_hits += 1
+                self._resolution_count += 1
+
+                return cached_instance
+
+        start_time = time.perf_counter_ns()
 
         try:
             if service_name is not None:
@@ -461,7 +545,6 @@ class LegacyServiceRegistryAdapter:
             self._resolution_times.pop(0)
         self._resolution_count += 1
 
-        cache_hit = False
         if descriptor.lifetime == ServiceLifetime.SINGLETON:
             cached_instance = self._singleton_cache.get(cache_key)
             if cached_instance is instance:
@@ -615,15 +698,21 @@ class LegacyServiceRegistryAdapter:
         return payload
 
     def _is_diagnostics_enabled(self) -> bool:
+        return self._cached_diagnostics_state
+
+    def _read_diagnostics_toggle(self) -> bool:
         provider = self._configuration_provider
         raw_enabled = provider.get_legacy_adapter_diagnostics_enabled(
             default=self._initial_diagnostics_enabled
         )
-        enabled = bool(raw_enabled)
+        return bool(raw_enabled)
 
-        if enabled and not self._cached_diagnostics_state:
+    def _sync_diagnostics_state(self) -> bool:
+        enabled = self._read_diagnostics_toggle()
+
+        if enabled:
             self._diagnostics.enable()
-        elif not enabled and self._cached_diagnostics_state:
+        else:
             self._diagnostics.disable()
 
         self._cached_diagnostics_state = enabled
@@ -680,4 +769,5 @@ __all__ = [
     "ResolutionRecord",
     "ServiceStats",
     "LegacyAdapterDiagnostics",
+    "AdapterDiagnosticsSnapshot",
 ]

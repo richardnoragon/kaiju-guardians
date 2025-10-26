@@ -1,0 +1,18 @@
+[
+  {
+    "service_type": "test_core_service_registry__unit__v1.IEventDispatcher",
+    "implementation_type": "test_core_service_registry__unit__v1.EventDispatcher",
+    "service_name": null,
+    "lifetime": "SINGLETON",
+    "dependencies": [],
+    "factory": null
+  },
+  {
+    "service_type": "test_core_service_registry__unit__v1.IAudioManager",
+    "implementation_type": null,
+    "service_name": null,
+    "lifetime": "SINGLETON",
+    "dependencies": [],
+    "factory": "TestServiceRegistry.test_factory_with_complex_dependencies.<locals>.complex_audio_factory"
+  }
+]

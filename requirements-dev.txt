@@ -4,6 +4,7 @@
 
 # Testing framework
 pytest==8.4.1
+pytest-benchmark==4.0.0
 
 # Code quality and formatting
 black==25.1.0
@@ -16,3 +17,4 @@ pre-commit==4.2.0
 
 # Additional development utilities
 colorama==0.4.6
+psutil==5.9.8

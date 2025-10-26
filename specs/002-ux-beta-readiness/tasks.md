@@ -65,7 +65,7 @@
 
 - [x] T011 [SHARED] Implement `scripts/ux/bootstrap_beta_profile.py` so it emits `config/test_profiles/ux_beta.yaml` from `data-model.md`; run the script to seed the profile and commit the generated YAML (use `config/test_profiles/ux_beta.template.yaml` as the shape). (2025-10-26 — Script now quotes timestamp and colorblind mode values to avoid PyYAML auto-coercion and regenerates `ux_beta.yaml` with UTC stamps.)
 - [x] T012 [SHARED] Add smoke test `tests/unit/config/test_ux_beta_profile__unit__v1.py` that loads the YAML and validates it against `data-model.md` expectations. (2025-10-26 — Test suite verifies structure, timestamp replacement, and required field defaults.)
-- [ ] T013 [SHARED] Document regeneration steps for `ux_beta.yaml` in `specs/002-ux-beta-readiness/quickstart.md` Step 0.
+- [x] T013 [SHARED] Document regeneration steps for `ux_beta.yaml` in `specs/002-ux-beta-readiness/quickstart.md` Step 0. (2025-10-26 — Quickstart Step 0 now calls out the `--force` bootstrap rerun and validation test to ensure generated strings stay intact.)
 
 ---
 
@@ -73,16 +73,16 @@
 
 ### 2A Telemetry Data Layer
 
-- [ ] T020 [SHARED] Scaffold `src/kaiju_guardians/telemetry/ux/__init__.py` and implement dataclasses in `models.py` per `data-model.md`.
-- [ ] T021 [SHARED] Add validation helper functions (enum guards, default factories) to `models.py`.
-- [ ] T022 [P] [SHARED] Add unit tests in `tests/unit/telemetry/ux/test_telemetry_models__unit__v1.py` covering serialization, validation, and round-trip conversions.
+- [x] T020 [SHARED] Scaffold `src/kaiju_guardians/telemetry/ux/__init__.py` and implement dataclasses in `models.py` per `data-model.md`. (2025-10-26 — Added UX telemetry enums and dataclasses for session metrics, error recovery, and accessibility snapshots.)
+- [x] T021 [SHARED] Add validation helper functions (enum guards, default factories) to `models.py`. (2025-10-26 — Introduced enum coercion, timestamp parsing, and payload validation helpers shared by tracker/exporter.)
+- [x] T022 [P] [SHARED] Add unit tests in `tests/unit/telemetry/ux/test_telemetry_models__unit__v1.py` covering serialization, validation, and round-trip conversions. (2025-10-26 — New tests exercise round-trip dict conversions, satisfaction rating bounds, and error recovery validation.)
 
 ### 2B Telemetry Session Services
 
-- [ ] T023 [SHARED] Implement `src/kaiju_guardians/telemetry/ux/collector.py` providing start/end lifecycle hooks and event queue management.
-- [ ] T024 [SHARED] Implement `src/kaiju_guardians/telemetry/ux/session_tracker.py` to generate session IDs and emit lifecycle events.
-- [ ] T025 [SHARED] Implement `src/kaiju_guardians/telemetry/ux/exporter.py` that writes session JSON to `reports/ux/telemetry/session_<uuid>.json` and supports configurable batch intervals.
-- [ ] T026 [P] [SHARED] Add unit tests in `tests/unit/telemetry/ux/test_telemetry_collector__unit__v1.py` covering lifecycle transitions and exporter hooks.
+- [x] T023 [SHARED] Implement `src/kaiju_guardians/telemetry/ux/collector.py` providing start/end lifecycle hooks and event queue management. (2025-10-26 — Collector now tracks clicks, recovery events, and finalises sessions before enqueueing exports.)
+- [x] T024 [SHARED] Implement `src/kaiju_guardians/telemetry/ux/session_tracker.py` to generate session IDs and emit lifecycle events. (2025-10-26 — Session tracker emits start/finish hooks and enforces duration/satisfaction validation.)
+- [x] T025 [SHARED] Implement `src/kaiju_guardians/telemetry/ux/exporter.py` that writes session JSON to `reports/ux/telemetry/session_<uuid>.json` and supports configurable batch intervals. (2025-10-26 — Exporter queues metrics, honours batch intervals, and serialises to JSON with relative export paths.)
+- [x] T026 [P] [SHARED] Add unit tests in `tests/unit/telemetry/ux/test_telemetry_collector__unit__v1.py` covering lifecycle transitions and exporter hooks. (2025-10-26 — Collector tests cover menu click accumulation, error recovery recording, and exporter flush output.)
 
 ### 2C Settings Persistence
 

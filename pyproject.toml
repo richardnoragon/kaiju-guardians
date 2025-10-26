@@ -44,6 +44,8 @@ dev = [
     "isort>=6.0.0",
     "pre-commit>=4.0.0",
     "colorama>=0.4.6",
+    "psutil>=5.9.0",
+    "pytest-benchmark>=4.0.0",
 ]
 
 [project.urls]
@@ -126,6 +128,7 @@ markers = [
     "integration: marks tests as integration tests",
     "unit: marks tests as unit tests",
     "asyncio: marks tests that require the pytest-asyncio plugin",
+    "benchmark: marks benchmarked performance tests",
 ]
 
 # pylint configuration

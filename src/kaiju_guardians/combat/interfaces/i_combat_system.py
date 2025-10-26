@@ -8,11 +8,11 @@ Version: 1.0.0
 Date: 2025-08-11
 """
 
-from abc import ABC, abstractmethod
-from enum import Enum
-from typing import Dict, List, Optional, Any, Tuple
-from dataclasses import dataclass
 import time
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from enum import Enum
+from typing import Any, Dict, List, Optional, Tuple
 
 
 class CombatState(Enum):
@@ -132,6 +132,23 @@ class CombatTurn:
     end_time: Optional[float] = None
     duration_limit: float = 30.0  # 30 seconds per turn
 
+    def as_dict(self) -> Dict[str, Any]:
+        """Return a plain dictionary view of the turn data."""
+
+        return {
+            "turn_number": self.turn_number,
+            "active_character_id": self.active_character_id,
+            "actions": self.actions,
+            "start_time": self.start_time,
+            "end_time": self.end_time,
+            "duration_limit": self.duration_limit,
+        }
+
+    def __getitem__(self, key: str) -> Any:
+        """Allow dictionary-style access used by legacy call sites/tests."""
+
+        return self.as_dict()[key]
+
 
 class ICombatParticipant(ABC):
     """Interface for entities that can participate in combat."""
@@ -208,10 +225,19 @@ class ICombatParticipant(ABC):
         pass
 
     @property
-    @abstractmethod
     def stats(self) -> Any:
-        """Get character stats."""
-        pass
+        """Get character stats.
+
+        Implementations may override for richer types. The default storage
+        helper lets ABC users (for example, test doubles) stash arbitrary data
+        without defining their own descriptor.
+        """
+
+        return getattr(self, "_stats", None)
+
+    @stats.setter
+    def stats(self, value: Any) -> None:
+        self._stats = value
 
 
 class IDamageCalculator(ABC):

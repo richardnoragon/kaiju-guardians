@@ -9,9 +9,25 @@ Date: 2025-08-10
 """
 
 import logging
-from typing import Type, TypeVar, Optional, Callable, Any, Dict, List
-from ..interfaces.i_registration_builder import IRegistrationBuilder
-from ..interfaces.i_container import Lifetime
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Dict,
+    List,
+    Optional,
+    Type,
+    TypeVar,
+    Union,
+)
+
+from kaiju_guardians.core.dependency_injection.interfaces import (
+    i_container,
+    i_registration_builder,
+)
+
+Lifetime = i_container.Lifetime
+IRegistrationBuilder = i_registration_builder.IRegistrationBuilder
 
 T = TypeVar("T")
 logger = logging.getLogger(__name__)
@@ -21,13 +37,15 @@ class ServiceRegistrationDescriptor:
     """Describes a service registration configuration."""
 
     def __init__(
-        self, service_type: Type[T], implementation_type: Optional[Type[T]] = None
+        self,
+        service_type: Union[Type[T], str],
+        implementation_type: Optional[Type[T]] = None,
     ):
         self.service_type = service_type
         self.implementation_type = implementation_type
         self.lifetime = Lifetime.TRANSIENT
         self.name: Optional[str] = None
-        self.factory: Optional[Callable[[], T]] = None
+        self.factory: Optional[Callable[..., Any]] = None
         self.parameters: Dict[str, Any] = {}
         self.condition: Optional[Callable[[], bool]] = None
         self.target_types: List[Type] = []
@@ -45,7 +63,9 @@ class RegistrationBuilder(IRegistrationBuilder):
     """
 
     def __init__(
-        self, container: "IContainer", descriptor: ServiceRegistrationDescriptor
+        self,
+        container: "IContainer",
+        descriptor: ServiceRegistrationDescriptor,
     ):
         """
         Initialize the registration builder.
@@ -68,7 +88,8 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.lifetime = Lifetime.SINGLETON
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} " f"as singleton"
+            "Configured %s as singleton",
+            self._describe_service(self._descriptor.service_type),
         )
         return self
 
@@ -82,7 +103,8 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.lifetime = Lifetime.TRANSIENT
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} " f"as transient"
+            "Configured %s as transient",
+            self._describe_service(self._descriptor.service_type),
         )
         return self
 
@@ -96,7 +118,8 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.lifetime = Lifetime.SCOPED
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} " f"as scoped"
+            "Configured %s as scoped",
+            self._describe_service(self._descriptor.service_type),
         )
         return self
 
@@ -113,8 +136,9 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.name = name
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with name '{name}'"
+            "Configured %s with name '%s'",
+            self._describe_service(self._descriptor.service_type),
+            name,
         )
         return self
 
@@ -132,8 +156,8 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._descriptor.factory = factory
         self._descriptor.implementation_type = None
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with factory function"
+            "Configured %s with factory function",
+            self._describe_service(self._descriptor.service_type),
         )
         return self
 
@@ -151,12 +175,13 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.parameters[name] = value
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with parameter '{name}'"
+            "Configured %s with parameter '%s'",
+            self._describe_service(self._descriptor.service_type),
+            name,
         )
         return self
 
-    def with_parameters(self, **parameters) -> "RegistrationBuilder":
+    def with_parameters(self, **parameters: Any) -> "RegistrationBuilder":
         """
         Configure service with multiple parameter values.
 
@@ -169,8 +194,9 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.parameters.update(parameters)
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with {len(parameters)} parameters"
+            "Configured %s with %d parameters",
+            self._describe_service(self._descriptor.service_type),
+            len(parameters),
         )
         return self
 
@@ -187,8 +213,8 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.condition = condition
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with conditional registration"
+            "Configured %s with conditional registration",
+            self._describe_service(self._descriptor.service_type),
         )
         return self
 
@@ -205,8 +231,9 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.target_types.append(target_type)
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"for injection into {target_type.__name__}"
+            "Configured %s for injection into %s",
+            self._describe_service(self._descriptor.service_type),
+            target_type.__name__,
         )
         return self
 
@@ -223,8 +250,9 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.interceptors.append(interceptor_type)
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with interceptor {interceptor_type.__name__}"
+            "Configured %s with interceptor %s",
+            self._describe_service(self._descriptor.service_type),
+            interceptor_type.__name__,
         )
         return self
 
@@ -241,8 +269,9 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.interceptors.extend(interceptor_types)
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with {len(interceptor_types)} interceptors"
+            "Configured %s with %d interceptors",
+            self._describe_service(self._descriptor.service_type),
+            len(interceptor_types),
         )
         return self
 
@@ -259,8 +288,9 @@ class RegistrationBuilder(IRegistrationBuilder):
         self._ensure_not_built()
         self._descriptor.tags.extend(tags)
         logger.debug(
-            f"Configured {self._descriptor.service_type.__name__} "
-            f"with tags: {', '.join(tags)}"
+            "Configured %s with tags: %s",
+            self._describe_service(self._descriptor.service_type),
+            ", ".join(tags),
         )
         return self
 
@@ -282,15 +312,15 @@ class RegistrationBuilder(IRegistrationBuilder):
 
         self._built = True
         logger.debug(
-            f"Built and registered service: "
-            f"{self._descriptor.service_type.__name__}"
+            "Built and registered service: %s",
+            self._describe_service(self._descriptor.service_type),
         )
 
     def _ensure_not_built(self) -> None:
         """Ensure the builder hasn't been built yet."""
         if self._built:
             raise RuntimeError(
-                "Registration builder has already been built and " "cannot be modified"
+                "Registration builder has already been built and " "cannot be modified",
             )
 
     def _validate_configuration(self) -> None:
@@ -299,25 +329,27 @@ class RegistrationBuilder(IRegistrationBuilder):
             self._descriptor.implementation_type is None
             and self._descriptor.factory is None
         ):
+            service_label = self._describe_service(self._descriptor.service_type)
             raise ValueError(
-                f"Service {self._descriptor.service_type.__name__} "
-                f"must have either implementation type or factory"
+                f"Service {service_label} must have either implementation "
+                "type or factory",
             )
 
         if (
             self._descriptor.implementation_type is not None
             and self._descriptor.factory is not None
         ):
+            service_label = self._describe_service(self._descriptor.service_type)
             raise ValueError(
-                f"Service {self._descriptor.service_type.__name__} "
-                f"cannot have both implementation type and factory"
+                f"Service {service_label} cannot have both implementation "
+                "type and factory",
             )
 
     def _register_with_container(self) -> None:
         """Register the service with the container."""
         # This will be implemented when we have the container
         # For now, we'll store the descriptor
-        pass
+        return None
 
     def get_descriptor(self) -> ServiceRegistrationDescriptor:
         """
@@ -332,15 +364,24 @@ class RegistrationBuilder(IRegistrationBuilder):
         """String representation of the registration builder."""
         status = "built" if self._built else "building"
         return (
-            f"RegistrationBuilder("
-            f"service={self._descriptor.service_type.__name__}, "
+            "RegistrationBuilder("
+            "service="
+            f"{self._describe_service(self._descriptor.service_type)}, "
             f"lifetime={self._descriptor.lifetime.name}, "
             f"status={status})"
         )
 
+    @staticmethod
+    def _describe_service(service: Union[Type[Any], str]) -> str:
+        """Return human readable label for logging."""
+        if isinstance(service, str):
+            return service
+        return getattr(
+            service,
+            "__qualname__",
+            getattr(service, "__name__", str(service)),
+        )
 
-# Forward declaration to avoid circular imports
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ..interfaces.i_container import IContainer

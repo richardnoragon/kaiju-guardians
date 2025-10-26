@@ -135,14 +135,61 @@ if ($Json) {
     # Text output
     Write-Output "FEATURE_DIR:$($paths.FEATURE_DIR)"
     Write-Output "AVAILABLE_DOCS:"
-    
-    # Show status of each potential document
-    Test-FileExists -Path $paths.RESEARCH -Description 'research.md' | Out-Null
-    Test-FileExists -Path $paths.DATA_MODEL -Description 'data-model.md' | Out-Null
-    Test-DirHasFiles -Path $paths.CONTRACTS_DIR -Description 'contracts/' | Out-Null
-    Test-FileExists -Path $paths.QUICKSTART -Description 'quickstart.md' | Out-Null
-    
+
+    $testFileExists = Get-Command -Name Test-FileExists -ErrorAction SilentlyContinue
+    $testDirHasFiles = Get-Command -Name Test-DirHasFiles -ErrorAction SilentlyContinue
+
+    if ($testFileExists) {
+        Test-FileExists -Path $paths.RESEARCH -Description 'research.md' | Out-Null
+        Test-FileExists -Path $paths.DATA_MODEL -Description 'data-model.md' | Out-Null
+    } else {
+        if (Test-Path -Path $paths.RESEARCH -PathType Leaf) {
+            Write-Output "  [OK] research.md"
+        } else {
+            Write-Output "  [MISSING] research.md"
+        }
+
+        if (Test-Path -Path $paths.DATA_MODEL -PathType Leaf) {
+            Write-Output "  [OK] data-model.md"
+        } else {
+            Write-Output "  [MISSING] data-model.md"
+        }
+    }
+
+    if ($testDirHasFiles) {
+        Test-DirHasFiles -Path $paths.CONTRACTS_DIR -Description 'contracts/' | Out-Null
+    } else {
+        $contractsHasFiles = (Test-Path -Path $paths.CONTRACTS_DIR -PathType Container) -and 
+            (Get-ChildItem -Path $paths.CONTRACTS_DIR -ErrorAction SilentlyContinue |
+                Where-Object { -not $_.PSIsContainer } |
+                Select-Object -First 1)
+
+        if ($contractsHasFiles) {
+            Write-Output "  [OK] contracts/"
+        } else {
+            Write-Output "  [MISSING] contracts/"
+        }
+    }
+
+    if ($testFileExists) {
+        Test-FileExists -Path $paths.QUICKSTART -Description 'quickstart.md' | Out-Null
+    } else {
+        if (Test-Path -Path $paths.QUICKSTART -PathType Leaf) {
+            Write-Output "  [OK] quickstart.md"
+        } else {
+            Write-Output "  [MISSING] quickstart.md"
+        }
+    }
+
     if ($IncludeTasks) {
-        Test-FileExists -Path $paths.TASKS -Description 'tasks.md' | Out-Null
+        if ($testFileExists) {
+            Test-FileExists -Path $paths.TASKS -Description 'tasks.md' | Out-Null
+        } else {
+            if (Test-Path -Path $paths.TASKS -PathType Leaf) {
+                Write-Output "  [OK] tasks.md"
+            } else {
+                Write-Output "  [MISSING] tasks.md"
+            }
+        }
     }
 }

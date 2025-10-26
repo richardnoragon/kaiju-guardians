@@ -109,6 +109,7 @@ class GameLoop:
 
         # Performance monitoring
         self.performance_monitor: Optional[PerformanceMonitor] = None
+        self._profiling_active: bool = False
         if enable_profiling:
             self.performance_monitor = PerformanceMonitor()
 
@@ -155,7 +156,7 @@ class GameLoop:
 
     @property
     def interpolation(self) -> float:
-        """Interpolation factor for rendering between fixed updates (0.0-1.0)."""
+        """Interpolation factor between fixed updates (0.0-1.0)."""
         return self._interpolation
 
     def on_update(self, callback: Callable[[float], None]) -> None:
@@ -166,7 +167,10 @@ class GameLoop:
             callback: Function taking delta_time as parameter
         """
         self._update_callbacks.append(callback)
-        logger.debug(f"Registered update callback: {callback.__name__}")
+        logger.debug(
+            "Registered update callback: %s",
+            self._callback_name(callback),
+        )
 
     def on_fixed_update(self, callback: Callable[[], None]) -> None:
         """
@@ -176,17 +180,23 @@ class GameLoop:
             callback: Function called at fixed rate
         """
         self._fixed_update_callbacks.append(callback)
-        logger.debug(f"Registered fixed update callback: {callback.__name__}")
+        logger.debug(
+            "Registered fixed update callback: %s",
+            self._callback_name(callback),
+        )
 
     def on_render(self, callback: Callable[[float], None]) -> None:
         """
-        Register render callback (called every frame with interpolation factor).
+        Register render callback (called each frame with interpolation factor).
 
         Args:
             callback: Function taking interpolation factor as parameter
         """
         self._render_callbacks.append(callback)
-        logger.debug(f"Registered render callback: {callback.__name__}")
+        logger.debug(
+            "Registered render callback: %s",
+            self._callback_name(callback),
+        )
 
     def remove_callback(self, callback: Callable) -> bool:
         """
@@ -209,8 +219,27 @@ class GameLoop:
                 removed = True
 
         if removed:
-            logger.debug(f"Removed callback: {callback.__name__}")
+            logger.debug(
+                "Removed callback: %s",
+                self._callback_name(callback),
+            )
         return removed
+
+    @staticmethod
+    def _callback_name(callback: Callable) -> str:
+        """Return readable callback names even when mocks hide __name__."""
+
+        # Spec mocks may raise AttributeError when probing name attributes.
+        for attr in ("__name__", "__qualname__"):
+            try:
+                value = getattr(callback, attr)
+            except AttributeError:
+                value = None
+            except Exception:
+                return repr(callback)
+            if value:
+                return str(value)
+        return repr(callback)
 
     def start(self) -> None:
         """
@@ -220,7 +249,7 @@ class GameLoop:
             RuntimeError: If pygame is not initialized
         """
         if not pygame.get_init():
-            raise RuntimeError("Pygame must be initialized before starting game loop")
+            raise RuntimeError("Pygame must be initialized before starting the loop")
 
         if self._running:
             logger.warning("Game loop already running")
@@ -233,16 +262,17 @@ class GameLoop:
 
         if self.performance_monitor:
             self.performance_monitor.start()
+            self._profiling_active = True
 
         try:
             self._main_loop()
         except KeyboardInterrupt:
             logger.info("Game loop interrupted by user")
+            self.stop()
         except Exception as e:
             logger.error(f"Game loop error: {e}", exc_info=True)
-            raise
-        finally:
             self.stop()
+            raise
 
     def stop(self) -> None:
         """Stop the game loop."""
@@ -257,6 +287,8 @@ class GameLoop:
             self.performance_monitor.stop()
             stats = self.performance_monitor.get_statistics()
             logger.info(f"Final performance: {stats}")
+
+        self._profiling_active = False
 
     def pause(self) -> None:
         """Pause the game loop."""
@@ -296,8 +328,9 @@ class GameLoop:
         """
         while self._running:
             # Start frame profiling
-            if self.performance_monitor:
-                self.performance_monitor.begin_frame()
+            monitor = self.performance_monitor if self._profiling_active else None
+            if monitor:
+                monitor.begin_frame()
 
             # Calculate delta time
             new_time = time.perf_counter()
@@ -307,7 +340,10 @@ class GameLoop:
             # Cap delta time to prevent spiral of death
             if frame_time > self.MAX_DELTA_TIME:
                 frame_time = self.MAX_DELTA_TIME
-                logger.warning(f"Frame time exceeded maximum: {frame_time:.4f}s")
+                logger.warning(
+                    "Frame time exceeded maximum: %.4fs",
+                    frame_time,
+                )
 
             self._delta_time = frame_time
 
@@ -333,7 +369,8 @@ class GameLoop:
                     if update_steps >= self.max_frame_skip:
                         self._accumulator = 0.0
                         logger.warning(
-                            f"Skipped {update_steps} updates to maintain frame rate"
+                            "Skipped %s updates to maintain frame rate",
+                            update_steps,
                         )
                         break
 
@@ -353,8 +390,8 @@ class GameLoop:
             self._frame_count += 1
 
             # End frame profiling
-            if self.performance_monitor:
-                self.performance_monitor.end_frame()
+            if monitor:
+                monitor.end_frame()
 
             # Limit frame rate
             if self.enable_vsync:
@@ -364,17 +401,22 @@ class GameLoop:
 
     def _fixed_update(self) -> None:
         """Execute all fixed update callbacks (60 Hz)."""
-        if self.performance_monitor:
-            self.performance_monitor.begin_update()
+        monitor = self.performance_monitor if self._profiling_active else None
+        if monitor:
+            monitor.begin_update()
 
         for callback in self._fixed_update_callbacks:
             try:
                 callback()
             except Exception as e:
-                logger.error(f"Error in fixed update callback: {e}", exc_info=True)
+                logger.error(
+                    "Error in fixed update callback: %s",
+                    e,
+                    exc_info=True,
+                )
 
-        if self.performance_monitor:
-            self.performance_monitor.end_update()
+        if monitor:
+            monitor.end_update()
 
     def _update(self, delta_time: float) -> None:
         """
@@ -396,8 +438,9 @@ class GameLoop:
         Args:
             interpolation: Interpolation factor between fixed updates (0.0-1.0)
         """
-        if self.performance_monitor:
-            self.performance_monitor.begin_render()
+        monitor = self.performance_monitor if self._profiling_active else None
+        if monitor:
+            monitor.begin_render()
 
         for callback in self._render_callbacks:
             try:
@@ -405,8 +448,8 @@ class GameLoop:
             except Exception as e:
                 logger.error(f"Error in render callback: {e}", exc_info=True)
 
-        if self.performance_monitor:
-            self.performance_monitor.end_render()
+        if monitor:
+            monitor.end_render()
 
     def get_statistics(self) -> Dict[str, Any]:
         """

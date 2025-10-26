@@ -1,0 +1,10 @@
+{
+  "FEATURE_DIR": "C:\\Users\\HP1\\kaiju-guardians\\specs\\002-ux-beta-readiness",
+  "AVAILABLE_DOCS": [
+    "research.md",
+    "data-model.md",
+    "contracts/",
+    "quickstart.md",
+    "tasks.md"
+  ]
+}

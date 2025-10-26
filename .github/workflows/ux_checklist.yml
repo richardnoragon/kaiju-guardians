@@ -1,0 +1,33 @@
+name: UX Checklist Automation
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - 002-ux-beta-readiness
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Regenerate UX beta checklist
+        run: |
+          python scripts/ux/update_ux_checklist.py
+
+      - name: Upload checklist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-beta-checklist
+          path: |
+            specs/002-ux-beta-readiness/checklists/raw/check_prerequisites.json
+            specs/002-ux-beta-readiness/checklists/ux_beta.md

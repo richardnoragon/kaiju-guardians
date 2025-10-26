@@ -16,6 +16,7 @@ Date: 2025-08-10
 """
 
 # Legacy module compatibility
+import sys as _sys
 from importlib import util as _importlib_util
 from pathlib import Path as _Path
 
@@ -68,6 +69,7 @@ _legacy_spec = _importlib_util.spec_from_file_location(
 if _legacy_spec is None or _legacy_spec.loader is None:
     raise ImportError("Legacy dependency_injection module could not be loaded")
 _legacy_module = _importlib_util.module_from_spec(_legacy_spec)
+_sys.modules[_legacy_spec.name] = _legacy_module
 _legacy_spec.loader.exec_module(_legacy_module)
 
 ServiceRegistry = _legacy_module.ServiceRegistry

@@ -1,6 +1,6 @@
 # Kaiju Guardians: Earth's Protectors - Build Automation
 
-.PHONY: help install install-dev test lint format clean build run docs validate
+.PHONY: help install install-dev test lint format clean build run docs validate update-ux-checklist
 
 # Default target
 help:
@@ -15,6 +15,7 @@ help:
 	@echo "  run         - Run the game"
 	@echo "  docs        - Generate documentation"
 	@echo "  validate    - Validate project structure"
+	@echo "  update-ux-checklist - Refresh UX beta prerequisites and checklist"
 
 # Installation targets
 install:
@@ -96,6 +97,10 @@ setup-packages:
 	python scripts/setup/create_packages.py
 
 setup-all: setup-directories setup-packages
+
+# UX automation targets
+update-ux-checklist:
+	python scripts/ux/update_ux_checklist.py
 
 # Maintenance targets
 cleanup:

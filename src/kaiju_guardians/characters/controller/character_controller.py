@@ -67,6 +67,7 @@ class CharacterController(ICharacterController):
         InputAction.MOVE_DOWN: pygame.K_s,
         InputAction.MOVE_LEFT: pygame.K_a,
         InputAction.MOVE_RIGHT: pygame.K_d,
+        InputAction.JUMP: pygame.K_SPACE,
         InputAction.PRIMARY_ABILITY: pygame.K_1,
         InputAction.SECONDARY_ABILITY: pygame.K_2,
         InputAction.SPECIAL_ABILITY: pygame.K_3,
@@ -349,6 +350,9 @@ class CharacterController(ICharacterController):
         ]:
             return True
 
+        if action == InputAction.JUMP:
+            return self._handle_jump(**kwargs)
+
         # Ability actions
         if action == InputAction.PRIMARY_ABILITY:
             return self._execute_ability(0, **kwargs)
@@ -378,6 +382,12 @@ class CharacterController(ICharacterController):
     def _handle_released(self, action: InputAction, **kwargs) -> bool:
         """Handle released input action."""
         # Nothing specific to do on release for now
+        return True
+
+    def _handle_jump(self, **kwargs) -> bool:
+        """Handle jump input with placeholder instrumentation."""
+        # Placeholder for future jump integration (physics/animation systems).
+        logger.debug("Jump action triggered with context: %s", kwargs)
         return True
 
     def _execute_ability(self, ability_index: int, **kwargs) -> bool:

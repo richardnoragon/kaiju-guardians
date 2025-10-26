@@ -11,15 +11,15 @@ Date: 2025-08-11
 import logging
 import time
 import uuid
-from typing import List, Optional, Dict, Any
 from collections import deque
+from typing import Any, Dict, List, Optional
 
 from ..interfaces.i_combat_system import (
-    ITurnManager,
-    ICombatParticipant,
+    ActionType,
     CombatAction,
     CombatTurn,
-    ActionType,
+    ICombatParticipant,
+    ITurnManager,
 )
 
 logger = logging.getLogger(__name__)
@@ -343,14 +343,14 @@ class TurnManager(ITurnManager):
             return None
 
         # Find current position in turn order
-        current_index = 0
+        current_index = -1
         if self._current_turn:
             try:
                 current_index = self._turn_order.index(
                     self._current_turn.active_character_id
                 )
             except ValueError:
-                pass
+                current_index = -1
 
         # Find next alive participant
         for i in range(len(self._turn_order)):

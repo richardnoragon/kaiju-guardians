@@ -10,7 +10,17 @@ Date: 2025-08-10
 
 from abc import ABC, abstractmethod
 from enum import Enum, auto
-from typing import Type, TypeVar, Optional, List, Dict, Any, Callable
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Dict,
+    List,
+    Optional,
+    Type,
+    TypeVar,
+    Union,
+)
 
 T = TypeVar("T")
 
@@ -29,71 +39,81 @@ class IContainer(ABC):
     @abstractmethod
     def register(
         self,
-        service_type: Type[T],
+        service_type: Union[Type[T], str],
         implementation_type: Optional[Type[T]] = None,
         lifetime: Lifetime = Lifetime.TRANSIENT,
         name: Optional[str] = None,
     ) -> "IRegistrationBuilder[T]":
         """Register a service with the container."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
     def register_factory(
         self,
-        service_type: Type[T],
+        service_type: Union[Type[T], str],
         factory: Callable[[], T],
         lifetime: Lifetime = Lifetime.TRANSIENT,
         name: Optional[str] = None,
     ) -> "IRegistrationBuilder[T]":
         """Register a service using a factory function."""
-        pass
+        raise NotImplementedError
+
+    @abstractmethod
+    def register_singleton(
+        self,
+        service_type: Union[Type[T], str],
+        implementation: Optional[Union[Type[T], Callable[[], T], T]] = None,
+        name: Optional[str] = None,
+    ) -> "IRegistrationBuilder[T]":
+        """Register a singleton service or factory."""
+        raise NotImplementedError
 
     @abstractmethod
     def resolve(
         self,
-        service_type: Type[T],
+        service_type: Union[Type[T], str],
         name: Optional[str] = None,
         parameters: Optional[Dict[str, Any]] = None,
     ) -> T:
         """Resolve a service instance."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
     def try_resolve(
-        self, service_type: Type[T], name: Optional[str] = None
+        self, service_type: Union[Type[T], str], name: Optional[str] = None
     ) -> Optional[T]:
         """Try to resolve a service, return None if not found."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
-    def resolve_all(self, service_type: Type[T]) -> List[T]:
+    def resolve_all(self, service_type: Union[Type[T], str]) -> List[T]:
         """Resolve all registered implementations of a service."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
-    def is_registered(self, service_type: Type[T], name: Optional[str] = None) -> bool:
+    def is_registered(
+        self, service_type: Union[Type[T], str], name: Optional[str] = None
+    ) -> bool:
         """Check if a service is registered."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
     def create_child_container(self, name: str) -> "IContainer":
         """Create a child container with hierarchical resolution."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
     def create_scope(self, scope_id: Optional[str] = None) -> "ILifetimeScope":
         """Create a new lifetime scope."""
-        pass
+        raise NotImplementedError
 
     @abstractmethod
     def dispose_scope(self, scope_id: str) -> None:
         """Dispose of a lifetime scope."""
-        pass
+        raise NotImplementedError
 
 
 # Forward declaration to avoid circular imports
-from typing import TYPE_CHECKING
-
 if TYPE_CHECKING:
-    from .i_registration_builder import IRegistrationBuilder
     from .i_lifetime_manager import ILifetimeScope
+    from .i_registration_builder import IRegistrationBuilder

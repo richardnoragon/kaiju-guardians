@@ -528,9 +528,11 @@ class EventDispatcher(IEventDispatcher):
                         if processing_time > max_time:
                             handler_name = handler.handler_name
                             logger.warning(
-                                "Handler %s exceeded processing time %.2fms",
+                                "Handler %s exceeded processing time limit "
+                                "(%.2fms > %.2fms)",
                                 handler_name,
                                 processing_time,
+                                max_time,
                             )
 
                     if success:

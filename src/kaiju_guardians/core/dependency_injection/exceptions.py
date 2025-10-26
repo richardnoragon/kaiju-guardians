@@ -12,7 +12,17 @@ Date: 2025-08-10
 class DIException(Exception):
     """Base exception for dependency injection system."""
 
-    pass
+
+def _format_service_identifier(service) -> str:
+    """Return a readable representation for service identifiers."""
+
+    if isinstance(service, str):
+        return service
+    return getattr(
+        service,
+        "__qualname__",
+        getattr(service, "__name__", str(service)),
+    )
 
 
 class ServiceNotFoundException(DIException):
@@ -21,9 +31,8 @@ class ServiceNotFoundException(DIException):
     def __init__(self, service_type, container_name="container"):
         self.service_type = service_type
         self.container_name = container_name
-        super().__init__(
-            f"Service '{service_type.__name__}' not found in " f"'{container_name}'"
-        )
+        label = _format_service_identifier(service_type)
+        super().__init__(f"Service '{label}' not found in '{container_name}'")
 
 
 class CircularDependencyException(DIException):
@@ -31,29 +40,21 @@ class CircularDependencyException(DIException):
 
     def __init__(self, dependency_chain):
         self.dependency_chain = dependency_chain
-        chain_str = " -> ".join(str(t.__name__) for t in dependency_chain)
+        chain_str = " -> ".join(_format_service_identifier(t) for t in dependency_chain)
         super().__init__(f"Circular dependency detected: {chain_str}")
 
 
 class InvalidRegistrationException(DIException):
     """Raised when service registration parameters are invalid."""
 
-    pass
-
 
 class LifetimeException(DIException):
     """Raised when there are issues with service lifetime management."""
-
-    pass
 
 
 class ServiceResolutionException(DIException):
     """Raised when service resolution fails for any reason."""
 
-    pass
-
 
 class ContainerException(DIException):
     """Raised when container operations fail."""
-
-    pass

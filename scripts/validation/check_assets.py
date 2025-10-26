@@ -4,10 +4,10 @@ Validate asset organization and naming conventions.
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Dict, List, Set
-import re
 
 
 class AssetValidator:
@@ -35,7 +35,7 @@ class AssetValidator:
 
     def validate_asset_structure(self) -> bool:
         """Validate asset directory structure."""
-        print("🎨 Validating asset structure...")
+        print("[assets] Validating asset structure...")
 
         if not self.assets_path.exists():
             self.errors.append("Assets directory does not exist")
@@ -60,7 +60,7 @@ class AssetValidator:
 
     def validate_asset_naming(self) -> bool:
         """Validate asset naming conventions."""
-        print("🏷️ Validating asset naming...")
+        print("[assets] Validating asset naming...")
 
         for root, dirs, files in os.walk(self.assets_path):
             root_path = Path(root)
@@ -72,6 +72,9 @@ class AssetValidator:
 
                 file_path = root_path / file
                 relative_path = file_path.relative_to(self.assets_path)
+
+                if file == "README.md":
+                    continue
 
                 # Check file extension
                 if not self._validate_file_extension(file, category):
@@ -89,7 +92,7 @@ class AssetValidator:
 
     def validate_asset_sizes(self) -> bool:
         """Validate asset file sizes."""
-        print("📏 Validating asset sizes...")
+        print("[assets] Validating asset sizes...")
 
         size_limits = {
             "image": 5 * 1024 * 1024,  # 5MB
@@ -103,6 +106,8 @@ class AssetValidator:
                 file_size = file_path.stat().st_size
 
                 file_type = self._get_file_type(file)
+                if file == "README.md":
+                    continue
                 if file_type in size_limits:
                     if file_size > size_limits[file_type]:
                         relative_path = file_path.relative_to(self.assets_path)
@@ -162,7 +167,7 @@ class AssetValidator:
 
     def run_validation(self) -> bool:
         """Run complete asset validation."""
-        print("🎨 Starting asset validation...\n")
+        print("[assets] Starting asset validation...\n")
 
         success = True
         success &= self.validate_asset_structure()
@@ -172,28 +177,33 @@ class AssetValidator:
         self.print_results()
         return success
 
-    def print_results(self):
+    def print_results(self) -> None:
         """Print validation results."""
         print("\n" + "=" * 60)
-        print("🎨 ASSET VALIDATION RESULTS")
+        print("ASSET VALIDATION RESULTS")
         print("=" * 60)
 
         if self.errors:
-            print(f"\n❌ ERRORS ({len(self.errors)}):")
+            print(f"\nERRORS ({len(self.errors)}):")
             for error in self.errors:
-                print(f"  • {error}")
+                print(f"  - {error}")
 
         if self.warnings:
-            print(f"\n⚠️ WARNINGS ({len(self.warnings)}):")
+            print(f"\nWARNINGS ({len(self.warnings)}):")
             for warning in self.warnings:
-                print(f"  • {warning}")
+                print(f"  - {warning}")
 
         if not self.errors and not self.warnings:
-            print("\n✅ All asset validations passed!")
+            print("\nOK: All asset validations passed.")
         elif not self.errors:
-            print(f"\n✅ Asset validation passed with {len(self.warnings)} warnings.")
+            print(
+                "\nOK: Asset validation passed with "
+                f"{len(self.warnings)} warning(s)."
+            )
         else:
-            print(f"\n❌ Asset validation failed with {len(self.errors)} errors.")
+            print(
+                "\nFAIL: Asset validation failed with " f"{len(self.errors)} error(s)."
+            )
 
 
 if __name__ == "__main__":
