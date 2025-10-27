@@ -76,12 +76,20 @@ def test_collector_records_session_lifecycle(
         profile_id,
         system_snapshot={"cpu": "mid", "input": "controller"},
     )
+    collector.record_menu_transition(
+        target="settings",
+        source_view="root",
+        duration_ms=42,
+        handled=True,
+        metadata={"callback": "open_settings"},
+    )
     collector.record_menu_click()
     collector.record_menu_click(count=2)
     collector.record_error_recovery(
         ErrorRecoveryType.NETWORK,
         recovery_duration_ms=1200,
     )
+    collector.record_tutorial_completion(28500)
     clock.advance(minutes=6)
     metric = collector.end_session(
         duration_seconds=120,
@@ -89,7 +97,8 @@ def test_collector_records_session_lifecycle(
         satisfaction_rating=4,
         flush=True,
     )
-    assert metric.menu_navigation_clicks == 3
+    # Transition auto-increments click counters plus explicit increments.
+    assert metric.menu_navigation_clicks == 4
     assert len(metric.error_recovery_events) == 1
     # Ensure exporter wrote payload
     output_dir = tmp_path / "telemetry"
@@ -99,6 +108,10 @@ def test_collector_records_session_lifecycle(
     restored = session_metric_from_dict(json.loads(payload))
     assert restored.session_id == metric.session_id
     assert restored.export_path == files[0].relative_to(output_dir).as_posix()
+    assert exporter.recent_flush_paths == [files[0]]
+    assert len(restored.menu_transitions) == 1
+    assert restored.menu_transitions[0].target == "settings"
+    assert restored.menu_transitions[0].handled is True
     # Session tracker emitted lifecycle events
     event_log = getattr(tracker, "events")
     assert event_log[0][0] == "session_started"
@@ -120,3 +133,46 @@ def test_collector_requires_active_session(
 ) -> None:
     with pytest.raises(TelemetryValidationError):
         collector.record_menu_click()
+
+
+def test_record_settings_change_tracks_snapshots(
+    collector: UXTelemetryCollector,
+) -> None:
+    tester_id = uuid4()
+    profile_id = uuid4()
+    collector.start_session(tester_id, profile_id)
+    collector.record_settings_change(
+        category="audio",
+        attribute="master_volume",
+        change_type="value",
+        before_value=0.5,
+        after_value=0.8,
+        snapshot_before={"master_volume": 0.5},
+        snapshot_after={"master_volume": 0.8},
+    )
+    metric = collector.active_metric
+    assert metric is not None
+    assert len(metric.settings_change_events) == 1
+    event = metric.settings_change_events[0]
+    assert event.category == "audio"
+    assert event.attribute == "master_volume"
+    assert event.before_value == pytest.approx(0.5)
+    assert event.after_value == pytest.approx(0.8)
+
+
+def test_satisfaction_prompt_records_rating(
+    collector: UXTelemetryCollector,
+) -> None:
+    tester_id = uuid4()
+    profile_id = uuid4()
+    collector.start_session(tester_id, profile_id)
+    event = collector.record_satisfaction_prompt(
+        "tutorial_complete",
+        responded=True,
+        response_value=5,
+    )
+    metric = collector.active_metric
+    assert metric is not None
+    assert metric.satisfaction_rating == 5
+    assert len(metric.satisfaction_prompt_events) == 1
+    assert metric.satisfaction_prompt_events[0] == event

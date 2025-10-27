@@ -1,0 +1,66 @@
+name: UX Verification
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/ux_verification.yml"
+      - "specs/002-ux-beta-readiness/**"
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  run-suite:
+    name: Run ${{ matrix.suite }} suite
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        suite: [integration, visual, performance]
+    env:
+      PYTHON_VERSION: "3.11"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install SDL dependencies
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Prepare UX report directories
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          base = Path('reports') / 'ux'
+          for sub in ('telemetry', 'baselines', 'performance', 'uploads'):
+              (base / sub).mkdir(parents=True, exist_ok=True)
+          PY
+
+      - name: Run ${{ matrix.suite }} tests
+        env:
+          SDL_VIDEODRIVER: dummy
+          PYTHONPATH: src
+          PYTEST_ADDOPTS: -ra
+        run: |
+          python -m pytest -m "${{ matrix.suite }}" --maxfail=1 --disable-warnings
+
+      - name: Upload event log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.suite }}-test-events"
+          path: reports/ux/telemetry/test_run_events.log
+          if-no-files-found: warn
