@@ -218,3 +218,190 @@ def test_settings_change_emits_telemetry(
     assert payload["category"] == "video"
     assert payload["attribute"] == "fullscreen"
     assert payload["change_type"] in {"value", "error"}
+
+
+def test_undo_reverts_last_change(settings_manager: SettingsManager) -> None:
+    menu = SettingsMenu(
+        resolution=(640, 480),
+        settings_manager=settings_manager,
+    )
+    
+    # Initially can't undo
+    assert not menu.can_undo()
+    
+    # Change a setting
+    button = menu.get_control("video", "fullscreen")
+    assert button is not None
+    event = pygame.event.Event(
+        USEREVENT,
+        {"user_type": pygame_gui.UI_BUTTON_PRESSED, "ui_element": button},
+    )
+    menu.handle_event(event)
+    
+    # Verify change was applied
+    profile = settings_manager.load_settings()
+    assert profile.video.fullscreen is True
+    
+    # Now can undo
+    assert menu.can_undo()
+    
+    # Undo the change
+    success = menu.undo_last_change()
+    assert success is True
+    
+    # Verify change was reverted
+    profile = settings_manager.load_settings()
+    assert profile.video.fullscreen is False
+    
+    # Can't undo anymore
+    assert not menu.can_undo()
+
+
+def test_undo_with_keyboard_shortcut(settings_manager: SettingsManager) -> None:
+    menu = SettingsMenu(
+        resolution=(640, 480),
+        settings_manager=settings_manager,
+    )
+    
+    # Change a setting
+    _press_tab(menu, "audio")
+    slider = menu.get_control("audio", "master_volume")
+    assert slider is not None
+    change_event = pygame.event.Event(
+        USEREVENT,
+        {
+            "user_type": pygame_gui.UI_HORIZONTAL_SLIDER_MOVED,
+            "ui_element": slider,
+            "value": 0.35,
+        },
+    )
+    menu.handle_event(change_event)
+    
+    # Verify change
+    profile = settings_manager.load_settings()
+    assert profile.audio.master_volume == pytest.approx(0.35, rel=1e-3)
+    
+    # Press Ctrl+Z
+    undo_event = pygame.event.Event(
+        pygame.KEYDOWN,
+        {"key": pygame.K_z, "mod": pygame.KMOD_CTRL},
+    )
+    consumed = menu.handle_event(undo_event)
+    assert consumed is True
+    
+    # Verify undo
+    profile = settings_manager.load_settings()
+    assert profile.audio.master_volume == pytest.approx(0.8, rel=1e-3)
+
+
+def test_undo_emits_telemetry(settings_manager: SettingsManager) -> None:
+    telemetry = TelemetrySettingsStub()
+    menu = SettingsMenu(
+        resolution=(640, 480),
+        settings_manager=settings_manager,
+        telemetry=telemetry,
+    )
+    
+    # Change a setting
+    button = menu.get_control("video", "vsync")
+    assert button is not None
+    event = pygame.event.Event(
+        USEREVENT,
+        {"user_type": pygame_gui.UI_BUTTON_PRESSED, "ui_element": button},
+    )
+    menu.handle_event(event)
+    
+    # Undo the change
+    menu.undo_last_change()
+    
+    # Check telemetry was recorded for undo
+    assert len(telemetry.changes) >= 2
+    undo_event = telemetry.changes[-1]
+    assert undo_event["change_type"] == "undo"
+    assert undo_event["category"] == "video"
+    assert undo_event["attribute"] == "vsync"
+
+
+def test_undo_multiple_changes(settings_manager: SettingsManager) -> None:
+    menu = SettingsMenu(
+        resolution=(640, 480),
+        settings_manager=settings_manager,
+    )
+    
+    # Make multiple changes
+    _press_tab(menu, "accessibility")
+    
+    # Change 1: colorblind mode
+    dropdown = menu.get_control("accessibility", "colorblind_mode")
+    assert dropdown is not None
+    event1 = pygame.event.Event(
+        USEREVENT,
+        {
+            "user_type": pygame_gui.UI_DROP_DOWN_MENU_CHANGED,
+            "ui_element": dropdown,
+            "text": "protanopia",
+        },
+    )
+    menu.handle_event(event1)
+    
+    # Change 2: text scale
+    dropdown2 = menu.get_control("accessibility", "text_scale")
+    assert dropdown2 is not None
+    event2 = pygame.event.Event(
+        USEREVENT,
+        {
+            "user_type": pygame_gui.UI_DROP_DOWN_MENU_CHANGED,
+            "ui_element": dropdown2,
+            "text": "150",
+        },
+    )
+    menu.handle_event(event2)
+    
+    # Verify both changes
+    profile = settings_manager.load_settings()
+    assert profile.accessibility.colorblind_mode == "protanopia"
+    assert profile.accessibility.text_scale == 150
+    
+    # Undo text scale
+    menu.undo_last_change()
+    profile = settings_manager.load_settings()
+    assert profile.accessibility.text_scale == 100
+    assert profile.accessibility.colorblind_mode == "protanopia"
+    
+    # Undo colorblind mode
+    menu.undo_last_change()
+    profile = settings_manager.load_settings()
+    assert profile.accessibility.colorblind_mode == "off"
+
+
+def test_accessibility_changes_update_telemetry_snapshot(
+    settings_manager: SettingsManager,
+) -> None:
+    telemetry = TelemetrySettingsStub()
+    menu = SettingsMenu(
+        resolution=(640, 480),
+        settings_manager=settings_manager,
+        telemetry=telemetry,
+    )
+    
+    _press_tab(menu, "accessibility")
+    
+    # Change accessibility setting
+    dropdown = menu.get_control("accessibility", "colorblind_mode")
+    assert dropdown is not None
+    event = pygame.event.Event(
+        USEREVENT,
+        {
+            "user_type": pygame_gui.UI_DROP_DOWN_MENU_CHANGED,
+            "ui_element": dropdown,
+            "text": "deuteranopia",
+        },
+    )
+    menu.handle_event(event)
+    
+    # Verify telemetry was recorded with accessibility snapshot
+    assert telemetry.changes
+    payload = telemetry.changes[-1]
+    assert payload["category"] == "accessibility"
+    assert payload["attribute"] == "colorblind_mode"
+    assert payload["snapshot_after"]["colorblind_mode"] == "deuteranopia"

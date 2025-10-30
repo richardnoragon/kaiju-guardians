@@ -176,3 +176,140 @@ def test_satisfaction_prompt_records_rating(
     assert metric.satisfaction_rating == 5
     assert len(metric.satisfaction_prompt_events) == 1
     assert metric.satisfaction_prompt_events[0] == event
+
+
+def test_record_settings_change_tracks_event(
+    collector: UXTelemetryCollector,
+) -> None:
+    tester_id = uuid4()
+    profile_id = uuid4()
+    collector.start_session(tester_id, profile_id)
+    
+    collector.record_settings_change(
+        category="accessibility",
+        attribute="colorblind_mode",
+        change_type="value",
+        before_value="off",
+        after_value="protanopia",
+        snapshot_before={"colorblind_mode": "off", "text_scale": 100},
+        snapshot_after={"colorblind_mode": "protanopia", "text_scale": 100},
+    )
+    
+    metric = collector.active_metric
+    assert metric is not None
+    assert len(metric.settings_change_events) == 1
+    
+    event = metric.settings_change_events[0]
+    assert event.category == "accessibility"
+    assert event.attribute == "colorblind_mode"
+    assert event.change_type == "value"
+    assert event.before_value == "off"
+    assert event.after_value == "protanopia"
+    assert event.snapshot_before["colorblind_mode"] == "off"
+    assert event.snapshot_after["colorblind_mode"] == "protanopia"
+
+
+def test_accessibility_change_updates_profile_snapshot(
+    collector: UXTelemetryCollector,
+) -> None:
+    tester_id = uuid4()
+    profile_id = uuid4()
+    collector.start_session(tester_id, profile_id)
+    
+    accessibility_snapshot = {
+        "colorblind_mode": "deuteranopia",
+        "text_scale": 125,
+        "high_contrast_mode": True,
+        "motion_reduction": False,
+    }
+    
+    collector.record_settings_change(
+        category="accessibility",
+        attribute="colorblind_mode",
+        change_type="value",
+        before_value="off",
+        after_value="deuteranopia",
+        snapshot_after=accessibility_snapshot,
+    )
+    
+    metric = collector.active_metric
+    assert metric is not None
+    assert metric.accessibility_profile_snapshot is not None
+    assert metric.accessibility_profile_snapshot["colorblind_mode"] == "deuteranopia"
+    assert metric.accessibility_profile_snapshot["text_scale"] == 125
+
+
+def test_non_accessibility_change_does_not_update_snapshot(
+    collector: UXTelemetryCollector,
+) -> None:
+    tester_id = uuid4()
+    profile_id = uuid4()
+    collector.start_session(tester_id, profile_id)
+    
+    collector.record_settings_change(
+        category="video",
+        attribute="brightness",
+        change_type="value",
+        before_value=1.0,
+        after_value=1.2,
+        snapshot_after={"brightness": 1.2, "vsync": True},
+    )
+    
+    metric = collector.active_metric
+    assert metric is not None
+    assert metric.accessibility_profile_snapshot is None
+
+
+def test_settings_change_serialization_roundtrip(
+    tmp_path: Path,
+    collector: UXTelemetryCollector,
+    exporter: TelemetryExporter,
+) -> None:
+    tester_id = uuid4()
+    profile_id = uuid4()
+    collector.start_session(tester_id, profile_id)
+    
+    collector.record_settings_change(
+        category="accessibility",
+        attribute="text_scale",
+        change_type="value",
+        before_value=100,
+        after_value=150,
+        snapshot_before={"text_scale": 100, "colorblind_mode": "off"},
+        snapshot_after={"text_scale": 150, "colorblind_mode": "off"},
+    )
+    
+    metric = collector.end_session(
+        duration_seconds=120,
+        tutorial_completion_time_ms=5000,
+        satisfaction_rating=4,
+    )
+    
+    # Load from disk
+    output_dir = exporter._output_dir
+    session_file = output_dir / f"session_{metric.session_id}.json"
+    assert session_file.exists()
+    
+    with session_file.open("r") as f:
+        data = json.load(f)
+    
+    # Verify settings change was persisted
+    assert "settings_change_events" in data
+    assert len(data["settings_change_events"]) == 1
+    
+    event_data = data["settings_change_events"][0]
+    assert event_data["category"] == "accessibility"
+    assert event_data["attribute"] == "text_scale"
+    assert event_data["change_type"] == "value"
+    assert event_data["before_value"] == 100
+    assert event_data["after_value"] == 150
+    
+    # Verify accessibility profile snapshot
+    assert data["accessibility_profile_snapshot"] is not None
+    assert data["accessibility_profile_snapshot"]["text_scale"] == 150
+    
+    # Verify round-trip
+    loaded_metric = session_metric_from_dict(data)
+    assert len(loaded_metric.settings_change_events) == 1
+    assert loaded_metric.settings_change_events[0].category == "accessibility"
+    assert loaded_metric.accessibility_profile_snapshot is not None
