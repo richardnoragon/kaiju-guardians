@@ -170,9 +170,9 @@
 
 ### 4C UI Wiring and Telemetry
 
-- [ ] T084 [US2] Wire accessibility settings into `settings_menu.py` with instant preview and undo support.
-- [ ] T085 [US2] Add revert-last-change shortcut for accessibility adjustments.
-- [ ] T086 [US2] Extend telemetry collector to attach accessibility profile snapshots to exported sessions.
+- [x] T084 [US2] Wire accessibility settings into `settings_menu.py` with instant preview and undo support.
+- [x] T085 [US2] Add revert-last-change shortcut for accessibility adjustments.
+- [x] T086 [US2] Extend telemetry collector to attach accessibility profile snapshots to exported sessions.
 
 ### 4D Testing, Automation, and Documentation for US2
 
