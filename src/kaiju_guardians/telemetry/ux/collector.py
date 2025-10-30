@@ -8,6 +8,7 @@ from .exporter import TelemetryExporter
 from .models import (
     ErrorRecoveryEvent,
     ErrorRecoveryType,
+    SettingsChangeEvent,
     TelemetryValidationError,
     UXSessionMetric,
     validate_error_recovery_event,
@@ -71,6 +72,47 @@ class UXTelemetryCollector:
         )
         validate_error_recovery_event(event)
         metric.error_recovery_events.append(event)
+
+    def record_settings_change(
+        self,
+        *,
+        category: str,
+        attribute: str,
+        change_type: str,
+        before_value: any,
+        after_value: any,
+        snapshot_before: Optional[dict] = None,
+        snapshot_after: Optional[dict] = None,
+        occurred_at: Optional[datetime] = None,
+    ) -> None:
+        """Record a settings change with before/after state.
+        
+        Args:
+            category: Settings category (e.g., "accessibility", "video")
+            attribute: Specific attribute changed (e.g., "colorblind_mode")
+            change_type: Type of change ("value", "reset", "error")
+            before_value: Value before the change
+            after_value: Value after the change
+            snapshot_before: Full category snapshot before change
+            snapshot_after: Full category snapshot after change
+            occurred_at: When the change occurred (defaults to now)
+        """
+        metric = self._require_metric()
+        event = SettingsChangeEvent(
+            category=category,
+            attribute=attribute,
+            change_type=change_type,
+            occurred_at=occurred_at or datetime.now(timezone.utc),
+            before_value=before_value,
+            after_value=after_value,
+            snapshot_before=snapshot_before or {},
+            snapshot_after=snapshot_after or {},
+        )
+        metric.settings_change_events.append(event)
+        
+        # Update accessibility profile snapshot if accessibility setting changed
+        if category == "accessibility" and snapshot_after:
+            metric.accessibility_profile_snapshot = snapshot_after
 
     def end_session(
         self,

@@ -78,6 +78,32 @@ class ErrorRecoveryEvent:
 
 
 @dataclass
+class SettingsChangeEvent:
+    """Records a settings change with before/after state."""
+    
+    category: str
+    attribute: str
+    change_type: str  # "value", "reset", "error"
+    occurred_at: datetime
+    before_value: Any
+    after_value: Any
+    snapshot_before: Dict[str, Any] = field(default_factory=dict)
+    snapshot_after: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "category": self.category,
+            "attribute": self.attribute,
+            "change_type": self.change_type,
+            "occurred_at": _datetime_to_iso(self.occurred_at),
+            "before_value": self.before_value,
+            "after_value": self.after_value,
+            "snapshot_before": self.snapshot_before,
+            "snapshot_after": self.snapshot_after,
+        }
+
+
+@dataclass
 class UXSessionMetric:
     session_id: UUID
     tester_id: UUID
@@ -88,6 +114,8 @@ class UXSessionMetric:
     tutorial_completion_time_ms: int = 0
     menu_navigation_clicks: int = 0
     error_recovery_events: list[ErrorRecoveryEvent] = field(default_factory=list)
+    settings_change_events: list[SettingsChangeEvent] = field(default_factory=list)
+    accessibility_profile_snapshot: Optional[Dict[str, Any]] = None
     satisfaction_rating: Optional[int] = None
     export_path: str = ""
 
@@ -209,6 +237,10 @@ def session_metric_to_dict(metric: UXSessionMetric) -> Dict[str, Any]:
         "error_recovery_events": [
             event.to_dict() for event in metric.error_recovery_events
         ],
+        "settings_change_events": [
+            event.to_dict() for event in metric.settings_change_events
+        ],
+        "accessibility_profile_snapshot": metric.accessibility_profile_snapshot,
         "satisfaction_rating": metric.satisfaction_rating,
         "export_path": metric.export_path,
         "system_snapshot": metric.system_snapshot,
@@ -239,6 +271,20 @@ def session_metric_from_dict(payload: Dict[str, Any]) -> UXSessionMetric:
                 )
                 for item in payload.get("error_recovery_events", [])
             ],
+            settings_change_events=[
+                SettingsChangeEvent(
+                    category=str(item["category"]),
+                    attribute=str(item["attribute"]),
+                    change_type=str(item["change_type"]),
+                    occurred_at=_parse_datetime(item["occurred_at"]),
+                    before_value=item["before_value"],
+                    after_value=item["after_value"],
+                    snapshot_before=dict(item.get("snapshot_before", {})),
+                    snapshot_after=dict(item.get("snapshot_after", {})),
+                )
+                for item in payload.get("settings_change_events", [])
+            ],
+            accessibility_profile_snapshot=payload.get("accessibility_profile_snapshot"),
             satisfaction_rating=payload.get("satisfaction_rating"),
             export_path=str(payload.get("export_path", "")),
         )

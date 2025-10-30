@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional, Tuple, cast
 
@@ -58,6 +59,18 @@ class ControlBinding:
     value_range: Optional[Tuple[float, float]] = None
 
 
+@dataclass
+class SettingsChange:
+    """Records a settings change for undo support."""
+
+    category: str
+    attribute: str
+    previous_value: Any
+    new_value: Any
+    previous_snapshot: Dict[str, Any]
+    timestamp: float
+
+
 class SettingsMenu:
     """Tabbed settings surface backed by SettingsManager persistence."""
 
@@ -88,6 +101,8 @@ class SettingsMenu:
         self._tab_panels: Dict[str, UIPanel] = {}
         self._active_tab: str = "video"
         self._visible = True
+        self._change_history: List[SettingsChange] = []
+        self._max_history_size: int = 50
 
         self._root_panel = UIPanel(
             relative_rect=Rect(0, 0, *resolution),
@@ -148,6 +163,15 @@ class SettingsMenu:
             return False
 
         consumed = False
+        
+        # Handle keyboard shortcuts
+        if event.type == pygame.KEYDOWN:
+            # Ctrl+Z (or Cmd+Z on Mac) for undo
+            if event.key == pygame.K_z and (
+                event.mod & pygame.KMOD_CTRL or event.mod & pygame.KMOD_META
+            ):
+                consumed = self.undo_last_change()
+        
         if event.type == pygame.USEREVENT:
             if event.user_type == pygame_gui.UI_BUTTON_PRESSED:
                 consumed = self._handle_button_press(event.ui_element)
@@ -177,6 +201,68 @@ class SettingsMenu:
 
     def get_tab_button(self, category: str) -> Optional[UIButton]:
         return self._tab_buttons.get(category)
+
+    def undo_last_change(self) -> bool:
+        """Revert the most recent settings change.
+        
+        Returns:
+            True if a change was undone, False if no history available.
+        """
+        if not self._change_history:
+            logger.info("No settings changes to undo")
+            self._record_event("undo_attempted", success=False, reason="empty_history")
+            return False
+        
+        change = self._change_history.pop()
+        logger.info(
+            "Undoing change: %s.%s from %s to %s",
+            change.category,
+            change.attribute,
+            change.new_value,
+            change.previous_value,
+        )
+        
+        # Restore the previous value without adding to history
+        self._set_profile_value(change.category, change.attribute, change.previous_value)
+        
+        # Update the UI control
+        binding = self._setting_bindings.get((change.category, change.attribute))
+        if binding:
+            self._update_control_display(binding, change.previous_value)
+        
+        # Persist the change
+        saved = self.settings_manager.save_settings(self._profile)
+        if saved:
+            self._profile = self.settings_manager.load_settings()
+            self._record_event(
+                "undo_completed",
+                category=change.category,
+                attribute=change.attribute,
+                restored_value=change.previous_value,
+            )
+            if self._telemetry is not None:
+                after_snapshot = self._category_snapshot(change.category)
+                self._telemetry.record_settings_change(
+                    category=change.category,
+                    attribute=change.attribute,
+                    change_type="undo",
+                    before_value=change.new_value,
+                    after_value=change.previous_value,
+                    snapshot_before={},
+                    snapshot_after=after_snapshot,
+                )
+            return True
+        
+        logger.warning("Failed to save undo operation")
+        self._record_event("undo_failed", category=change.category, attribute=change.attribute)
+        # Restore the profile from disk
+        self._profile = self.settings_manager.load_settings()
+        self._sync_controls_from_profile()
+        return False
+
+    def can_undo(self) -> bool:
+        """Check if there are changes available to undo."""
+        return len(self._change_history) > 0
 
     # ------------------------------------------------------------------
     # Internal construction helpers
@@ -611,6 +697,17 @@ class SettingsMenu:
     def _apply_setting(self, binding: ControlBinding, value: Any) -> None:
         before_snapshot = self._category_snapshot(binding.category)
         before_value = before_snapshot.get(binding.attribute)
+        
+        # Track the change for undo support
+        change = SettingsChange(
+            category=binding.category,
+            attribute=binding.attribute,
+            previous_value=before_value,
+            new_value=value,
+            previous_snapshot=before_snapshot,
+            timestamp=time.time(),
+        )
+        
         self._set_profile_value(binding.category, binding.attribute, value)
         self._update_control_display(binding, value)
         self._record_event(
@@ -621,6 +718,12 @@ class SettingsMenu:
         )
         success = self._persist_profile(binding)
         if success:
+            # Add to history only on successful save
+            self._change_history.append(change)
+            # Limit history size
+            if len(self._change_history) > self._max_history_size:
+                self._change_history.pop(0)
+            
             self._record_event(
                 "value_saved",
                 category=binding.category,
@@ -665,7 +768,6 @@ class SettingsMenu:
         try:
             saved = self.settings_manager.save_settings(
                 self._profile,
-                source="settings_menu",
             )
         except Exception as exc:  # noqa: BLE001
             logger.exception(
