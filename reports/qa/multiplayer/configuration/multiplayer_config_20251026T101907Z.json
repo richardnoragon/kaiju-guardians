@@ -1,0 +1,65 @@
+{
+  "sessionId": "4e0a37fb-e74e-4d18-b922-69736d09f73e",
+  "sourceFixture": "manual.runtime",
+  "transport": {
+    "host": "0.0.0.0",
+    "port": 7777,
+    "protocol": "udp"
+  },
+  "config": {
+    "network": {
+      "default_port": 7777,
+      "connection_timeout_seconds": 10.0,
+      "heartbeat_interval_seconds": 5.0,
+      "heartbeat_timeout_seconds": 15.0,
+      "max_message_size_bytes": 65536,
+      "message_queue_size": 1000,
+      "retry_attempts": 3,
+      "retry_delay_seconds": 0.5,
+      "send_buffer_size": 262144,
+      "receive_buffer_size": 262144,
+      "max_connections": 8,
+      "enable_encryption": false,
+      "enable_compression": true,
+      "compression_threshold_bytes": 1024
+    },
+    "sync": {
+      "full_sync_rate_hz": 1.0,
+      "delta_sync_rate_hz": 20.0,
+      "position_sync_rate_hz": 30.0,
+      "enable_interpolation": true,
+      "interpolation_delay_ms": 100.0,
+      "enable_client_prediction": true,
+      "extrapolation_limit_ms": 200.0,
+      "reconciliation_threshold": 0.5,
+      "delta_compression_enabled": true,
+      "state_history_size": 10
+    },
+    "session": {
+      "max_players_default": 4,
+      "max_players_max": 8,
+      "session_timeout_minutes": 30,
+      "enable_lan_discovery": true,
+      "discovery_broadcast_interval_seconds": 5.0,
+      "discovery_port": 7778,
+      "lobby_ready_timeout_seconds": 60.0,
+      "character_selection_timeout_seconds": 30.0,
+      "save_session_state": true,
+      "auto_save_interval_seconds": 60.0
+    },
+    "lobby": {
+      "max_chat_message_length": 256,
+      "chat_history_size": 100,
+      "chat_spam_threshold_messages_per_minute": 20,
+      "allow_duplicate_characters": false,
+      "require_character_selection": true,
+      "require_all_ready": true,
+      "host_can_force_start": true
+    },
+    "custom_settings": {},
+    "host_override": null,
+    "port_override": null,
+    "protocol_override": null,
+    "source_fixture": "manual.runtime"
+  }
+}

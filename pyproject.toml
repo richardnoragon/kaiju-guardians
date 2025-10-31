@@ -32,6 +32,7 @@ dependencies = [
     "numpy>=2.0.0",
     "pillow>=11.0.0",
     "python-i18n>=0.3.9",
+    "jsonschema>=4.23.0",
 ]
 
 [project.optional-dependencies]
@@ -43,6 +44,8 @@ dev = [
     "isort>=6.0.0",
     "pre-commit>=4.0.0",
     "colorama>=0.4.6",
+    "psutil>=5.9.0",
+    "pytest-benchmark>=4.0.0",
 ]
 
 [project.urls]
@@ -124,6 +127,8 @@ markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests as integration tests",
     "unit: marks tests as unit tests",
+    "asyncio: marks tests that require the pytest-asyncio plugin",
+    "benchmark: marks benchmarked performance tests",
 ]
 
 # pylint configuration

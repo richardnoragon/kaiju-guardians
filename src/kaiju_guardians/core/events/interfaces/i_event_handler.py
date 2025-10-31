@@ -207,6 +207,9 @@ class EventHandlerBase(IEventHandler):
         if not self._enabled:
             return False
 
+        if "*" in self._handled_types:
+            return True
+
         return event.event_type in self._handled_types
 
     def handle(self, event: IEvent) -> bool:

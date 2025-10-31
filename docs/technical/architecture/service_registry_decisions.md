@@ -360,7 +360,7 @@ Exception
 - **Architecture Design**: [`service_registry_design.md`](service_registry_design.md)
 - **API Documentation**: [`../api/service_registry_api.md`](../api/service_registry_api.md)
 - **Implementation**: [`../../../src/kaiju_guardians/core/dependency_injection.py`](../../../src/kaiju_guardians/core/dependency_injection.py)
-- **Tests**: [`../../../tests/unit/core/test_service_registry.py`](../../../tests/unit/core/test_service_registry.py)
+- **Tests**: [`../../../tests/unit/p0/core/test_service_registry.py`](../../../tests/unit/p0/core/test_service_registry.py)
 - **Examples**: [`../../examples/service_registry_integration.py`](../../examples/service_registry_integration.py)
 - **Roadmap**: [`../../development/analysis/missing_components_roadmap.md`](../../development/analysis/missing_components_roadmap.md)
 

@@ -1,0 +1,302 @@
+{
+  "profile": "ux_rendering_baseline",
+  "build": "local",
+  "captured_at": "2025-10-31T14:12:49.180290+00:00",
+  "runs": 1,
+  "frames": 60,
+  "warmup_frames": 10,
+  "delta_time": 0.016666666666666666,
+  "budget_ms": 16.67,
+  "fps_cap": 0,
+  "clear_color": [
+    10,
+    12,
+    28
+  ],
+  "presets": {
+    "settings_menu": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 1.6242216661339626,
+            "max_frame_ms": 6.301100002019666,
+            "p95_frame_ms": 3.66322999834665,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 1.6242216661339626,
+            "min": 1.6242216661339626,
+            "max": 1.6242216661339626
+          },
+          "max_frame_ms": {
+            "mean": 6.301100002019666,
+            "min": 6.301100002019666,
+            "max": 6.301100002019666
+          },
+          "p95_frame_ms": {
+            "mean": 3.66322999834665,
+            "min": 3.66322999834665,
+            "max": 3.66322999834665
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": []
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 3.8041449995944276,
+            "max_frame_ms": 8.700199992745183,
+            "p95_frame_ms": 7.758345001639098,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 3.8041449995944276,
+            "min": 3.8041449995944276,
+            "max": 3.8041449995944276
+          },
+          "max_frame_ms": {
+            "mean": 8.700199992745183,
+            "min": 8.700199992745183,
+            "max": 8.700199992745183
+          },
+          "p95_frame_ms": {
+            "mean": 7.758345001639098,
+            "min": 7.758345001639098,
+            "max": 7.758345001639098
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": []
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 6.689406667283038,
+            "max_frame_ms": 13.172699997085147,
+            "p95_frame_ms": 11.34152499216725,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 6.689406667283038,
+            "min": 6.689406667283038,
+            "max": 6.689406667283038
+          },
+          "max_frame_ms": {
+            "mean": 13.172699997085147,
+            "min": 13.172699997085147,
+            "max": 13.172699997085147
+          },
+          "p95_frame_ms": {
+            "mean": 11.34152499216725,
+            "min": 11.34152499216725,
+            "max": 11.34152499216725
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": []
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 17.172355000608757,
+            "max_frame_ms": 33.653000005870126,
+            "p95_frame_ms": 27.030095006193733,
+            "over_budget_pct": 61.66666666666667,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 17.172355000608757,
+            "min": 17.172355000608757,
+            "max": 17.172355000608757
+          },
+          "max_frame_ms": {
+            "mean": 33.653000005870126,
+            "min": 33.653000005870126,
+            "max": 33.653000005870126
+          },
+          "p95_frame_ms": {
+            "mean": 27.030095006193733,
+            "min": 27.030095006193733,
+            "max": 27.030095006193733
+          },
+          "over_budget_pct": {
+            "mean": 61.66666666666667,
+            "min": 61.66666666666667,
+            "max": 61.66666666666667
+          }
+        },
+        "events": []
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 10.866628334042616,
+            "max_frame_ms": 20.483500004047528,
+            "p95_frame_ms": 18.070424997131337,
+            "over_budget_pct": 16.666666666666664,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 10.866628334042616,
+            "min": 10.866628334042616,
+            "max": 10.866628334042616
+          },
+          "max_frame_ms": {
+            "mean": 20.483500004047528,
+            "min": 20.483500004047528,
+            "max": 20.483500004047528
+          },
+          "p95_frame_ms": {
+            "mean": 18.070424997131337,
+            "min": 18.070424997131337,
+            "max": 18.070424997131337
+          },
+          "over_budget_pct": {
+            "mean": 16.666666666666664,
+            "min": 16.666666666666664,
+            "max": 16.666666666666664
+          }
+        },
+        "events": []
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 14.748193332828427,
+            "max_frame_ms": 25.243099997169338,
+            "p95_frame_ms": 23.450060013419716,
+            "over_budget_pct": 61.66666666666667,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 14.748193332828427,
+            "min": 14.748193332828427,
+            "max": 14.748193332828427
+          },
+          "max_frame_ms": {
+            "mean": 25.243099997169338,
+            "min": 25.243099997169338,
+            "max": 25.243099997169338
+          },
+          "p95_frame_ms": {
+            "mean": 23.450060013419716,
+            "min": 23.450060013419716,
+            "max": 23.450060013419716
+          },
+          "over_budget_pct": {
+            "mean": 61.66666666666667,
+            "min": 61.66666666666667,
+            "max": 61.66666666666667
+          }
+        },
+        "events": []
+      }
+    }
+  }
+}

@@ -82,6 +82,24 @@ class EventBus:
             with self._stats_lock:
                 self._stats["events_by_domain"][domain] = 0
 
+            if self._is_running and not dispatcher.is_running():
+                try:
+                    if not dispatcher.start():
+                        raise RuntimeError(
+                            f"Failed to start dispatcher for domain '{domain}'"
+                        )
+                except Exception as exc:
+                    # Remove dispatcher to keep state consistent
+                    self._dispatchers.pop(domain, None)
+                    with self._stats_lock:
+                        self._stats["events_by_domain"].pop(domain, None)
+                    logger.error(
+                        "Failed to activate dispatcher for domain %s: %s",
+                        domain,
+                        exc,
+                    )
+                    raise
+
             logger.info(f"Created dispatcher for domain: {domain}")
             return dispatcher
 
@@ -222,7 +240,11 @@ class EventBus:
                         self._stats["events_by_domain"][domain] += 1
 
                 except Exception as e:
-                    logger.error(f"Failed to broadcast to domain {domain}: {e}")
+                    logger.error(
+                        "Failed to broadcast to domain %s: %s",
+                        domain,
+                        e,
+                    )
 
         # Dispatch to global handlers
         self._dispatch_to_global_handlers(event)
@@ -298,7 +320,7 @@ class EventBus:
         with self._bus_lock:
             if handler in self._global_handlers:
                 logger.warning(
-                    f"Handler {handler.handler_name} already subscribed globally"
+                    ("Handler %s already subscribed globally" % handler.handler_name)
                 )
                 return False
 
@@ -331,7 +353,11 @@ class EventBus:
                 if handler.can_handle(event):
                     handler.handle(event)
             except Exception as e:
-                logger.error(f"Global handler {handler.handler_name} failed: {e}")
+                logger.error(
+                    "Global handler %s failed: %s",
+                    handler.handler_name,
+                    e,
+                )
 
     async def _dispatch_to_global_handlers_async(self, event: IEvent) -> None:
         """Dispatch event to all global handlers asynchronously."""
@@ -351,7 +377,11 @@ class EventBus:
             for i, result in enumerate(results):
                 if isinstance(result, Exception):
                     handler_name = self._global_handlers[i].handler_name
-                    logger.error(f"Global handler {handler_name} failed: {result}")
+                    logger.error(
+                        "Global handler %s failed: %s",
+                        handler_name,
+                        result,
+                    )
 
     def get_domains(self) -> List[str]:
         """
@@ -408,8 +438,14 @@ class EventBus:
             # Start all dispatchers
             with self._bus_lock:
                 for domain, dispatcher in self._dispatchers.items():
+                    if dispatcher.is_running():
+                        continue
+
                     if not dispatcher.start():
-                        logger.error(f"Failed to start dispatcher for domain: {domain}")
+                        logger.error(
+                            "Failed to start dispatcher for domain: %s",
+                            domain,
+                        )
                         return False
 
             self._is_running = True

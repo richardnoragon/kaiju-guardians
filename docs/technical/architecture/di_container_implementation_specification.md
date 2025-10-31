@@ -37,7 +37,7 @@ src/kaiju_guardians/core/
 ├── di_performance_monitor.py      # Performance monitoring
 └── __init__.py                    # Module exports
 
-tests/unit/core/
+tests/unit/p0/core/
 ├── test_di_container.py           # Core container tests
 ├── test_di_registration_builder.py # Registration builder tests
 ├── test_di_container_scope.py     # Scope management tests

@@ -175,7 +175,7 @@ with container.create_scope() as scope:
   - [`Puzzle System Design`](../../design/puzzles/puzzle_mechanics_overview.md) - Puzzle factory requirements
 - **Code Repositories**:
   - [`src/kaiju_guardians/core/dependency_injection/`](../../../src/kaiju_guardians/core/dependency_injection/) - Implementation location
-  - [`tests/unit/core/dependency_injection/`](../../../tests/unit/core/dependency_injection/) - Test suite location
+  - [`tests/unit/p0/core/dependency_injection/`](../../../tests/unit/p0/core/dependency_injection/) - Test suite location
   - [`docs/examples/dependency_injection/`](../../examples/dependency_injection/) - Usage examples
 
 **Deployment Considerations**:
@@ -199,7 +199,7 @@ with container.create_scope() as scope:
 - **Implementation Date**: 2025-08-10
 - **Location**: [`src/kaiju_guardians/core/configuration_provider.py`](../../../src/kaiju_guardians/core/configuration_provider.py)
 - **API Documentation**: [`docs/technical/api/configuration_provider_api.md`](../../technical/api/configuration_provider_api.md)
-- **Tests**: [`tests/unit/core/test_configuration_provider.py`](../../../tests/unit/core/test_configuration_provider.py)
+- **Tests**: [`tests/unit/p0/core/test_configuration_provider.py`](../../../tests/unit/p0/core/test_configuration_provider.py)
 - **Performance Tests**: [`tests/performance/test_configuration_performance.py`](../../../tests/performance/test_configuration_performance.py)
 - **Examples**: [`docs/examples/configuration_provider_integration.py`](../../../examples/configuration_provider_integration.py)
 
@@ -208,7 +208,7 @@ with container.create_scope() as scope:
 - **Location**: [`src/kaiju_guardians/core/dependency_injection.py`](../../../src/kaiju_guardians/core/dependency_injection.py)
 - **Architecture**: [`docs/technical/architecture/service_registry_design.md`](../../technical/architecture/service_registry_design.md)
 - **API Documentation**: [`docs/technical/api/service_registry_api.md`](../../technical/api/service_registry_api.md)
-- **Tests**: [`tests/unit/core/test_service_registry.py`](../../../tests/unit/core/test_service_registry.py)
+- **Tests**: [`tests/unit/p0/core/test_service_registry.py`](../../../tests/unit/p0/core/test_service_registry.py)
 - **Examples**: [`docs/examples/service_registry_integration.py`](../../examples/service_registry_integration.py)
 
 **LifecycleManager Implementation Status**: ✅ **COMPLETED**
@@ -216,7 +216,7 @@ with container.create_scope() as scope:
 - **Location**: [`src/kaiju_guardians/core/lifecycle_manager.py`](../../../src/kaiju_guardians/core/lifecycle_manager.py)
 - **Architecture**: [`docs/technical/architecture/lifecycle_manager_implementation.md`](../../technical/architecture/lifecycle_manager_implementation.md)
 - **API Documentation**: [`docs/technical/api/lifecycle_manager_api.md`](../../technical/api/lifecycle_manager_api.md)
-- **Tests**: [`tests/unit/core/test_lifecycle_manager_spec.md`](../../../tests/unit/core/test_lifecycle_manager_spec.md)
+- **Tests**: [`tests/unit/p0/core/test_lifecycle_manager_spec.md`](../../../tests/unit/p0/core/test_lifecycle_manager_spec.md)
 - **Examples**: [`docs/examples/lifecycle_manager_integration.md`](../../examples/lifecycle_manager_integration.md)
 
 **Features Implemented**:
@@ -526,7 +526,7 @@ await event_bridge.subscribe_typescript_handler(
   - [`Combat System`](#1-combat-factory-system) - Combat event handling
 - **Code Repositories**:
   - [`src/kaiju_guardians/core/events/`](../../../src/kaiju_guardians/core/events/) - Implementation location
-  - [`tests/unit/core/events/`](../../../tests/unit/core/events/) - Test suite location
+  - [`tests/unit/p0/core/events/`](../../../tests/unit/p0/core/events/) - Test suite location
 
 **Documentation Status**: ✅ **COMPLETED**
 - **Implementation Date**: 2025-08-10
@@ -779,7 +779,7 @@ class StateLogger:
   - [`DI Container System`](#1-dependency-injection-system) - Dependency injection integration
 - **Code Repositories**:
   - [`src/kaiju_guardians/core/state/`](../../../src/kaiju_guardians/core/state/) - Implementation location
-  - [`tests/unit/core/state/`](../../../tests/unit/core/state/) - Test suite location
+  - [`tests/unit/p0/core/state/`](../../../tests/unit/p0/core/state/) - Test suite location
   - [`docs/technical/architecture/`](../../technical/architecture/) - Architecture documentation
   - [`docs/technical/api/`](../../technical/api/) - API reference documentation
 

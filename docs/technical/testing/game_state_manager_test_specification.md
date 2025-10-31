@@ -109,7 +109,7 @@ class GameStateTestBase(ABC):
 ### GameStateManager Core Tests
 
 ```python
-# tests/unit/core/state/test_game_state_manager.py
+# tests/unit/p0/core/state/test_game_state_manager.py
 import pytest
 from tests.framework.game_state_test_base import GameStateTestBase
 from kaiju_guardians.core.state import GameState, StateTransitionError
@@ -207,7 +207,7 @@ class TestGameStateManager(GameStateTestBase):
 ### StateSerializer Tests
 
 ```python
-# tests/unit/core/state/test_state_serializer.py
+# tests/unit/p0/core/state/test_state_serializer.py
 import pytest
 from tests.framework.game_state_test_base import GameStateTestBase
 from kaiju_guardians.core.state import StateSerializer, SerializationFormat
@@ -289,7 +289,7 @@ class TestStateSerializer(GameStateTestBase):
 ### StateValidator Tests
 
 ```python
-# tests/unit/core/state/test_state_validator.py
+# tests/unit/p0/core/state/test_state_validator.py
 import pytest
 from tests.framework.game_state_test_base import GameStateTestBase
 from kaiju_guardians.core.state import StateValidator, ValidationResult

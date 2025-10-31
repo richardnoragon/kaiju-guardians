@@ -1,0 +1,19 @@
+# Placeholder configuration for asset conversion pipeline.
+source:
+  concept_art: assets/art/concept
+  gameplay_sprites: assets/art/sprites
+  audio_stems: assets/audio
+output:
+  optimized_sprites: dist/ux-beta/assets/sprites
+  audio_bundles: dist/ux-beta/assets/audio
+  localization_pack: dist/ux-beta/assets/localization
+steps:
+  - id: optimize_images
+    script: scripts/maintenance/optimize_images.py
+    enabled: false
+  - id: bake_audio
+    script: scripts/maintenance/bake_audio.py
+    enabled: false
+  - id: package_localization
+    script: scripts/maintenance/package_localization.py
+    enabled: false

@@ -1,0 +1,1 @@
+"""Combat interface definitions."""

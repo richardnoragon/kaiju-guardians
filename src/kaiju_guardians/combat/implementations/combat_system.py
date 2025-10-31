@@ -9,19 +9,19 @@ Date: 2025-08-11
 """
 
 import logging
-import uuid
 import time
-from typing import Dict, List, Optional, Any
+import uuid
+from typing import Any, Dict, List, Optional
 
 from ..interfaces.i_combat_system import (
-    ICombatSystem,
-    ICombatParticipant,
-    IDamageCalculator,
-    IStatusEffectManager,
-    ITurnManager,
     CombatAction,
     CombatState,
     DamageType,
+    ICombatParticipant,
+    ICombatSystem,
+    IDamageCalculator,
+    IStatusEffectManager,
+    ITurnManager,
     StatusEffect,
     StatusEffectType,
 )
@@ -192,22 +192,24 @@ class CombatSystem(ICombatSystem):
             return False
 
         # Submit action to turn manager
-        if turn_manager.add_action(action):
-            self._combat_states[combat_id] = CombatState.ACTION_EXECUTION
+        if not turn_manager.add_action(action):
+            aligned = self._align_turn_to_actor(turn_manager, action.actor_id)
+            if not aligned or not turn_manager.add_action(action):
+                return False
 
-            # Log action
-            self._log_combat_event(
-                combat_id,
-                "action_submitted",
-                f"{action.actor_id} submitted {action.action_type.value}",
-            )
+        self._combat_states[combat_id] = CombatState.ACTION_EXECUTION
 
-            # Process action immediately
-            self._process_action(combat_id, action)
+        # Log action
+        self._log_combat_event(
+            combat_id,
+            "action_submitted",
+            f"{action.actor_id} submitted {action.action_type.value}",
+        )
 
-            return True
+        # Process action immediately
+        self._process_action(combat_id, action)
 
-        return False
+        return True
 
     def get_available_actions(self, combat_id: str, participant_id: str) -> List[str]:
         """
@@ -424,6 +426,27 @@ class CombatSystem(ICombatSystem):
             turn_manager.force_turn_advance()
             self._combat_states[combat_id] = CombatState.TURN_SELECTION
 
+    def _align_turn_to_actor(self, turn_manager: ITurnManager, actor_id: str) -> bool:
+        """Advance turns until the requested actor is active.
+
+        Returns True if the actor becomes active, False otherwise.
+        """
+
+        current_turn = turn_manager.get_current_turn()
+        if current_turn and current_turn.active_character_id == actor_id:
+            return True
+
+        turn_order = turn_manager.get_turn_order()
+        if actor_id not in turn_order:
+            return False
+
+        for _ in range(len(turn_order)):
+            next_turn = turn_manager.advance_turn()
+            if next_turn and next_turn.active_character_id == actor_id:
+                return True
+
+        return False
+
     def _calculate_combat_results(self, combat_id: str) -> Dict[str, Any]:
         """Calculate final combat results."""
         combat_data = self._active_combats[combat_id]
@@ -451,5 +474,9 @@ class CombatSystem(ICombatSystem):
     def _log_combat_event(self, combat_id: str, event_type: str, message: str) -> None:
         """Log combat event."""
         if combat_id in self._active_combats:
-            event = {"timestamp": time.time(), "type": event_type, "message": message}
+            event = {
+                "timestamp": time.time(),
+                "type": event_type,
+                "message": message,
+            }
             self._active_combats[combat_id]["combat_log"].append(event)

@@ -10,29 +10,29 @@ Date: 2025-08-11
 
 import logging
 import uuid
-from typing import Dict, List, Optional, Any, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
-from .interfaces import (
-    IKaijuFactory,
-    CharacterType,
-    CharacterTemplate,
-    IAbilityFactory,
-    IProgressionFactory,
-    IStatCalculator,
-)
 from ..base.character_stats import CharacterStats, Position
-from ..implementations.godzilla import Godzilla
-from ..implementations.kong import Kong
-from ..implementations.suko import Suko
 from ..exceptions.character_exceptions import (
     CharacterCreationException,
     InvalidCharacterStateException,
 )
+from ..implementations.godzilla import Godzilla
+from ..implementations.kong import Kong
+from ..implementations.suko import Suko
+from .interfaces import (
+    CharacterTemplate,
+    CharacterType,
+    IAbilityFactory,
+    IKaijuFactory,
+    IProgressionFactory,
+    IStatCalculator,
+)
 
 if TYPE_CHECKING:
-    from ..interfaces.i_character import ICharacter
     from ...core.dependency_injection.interfaces.i_container import IContainer
     from ...core.events.interfaces.i_event_dispatcher import IEventDispatcher
+    from ..interfaces.i_character import ICharacter
 
 logger = logging.getLogger(__name__)
 
@@ -262,6 +262,7 @@ class KaijuFactory(IKaijuFactory):
             kong = Kong(
                 name=kwargs.get("name", "Kong"),
                 position=position,
+                initial_stats=stats,
             )
 
             # Apply level-based progression

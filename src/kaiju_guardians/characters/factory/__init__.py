@@ -9,6 +9,5 @@ Date: 2025-08-10
 """
 
 from .character_factory import CharacterFactory
-from .character_registry import CharacterRegistry
 
-__all__ = ["CharacterFactory", "CharacterRegistry"]
+__all__ = ["CharacterFactory"]

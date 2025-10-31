@@ -1,0 +1,12 @@
+[
+  {
+    "service_type": "test_core_service_registry__unit__v1.IAudioManager",
+    "implementation_type": "test_core_service_registry__unit__v1.AudioManager",
+    "service_name": null,
+    "lifetime": "SINGLETON",
+    "dependencies": [
+      "test_core_service_registry__unit__v1.IEventDispatcher"
+    ],
+    "factory": null
+  }
+]

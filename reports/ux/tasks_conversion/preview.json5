@@ -1,0 +1,550 @@
+{
+  "generated_at": "2025-10-25T18:17:19Z",
+  "total_tasks": 129,
+  "completed_count": 7,
+  "pending_count": 122,
+  "completed_ids": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007"
+  ],
+  "pending_ids": [
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T020",
+    "T021",
+    "T022",
+    "T023",
+    "T024",
+    "T025",
+    "T026",
+    "T027",
+    "T028",
+    "T029",
+    "T030",
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T040",
+    "T041",
+    "T042",
+    "T043",
+    "T044",
+    "T045",
+    "T046",
+    "T047",
+    "T048",
+    "T049",
+    "T050",
+    "T051",
+    "T052",
+    "T053",
+    "T054",
+    "T055",
+    "T056",
+    "T057",
+    "T058",
+    "T059",
+    "T070",
+    "T071",
+    "T072",
+    "T073",
+    "T074",
+    "T075",
+    "T076",
+    "T077",
+    "T078",
+    "T079",
+    "T080",
+    "T081",
+    "T082",
+    "T083",
+    "T084",
+    "T085",
+    "T086",
+    "T087",
+    "T088",
+    "T089",
+    "T090",
+    "T091",
+    "T092",
+    "T093",
+    "T094",
+    "T095",
+    "T096",
+    "T100",
+    "T101",
+    "T102",
+    "T103",
+    "T104",
+    "T105",
+    "T106",
+    "T107",
+    "T108",
+    "T109",
+    "T110",
+    "T111",
+    "T112",
+    "T113",
+    "T114",
+    "T115",
+    "T116",
+    "T117",
+    "T118",
+    "T119",
+    "T120",
+    "T130",
+    "T131",
+    "T132",
+    "T133",
+    "T134",
+    "T135",
+    "T136",
+    "T137",
+    "T138",
+    "T139",
+    "T160",
+    "T161",
+    "T162",
+    "T163",
+    "T164",
+    "T165",
+    "T166",
+    "T167",
+    "T168",
+    "T169",
+    "T170",
+    "T171",
+    "T190",
+    "T191",
+    "T192",
+    "T193",
+    "T194",
+    "T195",
+    "T196",
+    "T197",
+    "T198",
+    "T199",
+    "T200"
+  ],
+  "by_phase": {
+    "1A Baseline Environment": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": []
+    },
+    "1B Checklist Automation": {
+      "count": 4,
+      "parallel_count": 1,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": []
+    },
+    "1C Toolchain and Report Directories": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T008",
+        "T009",
+        "T010"
+      ]
+    },
+    "1D Test Profile Bootstrap": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T011",
+        "T012",
+        "T013"
+      ]
+    },
+    "2A Telemetry Data Layer": {
+      "count": 3,
+      "parallel_count": 1,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T020",
+        "T021",
+        "T022"
+      ]
+    },
+    "2B Telemetry Session Services": {
+      "count": 4,
+      "parallel_count": 1,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T023",
+        "T024",
+        "T025",
+        "T026"
+      ]
+    },
+    "2C Settings Persistence": {
+      "count": 3,
+      "parallel_count": 1,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T027",
+        "T028",
+        "T029"
+      ]
+    },
+    "2D Dependency Registration and Notes": {
+      "count": 2,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T030",
+        "T031"
+      ]
+    },
+    "2E Continuous Verification Setup": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T032",
+        "T033",
+        "T034"
+      ]
+    },
+    "3A Main Menu Navigation": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "US1"
+      ],
+      "pending_ids": [
+        "T040",
+        "T041",
+        "T042"
+      ]
+    },
+    "3B Settings Menu Integration": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "US1"
+      ],
+      "pending_ids": [
+        "T043",
+        "T044",
+        "T045"
+      ]
+    },
+    "3C Tutorial Entry": {
+      "count": 2,
+      "parallel_count": 0,
+      "stories": [
+        "US1"
+      ],
+      "pending_ids": [
+        "T046",
+        "T047"
+      ]
+    },
+    "3D Telemetry Hooks and Debug Overlay": {
+      "count": 5,
+      "parallel_count": 0,
+      "stories": [
+        "US1"
+      ],
+      "pending_ids": [
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T052"
+      ]
+    },
+    "3E Testing and Documentation for US1": {
+      "count": 7,
+      "parallel_count": 7,
+      "stories": [
+        "US1"
+      ],
+      "pending_ids": [
+        "T053",
+        "T054",
+        "T055",
+        "T056",
+        "T057",
+        "T058",
+        "T059"
+      ]
+    },
+    "4A Accessibility Models and Services": {
+      "count": 6,
+      "parallel_count": 2,
+      "stories": [
+        "US2"
+      ],
+      "pending_ids": [
+        "T070",
+        "T071",
+        "T072",
+        "T073",
+        "T074",
+        "T075"
+      ]
+    },
+    "4B Rendering Modes and Input": {
+      "count": 8,
+      "parallel_count": 3,
+      "stories": [
+        "US2"
+      ],
+      "pending_ids": [
+        "T076",
+        "T077",
+        "T078",
+        "T079",
+        "T080",
+        "T081",
+        "T082",
+        "T083"
+      ]
+    },
+    "4C UI Wiring and Telemetry": {
+      "count": 3,
+      "parallel_count": 0,
+      "stories": [
+        "US2"
+      ],
+      "pending_ids": [
+        "T084",
+        "T085",
+        "T086"
+      ]
+    },
+    "4D Testing, Automation, and Documentation for US2": {
+      "count": 10,
+      "parallel_count": 10,
+      "stories": [
+        "US2"
+      ],
+      "pending_ids": [
+        "T087",
+        "T088",
+        "T089",
+        "T090",
+        "T091",
+        "T092",
+        "T093",
+        "T094",
+        "T095",
+        "T096"
+      ]
+    },
+    "5A Feedback Data and UI": {
+      "count": 4,
+      "parallel_count": 0,
+      "stories": [
+        "US3"
+      ],
+      "pending_ids": [
+        "T100",
+        "T101",
+        "T102",
+        "T103"
+      ]
+    },
+    "5B Feedback Services and Sync": {
+      "count": 8,
+      "parallel_count": 0,
+      "stories": [
+        "US3"
+      ],
+      "pending_ids": [
+        "T104",
+        "T105",
+        "T106",
+        "T107",
+        "T108",
+        "T109",
+        "T110",
+        "T111"
+      ]
+    },
+    "5C Testing and Documentation for US3": {
+      "count": 9,
+      "parallel_count": 9,
+      "stories": [
+        "US3"
+      ],
+      "pending_ids": [
+        "T112",
+        "T113",
+        "T114",
+        "T115",
+        "T116",
+        "T117",
+        "T118",
+        "T119",
+        "T120"
+      ]
+    },
+    "6A Enrollment and Consent": {
+      "count": 5,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T130",
+        "T131",
+        "T132",
+        "T133",
+        "T134"
+      ]
+    },
+    "6B Testing and Documentation": {
+      "count": 5,
+      "parallel_count": 5,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T135",
+        "T136",
+        "T137",
+        "T138",
+        "T139"
+      ]
+    },
+    "7A Profiling and Optimization": {
+      "count": 7,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T160",
+        "T161",
+        "T162",
+        "T163",
+        "T164",
+        "T165",
+        "T166"
+      ]
+    },
+    "7B Baselines and Tests": {
+      "count": 5,
+      "parallel_count": 5,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T167",
+        "T168",
+        "T169",
+        "T170",
+        "T171"
+      ]
+    },
+    "8A Documentation, Localization, and Packaging": {
+      "count": 10,
+      "parallel_count": 6,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T190",
+        "T191",
+        "T192",
+        "T193",
+        "T194",
+        "T195",
+        "T196",
+        "T197",
+        "T198",
+        "T199"
+      ]
+    },
+    "8B Release Readiness Checks": {
+      "count": 1,
+      "parallel_count": 0,
+      "stories": [
+        "SHARED"
+      ],
+      "pending_ids": [
+        "T200"
+      ]
+    }
+  },
+  "automation_hooks": [
+    [
+      "cli-script",
+      13
+    ],
+    [
+      "checklist-refresh",
+      8
+    ],
+    [
+      "ci-workflow",
+      6
+    ]
+  ],
+  "validation_labels": [
+    [
+      "verification",
+      11
+    ],
+    [
+      "ci",
+      7
+    ],
+    [
+      "validation-steps",
+      4
+    ],
+    [
+      "pytest",
+      1
+    ]
+  ],
+  "risk_levels": [
+    [
+      "medium",
+      79
+    ],
+    [
+      "high",
+      38
+    ],
+    [
+      "low",
+      12
+    ]
+  ]
+}

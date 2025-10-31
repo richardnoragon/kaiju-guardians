@@ -1,0 +1,391 @@
+openapi: 3.1.0
+info:
+  title: Kaiju Guardians UX Beta Readiness APIs
+  version: "0.1.0"
+  description: |
+    REST contracts supporting UX telemetry ingestion, structured feedback, and parental consent workflows
+    required for the UX/UI beta testing program.
+servers:
+  - url: https://api.beta.kaijuguardians.com
+    description: Production beta services
+  - url: https://staging.beta.kaijuguardians.com
+    description: Staging environment for QA validation
+security:
+  - ApiKeyAuth: []
+paths:
+  /api/v1/ux/sessions:
+    post:
+      summary: Ingest a UX session telemetry payload
+      operationId: ingestUxSession
+      tags: [Telemetry]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UXSessionMetricPayload"
+      responses:
+        "202":
+          description: Accepted for asynchronous processing
+        "400":
+          description: Invalid payload; see `errors` for field-level failures
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid API key
+      x-beta-requirements:
+        - FR-001
+        - SC-002
+  /api/v1/feedback:
+    post:
+      summary: Submit structured UX/UI feedback
+      operationId: submitFeedback
+      tags: [Feedback]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeedbackSubmissionPayload"
+      responses:
+        "202":
+          description: Feedback accepted for triage and dashboard sync
+        "400":
+          description: Validation error (closed beta throttling, missing consent)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid API key
+      x-beta-requirements:
+        - FR-006
+        - SC-005
+  /api/v1/testers/{testerId}/feedback:
+    get:
+      summary: List feedback submissions visible to a tester via the beta portal
+      operationId: listFeedbackForTester
+      tags: [Feedback]
+      parameters:
+        - name: testerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Paginated feedback list for tester
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackListResponse"
+        "401":
+          description: Portal authentication required
+        "404":
+          description: Tester not found or not part of beta
+      x-beta-requirements:
+        - FR-008
+        - SC-005
+  /api/v1/testers/{testerId}/consent:
+    get:
+      summary: Retrieve COPPA-style guardian consent status
+      operationId: getConsentStatus
+      tags: [Consent]
+      parameters:
+        - name: testerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Consent status payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConsentStatus"
+        "401":
+          description: Missing or invalid API key
+        "404":
+          description: Tester record not found
+      x-beta-requirements:
+        - FR-009
+    post:
+      summary: Submit or update guardian consent evidence
+      operationId: upsertConsent
+      tags: [Consent]
+      parameters:
+        - name: testerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsentSubmission"
+      responses:
+        "202":
+          description: Consent submission accepted for verification
+        "400":
+          description: Validation failure (missing guardian details, unsupported document type)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid API key
+      x-beta-requirements:
+        - FR-009
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Kaiju-Api-Key
+  schemas:
+    UXSessionMetricPayload:
+      type: object
+      required:
+        - sessionId
+        - testerId
+        - startedAt
+        - durationSeconds
+        - tutorialCompletionTimeMs
+        - menuNavigationClicks
+        - errorRecoveryEvents
+        - accessibilityProfile
+        - platform
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        testerId:
+          type: string
+          format: uuid
+        startedAt:
+          type: string
+          format: date-time
+        durationSeconds:
+          type: integer
+          minimum: 0
+        tutorialCompletionTimeMs:
+          type: integer
+          minimum: 0
+        menuNavigationClicks:
+          type: integer
+          minimum: 0
+        errorRecoveryEvents:
+          type: array
+          items:
+            $ref: "#/components/schemas/ErrorRecoveryEvent"
+        accessibilityProfile:
+          $ref: "#/components/schemas/AccessibilityProfileSnapshot"
+        satisfactionRating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          nullable: true
+        platform:
+          type: object
+          required: [os, hardwareTier, inputModality]
+          properties:
+            os:
+              type: string
+              enum: [windows, macos, linux]
+            hardwareTier:
+              type: string
+              enum: [minimum, recommended, high]
+            inputModality:
+              type: string
+              enum: [keyboard, controller, mixed]
+        exportedAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+    ErrorRecoveryEvent:
+      type: object
+      required: [errorType, occurredAt, recoveryDurationMs, recovered]
+      properties:
+        errorType:
+          type: string
+          enum:
+            [network, save_corrupt, settings_restore, feedback_throttle, other]
+        occurredAt:
+          type: string
+          format: date-time
+        recoveryDurationMs:
+          type: integer
+          minimum: 0
+        recovered:
+          type: boolean
+      additionalProperties: false
+    AccessibilityProfileSnapshot:
+      type: object
+      required:
+        [
+          profileId,
+          textScale,
+          colorblindMode,
+          highContrastEnabled,
+          motionReductionLevel,
+        ]
+      properties:
+        profileId:
+          type: string
+          format: uuid
+        textScale:
+          type: integer
+          enum: [100, 125, 150, 200]
+        colorblindMode:
+          type: string
+          enum: [off, protanopia, deuteranopia, tritanopia, monochrome]
+        highContrastEnabled:
+          type: boolean
+        motionReductionLevel:
+          type: string
+          enum: [off, reduced, minimal]
+        inputModality:
+          type: string
+          enum: [keyboard, controller, mixed]
+      additionalProperties: false
+    FeedbackSubmissionPayload:
+      type: object
+      required:
+        - feedbackId
+        - testerId
+        - category
+        - description
+        - submittedAt
+      properties:
+        feedbackId:
+          type: string
+          format: uuid
+        testerId:
+          type: string
+          format: uuid
+        sessionId:
+          type: string
+          format: uuid
+          nullable: true
+        category:
+          type: string
+          enum: [bug, ux_ui, accessibility, feature_request]
+        description:
+          type: string
+          maxLength: 500
+        satisfactionRating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          nullable: true
+        attachments:
+          type: array
+          maxItems: 5
+          items:
+            type: string
+            format: uri
+        submittedAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+    FeedbackListResponse:
+      type: object
+      required: [items, page, pageSize, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeedbackSubmissionPayload"
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+      additionalProperties: false
+    ConsentStatus:
+      type: object
+      required: [testerId, status]
+      properties:
+        testerId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [not_required, pending, verified, rejected]
+        verifiedAt:
+          type: string
+          format: date-time
+          nullable: true
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+      additionalProperties: false
+    ConsentSubmission:
+      type: object
+      required: [guardianName, relationship, method, evidence]
+      properties:
+        guardianName:
+          type: string
+          maxLength: 120
+        relationship:
+          type: string
+          enum: [parent, guardian, legal_representative]
+        method:
+          type: string
+          enum: [credit_card, video_call, government_id, signed_consent_form]
+        evidence:
+          type: object
+          required: [type, reference]
+          properties:
+            type:
+              type: string
+              enum: [file_upload, url, token]
+            reference:
+              type: string
+        consentedAt:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties: true
+      additionalProperties: false
+    ErrorResponse:
+      type: object
+      required: [message, errors]
+      properties:
+        message:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, issue]
+            properties:
+              field:
+                type: string
+              issue:
+                type: string
+      additionalProperties: false

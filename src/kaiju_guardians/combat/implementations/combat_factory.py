@@ -5,19 +5,27 @@ Factory for creating combat system components with dependency injection.
 
 Author: Kaiju Guardians Development Team
 Version: 1.0.0
-Date: 2025-08-11
+Date: 2025-10-04
 """
 
 import logging
-from typing import Optional
+from typing import List, Optional
 
+from ..enemies import (
+    AncientConstruct,
+    CrystalBeast,
+    EnemyBase,
+    EnemyType,
+    ShadowGuardian,
+)
 from ..interfaces.i_combat_system import (
     ICombatFactory,
+    ICombatParticipant,
     ICombatSystem,
+    ICombatUI,
     IDamageCalculator,
     IStatusEffectManager,
     ITurnManager,
-    ICombatUI,
 )
 from .combat_system import CombatSystem
 from .damage_calculator import DamageCalculator
@@ -151,3 +159,48 @@ class CombatFactory(ICombatFactory):
         self._damage_calculator_instance = None
         self._status_manager_instance = None
         logger.info("Reset all factory instances")
+
+    def create_enemy(self, enemy_type: EnemyType, level: int = 1) -> EnemyBase:
+        """
+        Create enemy instance.
+
+        Args:
+            enemy_type: Type of enemy to create
+            level: Enemy level
+
+        Returns:
+            Enemy instance
+        """
+        if enemy_type == EnemyType.CRYSTAL_BEAST:
+            enemy = CrystalBeast(level=level)
+        elif enemy_type == EnemyType.SHADOW_GUARDIAN:
+            enemy = ShadowGuardian(level=level)
+        elif enemy_type == EnemyType.ANCIENT_CONSTRUCT:
+            enemy = AncientConstruct(level=level)
+        else:
+            raise ValueError(f"Unknown enemy type: {enemy_type}")
+
+        logger.info(f"Created {enemy_type.value} at level {level}")
+        return enemy
+
+    def create_enemy_group(
+        self, enemy_types: List[EnemyType], level: int = 1
+    ) -> List[ICombatParticipant]:
+        """
+        Create group of enemies.
+
+        Args:
+            enemy_types: List of enemy types to create
+            level: Base level for enemies
+
+        Returns:
+            List of enemy instances
+        """
+        enemies = []
+
+        for enemy_type in enemy_types:
+            enemy = self.create_enemy(enemy_type, level)
+            enemies.append(enemy)
+
+        logger.info(f"Created enemy group with {len(enemies)} enemies")
+        return enemies

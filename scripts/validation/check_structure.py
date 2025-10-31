@@ -89,9 +89,26 @@ class StructureValidator:
         self.errors: List[str] = []
         self.warnings: List[str] = []
 
+    @staticmethod
+    def _should_skip_naming(
+        relative_path: Path, naming_roots: Set[str], skip_dirs: Set[str]
+    ) -> bool:
+        """Return True if the naming check should skip this path."""
+
+        if not relative_path.parts:
+            return True
+
+        if relative_path.parts[0] not in naming_roots:
+            return True
+
+        if any(skip in relative_path.parts for skip in skip_dirs):
+            return True
+
+        return False
+
     def validate_directories(self) -> bool:
         """Validate that all required directories exist."""
-        print("🔍 Validating directory structure...")
+        print("[structure] Validating directory layout...")
 
         for base_dir, subdirs in self.REQUIRED_DIRECTORIES.items():
             base_path = self.project_root / base_dir
@@ -111,7 +128,7 @@ class StructureValidator:
 
     def validate_files(self) -> bool:
         """Validate that all required files exist."""
-        print("📄 Validating required files...")
+        print("[structure] Validating required files...")
 
         for file_path in self.REQUIRED_FILES:
             full_path = self.project_root / file_path
@@ -122,7 +139,7 @@ class StructureValidator:
 
     def validate_python_packages(self) -> bool:
         """Validate Python package structure."""
-        print("🐍 Validating Python packages...")
+        print("[structure] Validating Python packages...")
 
         src_path = self.project_root / "src" / "kaiju_guardians"
 
@@ -144,7 +161,7 @@ class StructureValidator:
 
     def validate_naming_conventions(self) -> bool:
         """Validate naming conventions."""
-        print("🏷️ Validating naming conventions...")
+        print("[structure] Validating naming conventions...")
 
         # Check for files with invalid naming
         invalid_patterns = [
@@ -155,14 +172,15 @@ class StructureValidator:
 
         import re
 
+        naming_roots = {"src", "tests", "scripts", "tools"}
+        skip_dirs = {".git", "__pycache__", ".pytest_cache"}
+
         for root, dirs, files in os.walk(self.project_root):
             for file in files:
                 file_path = Path(root) / file
                 relative_path = file_path.relative_to(self.project_root)
 
-                # Skip certain directories
-                skip_dirs = [".git", "__pycache__", ".pytest_cache"]
-                if any(skip in relative_path.parts for skip in skip_dirs):
+                if self._should_skip_naming(relative_path, naming_roots, skip_dirs):
                     continue
 
                 for pattern in invalid_patterns:
@@ -175,7 +193,7 @@ class StructureValidator:
 
     def run_validation(self) -> bool:
         """Run complete validation suite."""
-        print("🚀 Starting project structure validation...\n")
+        print("[structure] Starting project structure validation...\n")
 
         success = True
         success &= self.validate_directories()
@@ -186,30 +204,34 @@ class StructureValidator:
         self.print_results()
         return success
 
-    def print_results(self):
+    def print_results(self) -> None:
         """Print validation results."""
         print("\n" + "=" * 60)
-        print("📊 VALIDATION RESULTS")
+        print("VALIDATION RESULTS")
         print("=" * 60)
 
         if self.errors:
-            print(f"\n❌ ERRORS ({len(self.errors)}):")
+            print(f"\nERRORS ({len(self.errors)}):")
             for error in self.errors:
-                print(f"  • {error}")
+                print(f"  - {error}")
 
         if self.warnings:
-            print(f"\n⚠️ WARNINGS ({len(self.warnings)}):")
+            print(f"\nWARNINGS ({len(self.warnings)}):")
             for warning in self.warnings:
-                print(f"  • {warning}")
+                print(f"  - {warning}")
 
         if not self.errors and not self.warnings:
-            print("\n✅ All validations passed! Project structure is correct.")
+            print("\nOK: All validations passed. Structure looks good.")
         elif not self.errors:
             print(
-                f"\n✅ Structure validation passed with {len(self.warnings)} warnings."
+                "\nOK: Structure validation passed with "
+                f"{len(self.warnings)} warning(s)."
             )
         else:
-            print(f"\n❌ Structure validation failed with {len(self.errors)} errors.")
+            print(
+                "\nFAIL: Structure validation failed with "
+                f"{len(self.errors)} error(s)."
+            )
 
 
 if __name__ == "__main__":

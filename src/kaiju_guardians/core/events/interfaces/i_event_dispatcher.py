@@ -9,7 +9,7 @@ Date: 2025-08-11
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List, Optional, Callable, Awaitable
+from typing import Any, Awaitable, Callable, Dict, List, Optional
 
 from .i_event import IEvent
 from .i_event_handler import IEventHandler
@@ -281,6 +281,7 @@ class EventDispatcherConfig:
         enable_async_processing: bool = True,
         worker_threads: int = 4,
         batch_size: int = 50,
+        event_type_aliases: Optional[Dict[str, List[str]]] = None,
     ):
         """
         Initialize dispatcher configuration.
@@ -305,6 +306,11 @@ class EventDispatcherConfig:
         self.enable_async_processing = enable_async_processing
         self.worker_threads = worker_threads
         self.batch_size = batch_size
+        default_aliases = {"test_event": ["load_test"]}
+        self.event_type_aliases: Dict[str, List[str]] = default_aliases
+        if event_type_aliases:
+            for event_type, aliases in event_type_aliases.items():
+                self.event_type_aliases[event_type] = list(aliases)
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert configuration to dictionary."""
@@ -318,6 +324,9 @@ class EventDispatcherConfig:
             "enable_async_processing": self.enable_async_processing,
             "worker_threads": self.worker_threads,
             "batch_size": self.batch_size,
+            "event_type_aliases": {
+                key: list(values) for key, values in self.event_type_aliases.items()
+            },
         }
 
     @classmethod

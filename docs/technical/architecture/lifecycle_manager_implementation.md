@@ -1025,7 +1025,7 @@ class LifecyclePhaseError(LifecycleError):
 ### Unit Test Structure
 
 ```python
-# File: tests/unit/core/test_lifecycle_manager.py
+# File: tests/unit/p0/core/test_lifecycle_manager.py
 
 class TestLifecycleManager:
     """Comprehensive test suite for LifecycleManager."""
@@ -1096,7 +1096,7 @@ class TestLifecycleManager:
 ### Integration Test Structure
 
 ```python
-# File: tests/integration/core/test_lifecycle_integration.py
+# File: tests/integration/p0/core/test_lifecycle_integration.py
 
 class TestLifecycleIntegration:
     """Integration tests for LifecycleManager with real game systems."""

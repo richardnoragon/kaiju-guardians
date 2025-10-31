@@ -9,9 +9,11 @@ Date: 2025-08-17
 """
 
 import asyncio
+import inspect
 import json
 import logging
-from typing import Any, Callable, Dict, Optional, Set
+import warnings
+from typing import Any, Dict, Optional, Set
 
 import websockets
 from websockets.server import WebSocketServerProtocol
@@ -21,6 +23,17 @@ from ..interfaces.i_event_dispatcher import IEventDispatcher
 from ..interfaces.i_schema_mapper import ISchemaMapper
 
 logger = logging.getLogger(__name__)
+
+warnings.filterwarnings(
+    "ignore",
+    category=DeprecationWarning,
+    message="websockets.server.WebSocketServerProtocol is deprecated",
+)
+warnings.filterwarnings(
+    "ignore",
+    category=DeprecationWarning,
+    message="websockets.legacy is deprecated",
+)
 
 
 class WebSocketEventBridge:
@@ -54,6 +67,7 @@ class WebSocketEventBridge:
 
         self._server = None
         self._clients: Set[WebSocketServerProtocol] = set()
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
         self._running = False
 
         # Subscribe to events to forward to clients
@@ -62,28 +76,45 @@ class WebSocketEventBridge:
     def _setup_event_forwarding(self) -> None:
         """Setup forwarding of Python events to WebSocket clients."""
 
-        def forward_to_clients(event: IEvent) -> None:
+        def forward_to_clients(event: IEvent) -> bool:
             """Forward event to all connected WebSocket clients."""
-            if self._clients:
-                universal_schema = self._schema_mapper.to_universal(event)
-                message = json.dumps(universal_schema)
+            if not self._clients:
+                return True
 
-                # Send to all connected clients
-                disconnected_clients = set()
-                for client in self._clients:
+            universal_schema = self._schema_mapper.to_universal(event)
+            message = json.dumps(universal_schema)
+
+            # Send to all connected clients
+            disconnected_clients = set()
+            for client in self._clients:
+                try:
                     try:
-                        asyncio.create_task(client.send(message))
-                    except Exception as e:
-                        logger.warning(f"Failed to send to client: {e}")
-                        disconnected_clients.add(client)
+                        loop = asyncio.get_running_loop()
+                        loop.create_task(client.send(message))
+                    except RuntimeError:
+                        if not self._loop or not self._loop.is_running():
+                            raise
 
-                # Remove disconnected clients
-                self._clients -= disconnected_clients
+                        asyncio.run_coroutine_threadsafe(
+                            client.send(message),
+                            self._loop,
+                        )
+                except Exception as exc:  # pragma: no cover - defensive
+                    logger.warning("Failed to send to client: %s", exc)
+                    disconnected_clients.add(client)
+
+            # Remove disconnected clients
+            self._clients -= disconnected_clients
+            return not disconnected_clients
 
         # Subscribe to all event types for forwarding
         # Note: This is a simplified approach - in production you might
         # want to be more selective about which events to forward
-        self._event_dispatcher.subscribe("*", forward_to_clients)
+        self._event_dispatcher.subscribe_function(
+            "*",
+            forward_to_clients,
+            handler_name="websocket_bridge_forwarder",
+        )
 
     async def start(self) -> bool:
         """
@@ -98,11 +129,18 @@ class WebSocketEventBridge:
                 return True
 
             self._server = await websockets.serve(
-                self._handle_client, self._host, self._port
+                self._handle_client,
+                self._host,
+                self._port,
             )
+            self._loop = asyncio.get_running_loop()
 
             self._running = True
-            logger.info(f"WebSocket bridge started on {self._host}:{self._port}")
+            logger.info(
+                "WebSocket bridge started on %s:%s",
+                self._host,
+                self._port,
+            )
             return True
 
         except Exception as e:
@@ -121,7 +159,9 @@ class WebSocketEventBridge:
                 return True
 
             if self._server:
-                self._server.close()
+                close_result = self._server.close()
+                if inspect.isawaitable(close_result):
+                    await close_result
                 await self._server.wait_closed()
 
             # Close all client connections
@@ -129,6 +169,7 @@ class WebSocketEventBridge:
                 await client.close()
 
             self._clients.clear()
+            self._loop = None
             self._running = False
 
             logger.info("WebSocket bridge stopped")
@@ -139,14 +180,14 @@ class WebSocketEventBridge:
             return False
 
     async def _handle_client(
-        self, websocket: WebSocketServerProtocol, path: str
+        self, websocket: WebSocketServerProtocol, path: Optional[str] = None
     ) -> None:
         """
         Handle new WebSocket client connection.
 
         Args:
             websocket: WebSocket connection
-            path: Connection path
+            path: Connection path (optional in newer websockets versions)
         """
         self._clients.add(websocket)
         client_address = websocket.remote_address
@@ -181,7 +222,9 @@ class WebSocketEventBridge:
             event = self._schema_mapper.from_universal(data)
 
             # Dispatch event in Python system
-            await self._event_dispatcher.dispatch(event)
+            dispatch_result = self._event_dispatcher.dispatch(event)
+            if inspect.isawaitable(dispatch_result):
+                dispatch_result = await dispatch_result
 
             logger.debug(f"Processed event from client: {event.event_type}")
 

@@ -1,0 +1,326 @@
+{
+  "profile": "ux_rendering_baseline",
+  "build": "local",
+  "captured_at": "2025-10-31T13:05:56.246999+00:00",
+  "runs": 1,
+  "frames": 240,
+  "warmup_frames": 60,
+  "delta_time": 0.016666666666666666,
+  "budget_ms": 16.67,
+  "fps_cap": 0,
+  "clear_color": [
+    10,
+    12,
+    28
+  ],
+  "presets": {
+    "main_menu": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 0.3950445837593482,
+            "max_frame_ms": 0.7694999949308112,
+            "p95_frame_ms": 0.6805950004491024,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915948.6436458,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 0.3950445837593482,
+            "min": 0.3950445837593482,
+            "max": 0.3950445837593482
+          },
+          "max_frame_ms": {
+            "mean": 0.7694999949308112,
+            "min": 0.7694999949308112,
+            "max": 0.7694999949308112
+          },
+          "p95_frame_ms": {
+            "mean": 0.6805950004491024,
+            "min": 0.6805950004491024,
+            "max": 0.6805950004491024
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915948.6436458,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 0.8896891663122611,
+            "max_frame_ms": 2.6654999965103343,
+            "p95_frame_ms": 1.5359200093371328,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915949.044709,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 0.8896891663122611,
+            "min": 0.8896891663122611,
+            "max": 0.8896891663122611
+          },
+          "max_frame_ms": {
+            "mean": 2.6654999965103343,
+            "min": 2.6654999965103343,
+            "max": 2.6654999965103343
+          },
+          "p95_frame_ms": {
+            "mean": 1.5359200093371328,
+            "min": 1.5359200093371328,
+            "max": 1.5359200093371328
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915949.044709,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.0904541672886503,
+            "max_frame_ms": 4.434900009073317,
+            "p95_frame_ms": 3.2231250072072726,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915949.6905677,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 2.0904541672886503,
+            "min": 2.0904541672886503,
+            "max": 2.0904541672886503
+          },
+          "max_frame_ms": {
+            "mean": 4.434900009073317,
+            "min": 4.434900009073317,
+            "max": 4.434900009073317
+          },
+          "p95_frame_ms": {
+            "mean": 3.2231250072072726,
+            "min": 3.2231250072072726,
+            "max": 3.2231250072072726
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915949.6905677,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 5.061817083090621,
+            "max_frame_ms": 10.1890999940224,
+            "p95_frame_ms": 7.2706000006292015,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915950.8195522,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 5.061817083090621,
+            "min": 5.061817083090621,
+            "max": 5.061817083090621
+          },
+          "max_frame_ms": {
+            "mean": 10.1890999940224,
+            "min": 10.1890999940224,
+            "max": 10.1890999940224
+          },
+          "p95_frame_ms": {
+            "mean": 7.2706000006292015,
+            "min": 7.2706000006292015,
+            "max": 7.2706000006292015
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915950.8195522,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 3.0939045828442127,
+            "max_frame_ms": 8.497600007103756,
+            "p95_frame_ms": 4.775824991520494,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915952.9794703,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 3.0939045828442127,
+            "min": 3.0939045828442127,
+            "max": 3.0939045828442127
+          },
+          "max_frame_ms": {
+            "mean": 8.497600007103756,
+            "min": 8.497600007103756,
+            "max": 8.497600007103756
+          },
+          "p95_frame_ms": {
+            "mean": 4.775824991520494,
+            "min": 4.775824991520494,
+            "max": 4.775824991520494
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915952.9794703,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 4.393634167111789,
+            "max_frame_ms": 7.892600013292395,
+            "p95_frame_ms": 6.430444995930883,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915954.4886973,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 4.393634167111789,
+            "min": 4.393634167111789,
+            "max": 4.393634167111789
+          },
+          "max_frame_ms": {
+            "mean": 7.892600013292395,
+            "min": 7.892600013292395,
+            "max": 7.892600013292395
+          },
+          "p95_frame_ms": {
+            "mean": 6.430444995930883,
+            "min": 6.430444995930883,
+            "max": 6.430444995930883
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915954.4886973,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      }
+    }
+  }
+}

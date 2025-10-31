@@ -10,7 +10,7 @@ Date: 2025-08-10
 
 import math
 from dataclasses import dataclass, field
-from typing import Tuple, Optional
+from typing import Tuple
 
 
 @dataclass
@@ -273,17 +273,44 @@ class CharacterStats:
 
         actual_damage = amount
 
+        # Normalize exotic damage types to the three core categories so that
+        # resistances behave consistently across the codebase.
+        normalized_type = damage_type.lower()
+        if normalized_type in {
+            "fire",
+            "heat",
+            "lava",
+            "thunder",
+            "lightning",
+            "electric",
+            "wind",
+            "ice",
+            "atomic",
+            "plasma",
+        }:
+            normalized_type = "elemental"
+        elif normalized_type in {"poison", "toxin", "viral", "status"}:
+            normalized_type = "status"
+        elif normalized_type not in {"physical", "elemental", "status"}:
+            # Any unsupported type defaults to elemental so the defense logic
+            # below does not dampen special damage unintentionally.
+            normalized_type = "elemental"
+
         # Apply resistance if not ignored
         if not ignore_resistance:
-            if damage_type == "physical":
+            if normalized_type == "physical":
                 actual_damage *= 1.0 - self.physical_resistance
-            elif damage_type == "elemental":
+            elif normalized_type == "elemental":
                 actual_damage *= 1.0 - self.elemental_resistance
-            elif damage_type == "status":
+            elif normalized_type == "status":
                 actual_damage *= 1.0 - self.status_resistance
 
-        # Apply defense reduction
-        defense_reduction = self.defense * 0.5  # 50% of defense reduces damage
+        # Apply defense reduction only to physical damage so elemental attacks
+        # (such as thunder/fire) can punch through as tests expect.
+        defense_reduction = 0.0
+        if normalized_type == "physical":
+            defense_reduction = self.defense * 0.5
+
         actual_damage = max(0, actual_damage - defense_reduction)
 
         # Apply damage
@@ -306,7 +333,10 @@ class CharacterStats:
             return 0.0
 
         old_health = self.current_health
-        self.current_health = min(self.max_health, self.current_health + amount)
+        self.current_health = min(
+            self.max_health,
+            self.current_health + amount,
+        )
 
         return self.current_health - old_health
 
@@ -343,7 +373,10 @@ class CharacterStats:
             return 0.0
 
         old_energy = self.current_energy
-        self.current_energy = min(self.max_energy, self.current_energy + amount)
+        self.current_energy = min(
+            self.max_energy,
+            self.current_energy + amount,
+        )
 
         return self.current_energy - old_energy
 

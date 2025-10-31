@@ -1,0 +1,44 @@
+# Baseline UX beta settings consumed by SettingsManager (T027–T029).
+video:
+  resolution:
+    default: 1920x1080
+    supported:
+      - 1280x720
+      - 1920x1080
+      - 2560x1440
+      - 3840x2160
+  fullscreen_default: false
+  vsync_default: true
+  frame_cap_default: 60
+
+audio:
+  master_volume_default: 0.85
+  music_volume_default: 0.75
+  sfx_volume_default: 0.8
+  voice_volume_default: 0.8
+
+accessibility:
+  colorblind_modes:
+    - off
+    - protanopia
+    - deuteranopia
+    - tritanopia
+    - monochrome
+  text_scale_levels:
+    - 1.0
+    - 1.25
+    - 1.5
+    - 2.0
+  motion_reduction_levels:
+    - off
+    - medium
+    - aggressive
+
+controls:
+  default_scheme: gamepad
+  invert_y_axis_default: false
+  sensitivity_default: 1.0
+
+telemetry:
+  exporter_interval_minutes_default: 15
+  upload_endpoint_default: https://staging.beta.kaijuguardians.com/api/v1/ux/sessions

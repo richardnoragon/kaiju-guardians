@@ -10,11 +10,11 @@ Date: 2025-08-10
 
 from abc import ABC, abstractmethod
 from enum import Enum, auto
-from typing import Dict, List, Optional, Any, Set, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Set
 
 if TYPE_CHECKING:
-    from .i_character import ICharacter
     from ..base.character_stats import Position
+    from .i_character import ICharacter
 
 
 class InputAction(Enum):
@@ -24,6 +24,7 @@ class InputAction(Enum):
     MOVE_DOWN = auto()
     MOVE_LEFT = auto()
     MOVE_RIGHT = auto()
+    JUMP = auto()
     PRIMARY_ABILITY = auto()
     SECONDARY_ABILITY = auto()
     SPECIAL_ABILITY = auto()
@@ -104,7 +105,12 @@ class ICharacterController(ABC):
         pass
 
     @abstractmethod
-    def handle_input(self, action: InputAction, state: InputState, **kwargs) -> bool:
+    def handle_input(
+        self,
+        action: InputAction,
+        state: InputState,
+        **kwargs,
+    ) -> bool:
         """
         Handle input action with specified state.
 
@@ -135,7 +141,11 @@ class ICharacterController(ABC):
         pass
 
     @abstractmethod
-    def set_input_binding(self, action: InputAction, binding_config: Any) -> None:
+    def set_input_binding(
+        self,
+        action: InputAction,
+        binding_config: Any,
+    ) -> None:
         """
         Set input binding for a specific action.
 
@@ -221,7 +231,11 @@ class ICharacterController(ABC):
         pass
 
     @abstractmethod
-    def buffer_input(self, action: InputAction, buffer_time: float = 0.2) -> None:
+    def buffer_input(
+        self,
+        action: InputAction,
+        buffer_time: float = 0.2,
+    ) -> None:
         """
         Buffer an input action for delayed execution.
 
