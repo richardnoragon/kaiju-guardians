@@ -1,0 +1,355 @@
+{
+  "generated_at": "2025-10-31T16:32:34.264954+00:00",
+  "source_language": "en",
+  "languages": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "ja"
+  ],
+  "total_strings": 28,
+  "entries": [
+    {
+      "key": "b_share_actionable_feedback_with_the_qa_0ad071f6",
+      "text": "<b>Share actionable feedback with the QA team.</b><br>Categorize the issue, describe what happened, and attach screenshots where applicable.",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+          "line": 112,
+          "usage": "keyword:html_text"
+        }
+      ]
+    },
+    {
+      "key": "beta_build_navigation_b7b9cae8",
+      "text": "Beta build navigation",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 507,
+          "usage": "keyword:text"
+        },
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 515,
+          "usage": "method:set_text"
+        }
+      ]
+    },
+    {
+      "key": "brightness_e1a2b65d",
+      "text": "Brightness",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 423,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "capture_screenshot_0e34d0be",
+      "text": "Capture Screenshot",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+          "line": 198,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "category_a3c686e7",
+      "text": "Category",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+          "line": 126,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "character_ee9946c8",
+      "text": "Character",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+          "line": 106,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "colorblind_mode_f33cf0b1",
+      "text": "Colorblind Mode",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 464,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "difficulty_7945d3c8",
+      "text": "Difficulty",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 528,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "dismiss_70afe9ef",
+      "text": "Dismiss",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
+          "line": 140,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "feedback_reporter_4690bf13",
+      "text": "Feedback Reporter",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+          "line": 105,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "give_us_a_quick_rating_to_keep_improving_99a406ae",
+      "text": "Give us a quick rating to keep improving the beta!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
+          "line": 98,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "how_was_that_experience_c1b5834c",
+      "text": "How was that experience?",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
+          "line": 91,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "kaiju_guardians_7c539439",
+      "text": "Kaiju Guardians",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 182,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "level_1_87b7bb84",
+      "text": "Level: 1",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+          "line": 122,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "main_menu_758da745",
+      "text": "Main Menu",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+          "line": 103,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "master_volume_ad50e3dc",
+      "text": "Master Volume",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 435,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "motion_reduction_e2c60741",
+      "text": "Motion Reduction",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 497,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "music_volume_3d605238",
+      "text": "Music Volume",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 445,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "paused_cd5d07c9",
+      "text": "PAUSED",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+          "line": 73,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "remind_me_later_bebc1c9c",
+      "text": "Remind me later",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
+          "line": 130,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "resume_b3bd0b5a",
+      "text": "Resume",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+          "line": 87,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "return_to_main_menu_3dba4fd3",
+      "text": "Return to Main Menu",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 239,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "score_0_65fca944",
+      "text": "Score: 0",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+          "line": 114,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "sensitivity_031cfc25",
+      "text": "Sensitivity",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 516,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "settings_c7f73bb5",
+      "text": "Settings",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+          "line": 95,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "severity_de314fa0",
+      "text": "Severity",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+          "line": 147,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "summary_12b71c3e",
+      "text": "Summary",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+          "line": 168,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "text_scale_037b6b9b",
+      "text": "Text Scale",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+          "line": 475,
+          "usage": "keyword:label"
+        }
+      ]
+    }
+  ]
+}

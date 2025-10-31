@@ -3,15 +3,44 @@
 from __future__ import annotations
 
 import logging
+from collections import deque
+from contextlib import suppress
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, List, Optional, Tuple, cast
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Deque,
+    Dict,
+    List,
+    Optional,
+    Tuple,
+    cast,
+)
 
-import pygame_gui  # type: ignore
-import pygame_gui.elements  # type: ignore
+import pygame_gui
+import pygame_gui.elements
 
+from kaiju_guardians.rendering.accessibility import (
+    AccessibilityProfileService,
+    ColorblindShader,
+    profile_to_dict,
+    profile_to_snapshot,
+)
+from kaiju_guardians.rendering.accessibility.models import (
+    AccessibilityProfile,
+    AccessibilityProfileValidationError,
+)
+from kaiju_guardians.rendering.motion_controller import MotionController
 from kaiju_guardians.save_system.settings_manager import SettingsManager
 from kaiju_guardians.telemetry.ux.collector import UXTelemetryCollector
-from kaiju_guardians.telemetry.ux.models import TelemetryValidationError
+from kaiju_guardians.telemetry.ux.models import (
+    ColorblindMode,
+    MotionReductionLevel,
+    TelemetryValidationError,
+    TextScale,
+)
+from kaiju_guardians.ui.themes.text_scaling import TextScalingController
 from kaiju_guardians.utils.pygame_compat import (
     ensure_direction_constants,
     pygame,
@@ -27,7 +56,35 @@ UIHorizontalSlider = pygame_gui.elements.UIHorizontalSlider
 UIDropDownMenu = pygame_gui.elements.UIDropDownMenu
 ObjectID = pygame_gui.core.ObjectID
 
+KEYDOWN = getattr(pygame, "KEYDOWN", 768)
+K_Z = getattr(pygame, "K_z", ord("z"))
+KMOD_CTRL = getattr(pygame, "KMOD_CTRL", 0x0001)
+KMOD_META = getattr(pygame, "KMOD_META", 0x0000)
+KMOD_NONE = getattr(pygame, "KMOD_NONE", 0x0000)
+
 logger = logging.getLogger(__name__)
+
+PYGAME_ERROR = getattr(pygame, "error", RuntimeError)
+if isinstance(PYGAME_ERROR, type) and issubclass(PYGAME_ERROR, BaseException):
+    FONT_PRELOAD_EXCEPTIONS: Tuple[type[BaseException], ...] = (
+        PYGAME_ERROR,
+        OSError,
+        ValueError,
+    )
+else:
+    FONT_PRELOAD_EXCEPTIONS = (OSError, ValueError)
+
+_ACCESSIBILITY_FIELD_MAP = {
+    "colorblind_mode": "colorblind_mode",
+    "text_scale": "text_scale",
+    "high_contrast_mode": "high_contrast_enabled",
+    "motion_reduction_level": "motion_reduction_level",
+}
+
+if TYPE_CHECKING:
+    from pygame import Surface
+    from pygame.event import Event as PygameEvent
+    from pygame_gui import UIManager
 
 
 @dataclass(frozen=True)
@@ -67,18 +124,50 @@ class SettingsMenu:
         self,
         resolution: Tuple[int, int],
         *,
-        manager: Optional[pygame_gui.core.UIManager] = None,
+        manager: Optional["UIManager"] = None,
         settings_manager: Optional[SettingsManager] = None,
         telemetry: Optional[UXTelemetryCollector] = None,
+        accessibility_service: Optional[AccessibilityProfileService] = None,
+        colorblind_shader: Optional[ColorblindShader] = None,
+        text_scaling_controller: Optional[TextScalingController] = None,
+        motion_controller: Optional[MotionController] = None,
+        event_logger: Optional[Callable[[Dict[str, Any]], None]] = None,
     ) -> None:
         pygame.init()
         pygame.font.init()
 
         self._resolution = resolution
         self._manager = manager or pygame_gui.UIManager(resolution)
+        self._preload_fonts()
+        self._active_update_interval = 1.0 / 60.0
+        self._idle_update_interval = 1.0 / 20.0
+        self._activity_boost_duration = 0.8
+        self._activity_time_remaining = self._activity_boost_duration
+        self._max_accumulated_time = 0.1
+        self._pending_update_time = 0.0
+        self._force_update = True
+        self._ui_dirty = True
+
+        self._external_event_logger = event_logger
+
         self.settings_manager = settings_manager or SettingsManager()
-        self._profile = self.settings_manager.load_settings()
         self._telemetry = telemetry
+        self._colorblind_shader = colorblind_shader
+        self._text_scaling_controller = text_scaling_controller
+        self._motion_controller = motion_controller
+
+        self._profile = self.settings_manager.load_settings()
+
+        self._own_accessibility_service = accessibility_service is None
+        self._accessibility_service = (
+            accessibility_service
+            if accessibility_service is not None
+            else AccessibilityProfileService(self.settings_manager)
+        )
+        self._accessibility_history: Deque[AccessibilityProfile] = deque(maxlen=20)
+        self._high_contrast_active = bool(
+            self._profile.accessibility.high_contrast_mode
+        )
 
         self._events: List[SettingsMenuEvent] = []
         self._setting_bindings: Dict[Tuple[str, str], ControlBinding] = {}
@@ -86,8 +175,12 @@ class SettingsMenu:
         self._reset_buttons: Dict[str, UIButton] = {}
         self._tab_buttons: Dict[str, UIButton] = {}
         self._tab_panels: Dict[str, UIPanel] = {}
+
         self._active_tab: str = "video"
         self._visible = True
+
+        self._ui_surface = self._allocate_render_surface()
+        self._background_surface = self._allocate_render_surface()
 
         self._root_panel = UIPanel(
             relative_rect=Rect(0, 0, *resolution),
@@ -100,11 +193,14 @@ class SettingsMenu:
         self._build_tabs()
         self._activate_tab(self._active_tab)
         self._sync_controls_from_profile()
+        self._ensure_accessibility_helpers_initialised()
+        self._initialise_background_surface()
         self._record_event(
             "settings_menu_initialized",
             active_tab=self._active_tab,
             categories=list(self._TAB_ORDER),
         )
+        self._prime_render_cache()
 
     # ------------------------------------------------------------------
     # Public API
@@ -122,6 +218,7 @@ class SettingsMenu:
         else:
             self._root_panel.hide()
             self._record_event("menu_hidden", active_tab=self._active_tab)
+        self._flag_ui_refresh()
 
     @property
     def active_tab(self) -> str:
@@ -136,16 +233,88 @@ class SettingsMenu:
     def update(self, delta_time: float) -> None:
         if not self._visible:
             return
-        self._manager.update(delta_time)
+        self._tick_ui_manager(delta_time)
 
-    def render(self, surface: pygame.Surface) -> None:
+    def render(self, surface: "Surface") -> None:
         if not self._visible:
             return
-        self._manager.draw_ui(surface)
+        self._render_cached_ui(surface)
 
-    def handle_event(self, event: pygame.event.Event) -> bool:
+    def dispose(self) -> None:
+        """Release UI resources created for the settings menu."""
+
+        self._record_event(
+            "settings_menu_teardown_start",
+            active_tab=self._active_tab,
+            event_count=len(self._events),
+        )
+
+        service_closed = False
+        if self._own_accessibility_service and self._accessibility_service is not None:
+            with suppress(Exception):
+                self._accessibility_service.close()
+                service_closed = True
+
+        released_panels = len(self._tab_panels)
+        released_tab_buttons = len(self._tab_buttons)
+        released_reset_buttons = len(self._reset_buttons)
+
+        with suppress(Exception):
+            for panel in self._tab_panels.values():
+                panel.kill()
+        with suppress(Exception):
+            for button in self._tab_buttons.values():
+                button.kill()
+        with suppress(Exception):
+            for button in self._reset_buttons.values():
+                button.kill()
+        with suppress(Exception):
+            if self._root_panel is not None:
+                self._root_panel.kill()
+        self._tab_panels.clear()
+        self._tab_buttons.clear()
+        self._reset_buttons.clear()
+        self._control_bindings.clear()
+        self._setting_bindings.clear()
+        self._root_panel = None
+
+        manager = self._manager
+        with suppress(Exception):
+            if manager is not None:
+                manager.clear_and_reset()
+        self._manager = None
+
+        ui_surface_present = bool(getattr(self, "_ui_surface", None))
+        background_surface_present = bool(getattr(self, "_background_surface", None))
+        self._ui_surface = None
+        self._background_surface = None
+        self._force_update = False
+        self._ui_dirty = False
+
+        self._record_event(
+            "settings_menu_teardown_complete",
+            active_tab=self._active_tab,
+            remaining_events=len(self._events),
+            service_closed=service_closed,
+            released_panels=released_panels,
+            released_tab_buttons=released_tab_buttons,
+            released_reset_buttons=released_reset_buttons,
+            ui_surface_released=ui_surface_present,
+            background_surface_released=background_surface_present,
+        )
+        self._external_event_logger = None
+
+    def handle_event(self, event: "PygameEvent") -> bool:
         if not self._visible:
             return False
+
+        if event.type == KEYDOWN and self._active_tab == "accessibility":
+            modifiers = getattr(event, "mod", KMOD_NONE)
+            if (
+                modifiers & (KMOD_CTRL | KMOD_META)
+                and getattr(event, "key", None) == K_Z
+            ):
+                return self._undo_last_accessibility_change()
 
         consumed = False
         if event.type == pygame.USEREVENT:
@@ -163,6 +332,7 @@ class SettingsMenu:
                 )
 
         self._manager.process_events(event)
+        self._flag_ui_refresh()
         return consumed
 
     def get_event_history(self) -> List[Dict[str, Any]]:
@@ -316,6 +486,21 @@ class SettingsMenu:
             "accessibility",
             "high_contrast_mode",
             (20, 180),
+        )
+        motion_options = [
+            MotionReductionLevel.OFF.value,
+            MotionReductionLevel.REDUCED.value,
+            MotionReductionLevel.MINIMAL.value,
+        ]
+        self._create_dropdown(
+            panel,
+            label="Motion Reduction",
+            category="accessibility",
+            attribute="motion_reduction_level",
+            position=(20, 260),
+            options=motion_options,
+            value_type="str",
+            initial=str(self._profile.accessibility.motion_reduction_level),
         )
 
     def _build_controls_controls(self, panel: UIPanel) -> None:
@@ -540,6 +725,7 @@ class SettingsMenu:
         if not binding or binding.control_type != "slider":
             return False
 
+        value: Any
         if binding.value_type == "int":
             value = int(round(raw_value))
         else:
@@ -572,6 +758,7 @@ class SettingsMenu:
                 panel.hide()
         if changed:
             self._record_event("tab_selected", tab=tab)
+        self._flag_ui_refresh()
 
     def _reset_category(self, category: str) -> None:
         before_snapshot = self._category_snapshot(category)
@@ -587,7 +774,7 @@ class SettingsMenu:
                 category=category,
                 error=str(exc),
             )
-        except Exception as exc:  # noqa: BLE001
+        except (OSError, ValueError) as exc:
             logger.exception("Settings reset failed for %s", category)
             self._record_event(
                 "reset_failed",
@@ -611,6 +798,49 @@ class SettingsMenu:
     def _apply_setting(self, binding: ControlBinding, value: Any) -> None:
         before_snapshot = self._category_snapshot(binding.category)
         before_value = before_snapshot.get(binding.attribute)
+
+        if self._should_skip_accessibility_noop(binding, before_value, value):
+            return
+
+        previous_profile = self._prepare_value_change(binding, value)
+        success, updated_profile = self._persist_setting_value(binding, value)
+        self._finalise_setting_change(
+            binding=binding,
+            value=value,
+            before_value=before_value,
+            before_snapshot=before_snapshot,
+            success=success,
+            updated_profile=updated_profile,
+            previous_profile=previous_profile,
+        )
+
+    def _should_skip_accessibility_noop(
+        self,
+        binding: ControlBinding,
+        before_value: Any,
+        value: Any,
+    ) -> bool:
+        if binding.category != "accessibility":
+            return False
+        if before_value == value:
+            self._record_event(
+                "accessibility_noop",
+                attribute=binding.attribute,
+                value=value,
+            )
+            return True
+        return False
+
+    def _prepare_value_change(
+        self,
+        binding: ControlBinding,
+        value: Any,
+    ) -> Optional[AccessibilityProfile]:
+        previous_profile = (
+            self._capture_accessibility_profile_state()
+            if binding.category == "accessibility"
+            else None
+        )
         self._set_profile_value(binding.category, binding.attribute, value)
         self._update_control_display(binding, value)
         self._record_event(
@@ -619,8 +849,36 @@ class SettingsMenu:
             attribute=binding.attribute,
             value=value,
         )
-        success = self._persist_profile(binding)
+        if binding.category == "accessibility":
+            self._preview_accessibility_change(binding.attribute, value)
+        return previous_profile
+
+    def _persist_setting_value(
+        self,
+        binding: ControlBinding,
+        value: Any,
+    ) -> Tuple[bool, Optional[AccessibilityProfile]]:
+        if (
+            binding.category == "accessibility"
+            and self._accessibility_service is not None
+        ):
+            return self._persist_accessibility_change(binding, value)
+        return self._persist_profile(binding), None
+
+    def _finalise_setting_change(
+        self,
+        *,
+        binding: ControlBinding,
+        value: Any,
+        before_value: Any,
+        before_snapshot: Dict[str, Any],
+        success: bool,
+        updated_profile: Optional[AccessibilityProfile],
+        previous_profile: Optional[AccessibilityProfile],
+    ) -> None:
         if success:
+            after_snapshot = self._category_snapshot(binding.category)
+            after_value = after_snapshot.get(binding.attribute)
             self._record_event(
                 "value_saved",
                 category=binding.category,
@@ -628,8 +886,6 @@ class SettingsMenu:
                 value=value,
             )
             if self._telemetry is not None:
-                after_snapshot = self._category_snapshot(binding.category)
-                after_value = after_snapshot.get(binding.attribute)
                 self._telemetry.record_settings_change(
                     category=binding.category,
                     attribute=binding.attribute,
@@ -639,27 +895,38 @@ class SettingsMenu:
                     snapshot_before=before_snapshot,
                     snapshot_after=after_snapshot,
                 )
-        else:
-            self._record_event(
-                "save_failed",
+            if binding.category == "accessibility":
+                if previous_profile is not None:
+                    self._push_accessibility_history(previous_profile)
+                profile_for_snapshot = updated_profile or (
+                    self._capture_accessibility_profile_state()
+                )
+                if profile_for_snapshot is not None:
+                    self._emit_accessibility_snapshot(profile_for_snapshot)
+            return
+
+        self._record_event(
+            "save_failed",
+            category=binding.category,
+            attribute=binding.attribute,
+            value=value,
+        )
+        self._profile = self.settings_manager.load_settings()
+        self._sync_controls_from_profile()
+        if binding.category == "accessibility" and previous_profile is not None:
+            self._preview_accessibility_profile(previous_profile)
+        if self._telemetry is not None:
+            restored_snapshot = self._category_snapshot(binding.category)
+            restored_value = restored_snapshot.get(binding.attribute)
+            self._telemetry.record_settings_change(
                 category=binding.category,
                 attribute=binding.attribute,
-                value=value,
+                change_type="error",
+                before_value=before_value,
+                after_value=restored_value,
+                snapshot_before=before_snapshot,
+                snapshot_after=restored_snapshot,
             )
-            self._profile = self.settings_manager.load_settings()
-            self._sync_controls_from_profile()
-            if self._telemetry is not None:
-                restored_snapshot = self._category_snapshot(binding.category)
-                restored_value = restored_snapshot.get(binding.attribute)
-                self._telemetry.record_settings_change(
-                    category=binding.category,
-                    attribute=binding.attribute,
-                    change_type="error",
-                    before_value=before_value,
-                    after_value=restored_value,
-                    snapshot_before=before_snapshot,
-                    snapshot_after=restored_snapshot,
-                )
 
     def _persist_profile(self, binding: ControlBinding) -> bool:
         try:
@@ -667,7 +934,7 @@ class SettingsMenu:
                 self._profile,
                 source="settings_menu",
             )
-        except Exception as exc:  # noqa: BLE001
+        except (OSError, ValueError) as exc:
             logger.exception(
                 "Saving settings failed for %s.%s: %s",
                 binding.category,
@@ -678,6 +945,272 @@ class SettingsMenu:
         if saved:
             self._profile = self.settings_manager.load_settings()
         return saved
+
+    # ------------------------------------------------------------------
+    # Accessibility helpers
+    # ------------------------------------------------------------------
+    def _ensure_accessibility_helpers_initialised(self) -> None:
+        try:
+            color_mode = ColorblindMode(self._profile.accessibility.colorblind_mode)
+        except ValueError:
+            color_mode = ColorblindMode.OFF
+        if self._colorblind_shader is None:
+            self._colorblind_shader = ColorblindShader(color_mode)
+        else:
+            self._colorblind_shader.set_mode(color_mode)
+
+        if self._text_scaling_controller is None:
+            self._text_scaling_controller = TextScalingController()
+        try:
+            text_scale = TextScale(self._profile.accessibility.text_scale)
+        except ValueError:
+            text_scale = TextScale.SCALE_100
+        if self._text_scaling_controller is not None:
+            self._text_scaling_controller.get_scale_factor(text_scale)
+
+        if self._motion_controller is None:
+            self._motion_controller = MotionController()
+        try:
+            motion_level = MotionReductionLevel(
+                self._profile.accessibility.motion_reduction_level
+            )
+        except ValueError:
+            motion_level = MotionReductionLevel.OFF
+        if self._motion_controller is not None:
+            self._motion_controller.set_level(motion_level)
+
+    def _capture_accessibility_profile_state(
+        self,
+    ) -> Optional[AccessibilityProfile]:
+        if self._accessibility_service is None:
+            return None
+        active = self._accessibility_service.get_active_profile()
+        if active is None:
+            return None
+        self._record_event(
+            "accessibility_profile_snapshot",
+            profile_id=str(active.profile_id),
+        )
+        return active
+
+    def _preview_accessibility_change(
+        self,
+        attribute: str,
+        value: Any,
+    ) -> None:
+        if attribute == "colorblind_mode" and self._colorblind_shader is not None:
+            try:
+                mode = ColorblindMode(str(value))
+            except ValueError:
+                self._record_event(
+                    "accessibility_preview_skipped",
+                    attribute=attribute,
+                    value=value,
+                    reason="invalid_colorblind_mode",
+                )
+                return
+            self._colorblind_shader.set_mode(mode)
+            self._record_event(
+                "accessibility_preview_applied",
+                attribute=attribute,
+                value=mode.value,
+            )
+            return
+
+        if attribute == "text_scale" and self._text_scaling_controller is not None:
+            try:
+                scale = TextScale(int(value))
+            except (TypeError, ValueError):
+                self._record_event(
+                    "accessibility_preview_skipped",
+                    attribute=attribute,
+                    value=value,
+                    reason="invalid_text_scale",
+                )
+                return
+            factor = self._text_scaling_controller.get_scale_factor(scale)
+            self._record_event(
+                "accessibility_preview_applied",
+                attribute=attribute,
+                value=int(scale),
+                factor=factor,
+            )
+            return
+
+        if attribute == "high_contrast_mode":
+            self._high_contrast_active = bool(value)
+            self._record_event(
+                "accessibility_preview_applied",
+                attribute=attribute,
+                value=self._high_contrast_active,
+            )
+            return
+
+        if (
+            attribute == "motion_reduction_level"
+            and self._motion_controller is not None
+        ):
+            try:
+                level = MotionReductionLevel(str(value))
+            except ValueError:
+                self._record_event(
+                    "accessibility_preview_skipped",
+                    attribute=attribute,
+                    value=value,
+                    reason="invalid_motion_level",
+                )
+                return
+            self._motion_controller.set_level(level)
+            self._record_event(
+                "accessibility_preview_applied",
+                attribute=attribute,
+                value=level.value,
+            )
+
+    def _persist_accessibility_change(
+        self,
+        binding: ControlBinding,
+        value: Any,
+    ) -> Tuple[bool, Optional[AccessibilityProfile]]:
+        if self._accessibility_service is None:
+            return False, None
+        profile = self._accessibility_service.get_active_profile()
+        if profile is None:
+            self._record_event(
+                "accessibility_persist_skipped",
+                attribute=binding.attribute,
+                reason="no_active_profile",
+            )
+            return False, None
+
+        field_name = _ACCESSIBILITY_FIELD_MAP.get(
+            binding.attribute,
+            binding.attribute,
+        )
+        updates = {field_name: value}
+        try:
+            updated = self._accessibility_service.update_profile(
+                profile.profile_id,
+                updates,
+            )
+        except AccessibilityProfileValidationError as exc:
+            logger.warning(
+                "Accessibility update failed for %s: %s",
+                binding.attribute,
+                exc,
+            )
+            self._record_event(
+                "accessibility_persist_failed",
+                attribute=binding.attribute,
+                value=value,
+                error=str(exc),
+            )
+            return False, None
+
+        self._record_event(
+            "accessibility_persisted",
+            attribute=binding.attribute,
+            value=value,
+        )
+        self._profile = self.settings_manager.load_settings()
+        return True, updated
+
+    def _push_accessibility_history(
+        self,
+        profile: AccessibilityProfile,
+    ) -> None:
+        self._accessibility_history.append(profile)
+        self._record_event(
+            "accessibility_history_pushed",
+            profile_id=str(profile.profile_id),
+            history_size=len(self._accessibility_history),
+        )
+
+    def _undo_last_accessibility_change(self) -> bool:
+        self._record_event(
+            "accessibility_undo_requested",
+            history_size=len(self._accessibility_history),
+        )
+        if not self._accessibility_history:
+            self._record_event("accessibility_undo_empty")
+            return False
+        if self._accessibility_service is None:
+            self._record_event(
+                "accessibility_undo_skipped",
+                reason="service_missing",
+            )
+            return False
+
+        previous = self._accessibility_history.pop()
+        updates = profile_to_dict(previous)
+        filtered_updates = {
+            key: updates[key]
+            for key in (
+                "colorblind_mode",
+                "text_scale",
+                "high_contrast_enabled",
+                "motion_reduction_level",
+                "input_modality",
+            )
+        }
+
+        try:
+            restored = self._accessibility_service.update_profile(
+                previous.profile_id,
+                filtered_updates,
+            )
+        except AccessibilityProfileValidationError as exc:
+            logger.warning("Accessibility undo failed: %s", exc)
+            self._record_event(
+                "accessibility_undo_failed",
+                error=str(exc),
+            )
+            return False
+
+        self._profile = self.settings_manager.load_settings()
+        self._sync_controls_from_profile()
+        self._preview_accessibility_profile(restored)
+        self._emit_accessibility_snapshot(restored)
+        self._record_event(
+            "accessibility_undo_applied",
+            profile_id=str(restored.profile_id),
+            history_size=len(self._accessibility_history),
+        )
+        return True
+
+    def _emit_accessibility_snapshot(
+        self,
+        profile: AccessibilityProfile,
+    ) -> None:
+        if self._telemetry is None:
+            return
+        snapshot = profile_to_snapshot(profile)
+        self._telemetry.record_accessibility_snapshot(snapshot)
+        self._record_event(
+            "accessibility_snapshot_recorded",
+            profile_id=str(profile.profile_id),
+        )
+
+    def _preview_accessibility_profile(
+        self,
+        profile: AccessibilityProfile,
+    ) -> None:
+        self._preview_accessibility_change(
+            "colorblind_mode",
+            profile.colorblind_mode.value,
+        )
+        self._preview_accessibility_change(
+            "text_scale",
+            int(profile.text_scale),
+        )
+        self._preview_accessibility_change(
+            "high_contrast_mode",
+            profile.high_contrast_enabled,
+        )
+        self._preview_accessibility_change(
+            "motion_reduction_level",
+            profile.motion_reduction_level.value,
+        )
 
     # ------------------------------------------------------------------
     # Utilities
@@ -706,6 +1239,12 @@ class SettingsMenu:
     ) -> None:
         category_obj = getattr(self._profile, category)
         setattr(category_obj, attribute, value)
+        if category == "accessibility" and attribute == "motion_reduction_level":
+            setattr(
+                category_obj,
+                "motion_reduction",
+                str(value) != MotionReductionLevel.OFF.value,
+            )
 
     def _update_control_display(
         self,
@@ -721,11 +1260,13 @@ class SettingsMenu:
                 display_value = f"{float(value):.2f}"
             elif binding.value_type == "int":
                 display_value = str(int(round(float(value))))
-            binding.label_element.set_text(f"{binding.label_text}: {display_value}")
+            label_text = f"{binding.label_text}: {display_value}"
+            binding.label_element.set_text(label_text)
             binding.element.set_current_value(float(value))
         elif binding.control_type == "dropdown":
             binding.element.selected_option = str(value)
             binding.element.rebuild()
+        self._flag_ui_refresh()
 
     def _sync_controls_from_profile(self) -> None:
         for binding in self._setting_bindings.values():
@@ -736,10 +1277,14 @@ class SettingsMenu:
                 binding.element.selected_option = str(value)
                 binding.element.rebuild()
             self._update_control_display(binding, value)
+        self._flag_ui_refresh()
 
     def _record_event(self, name: str, **details: Any) -> None:
         event = SettingsMenuEvent(name=name, details=details)
         self._events.append(event)
+        if self._external_event_logger is not None:
+            with suppress(Exception):
+                self._external_event_logger(event.to_dict())
         logger.debug("SettingsMenu event %s: %s", name, details)
 
     def _category_snapshot(self, category: str) -> Dict[str, Any]:
@@ -749,10 +1294,129 @@ class SettingsMenu:
         if hasattr(region, "to_dict") and callable(region.to_dict):
             return dict(region.to_dict())
         try:
-            return cast(Dict[str, Any], asdict(region))
+            return dict(asdict(region))
         except TypeError:
             return {
                 key: value
                 for key, value in vars(region).items()
                 if not key.startswith("_")
             }
+
+    # ------------------------------------------------------------------
+    # Rendering helpers
+    # ------------------------------------------------------------------
+    def _tick_ui_manager(self, delta_time: float) -> None:
+        if delta_time <= 0:
+            return
+        self._activity_time_remaining = max(
+            0.0,
+            self._activity_time_remaining - delta_time,
+        )
+        is_active = self._activity_time_remaining > 0.0
+        if not is_active and not self._force_update:
+            self._pending_update_time = 0.0
+            return
+        target_interval = (
+            self._active_update_interval if is_active else self._idle_update_interval
+        )
+        self._pending_update_time = min(
+            self._pending_update_time + delta_time,
+            self._max_accumulated_time,
+        )
+        should_force = self._force_update and self._pending_update_time > 0.0
+        should_update = self._pending_update_time >= target_interval or should_force
+        if not should_update:
+            return
+        step = self._pending_update_time if should_force else target_interval
+        self._manager.update(step)
+        self._pending_update_time = max(self._pending_update_time - step, 0.0)
+        self._ui_dirty = True
+        self._force_update = False
+
+    def _render_cached_ui(self, surface: "Surface") -> None:
+        if self._ui_dirty:
+            self._ui_surface.blit(self._background_surface, (0, 0))
+            self._manager.draw_ui(self._ui_surface)
+            self._ui_dirty = False
+        surface.blit(self._ui_surface, (0, 0))
+
+    def _preload_fonts(self) -> None:
+        preload_fonts = getattr(self._manager, "preload_fonts", None)
+        if not callable(preload_fonts):
+            return
+        font_requests = [
+            {
+                "name": "noto_sans",
+                "point_size": 14,
+                "style": "regular",
+                "antialiased": 1,
+            },
+            {
+                "name": "noto_sans",
+                "point_size": 14,
+                "style": "bold",
+                "antialiased": 1,
+            },
+            {
+                "name": "noto_sans",
+                "point_size": 18,
+                "style": "bold",
+                "antialiased": 1,
+            },
+            {
+                "name": "noto_sans",
+                "point_size": 24,
+                "style": "bold",
+                "antialiased": 1,
+            },
+        ]
+        try:
+            preload_fonts(font_requests)
+        except FONT_PRELOAD_EXCEPTIONS:  # pragma: no cover
+            logger.debug("Settings font preload skipped", exc_info=True)
+
+    def _flag_ui_refresh(self) -> None:
+        self._force_update = True
+        self._ui_dirty = True
+        self._mark_activity()
+
+    def _mark_activity(self) -> None:
+        self._activity_time_remaining = self._activity_boost_duration
+
+    def _prime_render_cache(self) -> None:
+        temp_surface = self._allocate_render_surface()
+        self._render_cached_ui(temp_surface)
+        self._force_update = False
+
+    def _allocate_render_surface(self) -> "Surface":
+        display_surface = pygame.display.get_surface()
+        base_surface = pygame.Surface(self._resolution)
+        if display_surface is not None:
+            try:
+                return base_surface.convert(display_surface)
+            except PYGAME_ERROR:
+                return base_surface
+        return base_surface
+
+    def _initialise_background_surface(self) -> None:
+        panel_image = getattr(self._root_panel, "image", None)
+        background_surface = self._allocate_render_surface()
+        if panel_image is not None:
+            try:
+                if panel_image.get_size() != background_surface.get_size():
+                    panel_copy = pygame.transform.smoothscale(
+                        panel_image,
+                        background_surface.get_size(),
+                    )
+                else:
+                    panel_copy = panel_image
+                background_surface.blit(panel_copy, (0, 0))
+            except (PYGAME_ERROR, AttributeError, ValueError):
+                background_surface.fill(self._fallback_background_colour())
+        else:
+            background_surface.fill(self._fallback_background_colour())
+        self._background_surface = background_surface
+
+    @staticmethod
+    def _fallback_background_colour() -> Tuple[int, int, int]:
+        return (16, 18, 24)

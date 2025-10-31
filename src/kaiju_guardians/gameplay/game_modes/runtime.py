@@ -20,13 +20,28 @@ from kaiju_guardians.gameplay.tutorial import (
     TutorialOutcome,
     TutorialSequence,
 )
+from kaiju_guardians.rendering.accessibility.colorblind_shaders import (
+    ColorblindShader,
+)
+from kaiju_guardians.rendering.accessibility.models import (
+    ColorblindMode,
+    profile_to_snapshot,
+)
+from kaiju_guardians.rendering.accessibility.profile_service import (
+    AccessibilityProfileService,
+)
+from kaiju_guardians.rendering.motion_controller import MotionController
 from kaiju_guardians.save_system.settings_manager import (
     SettingsManager,
     SettingsProfile,
 )
 from kaiju_guardians.telemetry.ux.collector import UXTelemetryCollector
-from kaiju_guardians.telemetry.ux.models import TelemetryValidationError
+from kaiju_guardians.telemetry.ux.models import (
+    TelemetryValidationError,
+    TextScale,
+)
 from kaiju_guardians.ui.menus.settings_menu import SettingsMenu
+from kaiju_guardians.ui.themes.text_scaling import TextScalingController
 from kaiju_guardians.utils.pygame_compat import pygame
 
 logger = logging.getLogger(__name__)
@@ -70,6 +85,22 @@ class GameModeRuntime:
         init=False,
     )
     _tutorial_outcome: Optional[TutorialOutcome] = field(
+        default=None,
+        init=False,
+    )
+    _profile_service: Optional[AccessibilityProfileService] = field(
+        default=None,
+        init=False,
+    )
+    _colorblind_shader: Optional[ColorblindShader] = field(
+        default=None,
+        init=False,
+    )
+    _text_scaling_controller: Optional[TextScalingController] = field(
+        default=None,
+        init=False,
+    )
+    _motion_controller: Optional[MotionController] = field(
         default=None,
         init=False,
     )
@@ -145,6 +176,8 @@ class GameModeRuntime:
         profile = self._get_profile()
         tester_id, accessibility_id = self._resolve_identity(profile)
         self._ensure_session(tester_id, accessibility_id, profile)
+        profile_service = self._get_profile_service()
+        self.telemetry.bind_accessibility_service(profile_service)
 
         if resolution is None:
             surface = pygame.display.get_surface()
@@ -155,12 +188,29 @@ class GameModeRuntime:
 
         assert resolution is not None
 
+        self._initialise_accessibility_helpers(profile)
+
+        metric = self.telemetry.active_metric
+        active_profile = profile_service.get_active_profile()
+        if (
+            metric is not None
+            and active_profile is not None
+            and not metric.accessibility_snapshots
+        ):
+            self.telemetry.record_accessibility_snapshot(
+                profile_to_snapshot(active_profile)
+            )
+
         if self._settings_menu is None:
             self._settings_menu = SettingsMenu(
                 resolution=resolution,
                 manager=manager,
                 settings_manager=self.settings_manager,
                 telemetry=self.telemetry,
+                accessibility_service=profile_service,
+                colorblind_shader=self._colorblind_shader,
+                text_scaling_controller=self._text_scaling_controller,
+                motion_controller=self._motion_controller,
             )
             self._settings_menu.show()
             logger.info(
@@ -214,6 +264,12 @@ class GameModeRuntime:
             mode,
             success,
             duration_ms,
+        )
+        self._record_runtime_transition(
+            mode=mode,
+            context=context,
+            handled=success,
+            duration_ms=int(duration_ms),
         )
         return success
 
@@ -285,6 +341,8 @@ class GameModeRuntime:
     ) -> None:
         if self.telemetry.active_metric is not None:
             return
+        profile_service = self._get_profile_service()
+        self.telemetry.bind_accessibility_service(profile_service)
         snapshot = self._build_system_snapshot(profile)
         try:
             self.telemetry.start_session(
@@ -322,3 +380,71 @@ class GameModeRuntime:
             event.name,
             event.details,
         )
+
+    def _record_runtime_transition(
+        self,
+        *,
+        mode: str,
+        context: Dict[str, object],
+        handled: bool,
+        duration_ms: int,
+    ) -> None:
+        if self.telemetry.active_metric is None:
+            return
+
+        metadata = {
+            "source": "game_mode_runtime",
+            "mode_context": dict(context),
+        }
+
+        try:
+            self.telemetry.record_menu_transition(
+                target=mode,
+                source_view="runtime",
+                duration_ms=duration_ms,
+                handled=handled,
+                result_view="in_game" if handled else "runtime",
+                metadata=metadata,
+            )
+        except TelemetryValidationError as exc:
+            logger.warning("Runtime transition telemetry failed: %s", exc)
+
+    def _get_profile_service(self) -> AccessibilityProfileService:
+        if self._profile_service is None:
+            if self.container is not None and self.container.is_registered(
+                AccessibilityProfileService
+            ):
+                self._profile_service = self.container.resolve(
+                    AccessibilityProfileService
+                )
+            else:
+                self._profile_service = AccessibilityProfileService(
+                    self.settings_manager
+                )
+        return self._profile_service
+
+    def _initialise_accessibility_helpers(
+        self,
+        profile: SettingsProfile,
+    ) -> None:
+        if self._colorblind_shader is None:
+            try:
+                mode = ColorblindMode(profile.accessibility.colorblind_mode)
+            except ValueError:
+                mode = ColorblindMode.OFF
+            self._colorblind_shader = ColorblindShader(mode)
+        if self._text_scaling_controller is None:
+            self._text_scaling_controller = TextScalingController()
+        if self._motion_controller is None:
+            self._motion_controller = MotionController()
+        try:
+            scale = TextScale(profile.accessibility.text_scale)
+        except ValueError:
+            scale = TextScale.SCALE_100
+        # Prime helpers using current state so previews start aligned.
+        if self._colorblind_shader is not None:
+            self._colorblind_shader.set_mode(
+                ColorblindMode(profile.accessibility.colorblind_mode)
+            )
+        if self._text_scaling_controller is not None:
+            self._text_scaling_controller.get_scale_factor(scale)

@@ -1,0 +1,68 @@
+{
+  "session_id": "74ac66c7-3414-4c5a-83ef-c456175846e2",
+  "tester_id": "d7398e1b-f292-4763-8be6-9346b2dce8fd",
+  "accessibility_profile_id": "8f73bc17-ea42-5a4d-a107-89f280adc153",
+  "start_timestamp": "2025-10-30T12:51:38.295038Z",
+  "duration_seconds": 1,
+  "tutorial_completion_time_ms": 15,
+  "menu_navigation_clicks": 0,
+  "error_recovery_events": [],
+  "menu_transitions": [],
+  "settings_change_events": [],
+  "satisfaction_prompt_events": [],
+  "accessibility_snapshots": [
+    {
+      "profile_id": "07b4aff0-906d-468f-b4bb-e40fa107f099",
+      "tester_id": "0fd034f1-09bd-4d01-80da-0ee2977f08a4",
+      "colorblind_mode": "off",
+      "text_scale": 100,
+      "high_contrast_enabled": false,
+      "motion_reduction_level": "off",
+      "input_modality": "keyboard",
+      "last_updated": "2025-10-30T12:51:38.294938Z"
+    }
+  ],
+  "satisfaction_rating": null,
+  "export_path": "session_74ac66c7-3414-4c5a-83ef-c456175846e2.json",
+  "system_snapshot": {
+    "profile_id": "d7398e1b-f292-4763-8be6-9346b2dce8fd",
+    "audio": {
+      "master_volume": 0.8,
+      "music_volume": 0.7,
+      "sfx_volume": 0.8,
+      "voice_volume": 0.85,
+      "device": null
+    },
+    "video": {
+      "resolution_width": 1920,
+      "resolution_height": 1080,
+      "fullscreen": false,
+      "vsync": true,
+      "quality_preset": "high",
+      "frame_limit": 60,
+      "brightness": 1.0
+    },
+    "accessibility": {
+      "colorblind_mode": "off",
+      "text_scale": 100,
+      "high_contrast_mode": false,
+      "motion_reduction": false,
+      "subtitles_enabled": true,
+      "subtitle_size": "standard",
+      "motion_reduction_level": "off"
+    },
+    "controls": {
+      "control_scheme": "keyboard_mouse",
+      "controller_layout": "default",
+      "sensitivity": 1.0,
+      "invert_y_axis": false,
+      "dead_zone": 0.05
+    },
+    "gameplay": {
+      "difficulty": "normal",
+      "tutorials_enabled": true,
+      "hints_enabled": true,
+      "coop_enabled": true
+    }
+  }
+}

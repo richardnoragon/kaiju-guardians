@@ -187,6 +187,29 @@ def test_reject_guardian_verification_suspends_tester(
     assert record.guardian_verification_status == GuardianVerificationStatus.REJECTED
 
 
+def test_beta_tester_record_consent_payload_includes_required_fields() -> None:
+    tester_id = uuid4()
+    timestamp = datetime(2025, 10, 31, 12, 0, tzinfo=timezone.utc)
+    record = BetaTesterRecord(
+        tester_id=tester_id,
+        enrollment_status=EnrollmentStatus.ACTIVE,
+        age_band=AgeBand.SIXTEEN_PLUS,
+        region=Region.NORTH_AMERICA,
+        accessibility_needs=["large_text"],
+        guardian_verification_status=GuardianVerificationStatus.VERIFIED,
+        guardian_verification_timestamp=timestamp,
+        consent_artifact_path="reports/ux/uploads/coppa/sample.json",
+    )
+
+    payload = record.build_consent_payload()
+
+    assert payload["enrollment_status"] == EnrollmentStatus.ACTIVE.value
+    assert payload["guardian_status"] == GuardianVerificationStatus.VERIFIED.value
+    assert payload["requires_guardian_consent"] is False
+    assert payload["consent_artifact_path"] == "reports/ux/uploads/coppa/sample.json"
+    assert "updated_at" in payload
+
+
 def test_resume_with_new_request_requires_guardian(
     enrollment_service: EnrollmentService,
 ) -> None:

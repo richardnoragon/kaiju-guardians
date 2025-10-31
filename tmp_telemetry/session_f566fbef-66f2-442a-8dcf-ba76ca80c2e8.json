@@ -1,0 +1,68 @@
+{
+  "session_id": "f566fbef-66f2-442a-8dcf-ba76ca80c2e8",
+  "tester_id": "b384f5ff-d9d5-4dd7-b8b0-5576287c72b9",
+  "accessibility_profile_id": "c63124c6-eeb1-518c-b7c5-a6c1c2d96bf2",
+  "start_timestamp": "2025-10-30T12:54:32.321809Z",
+  "duration_seconds": 1,
+  "tutorial_completion_time_ms": 6,
+  "menu_navigation_clicks": 0,
+  "error_recovery_events": [],
+  "menu_transitions": [],
+  "settings_change_events": [],
+  "satisfaction_prompt_events": [],
+  "accessibility_snapshots": [
+    {
+      "profile_id": "36c504fe-8d4b-4ce7-96ac-704a40cb938a",
+      "tester_id": "892c3b39-ab5a-45f2-b769-89a5b431a22b",
+      "colorblind_mode": "off",
+      "text_scale": 100,
+      "high_contrast_enabled": false,
+      "motion_reduction_level": "off",
+      "input_modality": "keyboard",
+      "last_updated": "2025-10-30T12:54:32.321762Z"
+    }
+  ],
+  "satisfaction_rating": null,
+  "export_path": "session_f566fbef-66f2-442a-8dcf-ba76ca80c2e8.json",
+  "system_snapshot": {
+    "profile_id": "b384f5ff-d9d5-4dd7-b8b0-5576287c72b9",
+    "audio": {
+      "master_volume": 0.8,
+      "music_volume": 0.7,
+      "sfx_volume": 0.8,
+      "voice_volume": 0.85,
+      "device": null
+    },
+    "video": {
+      "resolution_width": 1920,
+      "resolution_height": 1080,
+      "fullscreen": false,
+      "vsync": true,
+      "quality_preset": "high",
+      "frame_limit": 60,
+      "brightness": 1.0
+    },
+    "accessibility": {
+      "colorblind_mode": "off",
+      "text_scale": 100,
+      "high_contrast_mode": false,
+      "motion_reduction": false,
+      "subtitles_enabled": true,
+      "subtitle_size": "standard",
+      "motion_reduction_level": "off"
+    },
+    "controls": {
+      "control_scheme": "keyboard_mouse",
+      "controller_layout": "default",
+      "sensitivity": 1.0,
+      "invert_y_axis": false,
+      "dead_zone": 0.05
+    },
+    "gameplay": {
+      "difficulty": "normal",
+      "tutorials_enabled": true,
+      "hints_enabled": true,
+      "coop_enabled": true
+    }
+  }
+}

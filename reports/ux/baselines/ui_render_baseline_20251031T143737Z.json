@@ -1,0 +1,2870 @@
+{
+  "profile": "ux_rendering_baseline",
+  "build": "local",
+  "captured_at": "2025-10-31T14:37:37.855541+00:00",
+  "runs": 2,
+  "frames": 30,
+  "warmup_frames": 10,
+  "delta_time": 0.016666666666666666,
+  "budget_ms": 16.67,
+  "fps_cap": 0,
+  "clear_color": [
+    10,
+    12,
+    28
+  ],
+  "presets": {
+    "main_menu": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.7001366644981317,
+            "max_frame_ms": 7.244699998409487,
+            "p95_frame_ms": 5.236595003225373,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921420.922504,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 1.8831200019728083,
+            "max_frame_ms": 3.6837999941781163,
+            "p95_frame_ms": 3.3058200016967008,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921421.1364481,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 2.29162833323547,
+            "min": 1.8831200019728083,
+            "max": 2.7001366644981317
+          },
+          "max_frame_ms": {
+            "mean": 5.464249996293802,
+            "min": 3.6837999941781163,
+            "max": 7.244699998409487
+          },
+          "p95_frame_ms": {
+            "mean": 4.271207502461037,
+            "min": 3.3058200016967008,
+            "max": 5.236595003225373
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921420.922504,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921421.1364481,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 4.393879998921572,
+            "max_frame_ms": 7.683300005737692,
+            "p95_frame_ms": 7.170770001539495,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921421.3477287,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 5.082733334468988,
+            "max_frame_ms": 9.897600000840612,
+            "p95_frame_ms": 8.761380000214556,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921421.6788208,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 4.73830666669528,
+            "min": 4.393879998921572,
+            "max": 5.082733334468988
+          },
+          "max_frame_ms": {
+            "mean": 8.790450003289152,
+            "min": 7.683300005737692,
+            "max": 9.897600000840612
+          },
+          "p95_frame_ms": {
+            "mean": 7.966075000877026,
+            "min": 7.170770001539495,
+            "max": 8.761380000214556
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921421.3477287,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921421.6788208,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 7.3746633308473974,
+            "max_frame_ms": 13.89089999429416,
+            "p95_frame_ms": 10.434694992000004,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921422.063807,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 7.846873334104505,
+            "max_frame_ms": 12.971000003744848,
+            "p95_frame_ms": 11.510794996138427,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921422.5416665,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 7.610768332475951,
+            "min": 7.3746633308473974,
+            "max": 7.846873334104505
+          },
+          "max_frame_ms": {
+            "mean": 13.430949999019504,
+            "min": 12.971000003744848,
+            "max": 13.89089999429416
+          },
+          "p95_frame_ms": {
+            "mean": 10.972744994069217,
+            "min": 10.434694992000004,
+            "max": 11.510794996138427
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921422.063807,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921422.5416665,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 20.008046667499002,
+            "max_frame_ms": 32.11830000509508,
+            "p95_frame_ms": 29.37580500292823,
+            "over_budget_pct": 83.33333333333334,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921423.1405084,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 20.796166667423677,
+            "max_frame_ms": 42.66459999780636,
+            "p95_frame_ms": 32.479970001440954,
+            "over_budget_pct": 83.33333333333334,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921424.2842038,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 20.40210666746134,
+            "min": 20.008046667499002,
+            "max": 20.796166667423677
+          },
+          "max_frame_ms": {
+            "mean": 37.39145000145072,
+            "min": 32.11830000509508,
+            "max": 42.66459999780636
+          },
+          "p95_frame_ms": {
+            "mean": 30.927887502184593,
+            "min": 29.37580500292823,
+            "max": 32.479970001440954
+          },
+          "over_budget_pct": {
+            "mean": 83.33333333333334,
+            "min": 83.33333333333334,
+            "max": 83.33333333333334
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921423.1405084,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921424.2842038,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 10.917056666706534,
+            "max_frame_ms": 17.652299997280352,
+            "p95_frame_ms": 15.793535001284909,
+            "over_budget_pct": 3.3333333333333335,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921425.397367,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 9.532956665983269,
+            "max_frame_ms": 14.365399998496287,
+            "p95_frame_ms": 13.979194999410538,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921426.0480711,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 10.225006666344902,
+            "min": 9.532956665983269,
+            "max": 10.917056666706534
+          },
+          "max_frame_ms": {
+            "mean": 16.00884999788832,
+            "min": 14.365399998496287,
+            "max": 17.652299997280352
+          },
+          "p95_frame_ms": {
+            "mean": 14.886365000347723,
+            "min": 13.979194999410538,
+            "max": 15.793535001284909
+          },
+          "over_budget_pct": {
+            "mean": 1.6666666666666667,
+            "min": 0.0,
+            "max": 3.3333333333333335
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921425.397367,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921426.0480711,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 14.835189997393172,
+            "max_frame_ms": 21.161600001505576,
+            "p95_frame_ms": 20.413669997651596,
+            "over_budget_pct": 46.666666666666664,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921426.661504,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 14.183663332854243,
+            "max_frame_ms": 21.98330000101123,
+            "p95_frame_ms": 20.48397499820566,
+            "over_budget_pct": 26.666666666666668,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921427.5108202,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 14.509426665123708,
+            "min": 14.183663332854243,
+            "max": 14.835189997393172
+          },
+          "max_frame_ms": {
+            "mean": 21.572450001258403,
+            "min": 21.161600001505576,
+            "max": 21.98330000101123
+          },
+          "p95_frame_ms": {
+            "mean": 20.448822497928628,
+            "min": 20.413669997651596,
+            "max": 20.48397499820566
+          },
+          "over_budget_pct": {
+            "mean": 36.666666666666664,
+            "min": 26.666666666666668,
+            "max": 46.666666666666664
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921426.661504,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921427.5108202,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      }
+    },
+    "settings_menu": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 3.1582399999024346,
+            "max_frame_ms": 6.5341000008629635,
+            "p95_frame_ms": 5.037379994610092,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 4.178683334127224,
+            "max_frame_ms": 7.00729999516625,
+            "p95_frame_ms": 6.1976449964276945,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 3.6684616670148293,
+            "min": 3.1582399999024346,
+            "max": 4.178683334127224
+          },
+          "max_frame_ms": {
+            "mean": 6.7706999980146065,
+            "min": 6.5341000008629635,
+            "max": 7.00729999516625
+          },
+          "p95_frame_ms": {
+            "mean": 5.617512495518893,
+            "min": 5.037379994610092,
+            "max": 6.1976449964276945
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:08.623241+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:08.764866+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:08.766591+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:09.428852+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:09.641394+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:09.643576+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 8.96880999886586,
+            "max_frame_ms": 18.144000001484528,
+            "p95_frame_ms": 13.63431499994476,
+            "over_budget_pct": 3.3333333333333335,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 8.719890001035916,
+            "max_frame_ms": 14.534699992509559,
+            "p95_frame_ms": 12.885014992934883,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 8.844349999950888,
+            "min": 8.719890001035916,
+            "max": 8.96880999886586
+          },
+          "max_frame_ms": {
+            "mean": 16.339349996997043,
+            "min": 14.534699992509559,
+            "max": 18.144000001484528
+          },
+          "p95_frame_ms": {
+            "mean": 13.25966499643982,
+            "min": 12.885014992934883,
+            "max": 13.63431499994476
+          },
+          "over_budget_pct": {
+            "mean": 1.6666666666666667,
+            "min": 0.0,
+            "max": 3.3333333333333335
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:10.362629+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:10.740014+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:10.741823+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:11.485981+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:11.867953+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:11.871102+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 14.602876665594522,
+            "max_frame_ms": 21.432499997899868,
+            "p95_frame_ms": 19.94026000174926,
+            "over_budget_pct": 20.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 18.09882666566409,
+            "max_frame_ms": 31.40569999231957,
+            "p95_frame_ms": 27.305579995299922,
+            "over_budget_pct": 53.333333333333336,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 16.350851665629307,
+            "min": 14.602876665594522,
+            "max": 18.09882666566409
+          },
+          "max_frame_ms": {
+            "mean": 26.41909999510972,
+            "min": 21.432499997899868,
+            "max": 31.40569999231957
+          },
+          "p95_frame_ms": {
+            "mean": 23.62291999852459,
+            "min": 19.94026000174926,
+            "max": 27.305579995299922
+          },
+          "over_budget_pct": {
+            "mean": 36.66666666666667,
+            "min": 20.0,
+            "max": 53.333333333333336
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:12.699554+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:13.415808+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:13.419641+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:14.463337+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:15.228633+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:15.231189+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 40.259613334395304,
+            "max_frame_ms": 65.67909999284893,
+            "p95_frame_ms": 48.8436499996169,
+            "over_budget_pct": 100.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 30.11437666718848,
+            "max_frame_ms": 35.54140000778716,
+            "p95_frame_ms": 33.318730006431,
+            "over_budget_pct": 100.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 35.186995000791896,
+            "min": 30.11437666718848,
+            "max": 40.259613334395304
+          },
+          "max_frame_ms": {
+            "mean": 50.61025000031805,
+            "min": 35.54140000778716,
+            "max": 65.67909999284893
+          },
+          "p95_frame_ms": {
+            "mean": 41.08119000302395,
+            "min": 33.318730006431,
+            "max": 48.8436499996169
+          },
+          "over_budget_pct": {
+            "mean": 100.0,
+            "min": 100.0,
+            "max": 100.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:16.175627+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:17.816099+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:17.821729+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:18.889110+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:20.182656+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:20.187817+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 19.210476667406812,
+            "max_frame_ms": 28.3460000064224,
+            "p95_frame_ms": 24.7464400010358,
+            "over_budget_pct": 86.66666666666667,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 19.33345666572374,
+            "max_frame_ms": 28.464999995776452,
+            "p95_frame_ms": 22.83408000439522,
+            "over_budget_pct": 76.66666666666667,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 19.271966666565277,
+            "min": 19.210476667406812,
+            "max": 19.33345666572374
+          },
+          "max_frame_ms": {
+            "mean": 28.405500001099426,
+            "min": 28.3460000064224,
+            "max": 28.464999995776452
+          },
+          "p95_frame_ms": {
+            "mean": 23.79026000271551,
+            "min": 22.83408000439522,
+            "max": 24.7464400010358
+          },
+          "over_budget_pct": {
+            "mean": 81.66666666666667,
+            "min": 76.66666666666667,
+            "max": 86.66666666666667
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:21.003062+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:21.819064+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:21.824595+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:22.644050+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:23.516379+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:23.519605+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 26.518213334687363,
+            "max_frame_ms": 31.31320000102278,
+            "p95_frame_ms": 30.751584999961775,
+            "over_budget_pct": 100.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 26.595606667494092,
+            "max_frame_ms": 49.029899993911386,
+            "p95_frame_ms": 37.68822499914675,
+            "over_budget_pct": 100.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 26.556910001090728,
+            "min": 26.518213334687363,
+            "max": 26.595606667494092
+          },
+          "max_frame_ms": {
+            "mean": 40.17154999746708,
+            "min": 31.31320000102278,
+            "max": 49.029899993911386
+          },
+          "p95_frame_ms": {
+            "mean": 34.21990499955426,
+            "min": 30.751584999961775,
+            "max": 37.68822499914675
+          },
+          "over_budget_pct": {
+            "mean": 100.0,
+            "min": 100.0,
+            "max": 100.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:24.353425+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:25.545632+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:25.550062+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:26.489765+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:27.634855+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:37:27.641268+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "settings_menu_teardown_complete",
+            "active_tab": "video",
+            "remaining_events": 2,
+            "service_closed": true,
+            "released_panels": 5,
+            "released_tab_buttons": 5,
+            "released_reset_buttons": 5,
+            "ui_surface_released": true,
+            "background_surface_released": true
+          }
+        ]
+      }
+    },
+    "hud": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 0.28129333368269727,
+            "max_frame_ms": 0.6290000019362196,
+            "p95_frame_ms": 0.34162998927058646,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921447.7859871,
+                "width": 1280,
+                "height": 720,
+                "theme": "DefaultTheme"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 0.25630666690024856,
+            "max_frame_ms": 0.43679999362211674,
+            "p95_frame_ms": 0.39709499615128135,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921447.9236913,
+                "width": 1280,
+                "height": 720,
+                "theme": "DefaultTheme"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 0.2688000002914729,
+            "min": 0.25630666690024856,
+            "max": 0.28129333368269727
+          },
+          "max_frame_ms": {
+            "mean": 0.5328999977791682,
+            "min": 0.43679999362211674,
+            "max": 0.6290000019362196
+          },
+          "p95_frame_ms": {
+            "mean": 0.3693624927109339,
+            "min": 0.34162998927058646,
+            "max": 0.39709499615128135
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921447.7859871,
+            "preset": "hud",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "hud_initialized",
+            "width": 1280,
+            "height": 720,
+            "theme": "DefaultTheme"
+          },
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921447.9236913,
+            "preset": "hud",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "hud_initialized",
+            "width": 1280,
+            "height": 720,
+            "theme": "DefaultTheme"
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 0.6333433329321755,
+            "max_frame_ms": 1.4177999983076006,
+            "p95_frame_ms": 1.0459700009960213,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921448.0594022,
+                "width": 1920,
+                "height": 1080,
+                "theme": "DefaultTheme"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 0.801203331987684,
+            "max_frame_ms": 2.0729999960167333,
+            "p95_frame_ms": 1.653894993796711,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921448.2497528,
+                "width": 1920,
+                "height": 1080,
+                "theme": "DefaultTheme"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 0.7172733324599297,
+            "min": 0.6333433329321755,
+            "max": 0.801203331987684
+          },
+          "max_frame_ms": {
+            "mean": 1.745399997162167,
+            "min": 1.4177999983076006,
+            "max": 2.0729999960167333
+          },
+          "p95_frame_ms": {
+            "mean": 1.3499324973963662,
+            "min": 1.0459700009960213,
+            "max": 1.653894993796711
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921448.0594022,
+            "preset": "hud",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "hud_initialized",
+            "width": 1920,
+            "height": 1080,
+            "theme": "DefaultTheme"
+          },
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921448.2497528,
+            "preset": "hud",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "hud_initialized",
+            "width": 1920,
+            "height": 1080,
+            "theme": "DefaultTheme"
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 1.2362633322481997,
+            "max_frame_ms": 2.9498000076273456,
+            "p95_frame_ms": 2.1169999956327947,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921448.4531982,
+                "width": 2560,
+                "height": 1440,
+                "theme": "DefaultTheme"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 1.14876000006916,
+            "max_frame_ms": 2.5304000009782612,
+            "p95_frame_ms": 2.207904995884745,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921448.6672926,
+                "width": 2560,
+                "height": 1440,
+                "theme": "DefaultTheme"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 1.1925116661586799,
+            "min": 1.14876000006916,
+            "max": 1.2362633322481997
+          },
+          "max_frame_ms": {
+            "mean": 2.7401000043028034,
+            "min": 2.5304000009782612,
+            "max": 2.9498000076273456
+          },
+          "p95_frame_ms": {
+            "mean": 2.16245249575877,
+            "min": 2.1169999956327947,
+            "max": 2.207904995884745
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921448.4531982,
+            "preset": "hud",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "hud_initialized",
+            "width": 2560,
+            "height": 1440,
+            "theme": "DefaultTheme"
+          },
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921448.6672926,
+            "preset": "hud",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "hud_initialized",
+            "width": 2560,
+            "height": 1440,
+            "theme": "DefaultTheme"
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.427510001386205,
+            "max_frame_ms": 5.045500001870096,
+            "p95_frame_ms": 3.609974997380049,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921448.867588,
+                "width": 3840,
+                "height": 2160,
+                "theme": "DefaultTheme"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 2.273269996900732,
+            "max_frame_ms": 3.926399993360974,
+            "p95_frame_ms": 3.405925002152797,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921449.1238725,
+                "width": 3840,
+                "height": 2160,
+                "theme": "DefaultTheme"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 2.3503899991434687,
+            "min": 2.273269996900732,
+            "max": 2.427510001386205
+          },
+          "max_frame_ms": {
+            "mean": 4.485949997615535,
+            "min": 3.926399993360974,
+            "max": 5.045500001870096
+          },
+          "p95_frame_ms": {
+            "mean": 3.507949999766423,
+            "min": 3.405925002152797,
+            "max": 3.609974997380049
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921448.867588,
+            "preset": "hud",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "hud_initialized",
+            "width": 3840,
+            "height": 2160,
+            "theme": "DefaultTheme"
+          },
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921449.1238725,
+            "preset": "hud",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "hud_initialized",
+            "width": 3840,
+            "height": 2160,
+            "theme": "DefaultTheme"
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 1.362266668972249,
+            "max_frame_ms": 2.4052000080700964,
+            "p95_frame_ms": 1.9298200058983632,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921449.3520207,
+                "width": 3440,
+                "height": 1440,
+                "theme": "DefaultTheme"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 1.804653333965689,
+            "max_frame_ms": 4.570999997667968,
+            "p95_frame_ms": 3.570155004854313,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921449.5466554,
+                "width": 3440,
+                "height": 1440,
+                "theme": "DefaultTheme"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 1.583460001468969,
+            "min": 1.362266668972249,
+            "max": 1.804653333965689
+          },
+          "max_frame_ms": {
+            "mean": 3.4881000028690323,
+            "min": 2.4052000080700964,
+            "max": 4.570999997667968
+          },
+          "p95_frame_ms": {
+            "mean": 2.749987505376338,
+            "min": 1.9298200058983632,
+            "max": 3.570155004854313
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921449.3520207,
+            "preset": "hud",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "hud_initialized",
+            "width": 3440,
+            "height": 1440,
+            "theme": "DefaultTheme"
+          },
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921449.5466554,
+            "preset": "hud",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "hud_initialized",
+            "width": 3440,
+            "height": 1440,
+            "theme": "DefaultTheme"
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.829913332728514,
+            "max_frame_ms": 7.14950000110548,
+            "p95_frame_ms": 4.2560649977531275,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921449.7966802,
+                "width": 5120,
+                "height": 1440,
+                "theme": "DefaultTheme"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 2.4028866663381145,
+            "max_frame_ms": 4.082900006324053,
+            "p95_frame_ms": 3.0904099949111687,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "hud_initialized",
+                "timestamp": 1761921450.0583456,
+                "width": 5120,
+                "height": 1440,
+                "theme": "DefaultTheme"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 2.6163999995333143,
+            "min": 2.4028866663381145,
+            "max": 2.829913332728514
+          },
+          "max_frame_ms": {
+            "mean": 5.616200003714766,
+            "min": 4.082900006324053,
+            "max": 7.14950000110548
+          },
+          "p95_frame_ms": {
+            "mean": 3.673237496332148,
+            "min": 3.0904099949111687,
+            "max": 4.2560649977531275
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921449.7966802,
+            "preset": "hud",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "hud_initialized",
+            "width": 5120,
+            "height": 1440,
+            "theme": "DefaultTheme"
+          },
+          {
+            "event": "ui_profile_hud_event",
+            "timestamp": 1761921450.0583456,
+            "preset": "hud",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "hud_initialized",
+            "width": 5120,
+            "height": 1440,
+            "theme": "DefaultTheme"
+          }
+        ]
+      }
+    },
+    "tutorial_entry": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 1.634786667515679,
+            "max_frame_ms": 4.051399999298155,
+            "p95_frame_ms": 2.597555004467722,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921450.394508,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921450.4002826,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921450.400407,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921450.422714,
+                "view": "tutorial"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 1.6703699987071257,
+            "max_frame_ms": 3.6034999939147383,
+            "p95_frame_ms": 3.118049999466165,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921450.7136672,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921450.7185848,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921450.7186701,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921450.7273047,
+                "view": "tutorial"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 1.6525783331114023,
+            "min": 1.634786667515679,
+            "max": 1.6703699987071257
+          },
+          "max_frame_ms": {
+            "mean": 3.827449996606447,
+            "min": 3.6034999939147383,
+            "max": 4.051399999298155
+          },
+          "p95_frame_ms": {
+            "mean": 2.8578025019669435,
+            "min": 2.597555004467722,
+            "max": 3.118049999466165
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.394508,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.4002826,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.400407,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.422714,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "view_changed",
+            "view": "tutorial"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.7136672,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.7185848,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.7186701,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921450.7273047,
+            "preset": "tutorial_entry",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "view_changed",
+            "view": "tutorial"
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.6308033343714974,
+            "max_frame_ms": 4.192299995338544,
+            "p95_frame_ms": 4.004035001707962,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921451.0431492,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921451.0508573,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921451.0509927,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921451.0579705,
+                "view": "tutorial"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 3.768179999800244,
+            "max_frame_ms": 8.865000010700896,
+            "p95_frame_ms": 7.121040007041297,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921451.3726623,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921451.3820133,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921451.3821483,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921451.3940585,
+                "view": "tutorial"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 3.1994916670858706,
+            "min": 2.6308033343714974,
+            "max": 3.768179999800244
+          },
+          "max_frame_ms": {
+            "mean": 6.52865000301972,
+            "min": 4.192299995338544,
+            "max": 8.865000010700896
+          },
+          "p95_frame_ms": {
+            "mean": 5.56253750437463,
+            "min": 4.004035001707962,
+            "max": 7.121040007041297
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.0431492,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.0508573,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.0509927,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.0579705,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "view_changed",
+            "view": "tutorial"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.3726623,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.3820133,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.3821483,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.3940585,
+            "preset": "tutorial_entry",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "view_changed",
+            "view": "tutorial"
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 6.977543331837903,
+            "max_frame_ms": 13.563800006522797,
+            "p95_frame_ms": 12.176139997609418,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921451.8312645,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921451.8487325,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921451.8488178,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921451.8583734,
+                "view": "tutorial"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 5.16429333317016,
+            "max_frame_ms": 8.711999995284714,
+            "p95_frame_ms": 7.53579500960768,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921452.4359498,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921452.4528852,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921452.4530003,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921452.4630797,
+                "view": "tutorial"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 6.070918332504031,
+            "min": 5.16429333317016,
+            "max": 6.977543331837903
+          },
+          "max_frame_ms": {
+            "mean": 11.137900000903755,
+            "min": 8.711999995284714,
+            "max": 13.563800006522797
+          },
+          "p95_frame_ms": {
+            "mean": 9.85596750360855,
+            "min": 7.53579500960768,
+            "max": 12.176139997609418
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.8312645,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.8487325,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.8488178,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921451.8583734,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "view_changed",
+            "view": "tutorial"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921452.4359498,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921452.4528852,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921452.4530003,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921452.4630797,
+            "preset": "tutorial_entry",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "view_changed",
+            "view": "tutorial"
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 13.84007333253976,
+            "max_frame_ms": 26.045199992950074,
+            "p95_frame_ms": 18.43850499644759,
+            "over_budget_pct": 20.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921452.9881182,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921453.021165,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921453.0213013,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921453.0338209,
+                "view": "tutorial"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 11.72135999998621,
+            "max_frame_ms": 16.129099996760488,
+            "p95_frame_ms": 15.592934998130659,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921454.0027726,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921454.039657,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921454.0398498,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921454.050601,
+                "view": "tutorial"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 12.780716666262986,
+            "min": 11.72135999998621,
+            "max": 13.84007333253976
+          },
+          "max_frame_ms": {
+            "mean": 21.08714999485528,
+            "min": 16.129099996760488,
+            "max": 26.045199992950074
+          },
+          "p95_frame_ms": {
+            "mean": 17.015719997289125,
+            "min": 15.592934998130659,
+            "max": 18.43850499644759
+          },
+          "over_budget_pct": {
+            "mean": 10.0,
+            "min": 0.0,
+            "max": 20.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921452.9881182,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921453.021165,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921453.0213013,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921453.0338209,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "view_changed",
+            "view": "tutorial"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.0027726,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.039657,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.0398498,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.050601,
+            "preset": "tutorial_entry",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "view_changed",
+            "view": "tutorial"
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 7.434840001709138,
+            "max_frame_ms": 11.50910000433214,
+            "p95_frame_ms": 10.075515000789892,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921454.8829157,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921454.9012296,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921454.9013865,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921454.9115217,
+                "view": "tutorial"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 8.14350333190911,
+            "max_frame_ms": 13.810599994030781,
+            "p95_frame_ms": 11.930744996061547,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921455.541168,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921455.56254,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921455.5633373,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921455.575371,
+                "view": "tutorial"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 7.789171666809125,
+            "min": 7.434840001709138,
+            "max": 8.14350333190911
+          },
+          "max_frame_ms": {
+            "mean": 12.65984999918146,
+            "min": 11.50910000433214,
+            "max": 13.810599994030781
+          },
+          "p95_frame_ms": {
+            "mean": 11.00312999842572,
+            "min": 10.075515000789892,
+            "max": 11.930744996061547
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.8829157,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.9012296,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.9013865,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921454.9115217,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "view_changed",
+            "view": "tutorial"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921455.541168,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921455.56254,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921455.5633373,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921455.575371,
+            "preset": "tutorial_entry",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "view_changed",
+            "view": "tutorial"
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 11.225096665536208,
+            "max_frame_ms": 17.38679999834858,
+            "p95_frame_ms": 15.782974991452647,
+            "over_budget_pct": 3.3333333333333335,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921456.2661414,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921456.2994516,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921456.2996132,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921456.313355,
+                "view": "tutorial"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 12.028639998849636,
+            "max_frame_ms": 22.52829998906236,
+            "p95_frame_ms": 18.642365001869607,
+            "over_budget_pct": 6.666666666666667,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761921457.1621428,
+                "view": "root"
+              },
+              {
+                "name": "button_pressed",
+                "timestamp": 1761921457.1928673,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "callback_unhandled",
+                "timestamp": 1761921457.1929722,
+                "view": "root",
+                "action": "TUTORIAL"
+              },
+              {
+                "name": "view_changed",
+                "timestamp": 1761921457.2077334,
+                "view": "tutorial"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 11.626868332192922,
+            "min": 11.225096665536208,
+            "max": 12.028639998849636
+          },
+          "max_frame_ms": {
+            "mean": 19.95754999370547,
+            "min": 17.38679999834858,
+            "max": 22.52829998906236
+          },
+          "p95_frame_ms": {
+            "mean": 17.212669996661127,
+            "min": 15.782974991452647,
+            "max": 18.642365001869607
+          },
+          "over_budget_pct": {
+            "mean": 5.0,
+            "min": 3.3333333333333335,
+            "max": 6.666666666666667
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921456.2661414,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921456.2994516,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921456.2996132,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921456.313355,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "view_changed",
+            "view": "tutorial"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921457.1621428,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921457.1928673,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "button_pressed",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921457.1929722,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "callback_unhandled",
+            "view": "root",
+            "action": "TUTORIAL"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761921457.2077334,
+            "preset": "tutorial_entry",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "view_changed",
+            "view": "tutorial"
+          }
+        ]
+      }
+    }
+  }
+}

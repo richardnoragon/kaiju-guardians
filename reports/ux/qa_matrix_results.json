@@ -1,0 +1,45 @@
+{
+  "executed_at": "2025-10-31T18:07:12Z",
+  "environment": {
+    "python_version": "3.13.5",
+    "platform": "Windows"
+  },
+  "suites": [
+    {
+      "name": "visual_resolution",
+      "path": "tests/visual/test_resolution_layouts__visual__v1.py",
+      "status": "passed",
+      "duration_seconds": 5.02,
+      "details": {
+        "baseline_regenerated_at": "2025-10-31T17:48:34Z",
+        "notes": "Updated 1280x720 snapshot after responsive layout adjustments for the minimum-spec profile."
+      }
+    },
+    {
+      "name": "accessibility_runtime",
+      "path": "tests/integration/ux/test_accessibility_runtime_toggles__integration__v1.py",
+      "status": "passed",
+      "duration_seconds": 1.52,
+      "details": {
+        "notes": "Conflict resolver permits layered high-contrast with colorblind filters while logging cautionary telemetry."
+      }
+    },
+    {
+      "name": "performance_settings_menu",
+      "path": "tests/performance/p0/ux/test_ui_rendering_performance__performance__v1.py",
+      "status": "passed",
+      "duration_seconds": 0.51
+    },
+    {
+      "name": "feedback_submission",
+      "path": "tests/integration/ux/test_feedback_submission__integration__v1.py",
+      "status": "passed",
+      "duration_seconds": 1.1
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  }
+}

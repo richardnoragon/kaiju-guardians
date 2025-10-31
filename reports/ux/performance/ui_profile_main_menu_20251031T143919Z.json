@@ -1,0 +1,37 @@
+{
+  "generated_at": "20251031T143919Z",
+  "preset": "main_menu",
+  "callable": null,
+  "frames": 60,
+  "warmup_frames": 10,
+  "delta_time": 0.016666666666666666,
+  "frame_budget_ms": 16.67,
+  "resolutions": {
+    "1280x720": {
+      "frame_count": 60,
+      "avg_frame_ms": 0.8823500000289641,
+      "min_frame_ms": 0.2693999995244667,
+      "max_frame_ms": 2.8651000029640272,
+      "p50_frame_ms": 0.5103500006953254,
+      "p95_frame_ms": 2.486640007555252,
+      "p99_frame_ms": 2.7253290032967916,
+      "avg_fps": 1133.3371110865007,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        1.1032,
+        1.1862,
+        1.2155,
+        1.8313,
+        2.4854
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761921559.1962025,
+          "view": "root"
+        }
+      ]
+    }
+  }
+}

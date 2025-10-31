@@ -1,0 +1,269 @@
+{
+  "generated_at": "20251031T102215Z",
+  "preset": "tutorial_entry",
+  "callable": null,
+  "frames": 240,
+  "warmup_frames": 60,
+  "delta_time": 0.016666666666666666,
+  "frame_budget_ms": 16.67,
+  "resolutions": {
+    "1280x720": {
+      "frame_count": 240,
+      "avg_frame_ms": 1.5094862502640656,
+      "min_frame_ms": 0.9691000013845041,
+      "max_frame_ms": 4.233899991959333,
+      "p50_frame_ms": 1.3548499991884455,
+      "p95_frame_ms": 2.39977500605164,
+      "p99_frame_ms": 3.2694199995603364,
+      "avg_fps": 662.477051265,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        1.1727,
+        1.1469,
+        1.3653,
+        1.1327,
+        1.0845
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761906122.7599313,
+          "view": "root"
+        },
+        {
+          "name": "button_pressed",
+          "timestamp": 1761906122.7740667,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "callback_unhandled",
+          "timestamp": 1761906122.7894924,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "view_changed",
+          "timestamp": 1761906122.808445,
+          "view": "tutorial"
+        }
+      ]
+    },
+    "1920x1080": {
+      "frame_count": 240,
+      "avg_frame_ms": 3.7184983336070823,
+      "min_frame_ms": 2.264299997477792,
+      "max_frame_ms": 15.712199994595721,
+      "p50_frame_ms": 3.261599995312281,
+      "p95_frame_ms": 6.355760007863864,
+      "p99_frame_ms": 8.661186004610492,
+      "avg_fps": 268.92576257522825,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        15.7122,
+        5.7547,
+        7.2835,
+        6.8672,
+        4.8731
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761906123.5807598,
+          "view": "root"
+        },
+        {
+          "name": "button_pressed",
+          "timestamp": 1761906123.6033325,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "callback_unhandled",
+          "timestamp": 1761906123.6214192,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "view_changed",
+          "timestamp": 1761906123.64517,
+          "view": "tutorial"
+        }
+      ]
+    },
+    "2560x1440": {
+      "frame_count": 240,
+      "avg_frame_ms": 4.832821666544381,
+      "min_frame_ms": 3.214800002751872,
+      "max_frame_ms": 8.881799993105233,
+      "p50_frame_ms": 4.637350000848528,
+      "p95_frame_ms": 6.9026449986267835,
+      "p99_frame_ms": 8.430320996849328,
+      "avg_fps": 206.91845654529013,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        3.3303,
+        4.4582,
+        4.1984,
+        6.2291,
+        3.64
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761906125.2196183,
+          "view": "root"
+        },
+        {
+          "name": "button_pressed",
+          "timestamp": 1761906125.2349803,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "callback_unhandled",
+          "timestamp": 1761906125.2498562,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "view_changed",
+          "timestamp": 1761906125.2735536,
+          "view": "tutorial"
+        }
+      ]
+    },
+    "3840x2160": {
+      "frame_count": 240,
+      "avg_frame_ms": 8.332155000243802,
+      "min_frame_ms": 6.068700007745065,
+      "max_frame_ms": 13.684999998076819,
+      "p50_frame_ms": 8.269400008430239,
+      "p95_frame_ms": 10.58644998920499,
+      "p99_frame_ms": 11.77346499564009,
+      "avg_fps": 120.01697039610276,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        9.2528,
+        8.9049,
+        8.0251,
+        8.1705,
+        6.2376
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761906127.116183,
+          "view": "root"
+        },
+        {
+          "name": "button_pressed",
+          "timestamp": 1761906127.1326482,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "callback_unhandled",
+          "timestamp": 1761906127.151357,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "view_changed",
+          "timestamp": 1761906127.1719272,
+          "view": "tutorial"
+        }
+      ]
+    },
+    "3440x1440": {
+      "frame_count": 240,
+      "avg_frame_ms": 6.137346666643377,
+      "min_frame_ms": 4.051399999298155,
+      "max_frame_ms": 10.396599987871014,
+      "p50_frame_ms": 5.9506999896257184,
+      "p95_frame_ms": 8.527040004992159,
+      "p99_frame_ms": 9.835004008928077,
+      "avg_fps": 162.9368608807815,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        6.4837,
+        5.6029,
+        6.1298,
+        6.8039,
+        4.9473
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761906130.0897613,
+          "view": "root"
+        },
+        {
+          "name": "button_pressed",
+          "timestamp": 1761906130.1040773,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "callback_unhandled",
+          "timestamp": 1761906130.1205404,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "view_changed",
+          "timestamp": 1761906130.1383412,
+          "view": "tutorial"
+        }
+      ]
+    },
+    "5120x1440": {
+      "frame_count": 240,
+      "avg_frame_ms": 9.153447083493424,
+      "min_frame_ms": 6.170399996335618,
+      "max_frame_ms": 13.976399990497157,
+      "p50_frame_ms": 9.055699993041344,
+      "p95_frame_ms": 11.784420003095875,
+      "p99_frame_ms": 12.919118999998316,
+      "avg_fps": 109.24846026622234,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        7.6858,
+        9.5485,
+        7.5921,
+        10.1621,
+        8.1729
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761906132.3514738,
+          "view": "root"
+        },
+        {
+          "name": "button_pressed",
+          "timestamp": 1761906132.3691342,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "callback_unhandled",
+          "timestamp": 1761906132.3857439,
+          "view": "root",
+          "action": "TUTORIAL"
+        },
+        {
+          "name": "view_changed",
+          "timestamp": 1761906132.4057238,
+          "view": "tutorial"
+        }
+      ]
+    }
+  }
+}

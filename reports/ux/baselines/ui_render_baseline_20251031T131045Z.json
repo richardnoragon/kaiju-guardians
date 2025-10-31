@@ -1,0 +1,4328 @@
+{
+  "profile": "ux_rendering_baseline",
+  "build": "local",
+  "captured_at": "2025-10-31T13:10:45.208188+00:00",
+  "runs": 30,
+  "frames": 240,
+  "warmup_frames": 60,
+  "delta_time": 0.016666666666666666,
+  "budget_ms": 16.67,
+  "fps_cap": 0,
+  "clear_color": [
+    10,
+    12,
+    28
+  ],
+  "presets": {
+    "main_menu": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 0.6234754160080532,
+            "max_frame_ms": 3.306500002508983,
+            "p95_frame_ms": 1.301974996749775,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915971.432988,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 0.6453549996876973,
+            "max_frame_ms": 4.031200005556457,
+            "p95_frame_ms": 1.1520199936057898,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915972.042929,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 2,
+            "avg_frame_ms": 0.6992154170196349,
+            "max_frame_ms": 3.0075999966356903,
+            "p95_frame_ms": 1.1714800079062107,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915972.6601093,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 3,
+            "avg_frame_ms": 0.5872533335301947,
+            "max_frame_ms": 1.706199996988289,
+            "p95_frame_ms": 1.1407400095777112,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915973.2947578,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 4,
+            "avg_frame_ms": 0.8193866662622895,
+            "max_frame_ms": 4.508199999690987,
+            "p95_frame_ms": 1.7951050009287426,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915973.9046645,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 5,
+            "avg_frame_ms": 0.5652870825845943,
+            "max_frame_ms": 3.4076000010827556,
+            "p95_frame_ms": 1.0552499959885606,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915974.6111133,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 6,
+            "avg_frame_ms": 0.5747575003018331,
+            "max_frame_ms": 3.4445000055711716,
+            "p95_frame_ms": 0.9942600016074713,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915975.2454967,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 7,
+            "avg_frame_ms": 0.6450904174926109,
+            "max_frame_ms": 4.668499997933395,
+            "p95_frame_ms": 1.3108499966619995,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915975.9215844,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 8,
+            "avg_frame_ms": 0.655731249692811,
+            "max_frame_ms": 3.017399998498149,
+            "p95_frame_ms": 1.5794299994013257,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915976.5290422,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 9,
+            "avg_frame_ms": 0.625308750992796,
+            "max_frame_ms": 2.105100007611327,
+            "p95_frame_ms": 1.3144950113201042,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915977.183944,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 10,
+            "avg_frame_ms": 0.6016120831191074,
+            "max_frame_ms": 2.881399996113032,
+            "p95_frame_ms": 1.2265100056538356,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915977.804298,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 11,
+            "avg_frame_ms": 0.5959004164954725,
+            "max_frame_ms": 2.3035000049276277,
+            "p95_frame_ms": 1.1158249966683798,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915978.431406,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 12,
+            "avg_frame_ms": 0.5858204158357694,
+            "max_frame_ms": 2.0969999895896763,
+            "p95_frame_ms": 1.1619350079854482,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915979.0495536,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 13,
+            "avg_frame_ms": 0.6791924995923182,
+            "max_frame_ms": 3.2809999975143,
+            "p95_frame_ms": 1.5046850050566711,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915979.6989658,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 14,
+            "avg_frame_ms": 0.5701095831682323,
+            "max_frame_ms": 3.115199986496009,
+            "p95_frame_ms": 1.1514649908349381,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915980.325824,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 15,
+            "avg_frame_ms": 0.6205087493071915,
+            "max_frame_ms": 3.442400004132651,
+            "p95_frame_ms": 1.2835500114306329,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915980.9925883,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 16,
+            "avg_frame_ms": 0.6140491671127771,
+            "max_frame_ms": 5.5376000091200694,
+            "p95_frame_ms": 1.1849049951706538,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915981.605167,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 17,
+            "avg_frame_ms": 0.5783079167789159,
+            "max_frame_ms": 5.524599997443147,
+            "p95_frame_ms": 1.2137899946537796,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915982.2281044,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 18,
+            "avg_frame_ms": 0.6251554170982369,
+            "max_frame_ms": 2.953000002889894,
+            "p95_frame_ms": 1.2121550040319555,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915982.8673527,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 19,
+            "avg_frame_ms": 0.6730445839518021,
+            "max_frame_ms": 3.1476000003749505,
+            "p95_frame_ms": 1.455794993671588,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915983.5058115,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 20,
+            "avg_frame_ms": 0.75333291648955,
+            "max_frame_ms": 6.1184999940451235,
+            "p95_frame_ms": 1.5154550077568258,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915984.1687872,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 21,
+            "avg_frame_ms": 0.5863579158055169,
+            "max_frame_ms": 2.3702999897068366,
+            "p95_frame_ms": 1.2185900020995175,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915984.8749237,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 22,
+            "avg_frame_ms": 0.7279575003849459,
+            "max_frame_ms": 3.5081000096397474,
+            "p95_frame_ms": 1.4369300071848554,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915985.5273514,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 23,
+            "avg_frame_ms": 0.5709887501628449,
+            "max_frame_ms": 2.9882999951951206,
+            "p95_frame_ms": 1.0914949983998665,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915986.2230325,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 24,
+            "avg_frame_ms": 0.645023333466573,
+            "max_frame_ms": 2.815499989083037,
+            "p95_frame_ms": 1.461379992542783,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915986.8890219,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 25,
+            "avg_frame_ms": 0.6968158331195203,
+            "max_frame_ms": 6.082899999455549,
+            "p95_frame_ms": 1.41176999604795,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915987.5724483,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 26,
+            "avg_frame_ms": 0.5509858337366799,
+            "max_frame_ms": 2.4351000029128045,
+            "p95_frame_ms": 1.206910001928917,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915988.248446,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 27,
+            "avg_frame_ms": 0.7155487497584545,
+            "max_frame_ms": 5.089099999167956,
+            "p95_frame_ms": 1.4882999959809227,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915988.9270542,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 28,
+            "avg_frame_ms": 0.6161941671962268,
+            "max_frame_ms": 3.3584000047994778,
+            "p95_frame_ms": 0.9975949993531665,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915989.608309,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 29,
+            "avg_frame_ms": 0.6590341667106259,
+            "max_frame_ms": 5.091500002890825,
+            "p95_frame_ms": 1.384999995207181,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915990.3108387,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 0.6368933610954425,
+            "min": 0.5509858337366799,
+            "max": 0.8193866662622895
+          },
+          "max_frame_ms": {
+            "mean": 3.5781266662525013,
+            "min": 1.706199996988289,
+            "max": 6.1184999940451235
+          },
+          "p95_frame_ms": {
+            "mean": 1.2846548338469186,
+            "min": 0.9942600016074713,
+            "max": 1.7951050009287426
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915971.432988,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915972.042929,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915972.6601093,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 2,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915973.2947578,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 3,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915973.9046645,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 4,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915974.6111133,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 5,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915975.2454967,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 6,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915975.9215844,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 7,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915976.5290422,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 8,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915977.183944,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 9,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915977.804298,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 10,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915978.431406,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 11,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915979.0495536,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 12,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915979.6989658,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 13,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915980.325824,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 14,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915980.9925883,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 15,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915981.605167,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 16,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915982.2281044,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 17,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915982.8673527,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 18,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915983.5058115,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 19,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915984.1687872,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 20,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915984.8749237,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 21,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915985.5273514,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 22,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915986.2230325,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 23,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915986.8890219,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 24,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915987.5724483,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 25,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915988.248446,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 26,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915988.9270542,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 27,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915989.608309,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 28,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915990.3108387,
+            "preset": "main_menu",
+            "resolution": "1280x720",
+            "run_index": 29,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 1.9681924998925144,
+            "max_frame_ms": 8.155999996233732,
+            "p95_frame_ms": 3.636580007878365,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915991.0383828,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 1.9430712492370124,
+            "max_frame_ms": 5.490800002007745,
+            "p95_frame_ms": 3.4373750073427787,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915992.1772695,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 2,
+            "avg_frame_ms": 1.9473133334637776,
+            "max_frame_ms": 10.027199998148717,
+            "p95_frame_ms": 3.8142399891512455,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915993.333977,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 3,
+            "avg_frame_ms": 1.8271012500311674,
+            "max_frame_ms": 4.907199996523559,
+            "p95_frame_ms": 3.0544650042429558,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915994.4927719,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 4,
+            "avg_frame_ms": 1.9795895835462336,
+            "max_frame_ms": 6.788400001823902,
+            "p95_frame_ms": 3.8160999996762244,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915995.6356487,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 5,
+            "avg_frame_ms": 1.9293899998956476,
+            "max_frame_ms": 9.823800006415695,
+            "p95_frame_ms": 3.3734699958586107,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915996.825154,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 6,
+            "avg_frame_ms": 1.975432916272742,
+            "max_frame_ms": 8.392999996431172,
+            "p95_frame_ms": 3.3437999984016633,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915997.9944844,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 7,
+            "avg_frame_ms": 2.0468116666961578,
+            "max_frame_ms": 7.5926999998046085,
+            "p95_frame_ms": 3.76622999610845,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761915999.1867294,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 8,
+            "avg_frame_ms": 1.8395050006195863,
+            "max_frame_ms": 4.972099995939061,
+            "p95_frame_ms": 3.211654996266588,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916000.3692586,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 9,
+            "avg_frame_ms": 1.9857966661826747,
+            "max_frame_ms": 7.000400000833906,
+            "p95_frame_ms": 3.563679999206213,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916001.5211744,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 10,
+            "avg_frame_ms": 1.8397370831128985,
+            "max_frame_ms": 5.482199994730763,
+            "p95_frame_ms": 2.9636200029926827,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916002.6978893,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 11,
+            "avg_frame_ms": 2.026066666743039,
+            "max_frame_ms": 11.815899997600354,
+            "p95_frame_ms": 3.700814988405903,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916003.873283,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 12,
+            "avg_frame_ms": 1.9022999997105217,
+            "max_frame_ms": 6.486300000688061,
+            "p95_frame_ms": 3.4902449879155015,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916005.076982,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 13,
+            "avg_frame_ms": 2.009012916823849,
+            "max_frame_ms": 7.126000011339784,
+            "p95_frame_ms": 3.729380000731907,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916006.2488291,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 14,
+            "avg_frame_ms": 1.9315391669806559,
+            "max_frame_ms": 6.145900013507344,
+            "p95_frame_ms": 3.4770499987644126,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916007.4401824,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 15,
+            "avg_frame_ms": 1.8860429164609134,
+            "max_frame_ms": 6.5316000109305605,
+            "p95_frame_ms": 3.5733499964408084,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916008.583332,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 16,
+            "avg_frame_ms": 1.8993129169151264,
+            "max_frame_ms": 6.5267000027233735,
+            "p95_frame_ms": 3.52627000029315,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916009.7522209,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 17,
+            "avg_frame_ms": 1.9249108333800298,
+            "max_frame_ms": 5.230700000538491,
+            "p95_frame_ms": 3.533135008183308,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916010.9243898,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 18,
+            "avg_frame_ms": 1.8612604168083635,
+            "max_frame_ms": 6.7596000008052215,
+            "p95_frame_ms": 3.297035001742188,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916012.0971272,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 19,
+            "avg_frame_ms": 1.8384287504280412,
+            "max_frame_ms": 6.277899999986403,
+            "p95_frame_ms": 3.3314950087515167,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916013.243501,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 20,
+            "avg_frame_ms": 2.0699049999166164,
+            "max_frame_ms": 6.572900005267002,
+            "p95_frame_ms": 4.012749998946673,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916014.3688173,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 21,
+            "avg_frame_ms": 2.0265487501698467,
+            "max_frame_ms": 6.335899990517646,
+            "p95_frame_ms": 4.111355000350156,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916015.5611095,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 22,
+            "avg_frame_ms": 2.23047875000096,
+            "max_frame_ms": 14.177899996866472,
+            "p95_frame_ms": 5.087039998034015,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916016.8273287,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 23,
+            "avg_frame_ms": 2.2127691666052365,
+            "max_frame_ms": 7.083799995598383,
+            "p95_frame_ms": 4.417889998876488,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916018.1423786,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 24,
+            "avg_frame_ms": 2.2261849998055063,
+            "max_frame_ms": 9.989300000597723,
+            "p95_frame_ms": 4.316309994464972,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916019.496509,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 25,
+            "avg_frame_ms": 1.859142083291469,
+            "max_frame_ms": 6.783999997423962,
+            "p95_frame_ms": 3.177030005463166,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916020.809331,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 26,
+            "avg_frame_ms": 1.4186387494191877,
+            "max_frame_ms": 4.098000004887581,
+            "p95_frame_ms": 2.499389991862699,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916021.919366,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 27,
+            "avg_frame_ms": 1.5035883335561568,
+            "max_frame_ms": 4.332099997554906,
+            "p95_frame_ms": 2.434435007307911,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916022.8438108,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 28,
+            "avg_frame_ms": 1.3420145831332775,
+            "max_frame_ms": 2.9842999938409775,
+            "p95_frame_ms": 2.0988799980841573,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916023.765982,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 29,
+            "avg_frame_ms": 1.5456941666343482,
+            "max_frame_ms": 4.702199992607348,
+            "p95_frame_ms": 2.460485009942203,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916024.6321824,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 1.8998593471911185,
+            "min": 1.3420145831332775,
+            "max": 2.23047875000096
+          },
+          "max_frame_ms": {
+            "mean": 6.953160000072482,
+            "min": 2.9842999938409775,
+            "max": 14.177899996866472
+          },
+          "p95_frame_ms": {
+            "mean": 3.4751851663895637,
+            "min": 2.0988799980841573,
+            "max": 5.087039998034015
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915991.0383828,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915992.1772695,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915993.333977,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 2,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915994.4927719,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 3,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915995.6356487,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 4,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915996.825154,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 5,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915997.9944844,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 6,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761915999.1867294,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 7,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916000.3692586,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 8,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916001.5211744,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 9,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916002.6978893,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 10,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916003.873283,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 11,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916005.076982,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 12,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916006.2488291,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 13,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916007.4401824,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 14,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916008.583332,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 15,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916009.7522209,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 16,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916010.9243898,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 17,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916012.0971272,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 18,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916013.243501,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 19,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916014.3688173,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 20,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916015.5611095,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 21,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916016.8273287,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 22,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916018.1423786,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 23,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916019.496509,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 24,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916020.809331,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 25,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916021.919366,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 26,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916022.8438108,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 27,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916023.765982,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 28,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916024.6321824,
+            "preset": "main_menu",
+            "resolution": "1920x1080",
+            "run_index": 29,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.44731999985864,
+            "max_frame_ms": 5.5367999884765595,
+            "p95_frame_ms": 3.767630008223932,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916025.624133,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 2.325078749709064,
+            "max_frame_ms": 4.743099998449907,
+            "p95_frame_ms": 3.618744993582366,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916026.8940575,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 2,
+            "avg_frame_ms": 2.3141679165443443,
+            "max_frame_ms": 5.844200000865385,
+            "p95_frame_ms": 3.7704699891037303,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916028.1195433,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 3,
+            "avg_frame_ms": 3.116567916367785,
+            "max_frame_ms": 10.481300007086247,
+            "p95_frame_ms": 5.652430006739449,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916029.383255,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 4,
+            "avg_frame_ms": 2.4159258339447356,
+            "max_frame_ms": 4.77889999456238,
+            "p95_frame_ms": 3.551860004517948,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916031.0515237,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 5,
+            "avg_frame_ms": 2.5423691664400394,
+            "max_frame_ms": 4.937599995173514,
+            "p95_frame_ms": 3.99149000440957,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916032.2989721,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 6,
+            "avg_frame_ms": 2.5128695835519466,
+            "max_frame_ms": 5.585399994743057,
+            "p95_frame_ms": 3.927150008530589,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916033.5812523,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 7,
+            "avg_frame_ms": 2.4527012503919345,
+            "max_frame_ms": 4.90860000718385,
+            "p95_frame_ms": 3.8333400094415992,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916034.8657246,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 8,
+            "avg_frame_ms": 2.1855737500421433,
+            "max_frame_ms": 4.951099996105768,
+            "p95_frame_ms": 3.5929850004322357,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916036.1299024,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 9,
+            "avg_frame_ms": 2.113928750198587,
+            "max_frame_ms": 4.429599997820333,
+            "p95_frame_ms": 3.3464699932665085,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916037.3074613,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 10,
+            "avg_frame_ms": 2.149338750374833,
+            "max_frame_ms": 4.5086000027367845,
+            "p95_frame_ms": 3.262100006395485,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916038.4441195,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 11,
+            "avg_frame_ms": 2.0631366669476847,
+            "max_frame_ms": 4.314599995268509,
+            "p95_frame_ms": 2.951665000728094,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916039.591485,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 12,
+            "avg_frame_ms": 2.1559445830159043,
+            "max_frame_ms": 4.629900009604171,
+            "p95_frame_ms": 3.232059998845216,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916040.7405326,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 13,
+            "avg_frame_ms": 2.099818750381625,
+            "max_frame_ms": 4.774000000907108,
+            "p95_frame_ms": 3.1984900015231683,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916041.8890512,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 14,
+            "avg_frame_ms": 2.2375529163279375,
+            "max_frame_ms": 4.584000009344891,
+            "p95_frame_ms": 3.6098350079555512,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916043.0432868,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 15,
+            "avg_frame_ms": 2.0667904159684745,
+            "max_frame_ms": 5.216300007305108,
+            "p95_frame_ms": 3.400815005443288,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916044.2289932,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 16,
+            "avg_frame_ms": 2.2687916663926444,
+            "max_frame_ms": 4.6639999927720055,
+            "p95_frame_ms": 3.510714995354647,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916045.371043,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 17,
+            "avg_frame_ms": 2.0889616671411204,
+            "max_frame_ms": 4.154700000071898,
+            "p95_frame_ms": 3.00857500187703,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916046.5729687,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 18,
+            "avg_frame_ms": 2.301509999354797,
+            "max_frame_ms": 4.52259999292437,
+            "p95_frame_ms": 3.7060699927678793,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916047.7370038,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 19,
+            "avg_frame_ms": 2.295089166788481,
+            "max_frame_ms": 4.90039998840075,
+            "p95_frame_ms": 3.6457599962886884,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916048.9321158,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 20,
+            "avg_frame_ms": 2.309660416600915,
+            "max_frame_ms": 5.237400007899851,
+            "p95_frame_ms": 3.6606850058888063,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916050.119641,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 21,
+            "avg_frame_ms": 2.0774508329850505,
+            "max_frame_ms": 4.422999991220422,
+            "p95_frame_ms": 3.187369996885535,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916051.3313541,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 22,
+            "avg_frame_ms": 2.1628704163352572,
+            "max_frame_ms": 4.428699990967289,
+            "p95_frame_ms": 3.3342049879138353,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916052.472875,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 23,
+            "avg_frame_ms": 2.032677500271044,
+            "max_frame_ms": 4.799100002855994,
+            "p95_frame_ms": 2.986625012999864,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916053.637515,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 24,
+            "avg_frame_ms": 2.2424679176159166,
+            "max_frame_ms": 4.612000004271977,
+            "p95_frame_ms": 3.618720006488726,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916054.781622,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 25,
+            "avg_frame_ms": 2.1287474994702884,
+            "max_frame_ms": 5.837999997311272,
+            "p95_frame_ms": 3.5706449918507115,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916055.9764175,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 26,
+            "avg_frame_ms": 2.1528604164511003,
+            "max_frame_ms": 4.671600006986409,
+            "p95_frame_ms": 3.3738750018528663,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916057.1355567,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 27,
+            "avg_frame_ms": 2.0920304165580696,
+            "max_frame_ms": 4.14479999744799,
+            "p95_frame_ms": 3.059870003198736,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916058.3072402,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 28,
+            "avg_frame_ms": 2.4361508340007276,
+            "max_frame_ms": 7.985300006112084,
+            "p95_frame_ms": 3.913934994488954,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916059.4572809,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 29,
+            "avg_frame_ms": 2.112542499889969,
+            "max_frame_ms": 4.6344999864231795,
+            "p95_frame_ms": 3.07512500803568,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916060.7858007,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 2.263363208330702,
+            "min": 2.032677500271044,
+            "max": 3.116567916367785
+          },
+          "max_frame_ms": {
+            "mean": 5.108003332376636,
+            "min": 4.14479999744799,
+            "max": 10.481300007086247
+          },
+          "p95_frame_ms": {
+            "mean": 3.545323667834356,
+            "min": 2.951665000728094,
+            "max": 5.652430006739449
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916025.624133,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916026.8940575,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916028.1195433,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 2,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916029.383255,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 3,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916031.0515237,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 4,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916032.2989721,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 5,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916033.5812523,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 6,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916034.8657246,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 7,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916036.1299024,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 8,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916037.3074613,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 9,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916038.4441195,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 10,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916039.591485,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 11,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916040.7405326,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 12,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916041.8890512,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 13,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916043.0432868,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 14,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916044.2289932,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 15,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916045.371043,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 16,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916046.5729687,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 17,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916047.7370038,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 18,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916048.9321158,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 19,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916050.119641,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 20,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916051.3313541,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 21,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916052.472875,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 22,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916053.637515,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 23,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916054.781622,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 24,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916055.9764175,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 25,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916057.1355567,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 26,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916058.3072402,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 27,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916059.4572809,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 28,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916060.7858007,
+            "preset": "main_menu",
+            "resolution": "2560x1440",
+            "run_index": 29,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 4.970898333825365,
+            "max_frame_ms": 10.146200002054684,
+            "p95_frame_ms": 7.167325001501012,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916062.0072563,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 5.094449999887729,
+            "max_frame_ms": 11.918599993805401,
+            "p95_frame_ms": 7.412364993069785,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916064.2737913,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 2,
+            "avg_frame_ms": 4.8229179169842,
+            "max_frame_ms": 9.176000006846152,
+            "p95_frame_ms": 6.872560006013373,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916066.5868037,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 3,
+            "avg_frame_ms": 4.898284583274896,
+            "max_frame_ms": 9.029900000314228,
+            "p95_frame_ms": 6.985884995810918,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916068.8598626,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 4,
+            "avg_frame_ms": 5.8730637504292345,
+            "max_frame_ms": 9.99479999882169,
+            "p95_frame_ms": 8.482510002795605,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916071.099754,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 5,
+            "avg_frame_ms": 5.787541666480441,
+            "max_frame_ms": 10.236699992674403,
+            "p95_frame_ms": 8.331034998991525,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916073.6624253,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 6,
+            "avg_frame_ms": 5.511162916688288,
+            "max_frame_ms": 11.264300002949312,
+            "p95_frame_ms": 8.426899996266002,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916076.253066,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 7,
+            "avg_frame_ms": 5.849989166017622,
+            "max_frame_ms": 13.08029999199789,
+            "p95_frame_ms": 9.838769997440975,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916078.7765718,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 8,
+            "avg_frame_ms": 5.595995833573397,
+            "max_frame_ms": 12.814100002287887,
+            "p95_frame_ms": 8.54699500268907,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916081.3528194,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 9,
+            "avg_frame_ms": 5.667625833060204,
+            "max_frame_ms": 13.131300001987256,
+            "p95_frame_ms": 8.334349990036568,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916083.9205322,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 10,
+            "avg_frame_ms": 4.9858283333378495,
+            "max_frame_ms": 11.274699994828552,
+            "p95_frame_ms": 7.427555004687746,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916086.4469116,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 11,
+            "avg_frame_ms": 6.275339999956486,
+            "max_frame_ms": 15.828600007807836,
+            "p95_frame_ms": 11.827680002170377,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916088.834048,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 12,
+            "avg_frame_ms": 5.03135083381494,
+            "max_frame_ms": 9.595300012733787,
+            "p95_frame_ms": 7.528895000723423,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916091.5185258,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 13,
+            "avg_frame_ms": 5.049452916925172,
+            "max_frame_ms": 8.640199986984953,
+            "p95_frame_ms": 7.2840850007196405,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916093.8369713,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 14,
+            "avg_frame_ms": 4.820076667177394,
+            "max_frame_ms": 8.704799998668022,
+            "p95_frame_ms": 6.923545001336606,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916096.1900532,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 15,
+            "avg_frame_ms": 4.881700833296539,
+            "max_frame_ms": 8.277200002339669,
+            "p95_frame_ms": 6.643805005296596,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916098.6215255,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 16,
+            "avg_frame_ms": 5.0214595828947495,
+            "max_frame_ms": 10.943800007225946,
+            "p95_frame_ms": 7.313819999399128,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916100.879541,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 17,
+            "avg_frame_ms": 4.84545041720897,
+            "max_frame_ms": 9.787799994228408,
+            "p95_frame_ms": 7.252354996307984,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916103.166305,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 18,
+            "avg_frame_ms": 5.137372916518264,
+            "max_frame_ms": 9.239299994078465,
+            "p95_frame_ms": 7.418030006374465,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916105.4469304,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 19,
+            "avg_frame_ms": 4.977683750682142,
+            "max_frame_ms": 8.880800000042655,
+            "p95_frame_ms": 7.535614998050732,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916107.7714026,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 20,
+            "avg_frame_ms": 5.024864582568019,
+            "max_frame_ms": 9.322700003394857,
+            "p95_frame_ms": 7.328504994075047,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916110.0384765,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 21,
+            "avg_frame_ms": 4.895979999976892,
+            "max_frame_ms": 8.421299993642606,
+            "p95_frame_ms": 7.215584994992239,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916112.372638,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 22,
+            "avg_frame_ms": 5.030942083552266,
+            "max_frame_ms": 9.113699998124503,
+            "p95_frame_ms": 7.25106000099913,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916114.6588104,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 23,
+            "avg_frame_ms": 5.262129166233838,
+            "max_frame_ms": 10.196799994446337,
+            "p95_frame_ms": 7.609814999887018,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916116.9439147,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 24,
+            "avg_frame_ms": 5.209814583152668,
+            "max_frame_ms": 8.312999998452142,
+            "p95_frame_ms": 7.624310006940501,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916119.3358362,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 25,
+            "avg_frame_ms": 5.010568749336623,
+            "max_frame_ms": 12.911400001030415,
+            "p95_frame_ms": 7.2244499999214895,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916121.7488477,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 26,
+            "avg_frame_ms": 5.133175416267477,
+            "max_frame_ms": 9.064300000318326,
+            "p95_frame_ms": 7.2806250012945375,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916124.03803,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 27,
+            "avg_frame_ms": 5.056474166061283,
+            "max_frame_ms": 8.677699996042065,
+            "p95_frame_ms": 7.270950006204657,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916126.3638387,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 28,
+            "avg_frame_ms": 5.486973750460796,
+            "max_frame_ms": 16.592100000707433,
+            "p95_frame_ms": 9.018505000858568,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916128.6778271,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 29,
+            "avg_frame_ms": 5.071098333246482,
+            "max_frame_ms": 9.106999990763143,
+            "p95_frame_ms": 7.738345006509912,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916131.106095,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 5.209322236096341,
+            "min": 4.820076667177394,
+            "max": 6.275339999956486
+          },
+          "max_frame_ms": {
+            "mean": 10.456156665653301,
+            "min": 8.277200002339669,
+            "max": 16.592100000707433
+          },
+          "p95_frame_ms": {
+            "mean": 7.770541000378821,
+            "min": 6.643805005296596,
+            "max": 11.827680002170377
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916062.0072563,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916064.2737913,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916066.5868037,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 2,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916068.8598626,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 3,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916071.099754,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 4,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916073.6624253,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 5,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916076.253066,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 6,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916078.7765718,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 7,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916081.3528194,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 8,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916083.9205322,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 9,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916086.4469116,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 10,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916088.834048,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 11,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916091.5185258,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 12,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916093.8369713,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 13,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916096.1900532,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 14,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916098.6215255,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 15,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916100.879541,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 16,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916103.166305,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 17,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916105.4469304,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 18,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916107.7714026,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 19,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916110.0384765,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 20,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916112.372638,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 21,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916114.6588104,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 22,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916116.9439147,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 23,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916119.3358362,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 24,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916121.7488477,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 25,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916124.03803,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 26,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916126.3638387,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 27,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916128.6778271,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 28,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916131.106095,
+            "preset": "main_menu",
+            "resolution": "3840x2160",
+            "run_index": 29,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 2.970766665869936,
+            "max_frame_ms": 5.871899993508123,
+            "p95_frame_ms": 4.629679991921876,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916133.4138167,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 3.1671174998943266,
+            "max_frame_ms": 7.890599998063408,
+            "p95_frame_ms": 4.839204998279456,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916134.937026,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 2,
+            "avg_frame_ms": 4.205035000328887,
+            "max_frame_ms": 10.061900000437163,
+            "p95_frame_ms": 6.667139996716284,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916136.493139,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 3,
+            "avg_frame_ms": 2.872640000108125,
+            "max_frame_ms": 5.533600007765926,
+            "p95_frame_ms": 4.284814997663489,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916138.413055,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 4,
+            "avg_frame_ms": 3.1403408336094194,
+            "max_frame_ms": 6.699699995806441,
+            "p95_frame_ms": 4.723560001002625,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916140.0133073,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 5,
+            "avg_frame_ms": 2.92354374948142,
+            "max_frame_ms": 5.754700003308244,
+            "p95_frame_ms": 4.386874997726406,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916141.6587954,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 6,
+            "avg_frame_ms": 2.9350629168523787,
+            "max_frame_ms": 5.705700008547865,
+            "p95_frame_ms": 4.547305000596678,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916143.2413957,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 7,
+            "avg_frame_ms": 2.8677058337658914,
+            "max_frame_ms": 6.231000006664544,
+            "p95_frame_ms": 4.210475007857893,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916144.8360422,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 8,
+            "avg_frame_ms": 2.7672833333175126,
+            "max_frame_ms": 5.352200008928776,
+            "p95_frame_ms": 4.000465001445261,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916146.3411086,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 9,
+            "avg_frame_ms": 3.205440834305288,
+            "max_frame_ms": 7.040000011329539,
+            "p95_frame_ms": 4.861735003214561,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916147.8422878,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 10,
+            "avg_frame_ms": 3.5054766668205652,
+            "max_frame_ms": 9.601200014003552,
+            "p95_frame_ms": 5.501680000452325,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916149.5062835,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 11,
+            "avg_frame_ms": 2.998188750158685,
+            "max_frame_ms": 6.169499989482574,
+            "p95_frame_ms": 4.550830009247873,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916151.3577096,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 12,
+            "avg_frame_ms": 3.0083120832690233,
+            "max_frame_ms": 7.420100009767339,
+            "p95_frame_ms": 4.560105001291959,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916152.8896768,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 13,
+            "avg_frame_ms": 2.9518008334586434,
+            "max_frame_ms": 5.746700000599958,
+            "p95_frame_ms": 4.566705007891869,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916154.4601982,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 14,
+            "avg_frame_ms": 2.9599775000557806,
+            "max_frame_ms": 7.208099996205419,
+            "p95_frame_ms": 4.623509996599749,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916156.015482,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 15,
+            "avg_frame_ms": 2.9849275001955298,
+            "max_frame_ms": 5.883999998332001,
+            "p95_frame_ms": 4.498350002540973,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916157.5376692,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 16,
+            "avg_frame_ms": 3.0080579162434637,
+            "max_frame_ms": 7.288900000276044,
+            "p95_frame_ms": 4.821425001136959,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916159.0727992,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 17,
+            "avg_frame_ms": 3.007197083570645,
+            "max_frame_ms": 5.1441999967209995,
+            "p95_frame_ms": 4.418920009629801,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916160.621399,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 18,
+            "avg_frame_ms": 2.9767774999830485,
+            "max_frame_ms": 8.723799997824244,
+            "p95_frame_ms": 4.718554999999469,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916162.143037,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 19,
+            "avg_frame_ms": 2.912622500419578,
+            "max_frame_ms": 7.5130000041099265,
+            "p95_frame_ms": 4.530280009203123,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916163.6861467,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 20,
+            "avg_frame_ms": 2.9165799998130146,
+            "max_frame_ms": 5.341800002497621,
+            "p95_frame_ms": 4.409620003571034,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916165.2316568,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 21,
+            "avg_frame_ms": 3.1498033333264175,
+            "max_frame_ms": 7.119200003216974,
+            "p95_frame_ms": 4.881930000556167,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916166.7699137,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 22,
+            "avg_frame_ms": 3.0958574994050045,
+            "max_frame_ms": 5.383299998356961,
+            "p95_frame_ms": 4.689339998731156,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916168.3408117,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 23,
+            "avg_frame_ms": 3.108649583252069,
+            "max_frame_ms": 6.946699999389239,
+            "p95_frame_ms": 4.897469994466519,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916169.8975947,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 24,
+            "avg_frame_ms": 2.8541325002758335,
+            "max_frame_ms": 6.113799987360835,
+            "p95_frame_ms": 4.513105002115481,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916171.4608128,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 25,
+            "avg_frame_ms": 2.998814166555045,
+            "max_frame_ms": 8.26670000969898,
+            "p95_frame_ms": 4.649279994919197,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916172.9894109,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 26,
+            "avg_frame_ms": 2.9095766664492353,
+            "max_frame_ms": 5.44860000081826,
+            "p95_frame_ms": 4.432245001225963,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916174.5530164,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 27,
+            "avg_frame_ms": 3.1104333333739,
+            "max_frame_ms": 6.379300000844523,
+            "p95_frame_ms": 4.745890002232043,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916176.0973687,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 28,
+            "avg_frame_ms": 3.0765291667194106,
+            "max_frame_ms": 6.2642999982926995,
+            "p95_frame_ms": 4.679344999749446,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916177.6668293,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 29,
+            "avg_frame_ms": 3.003479583397469,
+            "max_frame_ms": 5.373800013330765,
+            "p95_frame_ms": 4.572515003383159,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916179.2153056,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 3.053071027809185,
+            "min": 2.7672833333175126,
+            "max": 4.205035000328887
+          },
+          "max_frame_ms": {
+            "mean": 6.649276668516298,
+            "min": 5.1441999967209995,
+            "max": 10.061900000437163
+          },
+          "p95_frame_ms": {
+            "mean": 4.680411834512293,
+            "min": 4.000465001445261,
+            "max": 6.667139996716284
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916133.4138167,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916134.937026,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916136.493139,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 2,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916138.413055,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 3,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916140.0133073,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 4,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916141.6587954,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 5,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916143.2413957,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 6,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916144.8360422,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 7,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916146.3411086,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 8,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916147.8422878,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 9,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916149.5062835,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 10,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916151.3577096,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 11,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916152.8896768,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 12,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916154.4601982,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 13,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916156.015482,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 14,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916157.5376692,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 15,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916159.0727992,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 16,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916160.621399,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 17,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916162.143037,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 18,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916163.6861467,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 19,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916165.2316568,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 20,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916166.7699137,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 21,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916168.3408117,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 22,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916169.8975947,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 23,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916171.4608128,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 24,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916172.9894109,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 25,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916174.5530164,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 26,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916176.0973687,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 27,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916177.6668293,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 28,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916179.2153056,
+            "preset": "main_menu",
+            "resolution": "3440x1440",
+            "run_index": 29,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 4.487897499529936,
+            "max_frame_ms": 11.098800008767284,
+            "p95_frame_ms": 6.535284993151435,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916180.8746555,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 1,
+            "avg_frame_ms": 4.4172412498179865,
+            "max_frame_ms": 7.694299987633713,
+            "p95_frame_ms": 6.593330009491182,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916183.019842,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 2,
+            "avg_frame_ms": 4.4695033326812945,
+            "max_frame_ms": 7.815200006007217,
+            "p95_frame_ms": 6.689229999756205,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916185.1641948,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 3,
+            "avg_frame_ms": 4.283489167634495,
+            "max_frame_ms": 7.806699999491684,
+            "p95_frame_ms": 6.473450003250036,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916187.3023453,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 4,
+            "avg_frame_ms": 4.426062083196787,
+            "max_frame_ms": 8.94069999048952,
+            "p95_frame_ms": 6.541585007653338,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916189.433255,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 5,
+            "avg_frame_ms": 4.447830416756915,
+            "max_frame_ms": 8.206899990909733,
+            "p95_frame_ms": 6.287899989547441,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916191.5587766,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 6,
+            "avg_frame_ms": 4.484565000408717,
+            "max_frame_ms": 9.821600004215725,
+            "p95_frame_ms": 6.812335002905455,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916193.703152,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 7,
+            "avg_frame_ms": 4.50004208360042,
+            "max_frame_ms": 8.555699998396449,
+            "p95_frame_ms": 6.3241499978175835,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916195.8366723,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 8,
+            "avg_frame_ms": 4.443929999979446,
+            "max_frame_ms": 11.515499994857237,
+            "p95_frame_ms": 6.742364996898682,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916197.959441,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 9,
+            "avg_frame_ms": 4.4509100001353845,
+            "max_frame_ms": 7.827800000086427,
+            "p95_frame_ms": 6.507110003440173,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916200.111541,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 10,
+            "avg_frame_ms": 4.504182916753052,
+            "max_frame_ms": 8.183700003428385,
+            "p95_frame_ms": 6.300699998246272,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916202.2455547,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 11,
+            "avg_frame_ms": 4.328332083544713,
+            "max_frame_ms": 7.750599994324148,
+            "p95_frame_ms": 6.245360006869304,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916204.388927,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 12,
+            "avg_frame_ms": 4.495217916943754,
+            "max_frame_ms": 7.422499998938292,
+            "p95_frame_ms": 6.341809994046342,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916206.5211785,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 13,
+            "avg_frame_ms": 5.982622916659845,
+            "max_frame_ms": 21.31859998917207,
+            "p95_frame_ms": 10.532819998479672,
+            "over_budget_pct": 0.8333333333333334,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916208.662761,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 14,
+            "avg_frame_ms": 4.32302458320919,
+            "max_frame_ms": 8.004900009837002,
+            "p95_frame_ms": 6.3338349922560155,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916211.2112956,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 15,
+            "avg_frame_ms": 4.353340417037543,
+            "max_frame_ms": 7.908500003395602,
+            "p95_frame_ms": 6.296525000652764,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916213.3550708,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 16,
+            "avg_frame_ms": 4.4449604166705585,
+            "max_frame_ms": 8.022000009077601,
+            "p95_frame_ms": 6.285879996721633,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916215.462845,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 17,
+            "avg_frame_ms": 4.477447499387684,
+            "max_frame_ms": 9.983800002373755,
+            "p95_frame_ms": 6.666745003894902,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916217.6153195,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 18,
+            "avg_frame_ms": 4.360015833299258,
+            "max_frame_ms": 7.709900004556403,
+            "p95_frame_ms": 6.341275009617673,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916219.7562792,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 19,
+            "avg_frame_ms": 4.272066666756776,
+            "max_frame_ms": 7.015299997874536,
+            "p95_frame_ms": 6.126539994875202,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916221.8505087,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 20,
+            "avg_frame_ms": 4.38638833341732,
+            "max_frame_ms": 7.9741999943507835,
+            "p95_frame_ms": 6.3037900035851635,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916223.9691422,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 21,
+            "avg_frame_ms": 4.437726250034757,
+            "max_frame_ms": 7.462400011718273,
+            "p95_frame_ms": 6.303740003932035,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916226.072266,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 22,
+            "avg_frame_ms": 4.346574166568947,
+            "max_frame_ms": 7.208399998489767,
+            "p95_frame_ms": 6.197394996706861,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916228.226864,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 23,
+            "avg_frame_ms": 4.361341666602432,
+            "max_frame_ms": 8.373499993467703,
+            "p95_frame_ms": 6.200624990742653,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916230.3634832,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 24,
+            "avg_frame_ms": 4.518711666787567,
+            "max_frame_ms": 9.553699987009168,
+            "p95_frame_ms": 6.3870799996948335,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916232.5008135,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 25,
+            "avg_frame_ms": 4.511924166763492,
+            "max_frame_ms": 8.582700000260957,
+            "p95_frame_ms": 6.481554999481886,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916234.7112145,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 26,
+            "avg_frame_ms": 4.441250833770027,
+            "max_frame_ms": 9.293799987062812,
+            "p95_frame_ms": 6.436215006397102,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916236.8608563,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 27,
+            "avg_frame_ms": 4.368785001012536,
+            "max_frame_ms": 7.409700003336184,
+            "p95_frame_ms": 6.288989991298877,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916238.9868987,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 28,
+            "avg_frame_ms": 4.450206249384792,
+            "max_frame_ms": 8.133499999530613,
+            "p95_frame_ms": 6.416309992346212,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916241.1460946,
+                "view": "root"
+              }
+            ]
+          },
+          {
+            "run_index": 29,
+            "avg_frame_ms": 4.547700833245472,
+            "max_frame_ms": 8.279499990749173,
+            "p95_frame_ms": 6.654429995978717,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "menu_initialized",
+                "timestamp": 1761916243.289286,
+                "view": "root"
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 4.477443041719703,
+            "min": 4.272066666756776,
+            "max": 5.982622916659845
+          },
+          "max_frame_ms": {
+            "mean": 8.82914666532694,
+            "min": 7.015299997874536,
+            "max": 21.31859998917207
+          },
+          "p95_frame_ms": {
+            "mean": 6.554945332657855,
+            "min": 6.126539994875202,
+            "max": 10.532819998479672
+          },
+          "over_budget_pct": {
+            "mean": 0.02777777777777778,
+            "min": 0.0,
+            "max": 0.8333333333333334
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916180.8746555,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916183.019842,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 1,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916185.1641948,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 2,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916187.3023453,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 3,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916189.433255,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 4,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916191.5587766,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 5,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916193.703152,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 6,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916195.8366723,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 7,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916197.959441,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 8,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916200.111541,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 9,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916202.2455547,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 10,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916204.388927,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 11,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916206.5211785,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 12,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916208.662761,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 13,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916211.2112956,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 14,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916213.3550708,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 15,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916215.462845,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 16,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916217.6153195,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 17,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916219.7562792,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 18,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916221.8505087,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 19,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916223.9691422,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 20,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916226.072266,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 21,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916228.226864,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 22,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916230.3634832,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 23,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916232.5008135,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 24,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916234.7112145,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 25,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916236.8608563,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 26,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916238.9868987,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 27,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916241.1460946,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 28,
+            "name": "menu_initialized",
+            "view": "root"
+          },
+          {
+            "event": "ui_profile_menu_event",
+            "timestamp": 1761916243.289286,
+            "preset": "main_menu",
+            "resolution": "5120x1440",
+            "run_index": 29,
+            "name": "menu_initialized",
+            "view": "root"
+          }
+        ]
+      }
+    }
+  }
+}

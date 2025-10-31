@@ -57,6 +57,43 @@ jobs:
         run: |
           python -m pytest -m "${{ matrix.suite }}" --maxfail=1 --disable-warnings
 
+      - name: Capture settings menu performance profile
+        if: ${{ matrix.suite == 'performance' }}
+        env:
+          SDL_VIDEODRIVER: dummy
+          PYTHONPATH: src
+          PROFILE_OUTPUT: reports/ux/performance/ui_profile_settings_menu_${{ github.run_id }}.json
+        run: |
+          python -m scripts.performance.profile_ui_rendering \
+            --preset settings_menu \
+            --resolutions 1280x720 1920x1080 \
+            --frames 240 \
+            --warmup-frames 60 \
+            --headless \
+            --output "${PROFILE_OUTPUT}"
+
+      - name: Generate performance trend summary
+        if: ${{ matrix.suite == 'performance' }}
+        env:
+          PYTHONPATH: src
+          PROFILE_OUTPUT: reports/ux/performance/ui_profile_settings_menu_${{ github.run_id }}.json
+        run: |
+          python -m scripts.performance.generate_trend_report \
+            --profile "${PROFILE_OUTPUT}" \
+            --output-dir reports/ux/performance/trends \
+            --preset settings_menu
+
+      - name: Upload performance trend artifacts
+        if: ${{ always() && matrix.suite == 'performance' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-trend-${{ github.run_id }}
+          path: |
+            reports/ux/performance/**/*.json
+            reports/ux/baselines/*.json
+            reports/ux/performance/trends/*.json
+          if-no-files-found: warn
+
       - name: Upload event log
         if: always()
         uses: actions/upload-artifact@v4

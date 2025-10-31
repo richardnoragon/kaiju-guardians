@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import List
@@ -8,11 +9,15 @@ from uuid import UUID, uuid4
 
 import pytest
 
+from kaiju_guardians.rendering.accessibility import AccessibilityProfileService
+from kaiju_guardians.save_system.settings_manager import SettingsManager
 from kaiju_guardians.telemetry.ux import (
     ErrorRecoveryType,
     SessionTracker,
     TelemetryExporter,
     TelemetryValidationError,
+    TextScale,
+    UXSessionMetric,
     UXTelemetryCollector,
     session_metric_from_dict,
 )
@@ -47,7 +52,7 @@ def exporter(tmp_path: Path, clock: DummyClock) -> TelemetryExporter:
 def tracker() -> SessionTracker:
     events: List[tuple[str, UUID]] = []
 
-    def _hook(name: str, metric):
+    def _hook(name: str, metric: UXSessionMetric) -> None:
         events.append((name, metric.session_id))
 
     tracker = SessionTracker(event_hook=_hook)
@@ -156,8 +161,8 @@ def test_record_settings_change_tracks_snapshots(
     event = metric.settings_change_events[0]
     assert event.category == "audio"
     assert event.attribute == "master_volume"
-    assert event.before_value == pytest.approx(0.5)
-    assert event.after_value == pytest.approx(0.8)
+    assert math.isclose(float(event.before_value), 0.5, rel_tol=1e-6)
+    assert math.isclose(float(event.after_value), 0.8, rel_tol=1e-6)
 
 
 def test_satisfaction_prompt_records_rating(
@@ -176,3 +181,42 @@ def test_satisfaction_prompt_records_rating(
     assert metric.satisfaction_rating == 5
     assert len(metric.satisfaction_prompt_events) == 1
     assert metric.satisfaction_prompt_events[0] == event
+
+
+def test_collector_captures_accessibility_snapshots(
+    tmp_path: Path,
+    tracker: SessionTracker,
+    exporter: TelemetryExporter,
+) -> None:
+    settings_manager = SettingsManager(settings_dir=tmp_path / "settings")
+    settings_manager.load_settings()
+    service = AccessibilityProfileService(settings_manager)
+    collector = UXTelemetryCollector(tracker, exporter)
+    collector.bind_accessibility_service(service)
+
+    active_profile = service.get_active_profile()
+    assert active_profile is not None
+
+    tester_id = uuid4()
+    collector.start_session(tester_id, active_profile.profile_id)
+    metric = collector.active_metric
+    assert metric is not None
+    assert metric.accessibility_snapshots
+    first_snapshot = metric.accessibility_snapshots[-1]
+
+    service.update_profile(
+        active_profile.profile_id,
+        {"text_scale": TextScale.SCALE_150},
+    )
+
+    final_metric = collector.end_session(
+        duration_seconds=60,
+        tutorial_completion_time_ms=0,
+        flush=False,
+    )
+    assert final_metric is metric
+    assert len(final_metric.accessibility_snapshots) >= 2
+    last_snapshot = final_metric.accessibility_snapshots[-1]
+    assert last_snapshot.text_scale == TextScale.SCALE_150
+    assert last_snapshot.last_updated >= first_snapshot.last_updated
+    exporter.flush()

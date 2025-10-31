@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "generated_at": "2025-10-31T16:32:34.264954+00:00",
+    "language": "fr",
+    "source_language": "en",
+    "entry_count": 28
+  },
+  "strings": {
+    "b_share_actionable_feedback_with_the_qa_0ad071f6": "[TODO fr] <b>Share actionable feedback with the QA team.</b><br>Categorize the issue, describe what happened, and attach screenshots where applicable.",
+    "beta_build_navigation_b7b9cae8": "[TODO fr] Beta build navigation",
+    "brightness_e1a2b65d": "[TODO fr] Brightness",
+    "capture_screenshot_0e34d0be": "[TODO fr] Capture Screenshot",
+    "category_a3c686e7": "[TODO fr] Category",
+    "character_ee9946c8": "[TODO fr] Character",
+    "colorblind_mode_f33cf0b1": "[TODO fr] Colorblind Mode",
+    "difficulty_7945d3c8": "[TODO fr] Difficulty",
+    "dismiss_70afe9ef": "[TODO fr] Dismiss",
+    "feedback_reporter_4690bf13": "[TODO fr] Feedback Reporter",
+    "give_us_a_quick_rating_to_keep_improving_99a406ae": "[TODO fr] Give us a quick rating to keep improving the beta!",
+    "how_was_that_experience_c1b5834c": "[TODO fr] How was that experience?",
+    "kaiju_guardians_7c539439": "[TODO fr] Kaiju Guardians",
+    "level_1_87b7bb84": "[TODO fr] Level: 1",
+    "main_menu_758da745": "[TODO fr] Main Menu",
+    "master_volume_ad50e3dc": "[TODO fr] Master Volume",
+    "motion_reduction_e2c60741": "[TODO fr] Motion Reduction",
+    "music_volume_3d605238": "[TODO fr] Music Volume",
+    "paused_cd5d07c9": "[TODO fr] PAUSED",
+    "remind_me_later_bebc1c9c": "[TODO fr] Remind me later",
+    "resume_b3bd0b5a": "[TODO fr] Resume",
+    "return_to_main_menu_3dba4fd3": "[TODO fr] Return to Main Menu",
+    "score_0_65fca944": "[TODO fr] Score: 0",
+    "sensitivity_031cfc25": "[TODO fr] Sensitivity",
+    "settings_c7f73bb5": "[TODO fr] Settings",
+    "severity_de314fa0": "[TODO fr] Severity",
+    "summary_12b71c3e": "[TODO fr] Summary",
+    "text_scale_037b6b9b": "[TODO fr] Text Scale"
+  }
+}

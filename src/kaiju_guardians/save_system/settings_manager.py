@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import logging
 import shutil
+import uuid
+from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Deque, Dict, List, Optional
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -100,6 +106,16 @@ class AccessibilitySettings:
     motion_reduction: bool = False
     subtitles_enabled: bool = True
     subtitle_size: str = "standard"
+    motion_reduction_level: str = "off"
+
+    def __post_init__(self) -> None:
+        self.colorblind_mode = _normalise_colorblind_mode(self.colorblind_mode)
+        self.text_scale = _normalise_text_scale(self.text_scale)
+        self.motion_reduction_level = _normalise_motion_level(
+            self.motion_reduction_level,
+            self.motion_reduction,
+        )
+        self.motion_reduction = self.motion_reduction_level != "off"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -109,6 +125,7 @@ class AccessibilitySettings:
             "motion_reduction": self.motion_reduction,
             "subtitles_enabled": self.subtitles_enabled,
             "subtitle_size": self.subtitle_size,
+            "motion_reduction_level": self.motion_reduction_level,
         }
 
     @classmethod
@@ -120,7 +137,67 @@ class AccessibilitySettings:
             motion_reduction=bool(data.get("motion_reduction", False)),
             subtitles_enabled=bool(data.get("subtitles_enabled", True)),
             subtitle_size=str(data.get("subtitle_size", "standard")),
+            motion_reduction_level=str(
+                data.get(
+                    "motion_reduction_level",
+                    data.get("motion_reduction", "off"),
+                )
+            ),
         )
+
+
+_ALLOWED_COLORBLIND_MODES = {
+    "off",
+    "protanopia",
+    "deuteranopia",
+    "tritanopia",
+    "monochrome",
+}
+
+_LEGACY_COLORBLIND_ALIASES = {
+    "monochromacy": "monochrome",
+    "grayscale": "monochrome",
+}
+
+
+def _normalise_colorblind_mode(value: Any) -> str:
+    candidate = str(value).strip().lower()
+    mapped = _LEGACY_COLORBLIND_ALIASES.get(candidate, candidate)
+    if mapped not in _ALLOWED_COLORBLIND_MODES:
+        return "off"
+    return mapped
+
+
+_ALLOWED_TEXT_SCALES = [100, 125, 150, 200]
+
+
+def _normalise_text_scale(value: Any) -> int:
+    try:
+        candidate = int(value)
+    except (TypeError, ValueError):
+        return 100
+    if candidate in _ALLOWED_TEXT_SCALES:
+        return candidate
+    # Fall back to the closest supported value for legacy payloads such as 175.
+    nearest = min(
+        _ALLOWED_TEXT_SCALES,
+        key=lambda option: abs(option - candidate),
+    )
+    return nearest
+
+
+_ALLOWED_MOTION_LEVELS = {"off", "reduced", "minimal"}
+
+
+def _normalise_motion_level(value: Any, legacy_flag: bool) -> str:
+    candidate = str(value).strip().lower()
+    if candidate in {"true", "1"}:
+        candidate = "reduced"
+    elif candidate in {"false", "0"}:
+        candidate = "off"
+    if candidate not in _ALLOWED_MOTION_LEVELS:
+        return "reduced" if legacy_flag else "off"
+    return candidate
 
 
 @dataclass
@@ -189,19 +266,53 @@ class SettingsProfile:
     accessibility: AccessibilitySettings = field(default_factory=AccessibilitySettings)
     controls: ControlsSettings = field(default_factory=ControlsSettings)
     gameplay: GameplaySettings = field(default_factory=GameplaySettings)
+    profile_id: str = field(default_factory=lambda: str(uuid.uuid4()))
+    updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    checksum: str = ""
 
-    def to_dict(self) -> Dict[str, Any]:
-        return {
+    def __post_init__(self) -> None:
+        if not self.profile_id:
+            self.profile_id = str(uuid.uuid4())
+        self.updated_at = _coerce_datetime(self.updated_at)
+        if not self.checksum:
+            self.checksum = self.compute_checksum()
+
+    def to_dict(self, *, include_checksum: bool = True) -> Dict[str, Any]:
+        data = {
+            "profile_id": self.profile_id,
+            "updated_at": self.updated_at.isoformat(),
             "audio": self.audio.to_dict(),
             "video": self.video.to_dict(),
             "accessibility": self.accessibility.to_dict(),
             "controls": self.controls.to_dict(),
             "gameplay": self.gameplay.to_dict(),
         }
+        if include_checksum:
+            data["checksum"] = self.checksum
+        return data
+
+    def canonical_payload(self) -> Dict[str, Any]:
+        """Return payload used for checksum (excludes checksum)."""
+
+        return self.to_dict(include_checksum=False)
+
+    def compute_checksum(self) -> str:
+        payload = self.canonical_payload()
+        serialized = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+        return hashlib.sha256(serialized).hexdigest()
+
+    def refresh_integrity(self, *, updated_at: Optional[datetime] = None) -> None:
+        if updated_at is not None:
+            self.updated_at = _coerce_datetime(updated_at)
+        else:
+            self.updated_at = _coerce_datetime(self.updated_at)
+        self.checksum = self.compute_checksum()
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "SettingsProfile":
-        return cls(
+        profile = cls(
             audio=AudioSettings.from_dict(data.get("audio", {})),
             video=VideoSettings.from_dict(data.get("video", {})),
             accessibility=AccessibilitySettings.from_dict(
@@ -209,80 +320,175 @@ class SettingsProfile:
             ),
             controls=ControlsSettings.from_dict(data.get("controls", {})),
             gameplay=GameplaySettings.from_dict(data.get("gameplay", {})),
+            profile_id=str(data.get("profile_id") or uuid.uuid4()),
+            updated_at=_coerce_datetime(data.get("updated_at")),
+            checksum=str(data.get("checksum") or ""),
         )
+        return profile
 
     @classmethod
     def default(cls) -> "SettingsProfile":
-        return cls()
+        profile = cls()
+        profile.refresh_integrity(updated_at=datetime.now(timezone.utc))
+        return profile
 
     def copy(self) -> "SettingsProfile":
         return SettingsProfile.from_dict(self.to_dict())
 
 
+@dataclass(frozen=True)
+class SettingsEvent:
+    """Represents a SettingsManager lifecycle event."""
+
+    name: str
+    timestamp: datetime
+    details: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "timestamp": self.timestamp.isoformat(),
+            "details": self.details,
+        }
+
+
+SettingsListener = Callable[[SettingsEvent], None]
+
+
+def _coerce_datetime(value: Optional[Any]) -> datetime:
+    if isinstance(value, datetime):
+        return value.astimezone(timezone.utc)
+    if isinstance(value, str):
+        candidate = value.strip()
+        if candidate.endswith("Z"):
+            candidate = candidate.replace("Z", "+00:00")
+        try:
+            return datetime.fromisoformat(candidate).astimezone(timezone.utc)
+        except ValueError:
+            logger.warning("Invalid datetime during settings parse: %s", value)
+    return datetime.now(timezone.utc)
+
+
 class SettingsManager:
-    """Manages user settings with validation and persistence."""
+    """Manages user settings with validation, events, and persistence."""
+
+    _MAX_BACKUPS = 3
 
     def __init__(self, settings_dir: Optional[Path | str] = None) -> None:
         base_dir = Path(settings_dir) if settings_dir else Path("saves") / "settings"
         base_dir.mkdir(parents=True, exist_ok=True)
         self._settings_path = base_dir / "user_settings.json"
         self._backup_path = base_dir / "user_settings.backup.json"
+        self._backup_rotation: List[Path] = [
+            self._backup_path,
+            *[
+                base_dir / f"user_settings.backup.{index}.json"
+                for index in range(1, self._MAX_BACKUPS)
+            ],
+        ]
 
         self._current_profile: SettingsProfile = SettingsProfile.default()
         self._last_validation: Optional[ValidationResult] = None
         self._last_saved_at: Optional[datetime] = None
+        self._listeners: Dict[str, SettingsListener] = {}
+        self._events: Deque[SettingsEvent] = deque(maxlen=100)
 
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
     def load_settings(self) -> SettingsProfile:
-        """Load settings from disk, falling back to defaults when needed."""
+        """Load settings from disk, falling back to backups or defaults."""
+
+        self._record_event("load_started", path=str(self._settings_path))
 
         if not self._settings_path.exists():
-            self._current_profile = SettingsProfile.default()
+            self._record_event("load_missing_file", path=str(self._settings_path))
+            defaults = SettingsProfile.default()
+            self._current_profile = defaults.copy()
             self._last_validation = self.validate_settings(self._current_profile)
             return self._current_profile.copy()
 
         try:
-            raw_text = self._settings_path.read_text(encoding="utf-8")
-            payload = json.loads(raw_text)
+            payload = json.loads(self._settings_path.read_text(encoding="utf-8"))
             profile = SettingsProfile.from_dict(payload)
-            validation = self.validate_settings(profile)
-            if validation.is_valid:
-                self._current_profile = profile
-                self._last_validation = validation
-                return profile.copy()
-
-            self._last_validation = validation
-            self._current_profile = SettingsProfile.default()
-            return self._current_profile.copy()
-
-        except (OSError, json.JSONDecodeError):
-            self._current_profile = SettingsProfile.default()
-            self._last_validation = ValidationResult(
-                is_valid=False,
-                errors=["Failed to parse settings file; defaults restored."],
+        except (OSError, json.JSONDecodeError) as error:
+            self._record_event(
+                "load_parse_failed",
+                path=str(self._settings_path),
+                error=str(error),
             )
-            return self._current_profile.copy()
+            restored = self._attempt_restore_from_backups(reason="parse_error")
+            if restored:
+                return restored
+            return self._fallback_to_defaults(reason="parse_error")
 
-    def save_settings(self, profile: SettingsProfile) -> bool:
-        """Persist the provided profile when it passes validation."""
+        computed_checksum = profile.compute_checksum()
+        if not profile.checksum or profile.checksum != computed_checksum:
+            self._record_event(
+                "load_checksum_mismatch",
+                expected=profile.checksum,
+                actual=computed_checksum,
+            )
+            restored = self._attempt_restore_from_backups(reason="checksum_mismatch")
+            if restored:
+                return restored
+            return self._fallback_to_defaults(reason="checksum_mismatch")
 
         validation = self.validate_settings(profile)
         self._last_validation = validation
         if not validation.is_valid:
+            self._record_event(
+                "load_validation_failed",
+                errors=list(validation.errors),
+            )
+            restored = self._attempt_restore_from_backups(reason="validation_failed")
+            if restored:
+                return restored
+            return self._fallback_to_defaults(reason="validation_failed")
+
+        self._current_profile = profile
+        self._last_saved_at = profile.updated_at
+        self._record_event(
+            "load_completed",
+            checksum=profile.checksum,
+            updated_at=profile.updated_at.isoformat(),
+        )
+        return profile.copy()
+
+    def save_settings(self, profile: SettingsProfile, *, source: str = "user") -> bool:
+        """Persist the provided profile when it passes validation."""
+
+        self._record_event("save_started", source=source)
+
+        validation = self.validate_settings(profile)
+        self._last_validation = validation
+        if not validation.is_valid:
+            self._record_event(
+                "save_validation_failed",
+                source=source,
+                errors=list(validation.errors),
+            )
             return False
 
-        profile_dict = profile.to_dict()
+        profile_copy = SettingsProfile.from_dict(profile.to_dict())
+        profile_copy.refresh_integrity(updated_at=datetime.now(timezone.utc))
+
         self._settings_path.parent.mkdir(parents=True, exist_ok=True)
+        self._rotate_backups()
 
-        if self._settings_path.exists():
-            shutil.copy2(self._settings_path, self._backup_path)
-
-        serialized = json.dumps(profile_dict, indent=2, sort_keys=True)
+        serialized = json.dumps(profile_copy.to_dict(), indent=2, sort_keys=True)
         self._settings_path.write_text(serialized, encoding="utf-8")
-        self._current_profile = profile.copy()
-        self._last_saved_at = datetime.now(tz=timezone.utc)
+        self._current_profile = profile_copy.copy()
+        self._last_saved_at = self._current_profile.updated_at
+
+        event = self._record_event(
+            "save_completed",
+            source=source,
+            checksum=self._current_profile.checksum,
+            updated_at=self._current_profile.updated_at.isoformat(),
+            profile=self._current_profile.to_dict(),
+        )
+        self._notify_listeners(event)
         return True
 
     def validate_settings(self, profile: SettingsProfile) -> ValidationResult:
@@ -362,8 +568,7 @@ class SettingsManager:
 
         defaults = SettingsProfile.default()
         if category is None:
-            self._current_profile = defaults
-            self.save_settings(self._current_profile)
+            self.save_settings(defaults, source="reset_all")
             return self._current_profile.copy()
 
         if not hasattr(self._current_profile, category):
@@ -371,7 +576,7 @@ class SettingsManager:
 
         refreshed = self._current_profile.copy()
         setattr(refreshed, category, getattr(defaults, category))
-        self.save_settings(refreshed)
+        self.save_settings(refreshed, source=f"reset_{category}")
         return self._current_profile.copy()
 
     def export_for_debugging(self) -> Dict[str, Any]:
@@ -394,6 +599,7 @@ class SettingsManager:
                 if self._last_validation
                 else None
             ),
+            "events": [event.to_dict() for event in self._events],
         }
 
     @property
@@ -403,3 +609,139 @@ class SettingsManager:
     @property
     def backup_path(self) -> Path:
         return self._backup_path
+
+    # ------------------------------------------------------------------
+    # Event listener handling
+    # ------------------------------------------------------------------
+    def add_change_listener(self, listener: SettingsListener) -> str:
+        listener_id = str(uuid.uuid4())
+        self._listeners[listener_id] = listener
+        self._record_event("listener_added", listener_id=listener_id)
+        return listener_id
+
+    def remove_change_listener(self, listener_id: str) -> None:
+        if listener_id in self._listeners:
+            self._listeners.pop(listener_id)
+            self._record_event("listener_removed", listener_id=listener_id)
+
+    def clear_listeners(self) -> None:
+        self._listeners.clear()
+        self._record_event("listeners_cleared")
+
+    def get_event_history(self) -> List[Dict[str, Any]]:
+        return [event.to_dict() for event in self._events]
+
+    # ------------------------------------------------------------------
+    # Internal helpers
+    # ------------------------------------------------------------------
+    def _rotate_backups(self) -> None:
+        if not self._settings_path.exists():
+            return
+
+        for index in range(len(self._backup_rotation) - 1, 0, -1):
+            src = self._backup_rotation[index - 1]
+            dst = self._backup_rotation[index]
+            if src.exists():
+                try:
+                    src.replace(dst)
+                except OSError as error:
+                    self._record_event(
+                        "backup_rotate_failed",
+                        source=str(src),
+                        destination=str(dst),
+                        error=str(error),
+                    )
+
+        try:
+            shutil.copy2(self._settings_path, self._backup_path)
+            self._record_event(
+                "backup_rotated",
+                source=str(self._settings_path),
+                destination=str(self._backup_path),
+            )
+        except OSError as error:
+            self._record_event(
+                "backup_copy_failed",
+                source=str(self._settings_path),
+                destination=str(self._backup_path),
+                error=str(error),
+            )
+
+    def _attempt_restore_from_backups(
+        self, *, reason: str
+    ) -> Optional[SettingsProfile]:
+        attempted: List[str] = []
+        for backup_path in self._backup_rotation:
+            if not backup_path.exists():
+                continue
+            attempted.append(str(backup_path))
+            try:
+                payload = json.loads(backup_path.read_text(encoding="utf-8"))
+                candidate = SettingsProfile.from_dict(payload)
+                if candidate.checksum != candidate.compute_checksum():
+                    continue
+                validation = self.validate_settings(candidate)
+                if not validation.is_valid:
+                    continue
+                shutil.copy2(backup_path, self._settings_path)
+                self._current_profile = candidate
+                self._last_validation = validation
+                self._last_saved_at = candidate.updated_at
+                event = self._record_event(
+                    "backup_restore_success",
+                    reason=reason,
+                    source=str(backup_path),
+                )
+                self._notify_listeners(event)
+                return candidate.copy()
+            except (OSError, json.JSONDecodeError) as error:
+                self._record_event(
+                    "backup_restore_read_failed",
+                    reason=reason,
+                    source=str(backup_path),
+                    error=str(error),
+                )
+
+        if attempted:
+            self._record_event(
+                "backup_restore_failed",
+                reason=reason,
+                attempted=list(attempted),
+            )
+        return None
+
+    def _fallback_to_defaults(self, *, reason: str) -> SettingsProfile:
+        defaults = SettingsProfile.default()
+        self._current_profile = defaults.copy()
+        self._last_validation = self.validate_settings(self._current_profile)
+        self._record_event("defaults_applied", reason=reason)
+        self.save_settings(defaults, source=f"defaults_{reason}")
+        return self._current_profile.copy()
+
+    def _notify_listeners(self, event: SettingsEvent) -> None:
+        listeners_snapshot = list(self._listeners.items())
+        for listener_id, listener in listeners_snapshot:
+            try:
+                listener(event)
+            except Exception as error:  # pylint: disable=broad-except
+                logger.exception(
+                    "Settings listener %s failed during %s: %s",
+                    listener_id,
+                    event.name,
+                    error,
+                )
+
+    def _record_event(self, name: str, **details: Any) -> SettingsEvent:
+        event = SettingsEvent(
+            name=name,
+            timestamp=datetime.now(timezone.utc),
+            details=details,
+        )
+        self._events.append(event)
+        log_method = logger.info
+        if name.endswith("failed") or name.endswith("_error"):
+            log_method = logger.error
+        elif "restore" in name or "missing" in name:
+            log_method = logger.warning
+        log_method("SettingsManager event %s: %s", name, details)
+        return event
