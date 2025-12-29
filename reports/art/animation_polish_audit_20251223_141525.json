@@ -1,0 +1,512 @@
+{
+  "audit_id": "APA-20251223-141525",
+  "timestamp": "2025-12-23T14:15:25.401149",
+  "version": "1.0.0",
+  "summary": {
+    "total_components": 39,
+    "total_animations_found": 210,
+    "total_findings": 14,
+    "motion_reduction_coverage": "28.6%",
+    "fps_safe": true
+  },
+  "component_results": [
+    {
+      "component": "interfaces",
+      "file": "src\\kaiju_guardians\\ui\\interfaces.py",
+      "animations": 3,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "button",
+      "file": "src\\kaiju_guardians\\ui\\components\\button.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "health_bar",
+      "file": "src\\kaiju_guardians\\ui\\components\\health_bar.py",
+      "animations": 3,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "label",
+      "file": "src\\kaiju_guardians\\ui\\components\\label.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "panel",
+      "file": "src\\kaiju_guardians\\ui\\components\\panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "ui_component_base",
+      "file": "src\\kaiju_guardians\\ui\\core\\ui_component_base.py",
+      "animations": 2,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "ui_manager",
+      "file": "src\\kaiju_guardians\\ui\\core\\ui_manager.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "dialogue_box",
+      "file": "src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+      "animations": 31,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "dialogue_choice",
+      "file": "src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+      "animations": 41,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "dialogue_manager",
+      "file": "src\\kaiju_guardians\\ui\\dialogue\\dialogue_manager.py",
+      "animations": 1,
+      "issues": 1,
+      "motion_reduction": true
+    },
+    {
+      "component": "subtitle_overlay",
+      "file": "src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "component_factory",
+      "file": "src\\kaiju_guardians\\ui\\factories\\component_factory.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "bug_reporter",
+      "file": "src\\kaiju_guardians\\ui\\feedback\\bug_reporter.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "feedback_form",
+      "file": "src\\kaiju_guardians\\ui\\feedback\\feedback_form.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "feedback_menu",
+      "file": "src\\kaiju_guardians\\ui\\feedback\\feedback_menu.py",
+      "animations": 3,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "satisfaction_rating",
+      "file": "src\\kaiju_guardians\\ui\\feedback\\satisfaction_rating.py",
+      "animations": 17,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "telemetry_manager",
+      "file": "src\\kaiju_guardians\\ui\\feedback\\telemetry_manager.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "debug_overlay",
+      "file": "src\\kaiju_guardians\\ui\\hud\\debug_overlay.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "game_hud",
+      "file": "src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+      "animations": 1,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "game_hud_v2",
+      "file": "src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+      "animations": 104,
+      "issues": 0,
+      "motion_reduction": true
+    },
+    {
+      "component": "satisfaction_prompt",
+      "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "feedback_menu",
+      "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "main_menu",
+      "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+      "animations": 1,
+      "issues": 2,
+      "motion_reduction": false
+    },
+    {
+      "component": "main_menu_v2",
+      "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+      "animations": 1,
+      "issues": 2,
+      "motion_reduction": false
+    },
+    {
+      "component": "pause_menu",
+      "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "pause_menu_v2",
+      "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+      "animations": 1,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "settings_menu",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "animations": 0,
+      "issues": 2,
+      "motion_reduction": true
+    },
+    {
+      "component": "beta_theme",
+      "file": "src\\kaiju_guardians\\ui\\themes\\beta_theme.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "default_theme",
+      "file": "src\\kaiju_guardians\\ui\\themes\\default_theme.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "high_contrast_theme",
+      "file": "src\\kaiju_guardians\\ui\\themes\\high_contrast_theme.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "responsive_layouts",
+      "file": "src\\kaiju_guardians\\ui\\themes\\responsive_layouts.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "text_scaling",
+      "file": "src\\kaiju_guardians\\ui\\themes\\text_scaling.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "accessibility_settings_panel",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": true
+    },
+    {
+      "component": "audio_settings_panel",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "base_settings_panel",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "controls_settings_panel",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "gameplay_settings_panel",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    },
+    {
+      "component": "settings_menu_v2",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+      "animations": 1,
+      "issues": 1,
+      "motion_reduction": false
+    },
+    {
+      "component": "video_settings_panel",
+      "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "animations": 0,
+      "issues": 0,
+      "motion_reduction": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "APA-0001",
+      "component": "interfaces",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0002",
+      "component": "ui_component_base",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0003",
+      "component": "dialogue_manager",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0004",
+      "component": "feedback_menu",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0005",
+      "component": "satisfaction_rating",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0006",
+      "component": "game_hud",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0007",
+      "component": "main_menu",
+      "type": "TRANSITION",
+      "severity": "MEDIUM",
+      "current": "Linear interpolation without easing",
+      "expected": "Eased animations for natural feel",
+      "recommendation": "Apply ease-out for enters, ease-in for exits",
+      "effort": "30 minutes"
+    },
+    {
+      "id": "APA-0008",
+      "component": "main_menu",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0009",
+      "component": "main_menu_v2",
+      "type": "TRANSITION",
+      "severity": "MEDIUM",
+      "current": "Linear interpolation without easing",
+      "expected": "Eased animations for natural feel",
+      "recommendation": "Apply ease-out for enters, ease-in for exits",
+      "effort": "30 minutes"
+    },
+    {
+      "id": "APA-0010",
+      "component": "main_menu_v2",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0011",
+      "component": "pause_menu_v2",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    },
+    {
+      "id": "APA-0012",
+      "component": "settings_menu",
+      "type": "TRANSITION",
+      "severity": "MEDIUM",
+      "current": "Duration: 800.0ms",
+      "expected": "Duration \u2264 600ms",
+      "recommendation": "Reduce to 400ms or less for responsive feel",
+      "effort": "15 minutes"
+    },
+    {
+      "id": "APA-0013",
+      "component": "settings_menu",
+      "type": "TRANSITION",
+      "severity": "MEDIUM",
+      "current": "Duration: 800.0ms",
+      "expected": "Duration \u2264 600ms",
+      "recommendation": "Reduce to 400ms or less for responsive feel",
+      "effort": "15 minutes"
+    },
+    {
+      "id": "APA-0014",
+      "component": "settings_menu_v2",
+      "type": "TRANSITION",
+      "severity": "LOW",
+      "current": "Missing easing (Slow In/Out principle)",
+      "expected": "Proper easing curves applied",
+      "recommendation": "Add ease-in-out for state changes",
+      "effort": "20 minutes"
+    }
+  ],
+  "standard_animations": [
+    {
+      "name": "hover_transition",
+      "type": "HOVER",
+      "duration_ms": 100,
+      "easing": "ease-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "click_feedback",
+      "type": "CLICK",
+      "duration_ms": 50,
+      "easing": "ease-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "focus_ring",
+      "type": "FOCUS",
+      "duration_ms": 150,
+      "easing": "ease-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "screen_transition",
+      "type": "TRANSITION",
+      "duration_ms": 300,
+      "easing": "ease-in-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "fade_in_out",
+      "type": "FADE",
+      "duration_ms": 200,
+      "easing": "ease-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "notification_appear",
+      "type": "NOTIFICATION",
+      "duration_ms": 200,
+      "easing": "ease-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "progress_update",
+      "type": "PROGRESS",
+      "duration_ms": 300,
+      "easing": "ease-in-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "cooldown_sweep",
+      "type": "COOLDOWN",
+      "duration_ms": 0,
+      "easing": "linear",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    },
+    {
+      "name": "attention_pulse",
+      "type": "PULSE",
+      "duration_ms": 500,
+      "easing": "ease-in-out",
+      "delay_ms": 0,
+      "supports_reduced_motion": true,
+      "reduced_alternative": "instant"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "category": "navigation",
+  "description": "Navigation and wayfinding icons",
+  "priority": "HIGH",
+  "phase": 1,
+  "due_week": 22,
+  "icon_count": 20,
+  "completed_count": 0,
+  "completion_percentage": 0,
+  "last_updated": "2025-12-23T14:45:00Z",
+  "style_requirements": {
+    "stroke_width": "2px",
+    "corner_radius_external": "2px",
+    "corner_radius_internal": "1px",
+    "base_size": "24x24px"
+  },
+  "icons": [
+    { "id": "N01", "name": "arrow_up", "status": "not_started", "notes": "" },
+    { "id": "N02", "name": "arrow_down", "status": "not_started", "notes": "" },
+    { "id": "N03", "name": "arrow_left", "status": "not_started", "notes": "" },
+    {
+      "id": "N04",
+      "name": "arrow_right",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "N05", "name": "chevron_up", "status": "not_started", "notes": "" },
+    {
+      "id": "N06",
+      "name": "chevron_down",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "N07",
+      "name": "chevron_left",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "N08",
+      "name": "chevron_right",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "N09", "name": "home", "status": "not_started", "notes": "" },
+    { "id": "N10", "name": "menu", "status": "not_started", "notes": "" },
+    { "id": "N11", "name": "close", "status": "not_started", "notes": "" },
+    { "id": "N12", "name": "back", "status": "not_started", "notes": "" },
+    { "id": "N13", "name": "forward", "status": "not_started", "notes": "" },
+    { "id": "N14", "name": "refresh", "status": "not_started", "notes": "" },
+    { "id": "N15", "name": "expand", "status": "not_started", "notes": "" },
+    { "id": "N16", "name": "collapse", "status": "not_started", "notes": "" },
+    {
+      "id": "N17",
+      "name": "external_link",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "N18", "name": "scroll_top", "status": "not_started", "notes": "" },
+    {
+      "id": "N19",
+      "name": "scroll_bottom",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "N20", "name": "breadcrumb", "status": "not_started", "notes": "" }
+  ]
+}

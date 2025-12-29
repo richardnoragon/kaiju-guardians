@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UX Baseline Metrics",
+  "description": "Baseline metrics for Kaiju Guardians UX beta testing readiness",
+  "version": "1.0.0",
+  "generated_at": "2025-12-22T11:00:00Z",
+  "target_audience": "Ages 8-15",
+  "success_threshold": 0.85,
+  "metrics": {
+    "tutorial_completion": {
+      "metric_id": "UX-BASELINE-001",
+      "name": "Tutorial Completion Time",
+      "description": "Time taken for first-time players to complete the onboarding tutorial",
+      "target_value_ms": 300000,
+      "target_value_display": "≤5 minutes",
+      "current_baseline_ms": null,
+      "measurement_method": "TutorialSequence.run() duration tracking",
+      "data_source": "telemetry.ux.collector.record_tutorial_completion()",
+      "status": "awaiting_implementation",
+      "notes": "Tutorial content pending implementation"
+    },
+    "menu_navigation_efficiency": {
+      "metric_id": "UX-BASELINE-002",
+      "name": "Menu Navigation Clicks",
+      "description": "Number of clicks required to reach any feature from main menu",
+      "target_value": 3,
+      "target_value_display": "≤3 clicks to any feature",
+      "current_baseline": null,
+      "measurement_method": "UXTelemetryCollector.record_menu_click() counts",
+      "data_source": "telemetry.ux.models.UXSessionMetric.menu_navigation_clicks",
+      "status": "infrastructure_ready",
+      "analysis": {
+        "main_menu_to_story": 1,
+        "main_menu_to_arcade": 1,
+        "main_menu_to_settings": 1,
+        "main_menu_to_tutorial": 1,
+        "main_menu_to_quit": 1,
+        "settings_to_accessibility": 2,
+        "settings_to_video": 2,
+        "settings_to_audio": 2,
+        "settings_to_controls": 2,
+        "settings_to_gameplay": 2,
+        "pause_to_resume": 1,
+        "pause_to_settings": 2,
+        "pause_to_main_menu": 1
+      },
+      "notes": "All current paths meet ≤3 click target"
+    },
+    "error_recovery_time": {
+      "metric_id": "UX-BASELINE-003",
+      "name": "Error Recovery Duration",
+      "description": "Time for users to recover from errors and continue gameplay",
+      "target_value_ms": 10000,
+      "target_value_display": "≤10 seconds",
+      "current_baseline_ms": null,
+      "measurement_method": "ErrorRecoveryEvent.recovery_duration_ms tracking",
+      "data_source": "telemetry.ux.collector.record_error_recovery()",
+      "status": "infrastructure_ready",
+      "error_types_tracked": [
+        "navigation_error",
+        "settings_error",
+        "save_error",
+        "load_error",
+        "network_error"
+      ],
+      "notes": "Error recovery UI notifications pending implementation"
+    },
+    "task_completion_rate": {
+      "metric_id": "UX-BASELINE-004",
+      "name": "Task Completion Rate",
+      "description": "Percentage of users successfully completing core tasks",
+      "target_value_percent": 90,
+      "target_value_display": "≥90%",
+      "current_baseline_percent": null,
+      "measurement_method": "Session outcome tracking via telemetry",
+      "data_source": "telemetry.ux.models.UXSessionMetric",
+      "status": "awaiting_beta_testing",
+      "tracked_tasks": [
+        "tutorial_completion",
+        "first_game_start",
+        "settings_customization",
+        "game_pause_resume",
+        "session_end_normal"
+      ],
+      "notes": "Requires beta tester participation for measurement"
+    },
+    "accessibility_feature_usage": {
+      "metric_id": "UX-BASELINE-005",
+      "name": "Accessibility Feature Adoption",
+      "description": "Percentage of users engaging with accessibility settings",
+      "target_value_percent": 30,
+      "target_value_display": "≥30% of testers",
+      "current_baseline_percent": null,
+      "measurement_method": "AccessibilityProfileSnapshot changes tracking",
+      "data_source": "telemetry.ux.collector.record_accessibility_snapshot()",
+      "status": "infrastructure_ready",
+      "features_tracked": {
+        "colorblind_modes": [
+          "protanopia",
+          "deuteranopia",
+          "tritanopia",
+          "monochromacy"
+        ],
+        "text_scale": ["100", "125", "150", "175", "200"],
+        "high_contrast": true,
+        "motion_reduction": ["off", "reduced", "minimal"]
+      },
+      "notes": "Full accessibility feature set implemented"
+    },
+    "settings_change_frequency": {
+      "metric_id": "UX-BASELINE-006",
+      "name": "Settings Customization Depth",
+      "description": "Average number of settings modified per user",
+      "target_value": 3,
+      "target_value_display": "≥3 settings changed per player",
+      "current_baseline": null,
+      "measurement_method": "SettingsChangeEvent count per session",
+      "data_source": "telemetry.ux.collector.record_settings_change()",
+      "status": "infrastructure_ready",
+      "categories_tracked": [
+        "video",
+        "audio",
+        "accessibility",
+        "controls",
+        "gameplay"
+      ],
+      "notes": "Per-category tracking available"
+    },
+    "satisfaction_rating": {
+      "metric_id": "UX-BASELINE-007",
+      "name": "User Satisfaction Score",
+      "description": "1-5 star rating from satisfaction prompts",
+      "target_value": 4.25,
+      "target_value_display": "≥85% positive (4+ stars)",
+      "current_baseline": null,
+      "measurement_method": "SatisfactionPromptEvent response aggregation",
+      "data_source": "telemetry.ux.collector.record_satisfaction_prompt()",
+      "status": "infrastructure_ready",
+      "prompt_triggers": [
+        "tutorial_completion",
+        "first_level_complete",
+        "session_end",
+        "settings_change"
+      ],
+      "notes": "Satisfaction prompt UI component exists (satisfaction_prompt.py)"
+    },
+    "session_duration": {
+      "metric_id": "UX-BASELINE-008",
+      "name": "Average Session Length",
+      "description": "Duration of typical gameplay sessions",
+      "target_value_minutes": 45,
+      "target_value_display": "≥45 minutes average",
+      "current_baseline_minutes": null,
+      "measurement_method": "Session start/end timestamp delta",
+      "data_source": "telemetry.ux.models.UXSessionMetric.session_id timestamps",
+      "status": "infrastructure_ready",
+      "notes": "Requires beta tester sessions for measurement"
+    },
+    "crash_rate": {
+      "metric_id": "UX-BASELINE-009",
+      "name": "Crash Frequency",
+      "description": "Number of crashes per 10 hours of gameplay",
+      "target_value": 1,
+      "target_value_display": "<1 crash per 10 hours",
+      "current_baseline": null,
+      "measurement_method": "Crash reporter integration",
+      "data_source": "crash_reporter.py (pending)",
+      "status": "infrastructure_pending",
+      "notes": "Crash reporting system specified but not yet implemented"
+    },
+    "ui_response_time": {
+      "metric_id": "UX-BASELINE-010",
+      "name": "UI Responsiveness",
+      "description": "Time for UI to respond to user input",
+      "target_value_ms": 100,
+      "target_value_display": "<100ms perceived latency",
+      "current_baseline_ms": null,
+      "measurement_method": "UIManager.get_performance_stats()",
+      "data_source": "ui.core.ui_manager.UIManager",
+      "status": "infrastructure_ready",
+      "metrics_available": [
+        "update_time_ms",
+        "render_time_ms",
+        "total_time_ms",
+        "component_count",
+        "event_count"
+      ],
+      "notes": "Performance tracking built into UI manager"
+    }
+  },
+  "collection_infrastructure": {
+    "telemetry_collector": {
+      "class": "UXTelemetryCollector",
+      "location": "src/kaiju_guardians/telemetry/ux/collector.py",
+      "capabilities": [
+        "start_session",
+        "end_session",
+        "record_menu_click",
+        "record_menu_transition",
+        "record_error_recovery",
+        "record_settings_change",
+        "record_accessibility_snapshot",
+        "record_tutorial_completion",
+        "record_satisfaction_prompt"
+      ],
+      "status": "implemented"
+    },
+    "session_tracker": {
+      "class": "SessionTracker",
+      "location": "src/kaiju_guardians/telemetry/ux/session_tracker.py",
+      "status": "implemented"
+    },
+    "exporter": {
+      "class": "TelemetryExporter",
+      "location": "src/kaiju_guardians/telemetry/ux/exporter.py",
+      "export_format": "JSON",
+      "export_path": "reports/ux/telemetry/",
+      "status": "implemented"
+    }
+  },
+  "measurement_schedule": {
+    "pre_beta": {
+      "date_range": "2025-11 to 2025-12",
+      "focus": "Infrastructure validation and internal testing",
+      "activities": [
+        "Verify telemetry collection",
+        "Establish internal baselines",
+        "Validate metric calculations"
+      ]
+    },
+    "alpha_testing": {
+      "date_range": "2026-03 (Weeks 18-19)",
+      "focus": "20 external testers, 2 weeks",
+      "activities": [
+        "Collect initial real-user baselines",
+        "Identify metric anomalies",
+        "Validate target thresholds"
+      ]
+    },
+    "beta_launch": {
+      "date_range": "2026-04",
+      "focus": "100+ beta testers",
+      "activities": [
+        "Full-scale data collection",
+        "Statistical analysis",
+        "Benchmark against targets"
+      ]
+    }
+  },
+  "analysis_tools": {
+    "recommended": [
+      "Mixpanel (session analytics)",
+      "Google Analytics for Games (telemetry)",
+      "Tableau/PowerBI (dashboards)",
+      "Custom Python scripts (reports/ux/)"
+    ]
+  },
+  "metadata": {
+    "created_by": "UX/UI Team",
+    "reviewed_by": null,
+    "approved_by": null,
+    "last_updated": "2025-12-22T11:00:00Z",
+    "document_status": "draft",
+    "related_documents": [
+      "docs/next_steps_2025_10_22.md",
+      "docs/development/ux/ux_audit_report.md"
+    ]
+  }
+}

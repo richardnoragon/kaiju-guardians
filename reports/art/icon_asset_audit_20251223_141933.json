@@ -1,0 +1,5406 @@
+{
+  "audit_id": "IAA-20251223-141933",
+  "timestamp": "2025-12-23T14:19:33.576959",
+  "version": "1.0.0",
+  "summary": {
+    "total_icons_required": 192,
+    "total_icons_found": 0,
+    "total_missing": 192,
+    "coverage": "0.0%",
+    "total_findings": 192
+  },
+  "coverage_by_category": {
+    "navigation": {
+      "required": 20,
+      "found": 0,
+      "missing": 20,
+      "coverage": "0.0%"
+    },
+    "actions": {
+      "required": 30,
+      "found": 0,
+      "missing": 30,
+      "coverage": "0.0%"
+    },
+    "status": {
+      "required": 25,
+      "found": 0,
+      "missing": 25,
+      "coverage": "0.0%"
+    },
+    "game": {
+      "required": 60,
+      "found": 0,
+      "missing": 60,
+      "coverage": "0.0%"
+    },
+    "characters": {
+      "required": 15,
+      "found": 0,
+      "missing": 15,
+      "coverage": "0.0%"
+    },
+    "items": {
+      "required": 27,
+      "found": 0,
+      "missing": 27,
+      "coverage": "0.0%"
+    },
+    "misc": {
+      "required": 15,
+      "found": 0,
+      "missing": 15,
+      "coverage": "0.0%"
+    }
+  },
+  "icons": [
+    {
+      "name": "arrow_up",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "arrow_down",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "arrow_left",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "arrow_right",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "home",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "menu",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "back",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "close",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "expand",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "collapse",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "fullscreen",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "minimize",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "next",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "previous",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "refresh",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "search",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "filter",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "sort",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "scroll_up",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "scroll_down",
+      "category": "navigation",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "play",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "pause",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "stop",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "save",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "load",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "delete",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "edit",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "copy",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "share",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "confirm",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "cancel",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "add",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "remove",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "lock",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "unlock",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "mute",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "unmute",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "volume_up",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "volume_down",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "screenshot",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "record",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "download",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "upload",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "reset",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "retry",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "skip",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "fast_forward",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rewind",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "bookmark",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "favorite",
+      "category": "actions",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "success",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "error",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "warning",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "info",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "loading",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "online",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "offline",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "syncing",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "new",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "updated",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "locked_content",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "unlocked_content",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "completed",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "in_progress",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "pending",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "paused_status",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "connected",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "disconnected",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "signal_strong",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "signal_weak",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "battery_full",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "battery_low",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "achievement",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "star_filled",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "star_empty",
+      "category": "status",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "health",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "energy",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "attack",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "defense",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "speed",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "level",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "xp",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "coin",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "gem",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "trophy",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "medal_gold",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "medal_silver",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "medal_bronze",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "shield",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "sword",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "fireball",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "lightning",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "ice",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "heal",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "buff",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "debuff",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "combo",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "critical",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "miss",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "objective",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "waypoint",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "checkpoint",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "boss",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "enemy",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "ally",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "npc",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "quest",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "quest_complete",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "cooldown",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "timer",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "map",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "minimap_player",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "inventory",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "equipment",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "skill_tree",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "party",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "multiplayer",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "coop",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "pvp",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "leaderboard",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "daily_reward",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "gift",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "chest",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "key",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "puzzle",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "power_up",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "special_attack",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "ultimate",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rage",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "stealth",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "respawn",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "revive",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "downed",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "zone_temple",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "zone_caverns",
+      "category": "game",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "godzilla",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "kong",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "suko",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "mothra",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rodan",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "ghidorah",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "player_avatar",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "npc_generic",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "enemy_generic",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "boss_generic",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "titan_symbol",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "guardian_symbol",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rift_symbol",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "party_member_1",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "party_member_2",
+      "category": "characters",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "health_potion",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "energy_potion",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "strength_boost",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "speed_boost",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "defense_boost",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "atomic_fragment",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "crystal_shard",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "titan_core",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "data_log",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "artifact",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "scroll",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "blueprint",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "material_common",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "material_rare",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "material_epic",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "material_legendary",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "consumable_generic",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "equipment_head",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "equipment_body",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "equipment_hands",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "equipment_feet",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "equipment_accessory",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rarity_common",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rarity_uncommon",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rarity_rare",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rarity_epic",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "rarity_legendary",
+      "category": "items",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "settings",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "help",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "feedback",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "bug_report",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "language",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "accessibility",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "audio",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "video",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "controls",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "account",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "profile",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "notifications",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "credits",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "legal",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    },
+    {
+      "name": "privacy",
+      "category": "misc",
+      "exists": false,
+      "sizes": [],
+      "formats": [],
+      "dimensions": null,
+      "issues": 1
+    }
+  ],
+  "missing_icons": [
+    {
+      "name": "arrow_up",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Upward arrow",
+      "priority": "HIGH"
+    },
+    {
+      "name": "arrow_down",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Downward arrow",
+      "priority": "HIGH"
+    },
+    {
+      "name": "arrow_left",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Left arrow",
+      "priority": "HIGH"
+    },
+    {
+      "name": "arrow_right",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Right arrow",
+      "priority": "HIGH"
+    },
+    {
+      "name": "home",
+      "category": "navigation",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Home/main menu",
+      "priority": "HIGH"
+    },
+    {
+      "name": "menu",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Hamburger menu",
+      "priority": "HIGH"
+    },
+    {
+      "name": "back",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Back navigation",
+      "priority": "HIGH"
+    },
+    {
+      "name": "close",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Close/dismiss",
+      "priority": "HIGH"
+    },
+    {
+      "name": "expand",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Expand panel",
+      "priority": "HIGH"
+    },
+    {
+      "name": "collapse",
+      "category": "navigation",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Collapse panel",
+      "priority": "HIGH"
+    },
+    {
+      "name": "fullscreen",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Toggle fullscreen",
+      "priority": "HIGH"
+    },
+    {
+      "name": "minimize",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Minimize window",
+      "priority": "HIGH"
+    },
+    {
+      "name": "next",
+      "category": "navigation",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Next item/page",
+      "priority": "HIGH"
+    },
+    {
+      "name": "previous",
+      "category": "navigation",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Previous item/page",
+      "priority": "HIGH"
+    },
+    {
+      "name": "refresh",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Refresh/reload",
+      "priority": "HIGH"
+    },
+    {
+      "name": "search",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Search",
+      "priority": "HIGH"
+    },
+    {
+      "name": "filter",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Filter options",
+      "priority": "HIGH"
+    },
+    {
+      "name": "sort",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Sort options",
+      "priority": "HIGH"
+    },
+    {
+      "name": "scroll_up",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Scroll up indicator",
+      "priority": "HIGH"
+    },
+    {
+      "name": "scroll_down",
+      "category": "navigation",
+      "required_sizes": [
+        24
+      ],
+      "description": "Scroll down indicator",
+      "priority": "HIGH"
+    },
+    {
+      "name": "play",
+      "category": "actions",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Play/start",
+      "priority": "HIGH"
+    },
+    {
+      "name": "pause",
+      "category": "actions",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Pause",
+      "priority": "HIGH"
+    },
+    {
+      "name": "stop",
+      "category": "actions",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Stop",
+      "priority": "HIGH"
+    },
+    {
+      "name": "save",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Save game",
+      "priority": "HIGH"
+    },
+    {
+      "name": "load",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Load game",
+      "priority": "HIGH"
+    },
+    {
+      "name": "delete",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Delete",
+      "priority": "HIGH"
+    },
+    {
+      "name": "edit",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Edit",
+      "priority": "HIGH"
+    },
+    {
+      "name": "copy",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Copy",
+      "priority": "HIGH"
+    },
+    {
+      "name": "share",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Share",
+      "priority": "HIGH"
+    },
+    {
+      "name": "confirm",
+      "category": "actions",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Confirm action",
+      "priority": "HIGH"
+    },
+    {
+      "name": "cancel",
+      "category": "actions",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Cancel action",
+      "priority": "HIGH"
+    },
+    {
+      "name": "add",
+      "category": "actions",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Add item",
+      "priority": "HIGH"
+    },
+    {
+      "name": "remove",
+      "category": "actions",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Remove item",
+      "priority": "HIGH"
+    },
+    {
+      "name": "lock",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Lock/locked state",
+      "priority": "HIGH"
+    },
+    {
+      "name": "unlock",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Unlock",
+      "priority": "HIGH"
+    },
+    {
+      "name": "mute",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Mute audio",
+      "priority": "HIGH"
+    },
+    {
+      "name": "unmute",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Unmute audio",
+      "priority": "HIGH"
+    },
+    {
+      "name": "volume_up",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Increase volume",
+      "priority": "HIGH"
+    },
+    {
+      "name": "volume_down",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Decrease volume",
+      "priority": "HIGH"
+    },
+    {
+      "name": "screenshot",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Take screenshot",
+      "priority": "HIGH"
+    },
+    {
+      "name": "record",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Record video",
+      "priority": "HIGH"
+    },
+    {
+      "name": "download",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Download",
+      "priority": "HIGH"
+    },
+    {
+      "name": "upload",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Upload",
+      "priority": "HIGH"
+    },
+    {
+      "name": "reset",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Reset to default",
+      "priority": "HIGH"
+    },
+    {
+      "name": "retry",
+      "category": "actions",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Retry action",
+      "priority": "HIGH"
+    },
+    {
+      "name": "skip",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Skip",
+      "priority": "HIGH"
+    },
+    {
+      "name": "fast_forward",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Fast forward",
+      "priority": "HIGH"
+    },
+    {
+      "name": "rewind",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Rewind",
+      "priority": "HIGH"
+    },
+    {
+      "name": "bookmark",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Bookmark",
+      "priority": "HIGH"
+    },
+    {
+      "name": "favorite",
+      "category": "actions",
+      "required_sizes": [
+        24
+      ],
+      "description": "Add to favorites",
+      "priority": "HIGH"
+    },
+    {
+      "name": "success",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24,
+        32
+      ],
+      "description": "Success/complete",
+      "priority": "HIGH"
+    },
+    {
+      "name": "error",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24,
+        32
+      ],
+      "description": "Error state",
+      "priority": "HIGH"
+    },
+    {
+      "name": "warning",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24,
+        32
+      ],
+      "description": "Warning",
+      "priority": "HIGH"
+    },
+    {
+      "name": "info",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24,
+        32
+      ],
+      "description": "Information",
+      "priority": "HIGH"
+    },
+    {
+      "name": "loading",
+      "category": "status",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Loading spinner",
+      "priority": "HIGH"
+    },
+    {
+      "name": "online",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Online status",
+      "priority": "HIGH"
+    },
+    {
+      "name": "offline",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Offline status",
+      "priority": "HIGH"
+    },
+    {
+      "name": "syncing",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Syncing",
+      "priority": "HIGH"
+    },
+    {
+      "name": "new",
+      "category": "status",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "New item badge",
+      "priority": "HIGH"
+    },
+    {
+      "name": "updated",
+      "category": "status",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "Updated badge",
+      "priority": "HIGH"
+    },
+    {
+      "name": "locked_content",
+      "category": "status",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Locked content",
+      "priority": "HIGH"
+    },
+    {
+      "name": "unlocked_content",
+      "category": "status",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Unlocked content",
+      "priority": "HIGH"
+    },
+    {
+      "name": "completed",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Completed/finished",
+      "priority": "HIGH"
+    },
+    {
+      "name": "in_progress",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "In progress",
+      "priority": "HIGH"
+    },
+    {
+      "name": "pending",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Pending",
+      "priority": "HIGH"
+    },
+    {
+      "name": "paused_status",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Paused state",
+      "priority": "HIGH"
+    },
+    {
+      "name": "connected",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Connected",
+      "priority": "HIGH"
+    },
+    {
+      "name": "disconnected",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Disconnected",
+      "priority": "HIGH"
+    },
+    {
+      "name": "signal_strong",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Strong signal",
+      "priority": "HIGH"
+    },
+    {
+      "name": "signal_weak",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Weak signal",
+      "priority": "HIGH"
+    },
+    {
+      "name": "battery_full",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Battery full",
+      "priority": "HIGH"
+    },
+    {
+      "name": "battery_low",
+      "category": "status",
+      "required_sizes": [
+        24
+      ],
+      "description": "Battery low",
+      "priority": "HIGH"
+    },
+    {
+      "name": "achievement",
+      "category": "status",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Achievement earned",
+      "priority": "HIGH"
+    },
+    {
+      "name": "star_filled",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Star rating filled",
+      "priority": "HIGH"
+    },
+    {
+      "name": "star_empty",
+      "category": "status",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Star rating empty",
+      "priority": "HIGH"
+    },
+    {
+      "name": "health",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Health/HP",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "energy",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Energy/MP",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "attack",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Attack power",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "defense",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Defense",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "speed",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Speed stat",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "level",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Level indicator",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "xp",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Experience points",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "coin",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "In-game currency",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "gem",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Premium currency",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "trophy",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Trophy/award",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "medal_gold",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Gold medal",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "medal_silver",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Silver medal",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "medal_bronze",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Bronze medal",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "shield",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Shield/protection",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "sword",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Melee attack",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "fireball",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Fire ability",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "lightning",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Electric ability",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "ice",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Ice ability",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "heal",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Healing ability",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "buff",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Buff/boost",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "debuff",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Debuff/weaken",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "combo",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Combo indicator",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "critical",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Critical hit",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "miss",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Missed attack",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "objective",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Objective marker",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "waypoint",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Waypoint",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "checkpoint",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Checkpoint",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "boss",
+      "category": "game",
+      "required_sizes": [
+        32,
+        48
+      ],
+      "description": "Boss indicator",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "enemy",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Enemy marker",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "ally",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Ally marker",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "npc",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "NPC marker",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "quest",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Quest available",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "quest_complete",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Quest complete",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "cooldown",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Cooldown indicator",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "timer",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Timer",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "map",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Map",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "minimap_player",
+      "category": "game",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Player on minimap",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "inventory",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Inventory",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "equipment",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Equipment",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "skill_tree",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Skill tree",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "party",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Party/team",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "multiplayer",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Multiplayer",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "coop",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Co-op mode",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "pvp",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "PvP mode",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "leaderboard",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Leaderboard",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "daily_reward",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Daily reward",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "gift",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Gift/reward",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "chest",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Treasure chest",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "key",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Key item",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "puzzle",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Puzzle element",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "power_up",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Power-up",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "special_attack",
+      "category": "game",
+      "required_sizes": [
+        32,
+        48
+      ],
+      "description": "Special attack",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "ultimate",
+      "category": "game",
+      "required_sizes": [
+        32,
+        48
+      ],
+      "description": "Ultimate ability",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rage",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Rage mode",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "stealth",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Stealth mode",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "respawn",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Respawn",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "revive",
+      "category": "game",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Revive ally",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "downed",
+      "category": "game",
+      "required_sizes": [
+        24
+      ],
+      "description": "Downed state",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "zone_temple",
+      "category": "game",
+      "required_sizes": [
+        32,
+        48
+      ],
+      "description": "Temple of Titans zone",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "zone_caverns",
+      "category": "game",
+      "required_sizes": [
+        32,
+        48
+      ],
+      "description": "Crystal Caverns zone",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "godzilla",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48,
+        64
+      ],
+      "description": "Godzilla portrait",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "kong",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48,
+        64
+      ],
+      "description": "Kong portrait",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "suko",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48,
+        64
+      ],
+      "description": "Suko portrait",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "mothra",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Mothra portrait",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rodan",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Rodan portrait",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "ghidorah",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Ghidorah portrait",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "player_avatar",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Player avatar",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "npc_generic",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Generic NPC",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "enemy_generic",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Generic enemy",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "boss_generic",
+      "category": "characters",
+      "required_sizes": [
+        32,
+        48
+      ],
+      "description": "Generic boss",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "titan_symbol",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Titan faction symbol",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "guardian_symbol",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Guardian faction symbol",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rift_symbol",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32,
+        48
+      ],
+      "description": "Rift faction symbol",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "party_member_1",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Party slot 1",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "party_member_2",
+      "category": "characters",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Party slot 2",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "health_potion",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Health potion",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "energy_potion",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Energy potion",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "strength_boost",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Strength boost item",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "speed_boost",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Speed boost item",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "defense_boost",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Defense boost item",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "atomic_fragment",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Atomic fragment collectible",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "crystal_shard",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Crystal shard",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "titan_core",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Titan core upgrade",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "data_log",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Data log collectible",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "artifact",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Ancient artifact",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "scroll",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Ability scroll",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "blueprint",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Equipment blueprint",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "material_common",
+      "category": "items",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Common material",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "material_rare",
+      "category": "items",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Rare material",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "material_epic",
+      "category": "items",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Epic material",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "material_legendary",
+      "category": "items",
+      "required_sizes": [
+        16,
+        24
+      ],
+      "description": "Legendary material",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "consumable_generic",
+      "category": "items",
+      "required_sizes": [
+        24
+      ],
+      "description": "Generic consumable",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "equipment_head",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Head equipment slot",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "equipment_body",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Body equipment slot",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "equipment_hands",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Hands equipment slot",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "equipment_feet",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Feet equipment slot",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "equipment_accessory",
+      "category": "items",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Accessory slot",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rarity_common",
+      "category": "items",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "Common rarity border",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rarity_uncommon",
+      "category": "items",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "Uncommon rarity border",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rarity_rare",
+      "category": "items",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "Rare rarity border",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rarity_epic",
+      "category": "items",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "Epic rarity border",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "rarity_legendary",
+      "category": "items",
+      "required_sizes": [
+        12,
+        16
+      ],
+      "description": "Legendary rarity border",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "settings",
+      "category": "misc",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Settings",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "help",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Help",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "feedback",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Feedback",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "bug_report",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Bug report",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "language",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Language selection",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "accessibility",
+      "category": "misc",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Accessibility options",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "audio",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Audio settings",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "video",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Video settings",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "controls",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Control settings",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "account",
+      "category": "misc",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Account",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "profile",
+      "category": "misc",
+      "required_sizes": [
+        24,
+        32
+      ],
+      "description": "Profile",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "notifications",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Notifications",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "credits",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Credits",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "legal",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Legal info",
+      "priority": "MEDIUM"
+    },
+    {
+      "name": "privacy",
+      "category": "misc",
+      "required_sizes": [
+        24
+      ],
+      "description": "Privacy settings",
+      "priority": "MEDIUM"
+    }
+  ],
+  "style_guide": {
+    "stroke_width": "2-3px",
+    "corner_radius": "2px",
+    "formats": [
+      "SVG (source)",
+      "PNG @1x",
+      "PNG @2x",
+      "PNG @4x"
+    ],
+    "sizes": {
+      "XS": 12,
+      "S": 16,
+      "M": 24,
+      "L": 32,
+      "XL": 48,
+      "XXL": 64,
+      "XXXL": 128
+    },
+    "color_mode": "Single color (use CSS/theme for coloring)"
+  },
+  "findings": [
+    {
+      "id": "IAA-0001",
+      "asset": "arrow_up",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'arrow_up' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\arrow_up.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0002",
+      "asset": "arrow_down",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'arrow_down' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\arrow_down.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0003",
+      "asset": "arrow_left",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'arrow_left' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\arrow_left.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0004",
+      "asset": "arrow_right",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'arrow_right' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\arrow_right.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0005",
+      "asset": "home",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'home' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\home.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0006",
+      "asset": "menu",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'menu' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\menu.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0007",
+      "asset": "back",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'back' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\back.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0008",
+      "asset": "close",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'close' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\close.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0009",
+      "asset": "expand",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'expand' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\expand.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0010",
+      "asset": "collapse",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'collapse' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\collapse.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0011",
+      "asset": "fullscreen",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'fullscreen' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\fullscreen.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0012",
+      "asset": "minimize",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'minimize' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\minimize.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0013",
+      "asset": "next",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'next' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\next.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0014",
+      "asset": "previous",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'previous' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\previous.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0015",
+      "asset": "refresh",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'refresh' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\refresh.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0016",
+      "asset": "search",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'search' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\search.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0017",
+      "asset": "filter",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'filter' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\filter.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0018",
+      "asset": "sort",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'sort' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\sort.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0019",
+      "asset": "scroll_up",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'scroll_up' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\scroll_up.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0020",
+      "asset": "scroll_down",
+      "category": "navigation",
+      "severity": "CRITICAL",
+      "issue": "Icon 'scroll_down' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\navigation\\scroll_down.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0021",
+      "asset": "play",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'play' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\play.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0022",
+      "asset": "pause",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'pause' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\pause.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0023",
+      "asset": "stop",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'stop' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\stop.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0024",
+      "asset": "save",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'save' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\save.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0025",
+      "asset": "load",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'load' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\load.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0026",
+      "asset": "delete",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'delete' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\delete.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0027",
+      "asset": "edit",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'edit' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\edit.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0028",
+      "asset": "copy",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'copy' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\copy.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0029",
+      "asset": "share",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'share' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\share.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0030",
+      "asset": "confirm",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'confirm' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\confirm.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0031",
+      "asset": "cancel",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'cancel' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\cancel.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0032",
+      "asset": "add",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'add' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\add.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0033",
+      "asset": "remove",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'remove' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\remove.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0034",
+      "asset": "lock",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'lock' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\lock.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0035",
+      "asset": "unlock",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'unlock' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\unlock.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0036",
+      "asset": "mute",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'mute' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\mute.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0037",
+      "asset": "unmute",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'unmute' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\unmute.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0038",
+      "asset": "volume_up",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'volume_up' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\volume_up.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0039",
+      "asset": "volume_down",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'volume_down' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\volume_down.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0040",
+      "asset": "screenshot",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'screenshot' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\screenshot.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0041",
+      "asset": "record",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'record' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\record.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0042",
+      "asset": "download",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'download' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\download.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0043",
+      "asset": "upload",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'upload' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\upload.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0044",
+      "asset": "reset",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'reset' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\reset.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0045",
+      "asset": "retry",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'retry' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\retry.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0046",
+      "asset": "skip",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'skip' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\skip.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0047",
+      "asset": "fast_forward",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'fast_forward' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\fast_forward.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0048",
+      "asset": "rewind",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'rewind' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\rewind.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0049",
+      "asset": "bookmark",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'bookmark' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\bookmark.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0050",
+      "asset": "favorite",
+      "category": "actions",
+      "severity": "CRITICAL",
+      "issue": "Icon 'favorite' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\actions\\favorite.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0051",
+      "asset": "success",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'success' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\success.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0052",
+      "asset": "error",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'error' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\error.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0053",
+      "asset": "warning",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'warning' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\warning.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0054",
+      "asset": "info",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'info' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\info.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0055",
+      "asset": "loading",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'loading' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\loading.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0056",
+      "asset": "online",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'online' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\online.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0057",
+      "asset": "offline",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'offline' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\offline.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0058",
+      "asset": "syncing",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'syncing' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\syncing.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0059",
+      "asset": "new",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'new' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\new.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0060",
+      "asset": "updated",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'updated' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\updated.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0061",
+      "asset": "locked_content",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'locked_content' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\locked_content.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0062",
+      "asset": "unlocked_content",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'unlocked_content' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\unlocked_content.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0063",
+      "asset": "completed",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'completed' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\completed.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0064",
+      "asset": "in_progress",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'in_progress' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\in_progress.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0065",
+      "asset": "pending",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'pending' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\pending.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0066",
+      "asset": "paused_status",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'paused_status' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\paused_status.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0067",
+      "asset": "connected",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'connected' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\connected.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0068",
+      "asset": "disconnected",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'disconnected' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\disconnected.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0069",
+      "asset": "signal_strong",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'signal_strong' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\signal_strong.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0070",
+      "asset": "signal_weak",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'signal_weak' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\signal_weak.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0071",
+      "asset": "battery_full",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'battery_full' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\battery_full.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0072",
+      "asset": "battery_low",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'battery_low' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\battery_low.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0073",
+      "asset": "achievement",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'achievement' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\achievement.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0074",
+      "asset": "star_filled",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'star_filled' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\star_filled.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0075",
+      "asset": "star_empty",
+      "category": "status",
+      "severity": "HIGH",
+      "issue": "Icon 'star_empty' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\status\\star_empty.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0076",
+      "asset": "health",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'health' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\health.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0077",
+      "asset": "energy",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'energy' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\energy.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0078",
+      "asset": "attack",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'attack' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\attack.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0079",
+      "asset": "defense",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'defense' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\defense.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0080",
+      "asset": "speed",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'speed' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\speed.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0081",
+      "asset": "level",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'level' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\level.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0082",
+      "asset": "xp",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'xp' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\xp.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0083",
+      "asset": "coin",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'coin' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\coin.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0084",
+      "asset": "gem",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'gem' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\gem.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0085",
+      "asset": "trophy",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'trophy' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\trophy.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0086",
+      "asset": "medal_gold",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'medal_gold' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\medal_gold.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0087",
+      "asset": "medal_silver",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'medal_silver' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\medal_silver.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0088",
+      "asset": "medal_bronze",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'medal_bronze' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\medal_bronze.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0089",
+      "asset": "shield",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'shield' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\shield.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0090",
+      "asset": "sword",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'sword' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\sword.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0091",
+      "asset": "fireball",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'fireball' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\fireball.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0092",
+      "asset": "lightning",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'lightning' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\lightning.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0093",
+      "asset": "ice",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'ice' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\ice.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0094",
+      "asset": "heal",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'heal' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\heal.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0095",
+      "asset": "buff",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'buff' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\buff.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0096",
+      "asset": "debuff",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'debuff' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\debuff.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0097",
+      "asset": "combo",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'combo' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\combo.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0098",
+      "asset": "critical",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'critical' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\critical.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0099",
+      "asset": "miss",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'miss' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\miss.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0100",
+      "asset": "objective",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'objective' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\objective.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0101",
+      "asset": "waypoint",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'waypoint' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\waypoint.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0102",
+      "asset": "checkpoint",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'checkpoint' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\checkpoint.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0103",
+      "asset": "boss",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'boss' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\boss.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0104",
+      "asset": "enemy",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'enemy' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\enemy.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0105",
+      "asset": "ally",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'ally' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\ally.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0106",
+      "asset": "npc",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'npc' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\npc.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0107",
+      "asset": "quest",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'quest' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\quest.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0108",
+      "asset": "quest_complete",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'quest_complete' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\quest_complete.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0109",
+      "asset": "cooldown",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'cooldown' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\cooldown.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0110",
+      "asset": "timer",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'timer' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\timer.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0111",
+      "asset": "map",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'map' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\map.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0112",
+      "asset": "minimap_player",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'minimap_player' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\minimap_player.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0113",
+      "asset": "inventory",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'inventory' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\inventory.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0114",
+      "asset": "equipment",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'equipment' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\equipment.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0115",
+      "asset": "skill_tree",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'skill_tree' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\skill_tree.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0116",
+      "asset": "party",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'party' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\party.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0117",
+      "asset": "multiplayer",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'multiplayer' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\multiplayer.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0118",
+      "asset": "coop",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'coop' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\coop.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0119",
+      "asset": "pvp",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'pvp' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\pvp.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0120",
+      "asset": "leaderboard",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'leaderboard' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\leaderboard.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0121",
+      "asset": "daily_reward",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'daily_reward' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\daily_reward.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0122",
+      "asset": "gift",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'gift' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\gift.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0123",
+      "asset": "chest",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'chest' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\chest.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0124",
+      "asset": "key",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'key' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\key.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0125",
+      "asset": "puzzle",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'puzzle' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\puzzle.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0126",
+      "asset": "power_up",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'power_up' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\power_up.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0127",
+      "asset": "special_attack",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'special_attack' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\special_attack.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0128",
+      "asset": "ultimate",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'ultimate' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\ultimate.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0129",
+      "asset": "rage",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'rage' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\rage.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0130",
+      "asset": "stealth",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'stealth' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\stealth.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0131",
+      "asset": "respawn",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'respawn' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\respawn.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0132",
+      "asset": "revive",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'revive' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\revive.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0133",
+      "asset": "downed",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'downed' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\downed.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0134",
+      "asset": "zone_temple",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'zone_temple' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\zone_temple.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0135",
+      "asset": "zone_caverns",
+      "category": "game",
+      "severity": "HIGH",
+      "issue": "Icon 'zone_caverns' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\game\\zone_caverns.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0136",
+      "asset": "godzilla",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'godzilla' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\godzilla.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0137",
+      "asset": "kong",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'kong' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\kong.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0138",
+      "asset": "suko",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'suko' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\suko.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0139",
+      "asset": "mothra",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'mothra' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\mothra.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0140",
+      "asset": "rodan",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'rodan' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\rodan.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0141",
+      "asset": "ghidorah",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'ghidorah' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\ghidorah.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0142",
+      "asset": "player_avatar",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'player_avatar' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\player_avatar.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0143",
+      "asset": "npc_generic",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'npc_generic' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\npc_generic.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0144",
+      "asset": "enemy_generic",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'enemy_generic' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\enemy_generic.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0145",
+      "asset": "boss_generic",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'boss_generic' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\boss_generic.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0146",
+      "asset": "titan_symbol",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'titan_symbol' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\titan_symbol.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0147",
+      "asset": "guardian_symbol",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'guardian_symbol' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\guardian_symbol.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0148",
+      "asset": "rift_symbol",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'rift_symbol' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\rift_symbol.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0149",
+      "asset": "party_member_1",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'party_member_1' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\party_member_1.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0150",
+      "asset": "party_member_2",
+      "category": "characters",
+      "severity": "HIGH",
+      "issue": "Icon 'party_member_2' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\characters\\party_member_2.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0151",
+      "asset": "health_potion",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'health_potion' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\health_potion.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0152",
+      "asset": "energy_potion",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'energy_potion' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\energy_potion.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0153",
+      "asset": "strength_boost",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'strength_boost' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\strength_boost.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0154",
+      "asset": "speed_boost",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'speed_boost' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\speed_boost.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0155",
+      "asset": "defense_boost",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'defense_boost' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\defense_boost.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0156",
+      "asset": "atomic_fragment",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'atomic_fragment' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\atomic_fragment.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0157",
+      "asset": "crystal_shard",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'crystal_shard' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\crystal_shard.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0158",
+      "asset": "titan_core",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'titan_core' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\titan_core.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0159",
+      "asset": "data_log",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'data_log' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\data_log.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0160",
+      "asset": "artifact",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'artifact' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\artifact.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0161",
+      "asset": "scroll",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'scroll' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\scroll.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0162",
+      "asset": "blueprint",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'blueprint' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\blueprint.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0163",
+      "asset": "material_common",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'material_common' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\material_common.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0164",
+      "asset": "material_rare",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'material_rare' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\material_rare.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0165",
+      "asset": "material_epic",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'material_epic' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\material_epic.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0166",
+      "asset": "material_legendary",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'material_legendary' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\material_legendary.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0167",
+      "asset": "consumable_generic",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'consumable_generic' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\consumable_generic.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0168",
+      "asset": "equipment_head",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'equipment_head' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\equipment_head.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0169",
+      "asset": "equipment_body",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'equipment_body' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\equipment_body.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0170",
+      "asset": "equipment_hands",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'equipment_hands' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\equipment_hands.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0171",
+      "asset": "equipment_feet",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'equipment_feet' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\equipment_feet.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0172",
+      "asset": "equipment_accessory",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'equipment_accessory' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\equipment_accessory.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0173",
+      "asset": "rarity_common",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'rarity_common' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\rarity_common.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0174",
+      "asset": "rarity_uncommon",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'rarity_uncommon' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\rarity_uncommon.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0175",
+      "asset": "rarity_rare",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'rarity_rare' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\rarity_rare.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0176",
+      "asset": "rarity_epic",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'rarity_epic' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\rarity_epic.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0177",
+      "asset": "rarity_legendary",
+      "category": "items",
+      "severity": "HIGH",
+      "issue": "Icon 'rarity_legendary' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\items\\rarity_legendary.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0178",
+      "asset": "settings",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'settings' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\settings.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0179",
+      "asset": "help",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'help' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\help.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0180",
+      "asset": "feedback",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'feedback' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\feedback.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0181",
+      "asset": "bug_report",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'bug_report' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\bug_report.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0182",
+      "asset": "language",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'language' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\language.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0183",
+      "asset": "accessibility",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'accessibility' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\accessibility.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0184",
+      "asset": "audio",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'audio' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\audio.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0185",
+      "asset": "video",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'video' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\video.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0186",
+      "asset": "controls",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'controls' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\controls.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0187",
+      "asset": "account",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'account' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\account.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0188",
+      "asset": "profile",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'profile' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\profile.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0189",
+      "asset": "notifications",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'notifications' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\notifications.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0190",
+      "asset": "credits",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'credits' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\credits.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0191",
+      "asset": "legal",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'legal' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\legal.png",
+      "effort": "30 minutes per icon"
+    },
+    {
+      "id": "IAA-0192",
+      "asset": "privacy",
+      "category": "misc",
+      "severity": "HIGH",
+      "issue": "Icon 'privacy' not found",
+      "recommendation": "Create icon at C:\\Users\\HP1\\kaiju-guardians\\assets\\art\\ui\\icons\\misc\\privacy.png",
+      "effort": "30 minutes per icon"
+    }
+  ]
+}

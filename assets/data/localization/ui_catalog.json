@@ -1,5 +1,5 @@
 {
-  "generated_at": "2025-10-31T16:32:34.264954+00:00",
+  "generated_at": "2025-12-23T13:30:21.748596+00:00",
   "source_language": "en",
   "languages": [
     "en",
@@ -8,7 +8,7 @@
     "de",
     "ja"
   ],
-  "total_strings": 28,
+  "total_strings": 132,
   "entries": [
     {
       "key": "b_share_actionable_feedback_with_the_qa_0ad071f6",
@@ -23,18 +23,162 @@
       ]
     },
     {
+      "key": "aim_assist_e24701d9",
+      "text": "Aim Assist",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 265,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "ambient_occlusion_2b2bb5d8",
+      "text": "Ambient Occlusion",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 282,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "anti_aliasing_666c1b86",
+      "text": "Anti-Aliasing",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 270,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "apply_cfea419c",
+      "text": "Apply",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 410,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "attack_c6701aa1",
+      "text": "Attack!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1172,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "audio_cues_55c58972",
+      "text": "Audio Cues",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 301,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "audio_device_d5f74b7f",
+      "text": "Audio Device",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 249,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "auto_heal_7b9c0604",
+      "text": "Auto Heal",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 277,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "auto_save_6de33f28",
+      "text": "Auto-Save",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 392,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "background_opacity_68a650fb",
+      "text": "Background Opacity",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 261,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "basic_combat_1447e989",
+      "text": "Basic Combat",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1151,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "basic_movement_f701913d",
+      "text": "Basic Movement",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1077,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
       "key": "beta_build_navigation_b7b9cae8",
       "text": "Beta build navigation",
       "occurrences": 2,
       "contexts": [
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
-          "line": 507,
+          "line": 514,
           "usage": "keyword:text"
         },
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
-          "line": 515,
+          "line": 522,
           "usage": "method:set_text"
         }
       ]
@@ -42,12 +186,39 @@
     {
       "key": "brightness_e1a2b65d",
       "text": "Brightness",
-      "occurrences": 1,
+      "occurrences": 2,
       "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 295,
+          "usage": "keyword:label"
+        },
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 423,
           "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "cancel_77dfd213",
+      "text": "Cancel",
+      "occurrences": 3,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 344,
+          "usage": "keyword:text"
+        },
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 684,
+          "usage": "keyword:text"
+        },
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 492,
+          "usage": "keyword:text"
         }
       ]
     },
@@ -88,10 +259,39 @@
       ]
     },
     {
-      "key": "colorblind_mode_f33cf0b1",
-      "text": "Colorblind Mode",
+      "key": "close_bbfa773e",
+      "text": "Close",
       "occurrences": 1,
       "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 384,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "co_op_mode_2b24b5f0",
+      "text": "Co-op Mode",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 418,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "colorblind_mode_f33cf0b1",
+      "text": "Colorblind Mode",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 144,
+          "usage": "keyword:label"
+        },
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 464,
@@ -100,14 +300,91 @@
       ]
     },
     {
-      "key": "difficulty_7945d3c8",
-      "text": "Difficulty",
+      "key": "combat_ready_c12a751e",
+      "text": "Combat Ready!",
       "occurrences": 1,
       "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1219,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "confirm_overwrite_60a78bc3",
+      "text": "Confirm Overwrite",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 405,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "control_preset_90b55415",
+      "text": "Control Preset",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 228,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "controller_type_4bb88ffa",
+      "text": "Controller Type",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 216,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "damage_numbers_87e76b68",
+      "text": "Damage Numbers",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 327,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "difficulty_7945d3c8",
+      "text": "Difficulty",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 222,
+          "usage": "keyword:label"
+        },
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 528,
           "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "discard_36fff63c",
+      "text": "Discard",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 480,
+          "usage": "keyword:text"
         }
       ]
     },
@@ -119,6 +396,78 @@
         {
           "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
           "line": 140,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "display_mode_ab106677",
+      "text": "Display Mode",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 177,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "dodge_fa62f1e6",
+      "text": "Dodge!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1199,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "dynamic_range_e363920f",
+      "text": "Dynamic Range",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 275,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "earth_s_protectors_e9c7996f",
+      "text": "Earth's Protectors",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 430,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "enemy_damage_5c11d0ec",
+      "text": "Enemy Damage",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 235,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "featured_characters_5a214567",
+      "text": "FEATURED CHARACTERS",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 533,
           "usage": "keyword:text"
         }
       ]
@@ -136,6 +485,66 @@
       ]
     },
     {
+      "key": "focus_indicators_45c9b2d6",
+      "text": "Focus Indicators",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 365,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "fps_limit_859df044",
+      "text": "FPS Limit",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 203,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "friendly_fire_e3e4000e",
+      "text": "Friendly Fire",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 430,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "gameplay_hints_45f7b384",
+      "text": "Gameplay Hints",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 367,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "gamma_cba508b1",
+      "text": "Gamma",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 310,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
       "key": "give_us_a_quick_rating_to_keep_improving_99a406ae",
       "text": "Give us a quick rating to keep improving the beta!",
       "occurrences": 1,
@@ -144,6 +553,54 @@
           "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
           "line": 98,
           "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "godzilla_80a8323a",
+      "text": "GODZILLA",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1264,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "health_bar_73e6315f",
+      "text": "Health Bar",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 303,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "high_contrast_26ddb9ea",
+      "text": "High Contrast",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 185,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "hold_to_confirm_146a4c19",
+      "text": "Hold to Confirm",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 338,
+          "usage": "keyword:label"
         }
       ]
     },
@@ -160,14 +617,98 @@
       ]
     },
     {
+      "key": "hud_opacity_0d7557cd",
+      "text": "HUD Opacity",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 339,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "hud_style_90ed55b7",
+      "text": "HUD Style",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 290,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "input_timing_19befeda",
+      "text": "Input Timing",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 350,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "invert_x_axis_4398fc6c",
+      "text": "Invert X Axis",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 287,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "invert_y_axis_7ad5e34a",
+      "text": "Invert Y Axis",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 298,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
       "key": "kaiju_guardians_7c539439",
       "text": "Kaiju Guardians",
       "occurrences": 1,
       "contexts": [
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
-          "line": 182,
+          "line": 199,
           "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "kaiju_guardians_ae2f5853",
+      "text": "KAIJU GUARDIANS",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 419,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "language_89b86ab0",
+      "text": "Language",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 455,
+          "usage": "keyword:label"
         }
       ]
     },
@@ -196,10 +737,27 @@
       ]
     },
     {
-      "key": "master_volume_ad50e3dc",
-      "text": "Master Volume",
+      "key": "master_muted_515f4b8c",
+      "text": "Master Muted",
       "occurrences": 1,
       "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 208,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "master_volume_ad50e3dc",
+      "text": "Master Volume",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 147,
+          "usage": "keyword:label"
+        },
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 435,
@@ -208,10 +766,27 @@
       ]
     },
     {
-      "key": "motion_reduction_e2c60741",
-      "text": "Motion Reduction",
+      "key": "minimap_03000e5d",
+      "text": "Minimap",
       "occurrences": 1,
       "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 315,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "motion_reduction_e2c60741",
+      "text": "Motion Reduction",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 197,
+          "usage": "keyword:label"
+        },
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 497,
@@ -220,13 +795,78 @@
       ]
     },
     {
-      "key": "music_volume_3d605238",
-      "text": "Music Volume",
+      "key": "mouse_sensitivity_86242706",
+      "text": "Mouse Sensitivity",
       "occurrences": 1,
       "contexts": [
         {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 241,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "movement_mastered_9c236339",
+      "text": "Movement Mastered!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1134,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "music_muted_798480d0",
+      "text": "Music Muted",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 218,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "music_volume_3d605238",
+      "text": "Music Volume",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 162,
+          "usage": "keyword:label"
+        },
+        {
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 445,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "navigation_sounds_26062186",
+      "text": "Navigation Sounds",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 325,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "particle_density_a8f46a06",
+      "text": "Particle Density",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 258,
           "usage": "keyword:label"
         }
       ]
@@ -244,6 +884,54 @@
       ]
     },
     {
+      "key": "player_damage_17d8a1e2",
+      "text": "Player Damage",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 250,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "press_any_key_da869d7c",
+      "text": "Press any key...",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 672,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "press_space_to_attack_64cc1352",
+      "text": "Press SPACE to attack!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1190,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "quality_preset_65f498cf",
+      "text": "Quality Preset",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 219,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
       "key": "remind_me_later_bebc1c9c",
       "text": "Remind me later",
       "occurrences": 1,
@@ -252,6 +940,42 @@
           "file": "src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
           "line": 130,
           "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "reset_defaults_4f97ffa9",
+      "text": "Reset Defaults",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 371,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "reset_keyboard_2aa19c41",
+      "text": "Reset Keyboard",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 430,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "resolution_516aae52",
+      "text": "Resolution",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 163,
+          "usage": "keyword:label"
         }
       ]
     },
@@ -274,7 +998,55 @@
       "contexts": [
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\main_menu.py",
-          "line": 239,
+          "line": 246,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "return_to_main_menu_1382e4c1",
+      "text": "Return to Main Menu?",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 318,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "revert_272607a7",
+      "text": "Revert",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 397,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "save_efc007a3",
+      "text": "Save",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 468,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "save_close_ba415c6e",
+      "text": "Save & Close",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 423,
           "usage": "keyword:text"
         }
       ]
@@ -287,6 +1059,54 @@
         {
           "file": "src\\kaiju_guardians\\ui\\hud\\game_hud.py",
           "line": 114,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "score_0_92241827",
+      "text": "SCORE: 0",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1272,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "screen_reader_1b565f99",
+      "text": "Screen Reader",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 313,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "screen_shake_08544b52",
+      "text": "Screen Shake",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 210,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "select_game_mode_6e5df0ba",
+      "text": "SELECT GAME MODE",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 464,
           "usage": "keyword:text"
         }
       ]
@@ -306,11 +1126,16 @@
     {
       "key": "settings_c7f73bb5",
       "text": "Settings",
-      "occurrences": 1,
+      "occurrences": 2,
       "contexts": [
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
           "line": 95,
+          "usage": "keyword:text"
+        },
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 219,
           "usage": "keyword:text"
         }
       ]
@@ -328,6 +1153,162 @@
       ]
     },
     {
+      "key": "sfx_muted_042cec0e",
+      "text": "SFX Muted",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 228,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "shadow_quality_c300d6d4",
+      "text": "Shadow Quality",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 246,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "shared_lives_755bb589",
+      "text": "Shared Lives",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 442,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "sound_captions_4bd90715",
+      "text": "Sound Captions",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 288,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "sound_effects_9c018170",
+      "text": "Sound Effects",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 177,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "spatial_audio_39bc622a",
+      "text": "Spatial Audio",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 263,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "speaker_labels_9c29f082",
+      "text": "Speaker Labels",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 276,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "stick_deadzone_8503ed21",
+      "text": "Stick Deadzone",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 271,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "stick_sensitivity_b3a22dae",
+      "text": "Stick Sensitivity",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 256,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "sticky_keys_af973c77",
+      "text": "Sticky Keys",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 377,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "subtitle_background_f20fc1f7",
+      "text": "Subtitle Background",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 248,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "subtitle_size_023be318",
+      "text": "Subtitle Size",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 235,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "subtitles_17770471",
+      "text": "Subtitles",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 223,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
       "key": "summary_12b71c3e",
       "text": "Summary",
       "occurrences": 1,
@@ -335,6 +1316,18 @@
         {
           "file": "src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
           "line": 168,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "test_640ab2ba",
+      "text": "Test",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 513,
           "usage": "keyword:text"
         }
       ]
@@ -348,6 +1341,311 @@
           "file": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
           "line": 475,
           "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "text_size_e0e6d78a",
+      "text": "Text Size",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 157,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "texture_quality_96e585a5",
+      "text": "Texture Quality",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 234,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "time_to_fight_87116480",
+      "text": "Time to Fight!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1162,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "tooltips_45a025db",
+      "text": "Tooltips",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 379,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "try_moving_d4516967",
+      "text": "Try Moving!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1098,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "try_pressing_w_a_s_or_d_to_move_4a4701cb",
+      "text": "Try pressing W, A, S, or D to move!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1124,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "tutorials_65417164",
+      "text": "Tutorials",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+          "line": 355,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "ui_scale_3ccf015e",
+      "text": "UI Scale",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+          "line": 170,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "unsaved_changes_9563b6bf",
+      "text": "Unsaved Changes",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 448,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "unsaved_progress_will_be_lost_cbbb361f",
+      "text": "Unsaved progress will be lost.",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 326,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "vibration_39b345e7",
+      "text": "Vibration",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+          "line": 309,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "voice_muted_e9e9b02b",
+      "text": "Voice Muted",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 238,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "voice_volume_d7b02b5e",
+      "text": "Voice Volume",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+          "line": 192,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "vsync_04688b46",
+      "text": "VSync",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+          "line": 191,
+          "usage": "keyword:label"
+        }
+      ]
+    },
+    {
+      "key": "welcome_guardian_d9ab7a3b",
+      "text": "Welcome, Guardian!",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+          "line": 1087,
+          "usage": "keyword:title"
+        }
+      ]
+    },
+    {
+      "key": "yes_exit_9385a811",
+      "text": "Yes, Exit",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 335,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "you_have_unsaved_changes_what_would_you_2d399911",
+      "text": "You have unsaved changes. What would you like to do?",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 456,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "zone_1_9f718f57",
+      "text": "Zone 1",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1280,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "paused_5bb65112",
+      "text": "\u23f8\ufe0f PAUSED",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 186,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "resume_20b4d582",
+      "text": "\u25b6\ufe0f Resume",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 199,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "settings_b1f2d607",
+      "text": "\u2699\ufe0f Settings",
+      "occurrences": 2,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 578,
+          "usage": "keyword:text"
+        },
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 237,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "main_menu_f04166ee",
+      "text": "\ud83c\udfe0 Main Menu",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 247,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "character_stats_28fc5dd9",
+      "text": "\ud83d\udcca Character Stats",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 227,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "quick_settings_06d4201f",
+      "text": "\ud83d\udd0a Quick Settings \u25bc",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 209,
+          "usage": "keyword:text"
+        }
+      ]
+    },
+    {
+      "key": "quit_69ec230d",
+      "text": "\ud83d\udeaa Quit",
+      "occurrences": 1,
+      "contexts": [
+        {
+          "file": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 598,
+          "usage": "keyword:text"
         }
       ]
     }

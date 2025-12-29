@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Role",
+  "description": "Role schema defining user roles and permissions in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "is_protected",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the role (UUID v4)"
+    },
+    "name": {
+      "type": "string",
+      "enum": [
+        "player",
+        "guardian",
+        "admin"
+      ],
+      "description": "Role name defining the user access level"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the role and its permissions"
+    },
+    "is_protected": {
+      "type": "boolean",
+      "description": "Flag indicating whether the role is protected from deletion or modification"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the role was created"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Session",
+  "description": "Game session schema for tracking user play sessions in the Kaiju Guardians system",
+  "type": "object",
+  "required": ["id", "user_id", "started_at", "is_active"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the session (UUID v4)"
+    },
+    "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the user who owns this session"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the session started"
+    },
+    "ended_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp when the session ended (null if still active)"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Session duration in seconds"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Flag indicating whether the session is currently active"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional session metadata (e.g., game mode, zone, achievements earned)"
+    }
+  },
+  "additionalProperties": false
+}

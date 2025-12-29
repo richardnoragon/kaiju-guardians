@@ -87,14 +87,31 @@ class DefaultTheme(IUITheme):
             },
         }
 
-        # Spacing values
+        # Spacing values - Design System v2.0 compliant
+        # All values follow the 4px base unit grid
         self._spacing = {
-            "padding": 10,
-            "margin": 5,
-            "padding_small": 5,
-            "padding_large": 20,
-            "margin_small": 3,
-            "margin_large": 10,
+            # Core spacing
+            "xs": 4,  # SpacingScale.XS
+            "sm": 8,  # SpacingScale.SM
+            "md": 12,  # SpacingScale.MD
+            "lg": 16,  # SpacingScale.LG
+            "xl": 24,  # SpacingScale.XL
+            "2xl": 32,  # SpacingScale.XXL
+            "3xl": 48,  # SpacingScale.XXXL
+            # Semantic aliases
+            "padding": 12,  # Element padding (md)
+            "padding_small": 8,  # Compact padding (sm)
+            "padding_large": 24,  # Large padding (xl)
+            "margin": 8,  # Element margin (sm)
+            "margin_small": 4,  # Tight margin (xs)
+            "margin_large": 16,  # Large margin (lg)
+            # Component-specific
+            "button_gap": 12,  # Button spacing (md)
+            "section_gap": 24,  # Section spacing (xl)
+            "hud_margin": 16,  # HUD edge margin (lg)
+            # Focus ring (WCAG 2.4.7 compliance)
+            "focus_ring_width": 3,  # Focus ring width (3px)
+            "focus_ring_offset": 2,  # Gap between element and focus ring (2px)
         }
 
         # Border widths
@@ -115,12 +132,16 @@ class DefaultTheme(IUITheme):
             },
         }
 
-        # Border radii
+        # Border radii - Design System v2.0
+        # SM (3px) - small elements, inputs
+        # MD (6px) - buttons, cards
+        # LG (9px) - panels, modals
+        # XL (10px) - dialogs, popups
         self._border_radii = {
-            "button": 5,
-            "panel": 3,
-            "textinput": 3,
-            "dialog": 8,
+            "button": 6,  # MD - buttons, cards
+            "panel": 9,  # LG - panels, modals
+            "textinput": 3,  # SM - small elements, inputs
+            "dialog": 10,  # XL - dialogs, popups
         }
 
         # Font cache

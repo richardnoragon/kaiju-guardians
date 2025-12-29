@@ -2,7 +2,7 @@
 Button Component
 
 Interactive button UI component with click handling, hover effects,
-and customizable styling.
+customizable styling, and WCAG 2.1 AA accessibility support.
 """
 
 from typing import Callable, Optional, Tuple
@@ -23,6 +23,8 @@ class Button(UIComponentBase):
     - Text and icon support
     - Customizable styling via theme
     - Keyboard activation (Enter/Space when focused)
+    - WCAG 2.1 AA accessibility compliance
+    - Standardized focus ring rendering
     """
 
     def __init__(
@@ -34,6 +36,7 @@ class Button(UIComponentBase):
         on_click: Optional[Callable[[UIEvent], None]] = None,
         font_size: int = 16,
         component_id: Optional[str] = None,
+        accessible_description: str = "",
     ):
         """
         Initialize button component.
@@ -46,12 +49,16 @@ class Button(UIComponentBase):
             on_click: Callback for click events
             font_size: Font size for text
             component_id: Unique ID
+            accessible_description: Extended description for screen readers
         """
         super().__init__(
             component_id=component_id,
             position=position,
             size=size,
             focusable=True,
+            accessible_name=text,
+            accessible_role="button",
+            accessible_description=accessible_description,
         )
 
         self._text = text
@@ -76,6 +83,8 @@ class Button(UIComponentBase):
     def text(self, value: str) -> None:
         """Set button text"""
         self._text = value
+        self._accessible_name = value
+        self._accessibility.name = value
         self._needs_text_update = True
 
     def update(self, delta_time: float) -> None:
@@ -119,6 +128,9 @@ class Button(UIComponentBase):
             text_x = bounds.centerx - self._text_rect.width // 2
             text_y = bounds.centery - self._text_rect.height // 2
             surface.blit(self._text_surface, (text_x, text_y))
+
+        # Draw focus ring for accessibility (WCAG 2.4.7)
+        self.render_focus_ring(surface, bounds)
 
     def handle_event(self, event: pygame.event.Event) -> bool:
         """Handle events including keyboard activation"""

@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kaijuguardians.com/schemas/feedback/feature_request.json",
+  "title": "Feature Request Schema",
+  "description": "JSON Schema for Kaiju Guardians feature request submissions",
+  "type": "object",
+  "required": [
+    "request_id",
+    "timestamp",
+    "build_version",
+    "tester_id",
+    "summary",
+    "category",
+    "priority",
+    "description"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "build_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$"
+    },
+    "tester_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "gameplay_mechanics",
+        "ui_ux",
+        "accessibility",
+        "settings_options",
+        "audio",
+        "graphics_visual",
+        "multiplayer_social",
+        "save_profile",
+        "stats_achievements",
+        "other"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["essential", "important", "nice_to_have", "optional"],
+      "description": "Tester's opinion on priority"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 3000
+    },
+    "problem_solved": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "What issue or need this addresses"
+    },
+    "proposed_implementation": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "How the feature could work"
+    },
+    "user_stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "persona": {
+            "type": "string"
+          },
+          "want": {
+            "type": "string"
+          },
+          "benefit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "similar_features": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Examples from other games"
+    },
+    "potential_downsides": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "additional_notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

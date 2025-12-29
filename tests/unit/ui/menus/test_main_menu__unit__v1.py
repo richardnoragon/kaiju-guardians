@@ -1,8 +1,13 @@
-"""Unit tests for the pygame_gui-backed main menu."""
+"""Unit tests for the pygame_gui-backed main menu (LEGACY).
+
+NOTE: This test file validates the deprecated MainMenu class.
+New tests should use test_main_menu_v2__unit__v1.py instead.
+"""
 
 from __future__ import annotations
 
 import os
+import warnings
 from typing import Iterator, List, Optional
 
 import pytest
@@ -18,10 +23,14 @@ from kaiju_guardians.ui.menus.main_menu import (
 )
 from kaiju_guardians.utils.pygame_compat import pygame
 
-pytestmark = pytest.mark.filterwarnings(
-    "ignore:Finding font with id.*noto_sans_bold_aa_14:UserWarning:"
-    "pygame_gui.core.ui_font_dictionary:0"
-)
+pytestmark = [
+    pytest.mark.filterwarnings(
+        "ignore:Finding font with id.*noto_sans_bold_aa_14:UserWarning:"
+        "pygame_gui.core.ui_font_dictionary:0"
+    ),
+    # Ignore deprecation warnings for MainMenu in these legacy tests
+    pytest.mark.filterwarnings("ignore:MainMenu is deprecated:DeprecationWarning"),
+]
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -38,6 +47,8 @@ def _setup_pygame() -> Iterator[None]:
 
 @pytest.fixture(name="menu")
 def menu_fixture() -> MainMenu:
+    # Reset deprecation warning state for consistent test behavior
+    MainMenu._deprecation_warning_issued = True  # Suppress during fixture
     return MainMenu(resolution=(640, 480))
 
 

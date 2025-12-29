@@ -9,13 +9,15 @@ Date: 2025-08-10
 """
 
 import logging
-from typing import Dict, Type, Optional, Any, List, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type
 
+from ..base.character_stats import CharacterStats, Position
+from ..exceptions.character_exceptions import CharacterCreationException
+from ..implementations.godzilla import Godzilla
+from ..implementations.kong import Kong
+from ..implementations.suko import Suko
 from ..interfaces.i_character import ICharacter
 from ..interfaces.i_character_factory import ICharacterFactory
-from ..base.character_stats import Position, CharacterStats
-from ..implementations.godzilla import Godzilla
-from ..exceptions.character_exceptions import CharacterCreationException
 
 if TYPE_CHECKING:
     from ...core.dependency_injection.interfaces.i_container import IContainer
@@ -247,7 +249,29 @@ class CharacterFactory(ICharacterFactory):
             },
         )
 
-        # TODO: Register Kong and Suko when implemented
+        # Register Kong
+        self.register_character_type(
+            "kong",
+            Kong,
+            {
+                "default_name": "Kong",
+                "role": "Brawler/Controller",
+                "elemental_affinity": "physical",
+                "size_category": "large",
+            },
+        )
+
+        # Register Suko
+        self.register_character_type(
+            "suko",
+            Suko,
+            {
+                "default_name": "Suko",
+                "role": "Speedster/Damage Dealer",
+                "elemental_affinity": "heat",
+                "size_category": "medium",
+            },
+        )
         # self.register_character_type("kong", Kong, {...})
         # self.register_character_type("suko", Suko, {...})
 

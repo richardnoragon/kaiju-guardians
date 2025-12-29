@@ -1,0 +1,2371 @@
+{
+  "audit_name": "VIS-003 Color Standardization Audit",
+  "timestamp": "2025-12-23T18:22:56.549014Z",
+  "phase": "5.1",
+  "summary": {
+    "total_components": 40,
+    "components_with_issues": 14,
+    "total_findings": 172,
+    "by_category": {
+      "inconsistent_semantic": 3,
+      "hardcoded_color": 136,
+      "non_standard_primary": 33
+    },
+    "by_severity": {
+      "LOW": 3,
+      "HIGH": 135,
+      "MEDIUM": 34
+    }
+  },
+  "components": [
+    {
+      "component": "interfaces",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\interfaces.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "button",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\button.py",
+      "findings_count": 3,
+      "uses_theme": true,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [
+        "primary",
+        "text",
+        "border"
+      ],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\button.py",
+          "line": 0,
+          "category": "inconsistent_semantic",
+          "severity": "LOW",
+          "description": "Interactive component missing 'warning' semantic color usage",
+          "current_value": "Not defined",
+          "recommended_fix": "Add theme.get_color('warning') for feedback states",
+          "code_snippet": ""
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\button.py",
+          "line": 0,
+          "category": "inconsistent_semantic",
+          "severity": "LOW",
+          "description": "Interactive component missing 'error' semantic color usage",
+          "current_value": "Not defined",
+          "recommended_fix": "Add theme.get_color('error') for feedback states",
+          "code_snippet": ""
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\button.py",
+          "line": 0,
+          "category": "inconsistent_semantic",
+          "severity": "LOW",
+          "description": "Interactive component missing 'success' semantic color usage",
+          "current_value": "Not defined",
+          "recommended_fix": "Add theme.get_color('success') for feedback states",
+          "code_snippet": ""
+        }
+      ]
+    },
+    {
+      "component": "health_bar",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+      "findings_count": 9,
+      "uses_theme": true,
+      "hardcoded_colors": [
+        "RGB(76, 175, 80) at line 194",
+        "RGB(255, 235, 59) at line 197",
+        "RGB(244, 67, 54) at line 200",
+        "RGB(255, 255, 255) at line 236",
+        "RGB(255, 255, 255) at line 268",
+        "RGB(50, 50, 50) at line 297",
+        "RGB(76, 175, 80) at line 298",
+        "RGB(100, 100, 100) at line 299",
+        "RGB(255, 255, 255) at line 341"
+      ],
+      "semantic_colors_used": [
+        "health_background",
+        "border"
+      ],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 194,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(76, 175, 80) instead of theme variable",
+          "current_value": "pygame.Color(76, 175, 80)",
+          "recommended_fix": "Use theme.get_color('success')",
+          "code_snippet": "            # Green for high health\n            return pygame.Color(76, 175, 80)\n        elif health_pct > self.HEALTH_LOW_THRESHOLD:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 197,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 235, 59) instead of theme variable",
+          "current_value": "pygame.Color(255, 235, 59)",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "            # Yellow for medium health\n            return pygame.Color(255, 235, 59)\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 200,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(244, 67, 54) instead of theme variable",
+          "current_value": "pygame.Color(244, 67, 54)",
+          "recommended_fix": "Use theme.get_color('error')",
+          "code_snippet": "            # Red for low health\n            return pygame.Color(244, 67, 54)\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 236,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255, 80)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "        \"\"\"Draw diagonal stripe pattern overlay.\"\"\"\n        stripe_color = pygame.Color(255, 255, 255, 80)\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 268,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255, 60)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "        \"\"\"Draw dot pattern overlay.\"\"\"\n        dot_color = pygame.Color(255, 255, 255, 60)\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 297,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(50, 50, 50) instead of theme variable",
+          "current_value": "pygame.Color(50, 50, 50)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "            else:\n                bg_color = pygame.Color(50, 50, 50)\n                health_color = pygame.Color(76, 175, 80)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 298,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(76, 175, 80) instead of theme variable",
+          "current_value": "pygame.Color(76, 175, 80)",
+          "recommended_fix": "Use theme.get_color('success')",
+          "code_snippet": "                bg_color = pygame.Color(50, 50, 50)\n                health_color = pygame.Color(76, 175, 80)\n                border_color = pygame.Color(100, 100, 100)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 299,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 100, 100) instead of theme variable",
+          "current_value": "pygame.Color(100, 100, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                health_color = pygame.Color(76, 175, 80)\n                border_color = pygame.Color(100, 100, 100)\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\health_bar.py",
+          "line": 341,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "                    True,\n                    pygame.Color(255, 255, 255),\n                )"
+        }
+      ]
+    },
+    {
+      "component": "label",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\label.py",
+      "findings_count": 0,
+      "uses_theme": true,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [
+        "text"
+      ],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\panel.py",
+      "findings_count": 2,
+      "uses_theme": true,
+      "hardcoded_colors": [
+        "RGB(45, 45, 48) at line 150",
+        "RGB(100, 100, 100) at line 155"
+      ],
+      "semantic_colors_used": [
+        "background",
+        "border"
+      ],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\panel.py",
+          "line": 150,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(45, 45, 48) instead of theme variable",
+          "current_value": "pygame.Color(45, 45, 48)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        else:\n            bg_color = pygame.Color(45, 45, 48)\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\components\\panel.py",
+          "line": 155,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 100, 100) instead of theme variable",
+          "current_value": "pygame.Color(100, 100, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            if self._theme\n            else pygame.Color(100, 100, 100)\n        )"
+        }
+      ]
+    },
+    {
+      "component": "motion_reduction_mixin",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\core\\motion_reduction_mixin.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "ui_component_base",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\core\\ui_component_base.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "ui_manager",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\core\\ui_manager.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "dialogue_box",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+      "findings_count": 23,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(20, 25, 35) at line 128",
+        "RGB(80, 100, 140) at line 131",
+        "RGB(240, 240, 255) at line 138",
+        "RGB(255, 200, 100) at line 141",
+        "RGB(60, 70, 90) at line 425",
+        "RGB(200, 200, 220) at line 436",
+        "RGB(255, 230, 100) at line 437",
+        "RGB(100, 150, 200) at line 438",
+        "RGB(255, 100, 100) at line 439",
+        "RGB(255, 200, 150) at line 440",
+        "RGB(150, 200, 255) at line 441",
+        "RGB(255, 180, 100) at line 442",
+        "RGB(200, 200, 220) at line 446",
+        "RGB(100, 120, 160) at line 456",
+        "RGB(180, 180, 200) at line 746"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 128,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(20, 25, 35) instead of theme variable",
+          "current_value": "pygame.Color(20, 25, 35, 230)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    background_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(20, 25, 35, 230)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 131,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(80, 100, 140) instead of theme variable",
+          "current_value": "pygame.Color(80, 100, 140)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    border_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(80, 100, 140)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 131,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(80, 100, 140)",
+          "current_value": "pygame.Color(80, 100, 140)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    border_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(80, 100, 140)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 138,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(240, 240, 255) instead of theme variable",
+          "current_value": "pygame.Color(240, 240, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(240, 240, 255)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 138,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(240, 240, 255)",
+          "current_value": "pygame.Color(240, 240, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(240, 240, 255)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 141,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    speaker_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(255, 200, 100)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 425,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(60, 70, 90) instead of theme variable",
+          "current_value": "pygame.Color(60, 70, 90)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            surface,\n            pygame.Color(60, 70, 90),\n            (center, center),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 436,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(200, 200, 220) instead of theme variable",
+          "current_value": "pygame.Color(200, 200, 220)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        emotion_colors = {\n            CharacterEmotion.NEUTRAL: pygame.Color(200, 200, 220),\n            CharacterEmotion.HAPPY: pygame.Color(255, 230, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 436,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(200, 200, 220)",
+          "current_value": "pygame.Color(200, 200, 220)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        emotion_colors = {\n            CharacterEmotion.NEUTRAL: pygame.Color(200, 200, 220),\n            CharacterEmotion.HAPPY: pygame.Color(255, 230, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 437,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 230, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 230, 100)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            CharacterEmotion.NEUTRAL: pygame.Color(200, 200, 220),\n            CharacterEmotion.HAPPY: pygame.Color(255, 230, 100),\n            CharacterEmotion.SAD: pygame.Color(100, 150, 200),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 438,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 150, 200) instead of theme variable",
+          "current_value": "pygame.Color(100, 150, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            CharacterEmotion.HAPPY: pygame.Color(255, 230, 100),\n            CharacterEmotion.SAD: pygame.Color(100, 150, 200),\n            CharacterEmotion.ANGRY: pygame.Color(255, 100, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 438,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 150, 200)",
+          "current_value": "pygame.Color(100, 150, 200)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            CharacterEmotion.HAPPY: pygame.Color(255, 230, 100),\n            CharacterEmotion.SAD: pygame.Color(100, 150, 200),\n            CharacterEmotion.ANGRY: pygame.Color(255, 100, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 439,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 100, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 100, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            CharacterEmotion.SAD: pygame.Color(100, 150, 200),\n            CharacterEmotion.ANGRY: pygame.Color(255, 100, 100),\n            CharacterEmotion.SURPRISED: pygame.Color(255, 200, 150),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 440,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 150) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 150)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            CharacterEmotion.ANGRY: pygame.Color(255, 100, 100),\n            CharacterEmotion.SURPRISED: pygame.Color(255, 200, 150),\n            CharacterEmotion.THINKING: pygame.Color(150, 200, 255),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 441,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 200, 255) instead of theme variable",
+          "current_value": "pygame.Color(150, 200, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            CharacterEmotion.SURPRISED: pygame.Color(255, 200, 150),\n            CharacterEmotion.THINKING: pygame.Color(150, 200, 255),\n            CharacterEmotion.DETERMINED: pygame.Color(255, 180, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 441,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(150, 200, 255)",
+          "current_value": "pygame.Color(150, 200, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            CharacterEmotion.SURPRISED: pygame.Color(255, 200, 150),\n            CharacterEmotion.THINKING: pygame.Color(150, 200, 255),\n            CharacterEmotion.DETERMINED: pygame.Color(255, 180, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 442,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 180, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 180, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            CharacterEmotion.THINKING: pygame.Color(150, 200, 255),\n            CharacterEmotion.DETERMINED: pygame.Color(255, 180, 100),\n        }"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 446,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(200, 200, 220) instead of theme variable",
+          "current_value": "pygame.Color(200, 200, 220)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            entry.emotion,\n            pygame.Color(200, 200, 220),\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 446,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(200, 200, 220)",
+          "current_value": "pygame.Color(200, 200, 220)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            entry.emotion,\n            pygame.Color(200, 200, 220),\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 456,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 120, 160) instead of theme variable",
+          "current_value": "pygame.Color(100, 120, 160)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            surface,\n            pygame.Color(100, 120, 160),\n            (center, center),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 456,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 120, 160)",
+          "current_value": "pygame.Color(100, 120, 160)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            surface,\n            pygame.Color(100, 120, 160),\n            (center, center),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 746,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 180, 200) instead of theme variable",
+          "current_value": "pygame.Color(180, 180, 200, 180)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            \n        hint_color = pygame.Color(180, 180, 200, 180)\n        hint_text = self._hint_font.render("
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_box.py",
+          "line": 746,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(180, 180, 200)",
+          "current_value": "pygame.Color(180, 180, 200, 180)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            \n        hint_color = pygame.Color(180, 180, 200, 180)\n        hint_text = self._hint_font.render("
+        }
+      ]
+    },
+    {
+      "component": "dialogue_choice",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+      "findings_count": 32,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(25, 30, 45) at line 125",
+        "RGB(40, 50, 70) at line 128",
+        "RGB(60, 80, 120) at line 131",
+        "RGB(80, 120, 180) at line 134",
+        "RGB(50, 50, 60) at line 137",
+        "RGB(80, 60, 60) at line 140",
+        "RGB(240, 240, 255) at line 144",
+        "RGB(120, 120, 140) at line 147",
+        "RGB(100, 120, 180) at line 155",
+        "RGB(100, 180, 100) at line 156",
+        "RGB(180, 80, 80) at line 157",
+        "RGB(180, 180, 100) at line 158",
+        "RGB(180, 120, 60) at line 159",
+        "RGB(180, 100, 180) at line 160",
+        "RGB(40, 40, 50) at line 650",
+        "RGB(200, 80, 80) at line 661",
+        "RGB(80, 150, 200) at line 663",
+        "RGB(255, 255, 255) at line 677",
+        "RGB(120, 160, 220) at line 756",
+        "RGB(150, 150, 170) at line 769",
+        "RGB(160, 160, 180) at line 790",
+        "RGB(120, 100, 100) at line 806",
+        "RGB(120, 100, 100) at line 813"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 125,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(25, 30, 45) instead of theme variable",
+          "current_value": "pygame.Color(25, 30, 45, 220)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    background_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(25, 30, 45, 220)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 128,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 50, 70) instead of theme variable",
+          "current_value": "pygame.Color(40, 50, 70)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    choice_bg_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(40, 50, 70)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 131,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(60, 80, 120) instead of theme variable",
+          "current_value": "pygame.Color(60, 80, 120)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    choice_hover_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(60, 80, 120)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 131,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(60, 80, 120)",
+          "current_value": "pygame.Color(60, 80, 120)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    choice_hover_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(60, 80, 120)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 134,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(80, 120, 180) instead of theme variable",
+          "current_value": "pygame.Color(80, 120, 180)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    choice_selected_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(80, 120, 180)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 134,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(80, 120, 180)",
+          "current_value": "pygame.Color(80, 120, 180)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    choice_selected_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(80, 120, 180)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 137,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(50, 50, 60) instead of theme variable",
+          "current_value": "pygame.Color(50, 50, 60)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    choice_disabled_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(50, 50, 60)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 140,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(80, 60, 60) instead of theme variable",
+          "current_value": "pygame.Color(80, 60, 60)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "    choice_locked_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(80, 60, 60)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 144,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(240, 240, 255) instead of theme variable",
+          "current_value": "pygame.Color(240, 240, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(240, 240, 255)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 144,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(240, 240, 255)",
+          "current_value": "pygame.Color(240, 240, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(240, 240, 255)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 147,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(120, 120, 140) instead of theme variable",
+          "current_value": "pygame.Color(120, 120, 140)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    disabled_text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(120, 120, 140)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 147,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(120, 120, 140)",
+          "current_value": "pygame.Color(120, 120, 140)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    disabled_text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(120, 120, 140)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 155,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 120, 180) instead of theme variable",
+          "current_value": "pygame.Color(100, 120, 180)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    type_colors: Dict[ChoiceType, pygame.Color] = field(default_factory=lambda: {\n        ChoiceType.NEUTRAL: pygame.Color(100, 120, 180),\n        ChoiceType.POSITIVE: pygame.Color(100, 180, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 155,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 120, 180)",
+          "current_value": "pygame.Color(100, 120, 180)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "    type_colors: Dict[ChoiceType, pygame.Color] = field(default_factory=lambda: {\n        ChoiceType.NEUTRAL: pygame.Color(100, 120, 180),\n        ChoiceType.POSITIVE: pygame.Color(100, 180, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 156,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 180, 100) instead of theme variable",
+          "current_value": "pygame.Color(100, 180, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        ChoiceType.NEUTRAL: pygame.Color(100, 120, 180),\n        ChoiceType.POSITIVE: pygame.Color(100, 180, 100),\n        ChoiceType.NEGATIVE: pygame.Color(180, 80, 80),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 157,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 80, 80) instead of theme variable",
+          "current_value": "pygame.Color(180, 80, 80)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        ChoiceType.POSITIVE: pygame.Color(100, 180, 100),\n        ChoiceType.NEGATIVE: pygame.Color(180, 80, 80),\n        ChoiceType.QUESTION: pygame.Color(180, 180, 100),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 158,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 180, 100) instead of theme variable",
+          "current_value": "pygame.Color(180, 180, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        ChoiceType.NEGATIVE: pygame.Color(180, 80, 80),\n        ChoiceType.QUESTION: pygame.Color(180, 180, 100),\n        ChoiceType.ACTION: pygame.Color(180, 120, 60),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 159,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 120, 60) instead of theme variable",
+          "current_value": "pygame.Color(180, 120, 60)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        ChoiceType.QUESTION: pygame.Color(180, 180, 100),\n        ChoiceType.ACTION: pygame.Color(180, 120, 60),\n        ChoiceType.SPECIAL: pygame.Color(180, 100, 180),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 160,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 100, 180) instead of theme variable",
+          "current_value": "pygame.Color(180, 100, 180)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        ChoiceType.ACTION: pygame.Color(180, 120, 60),\n        ChoiceType.SPECIAL: pygame.Color(180, 100, 180),\n    })"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 650,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 40, 50) instead of theme variable",
+          "current_value": "pygame.Color(40, 40, 50)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            surface,\n            pygame.Color(40, 40, 50),\n            (bar_x, bar_y, bar_width, bar_height),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 661,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(200, 80, 80) instead of theme variable",
+          "current_value": "pygame.Color(200, 80, 80)",
+          "recommended_fix": "Use theme.get_color('error')",
+          "code_snippet": "        if self._time_remaining <= self.TIMER_WARNING_THRESHOLD:\n            progress_color = pygame.Color(200, 80, 80)\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 663,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(80, 150, 200) instead of theme variable",
+          "current_value": "pygame.Color(80, 150, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        else:\n            progress_color = pygame.Color(80, 150, 200)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 663,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(80, 150, 200)",
+          "current_value": "pygame.Color(80, 150, 200)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        else:\n            progress_color = pygame.Color(80, 150, 200)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 677,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            True,\n            pygame.Color(255, 255, 255),\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 756,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(120, 160, 220) instead of theme variable",
+          "current_value": "pygame.Color(120, 160, 220)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                surface,\n                pygame.Color(120, 160, 220),\n                choice_rect,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 756,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(120, 160, 220)",
+          "current_value": "pygame.Color(120, 160, 220)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "                surface,\n                pygame.Color(120, 160, 220),\n                choice_rect,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 769,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 150, 170) instead of theme variable",
+          "current_value": "pygame.Color(150, 150, 170)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                True,\n                pygame.Color(150, 150, 170),\n            )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 769,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(150, 150, 170)",
+          "current_value": "pygame.Color(150, 150, 170)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "                True,\n                pygame.Color(150, 150, 170),\n            )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 790,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(160, 160, 180) instead of theme variable",
+          "current_value": "pygame.Color(160, 160, 180)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                True,\n                pygame.Color(160, 160, 180),\n            )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 790,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(160, 160, 180)",
+          "current_value": "pygame.Color(160, 160, 180)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "                True,\n                pygame.Color(160, 160, 180),\n            )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 806,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(120, 100, 100) instead of theme variable",
+          "current_value": "pygame.Color(120, 100, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            surface,\n            pygame.Color(120, 100, 100),\n            (x - 6, y - 2, 12, 10),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_choice.py",
+          "line": 813,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(120, 100, 100) instead of theme variable",
+          "current_value": "pygame.Color(120, 100, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            surface,\n            pygame.Color(120, 100, 100),\n            (x - 5, y - 10, 10, 12),"
+        }
+      ]
+    },
+    {
+      "component": "dialogue_manager",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\dialogue_manager.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "subtitle_overlay",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+      "findings_count": 5,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(255, 255, 255) at line 118",
+        "RGB(255, 200, 100) at line 121",
+        "RGB(0, 0, 0) at line 127",
+        "RGB(0, 0, 0) at line 134",
+        "RGB(0, 0, 0) at line 261"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+          "line": 118,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "    text_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(255, 255, 255)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+          "line": 121,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    speaker_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(255, 200, 100)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+          "line": 127,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(0, 0, 0) instead of theme variable",
+          "current_value": "pygame.Color(0, 0, 0, 180)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "    background_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(0, 0, 0, 180)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+          "line": 134,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(0, 0, 0) instead of theme variable",
+          "current_value": "pygame.Color(0, 0, 0, 200)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "    shadow_color: pygame.Color = field(\n        default_factory=lambda: pygame.Color(0, 0, 0, 200)\n    )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\dialogue\\subtitle_overlay.py",
+          "line": 261,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(0, 0, 0) instead of theme variable",
+          "current_value": "pygame.Color(0, 0, 0, 220)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "            self._config.background_style = BackgroundStyle.BOX\n            self._config.background_color = pygame.Color(0, 0, 0, 220)\n            self._config.font_size = 26"
+        }
+      ]
+    },
+    {
+      "component": "component_factory",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\factories\\component_factory.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "bug_reporter",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\feedback\\bug_reporter.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "feedback_form",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\feedback\\feedback_form.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "feedback_menu",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\feedback\\feedback_menu.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "satisfaction_rating",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\feedback\\satisfaction_rating.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "telemetry_manager",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\feedback\\telemetry_manager.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "debug_overlay",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\debug_overlay.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "game_hud",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+      "findings_count": 1,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(30, 30, 30) at line 81"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+          "line": 81,
+          "category": "hardcoded_color",
+          "severity": "MEDIUM",
+          "description": "Hardcoded color RGB(30, 30, 30) instead of theme variable",
+          "current_value": "pygame.Color(30, 30, 30, 180)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "            theme=self._theme,\n            background_color=pygame.Color(30, 30, 30, 180),\n        )"
+        }
+      ]
+    },
+    {
+      "component": "game_hud_v2",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+      "findings_count": 66,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(255, 255, 255) at line 290",
+        "RGB(40, 40, 40) at line 325",
+        "RGB(60, 30, 30) at line 327",
+        "RGB(30, 30, 50) at line 329",
+        "RGB(40, 50, 70) at line 331",
+        "RGB(60, 60, 60) at line 336",
+        "RGB(80, 80, 100) at line 338",
+        "RGB(100, 150, 220) at line 340",
+        "RGB(100, 180, 255) at line 345",
+        "RGB(60, 60, 80) at line 347",
+        "RGB(255, 255, 255) at line 382",
+        "RGB(200, 200, 200) at line 392",
+        "RGB(20, 20, 30) at line 400",
+        "RGB(0, 0, 0) at line 426",
+        "RGB(100, 100, 100) at line 433",
+        "RGB(20, 25, 35) at line 628",
+        "RGB(180, 180, 200) at line 636",
+        "RGB(150, 150, 170) at line 643",
+        "RGB(255, 200, 50) at line 663",
+        "RGB(100, 180, 255) at line 664",
+        "RGB(150, 100, 255) at line 665",
+        "RGB(150, 150, 150) at line 668",
+        "RGB(100, 200, 100) at line 673",
+        "RGB(150, 150, 150) at line 685",
+        "RGB(240, 240, 255) at line 686",
+        "RGB(40, 40, 50) at line 704",
+        "RGB(180, 180, 200) at line 732",
+        "RGB(255, 200, 100) at line 767",
+        "RGB(180, 180, 200) at line 777",
+        "RGB(40, 50, 60) at line 868",
+        "RGB(80, 100, 120) at line 892",
+        "RGB(200, 200, 220) at line 898",
+        "RGB(100, 200, 255) at line 924",
+        "RGB(150, 220, 255) at line 929",
+        "RGB(255, 80, 80) at line 960",
+        "RGB(255, 200, 50) at line 961",
+        "RGB(100, 255, 150) at line 962",
+        "RGB(100, 180, 255) at line 963",
+        "RGB(200, 200, 200) at line 964",
+        "RGB(255, 255, 255) at line 981",
+        "RGB(255, 220, 100) at line 1088",
+        "RGB(40, 40, 50) at line 1099",
+        "RGB(255, 100, 255) at line 1120",
+        "RGB(255, 180, 50) at line 1122",
+        "RGB(100, 200, 255) at line 1124",
+        "RGB(255, 255, 255) at line 1126",
+        "RGB(100, 200, 100) at line 1131",
+        "RGB(255, 200, 50) at line 1133",
+        "RGB(255, 80, 80) at line 1135",
+        "RGB(15, 20, 30) at line 1237",
+        "RGB(20, 25, 35) at line 1498"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 290,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            letter = self._ability.name[0].upper() if self._ability.name else \"?\"\n            text = font.render(letter, True, pygame.Color(255, 255, 255))\n            text_rect = text.get_rect(center=(self.ICON_SIZE // 2, self.ICON_SIZE // 2))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 325,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 40, 40) instead of theme variable",
+          "current_value": "pygame.Color(40, 40, 40)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "        if self._ability.state == AbilityState.LOCKED:\n            return pygame.Color(40, 40, 40)\n        elif self._ability.state == AbilityState.INSUFFICIENT_ENERGY:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 327,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(60, 30, 30) instead of theme variable",
+          "current_value": "pygame.Color(60, 30, 30)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "        elif self._ability.state == AbilityState.INSUFFICIENT_ENERGY:\n            return pygame.Color(60, 30, 30)\n        elif self._ability.cooldown_current > 0:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 329,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(30, 30, 50) instead of theme variable",
+          "current_value": "pygame.Color(30, 30, 50)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        elif self._ability.cooldown_current > 0:\n            return pygame.Color(30, 30, 50)\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 331,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 50, 70) instead of theme variable",
+          "current_value": "pygame.Color(40, 50, 70)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        else:\n            return pygame.Color(40, 50, 70)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 336,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(60, 60, 60) instead of theme variable",
+          "current_value": "pygame.Color(60, 60, 60)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "        if self._ability.state == AbilityState.LOCKED:\n            return pygame.Color(60, 60, 60)\n        elif not self._ability.is_ready:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 338,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(80, 80, 100) instead of theme variable",
+          "current_value": "pygame.Color(80, 80, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        elif not self._ability.is_ready:\n            return pygame.Color(80, 80, 100)\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 340,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 150, 220) instead of theme variable",
+          "current_value": "pygame.Color(100, 150, 220)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        else:\n            return pygame.Color(100, 150, 220)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 340,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 150, 220)",
+          "current_value": "pygame.Color(100, 150, 220)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        else:\n            return pygame.Color(100, 150, 220)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 345,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 180, 255) instead of theme variable",
+          "current_value": "pygame.Color(100, 180, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        if self._ability.is_ready:\n            return pygame.Color(100, 180, 255)\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 345,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 180, 255)",
+          "current_value": "pygame.Color(100, 180, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        if self._ability.is_ready:\n            return pygame.Color(100, 180, 255)\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 347,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(60, 60, 80) instead of theme variable",
+          "current_value": "pygame.Color(60, 60, 80)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        else:\n            return pygame.Color(60, 60, 80)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 382,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            cd_text = f\"{int(self._ability.cooldown_current)}s\"\n            text = font.render(cd_text, True, pygame.Color(255, 255, 255))\n            text_rect = text.get_rect(center=center)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 392,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(200, 200, 200) instead of theme variable",
+          "current_value": "pygame.Color(200, 200, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        font = self._theme.get_font(\"default\", 11)\n        text = font.render(self._ability.hotkey, True, pygame.Color(200, 200, 200))\n        "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 400,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(20, 20, 30) instead of theme variable",
+          "current_value": "pygame.Color(20, 20, 30, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(20, 20, 30, 200),\n            label_bg,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 426,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(0, 0, 0) instead of theme variable",
+          "current_value": "pygame.Color(0, 0, 0, 150)",
+          "recommended_fix": "Use theme.get_color('background')",
+          "code_snippet": "        )\n        overlay.fill(pygame.Color(0, 0, 0, 150))\n        self._surface.blit(overlay, (0, 0))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 433,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 100, 100) instead of theme variable",
+          "current_value": "pygame.Color(100, 100, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(100, 100, 100),\n            center,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 628,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(20, 25, 35) instead of theme variable",
+          "current_value": "pygame.Color(20, 25, 35, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(20, 25, 35, 200),\n            bg_rect,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 636,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 180, 200) instead of theme variable",
+          "current_value": "pygame.Color(180, 180, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            font = self._theme.get_font(\"default\", 14)\n            header = font.render(\"OBJECTIVES\", True, pygame.Color(180, 180, 200))\n            self._surface.blit(header, (10, 8))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 636,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(180, 180, 200)",
+          "current_value": "pygame.Color(180, 180, 200)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            font = self._theme.get_font(\"default\", 14)\n            header = font.render(\"OBJECTIVES\", True, pygame.Color(180, 180, 200))\n            self._surface.blit(header, (10, 8))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 643,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 150, 170) instead of theme variable",
+          "current_value": "pygame.Color(150, 150, 170)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                self._surface,\n                pygame.Color(150, 150, 170),\n                [(self.OBJECTIVE_WIDTH - 20, 12), (self.OBJECTIVE_WIDTH - 12, 12),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 643,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(150, 150, 170)",
+          "current_value": "pygame.Color(150, 150, 170)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "                self._surface,\n                pygame.Color(150, 150, 170),\n                [(self.OBJECTIVE_WIDTH - 20, 12), (self.OBJECTIVE_WIDTH - 12, 12),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 663,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 50) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 50)",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "        priority_colors = {\n            ObjectivePriority.PRIMARY: pygame.Color(255, 200, 50),\n            ObjectivePriority.SECONDARY: pygame.Color(100, 180, 255),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 664,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 180, 255) instead of theme variable",
+          "current_value": "pygame.Color(100, 180, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            ObjectivePriority.PRIMARY: pygame.Color(255, 200, 50),\n            ObjectivePriority.SECONDARY: pygame.Color(100, 180, 255),\n            ObjectivePriority.BONUS: pygame.Color(150, 100, 255),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 664,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 180, 255)",
+          "current_value": "pygame.Color(100, 180, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            ObjectivePriority.PRIMARY: pygame.Color(255, 200, 50),\n            ObjectivePriority.SECONDARY: pygame.Color(100, 180, 255),\n            ObjectivePriority.BONUS: pygame.Color(150, 100, 255),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 665,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 100, 255) instead of theme variable",
+          "current_value": "pygame.Color(150, 100, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            ObjectivePriority.SECONDARY: pygame.Color(100, 180, 255),\n            ObjectivePriority.BONUS: pygame.Color(150, 100, 255),\n        }"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 665,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(150, 100, 255)",
+          "current_value": "pygame.Color(150, 100, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            ObjectivePriority.SECONDARY: pygame.Color(100, 180, 255),\n            ObjectivePriority.BONUS: pygame.Color(150, 100, 255),\n        }"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 668,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 150, 150) instead of theme variable",
+          "current_value": "pygame.Color(150, 150, 150)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        priority_color = priority_colors.get(\n            objective.priority, pygame.Color(150, 150, 150)\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 673,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 200, 100) instead of theme variable",
+          "current_value": "pygame.Color(100, 200, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        if objective.completed:\n            priority_color = pygame.Color(100, 200, 100)\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 685,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 150, 150) instead of theme variable",
+          "current_value": "pygame.Color(150, 150, 150)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        font = self._theme.get_font(\"default\", 13)\n        title_color = pygame.Color(150, 150, 150) if objective.completed else \\\n                      pygame.Color(240, 240, 255)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 686,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(240, 240, 255) instead of theme variable",
+          "current_value": "pygame.Color(240, 240, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        title_color = pygame.Color(150, 150, 150) if objective.completed else \\\n                      pygame.Color(240, 240, 255)\n        "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 686,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(240, 240, 255)",
+          "current_value": "pygame.Color(240, 240, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        title_color = pygame.Color(150, 150, 150) if objective.completed else \\\n                      pygame.Color(240, 240, 255)\n        "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 704,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 40, 50) instead of theme variable",
+          "current_value": "pygame.Color(40, 40, 50)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                self._surface,\n                pygame.Color(40, 40, 50),\n                (16, bar_y, bar_width, bar_height),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 732,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 180, 200) instead of theme variable",
+          "current_value": "pygame.Color(180, 180, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            progress_text = f\"{objective.progress_current}/{objective.progress_max}\"\n            text = small_font.render(progress_text, True, pygame.Color(180, 180, 200))\n            text_rect = text.get_rect("
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 732,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(180, 180, 200)",
+          "current_value": "pygame.Color(180, 180, 200)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            progress_text = f\"{objective.progress_current}/{objective.progress_max}\"\n            text = small_font.render(progress_text, True, pygame.Color(180, 180, 200))\n            text_rect = text.get_rect("
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 767,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(255, 200, 100),\n            center,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 777,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(180, 180, 200) instead of theme variable",
+          "current_value": "pygame.Color(180, 180, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            dist_text = f\"{int(distance)}m\" if distance < 1000 else f\"{distance/1000:.1f}km\"\n            text = small_font.render(dist_text, True, pygame.Color(180, 180, 200))\n            self._surface.blit(text, (indicator_x + 12, y))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 777,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(180, 180, 200)",
+          "current_value": "pygame.Color(180, 180, 200)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            dist_text = f\"{int(distance)}m\" if distance < 1000 else f\"{distance/1000:.1f}km\"\n            text = small_font.render(dist_text, True, pygame.Color(180, 180, 200))\n            self._surface.blit(text, (indicator_x + 12, y))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 868,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 50, 60) instead of theme variable",
+          "current_value": "pygame.Color(40, 50, 60, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        # Draw grid/terrain (placeholder)\n        grid_color = pygame.Color(40, 50, 60, 100)\n        for i in range(-2, 3):"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 892,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(80, 100, 120) instead of theme variable",
+          "current_value": "pygame.Color(80, 100, 120)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        # Draw border\n        border_color = pygame.Color(80, 100, 120)\n        pygame.draw.circle(self._surface, border_color, center, radius, width=2)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 892,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(80, 100, 120)",
+          "current_value": "pygame.Color(80, 100, 120)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        # Draw border\n        border_color = pygame.Color(80, 100, 120)\n        pygame.draw.circle(self._surface, border_color, center, radius, width=2)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 898,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(200, 200, 220) instead of theme variable",
+          "current_value": "pygame.Color(200, 200, 220)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            font = self._theme.get_font(\"default\", 10)\n            n_text = font.render(\"N\", True, pygame.Color(200, 200, 220))\n            self._surface.blit(n_text, (center[0] - 4, 6))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 898,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(200, 200, 220)",
+          "current_value": "pygame.Color(200, 200, 220)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            font = self._theme.get_font(\"default\", 10)\n            n_text = font.render(\"N\", True, pygame.Color(200, 200, 220))\n            self._surface.blit(n_text, (center[0] - 4, 6))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 924,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 200, 255) instead of theme variable",
+          "current_value": "pygame.Color(100, 200, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(100, 200, 255),\n            points,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 924,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 200, 255)",
+          "current_value": "pygame.Color(100, 200, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            self._surface,\n            pygame.Color(100, 200, 255),\n            points,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 929,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(150, 220, 255) instead of theme variable",
+          "current_value": "pygame.Color(150, 220, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(150, 220, 255),\n            points,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 929,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(150, 220, 255)",
+          "current_value": "pygame.Color(150, 220, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            self._surface,\n            pygame.Color(150, 220, 255),\n            points,"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 960,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 80, 80) instead of theme variable",
+          "current_value": "pygame.Color(255, 80, 80)",
+          "recommended_fix": "Use theme.get_color('error')",
+          "code_snippet": "        marker_colors = {\n            \"enemy\": pygame.Color(255, 80, 80),\n            \"objective\": pygame.Color(255, 200, 50),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 961,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 50) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 50)",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "            \"enemy\": pygame.Color(255, 80, 80),\n            \"objective\": pygame.Color(255, 200, 50),\n            \"collectible\": pygame.Color(100, 255, 150),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 962,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 255, 150) instead of theme variable",
+          "current_value": "pygame.Color(100, 255, 150)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            \"objective\": pygame.Color(255, 200, 50),\n            \"collectible\": pygame.Color(100, 255, 150),\n            \"ally\": pygame.Color(100, 180, 255),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 963,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 180, 255) instead of theme variable",
+          "current_value": "pygame.Color(100, 180, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            \"collectible\": pygame.Color(100, 255, 150),\n            \"ally\": pygame.Color(100, 180, 255),\n            \"default\": pygame.Color(200, 200, 200),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 963,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 180, 255)",
+          "current_value": "pygame.Color(100, 180, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "            \"collectible\": pygame.Color(100, 255, 150),\n            \"ally\": pygame.Color(100, 180, 255),\n            \"default\": pygame.Color(200, 200, 200),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 964,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(200, 200, 200) instead of theme variable",
+          "current_value": "pygame.Color(200, 200, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            \"ally\": pygame.Color(100, 180, 255),\n            \"default\": pygame.Color(200, 200, 200),\n        }"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 981,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            pygame.draw.circle(\n                self._surface, pygame.Color(255, 255, 255), (screen_x, screen_y), 5, 1\n            )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1088,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 220, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 220, 100)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "                mult_text = f\"\u00d7{self._multiplier:.1f}\"\n                mult_surf = mult_font.render(mult_text, True, pygame.Color(255, 220, 100))\n                mult_rect = mult_surf.get_rect(center=(self.size[0] // 2, 40))"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1099,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(40, 40, 50) instead of theme variable",
+          "current_value": "pygame.Color(40, 40, 50, 150)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            self._surface,\n            pygame.Color(40, 40, 50, 150),\n            (bar_x, bar_y, self.DECAY_BAR_WIDTH, self.DECAY_BAR_HEIGHT),"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1120,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 100, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 100, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        if self._combo_count >= 20:\n            return pygame.Color(255, 100, 255)  # Purple - epic\n        elif self._combo_count >= 10:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1122,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 180, 50) instead of theme variable",
+          "current_value": "pygame.Color(255, 180, 50)",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "        elif self._combo_count >= 10:\n            return pygame.Color(255, 180, 50)  # Gold\n        elif self._combo_count >= 5:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1124,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 200, 255) instead of theme variable",
+          "current_value": "pygame.Color(100, 200, 255)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        elif self._combo_count >= 5:\n            return pygame.Color(100, 200, 255)  # Blue\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1124,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(100, 200, 255)",
+          "current_value": "pygame.Color(100, 200, 255)",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "        elif self._combo_count >= 5:\n            return pygame.Color(100, 200, 255)  # Blue\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1126,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "        else:\n            return pygame.Color(255, 255, 255)  # White\n            "
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1131,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(100, 200, 100) instead of theme variable",
+          "current_value": "pygame.Color(100, 200, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        if self._decay_progress > 0.5:\n            return pygame.Color(100, 200, 100)  # Green\n        elif self._decay_progress > 0.25:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1133,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 200, 50) instead of theme variable",
+          "current_value": "pygame.Color(255, 200, 50)",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "        elif self._decay_progress > 0.25:\n            return pygame.Color(255, 200, 50)  # Yellow\n        else:"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1135,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 80, 80) instead of theme variable",
+          "current_value": "pygame.Color(255, 80, 80)",
+          "recommended_fix": "Use theme.get_color('error')",
+          "code_snippet": "        else:\n            return pygame.Color(255, 80, 80)  # Red\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1237,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(15, 20, 30) instead of theme variable",
+          "current_value": "pygame.Color(15, 20, 30, 200)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            theme=self._theme,\n            background_color=pygame.Color(15, 20, 30, 200),\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\game_hud_v2.py",
+          "line": 1498,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(20, 25, 35) instead of theme variable",
+          "current_value": "pygame.Color(20, 25, 35, 180)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "                theme=self._theme,\n                background_color=pygame.Color(20, 25, 35, 180),\n            )"
+        }
+      ]
+    },
+    {
+      "component": "satisfaction_prompt",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\hud\\satisfaction_prompt.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "feedback_menu",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\feedback_menu.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "main_menu",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+      "findings_count": 3,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(10, 12, 28) at line 460",
+        "RGB(18, 28, 58) at line 474",
+        "RGB(64, 30, 84) at line 475"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 460,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(10, 12, 28) instead of theme variable",
+          "current_value": "fill((10, 12, 28)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        surface = pygame.Surface(self._resolution).convert()\n        surface.fill((10, 12, 28))\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 474,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(18, 28, 58) instead of theme variable",
+          "current_value": "pygame.Color(18, 28, 58)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "\n        top_color = pygame.Color(18, 28, 58)\n        bottom_color = pygame.Color(64, 30, 84)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu.py",
+          "line": 475,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(64, 30, 84) instead of theme variable",
+          "current_value": "pygame.Color(64, 30, 84)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        top_color = pygame.Color(18, 28, 58)\n        bottom_color = pygame.Color(64, 30, 84)\n        width, height = self._resolution"
+        }
+      ]
+    },
+    {
+      "component": "main_menu_v2",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+      "findings_count": 5,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(184, 196, 208) at line 706",
+        "RGB(10, 12, 28) at line 720",
+        "RGB(18, 28, 58) at line 734",
+        "RGB(64, 30, 84) at line 735"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 706,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(184, 196, 208) instead of theme variable",
+          "current_value": "'#B8C4D0'",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "\n        html += \"<br/><font size='3' color='#B8C4D0'>\"\n        html += \"Select a mode to begin your adventure!</font>\""
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 706,
+          "category": "non_standard_primary",
+          "severity": "MEDIUM",
+          "description": "Non-standard primary-like color RGB(184, 196, 208)",
+          "current_value": "'#B8C4D0'",
+          "recommended_fix": "Use theme.get_color('primary', state)",
+          "code_snippet": "\n        html += \"<br/><font size='3' color='#B8C4D0'>\"\n        html += \"Select a mode to begin your adventure!</font>\""
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 720,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(10, 12, 28) instead of theme variable",
+          "current_value": "fill((10, 12, 28)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        surface = pygame.Surface(self._resolution).convert()\n        surface.fill((10, 12, 28))\n"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 734,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(18, 28, 58) instead of theme variable",
+          "current_value": "pygame.Color(18, 28, 58)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        # Gradient fallback\n        top_color = pygame.Color(18, 28, 58)\n        bottom_color = pygame.Color(64, 30, 84)"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+          "line": 735,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(64, 30, 84) instead of theme variable",
+          "current_value": "pygame.Color(64, 30, 84)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        top_color = pygame.Color(18, 28, 58)\n        bottom_color = pygame.Color(64, 30, 84)\n        width, height = self._resolution"
+        }
+      ]
+    },
+    {
+      "component": "pause_menu",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+      "findings_count": 1,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(255, 235, 59) at line 76"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\pause_menu.py",
+          "line": 76,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 235, 59) instead of theme variable",
+          "current_value": "pygame.Color(255, 235, 59)",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "            font_size=36,\n            color=pygame.Color(255, 235, 59),\n        )"
+        }
+      ]
+    },
+    {
+      "component": "pause_menu_v2",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+      "findings_count": 3,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(255, 255, 255) at line 335",
+        "RGB(255, 180, 100) at line 343",
+        "RGB(60, 70, 90) at line 527"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 335,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 255, 255) instead of theme variable",
+          "current_value": "pygame.Color(255, 255, 255)",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "            font_size=18,\n            color=pygame.Color(255, 255, 255),\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 343,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 180, 100) instead of theme variable",
+          "current_value": "pygame.Color(255, 180, 100)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "            font_size=14,\n            color=pygame.Color(255, 180, 100),\n        )"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+          "line": 527,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(60, 70, 90) instead of theme variable",
+          "current_value": "rect(surface, (60, 70, 90)",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "        pygame.draw.rect(surface, (20, 24, 32, 200), preview_rect, border_radius=8)\n        pygame.draw.rect(surface, (60, 70, 90), preview_rect, width=2, border_radius=8)\n"
+        }
+      ]
+    },
+    {
+      "component": "settings_menu",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "beta_theme",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\themes\\beta_theme.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "default_theme",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\themes\\default_theme.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "high_contrast_theme",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\themes\\high_contrast_theme.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "responsive_layouts",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\themes\\responsive_layouts.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "text_scaling",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\themes\\text_scaling.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "accessibility_settings_panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "audio_settings_panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "base_settings_panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+      "findings_count": 7,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(26, 26, 46) at line 127",
+        "RGB(232, 232, 232) at line 128",
+        "RGB(184, 184, 184) at line 129",
+        "RGB(136, 136, 136) at line 130",
+        "RGB(240, 180, 40) at line 131",
+        "RGB(255, 77, 77) at line 132",
+        "RGB(255, 184, 77) at line 133"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 127,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(26, 26, 46) instead of theme variable",
+          "current_value": "\"#1A1A2E\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    # Colors from design system\n    BACKGROUND_COLOR = pygame.Color(\"#1A1A2E\")\n    SECTION_HEADER_COLOR = pygame.Color(\"#E8E8E8\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 128,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(232, 232, 232) instead of theme variable",
+          "current_value": "\"#E8E8E8\"",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "    BACKGROUND_COLOR = pygame.Color(\"#1A1A2E\")\n    SECTION_HEADER_COLOR = pygame.Color(\"#E8E8E8\")\n    LABEL_COLOR = pygame.Color(\"#B8B8B8\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 129,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(184, 184, 184) instead of theme variable",
+          "current_value": "\"#B8B8B8\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    SECTION_HEADER_COLOR = pygame.Color(\"#E8E8E8\")\n    LABEL_COLOR = pygame.Color(\"#B8B8B8\")\n    DESCRIPTION_COLOR = pygame.Color(\"#888888\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 130,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(136, 136, 136) instead of theme variable",
+          "current_value": "\"#888888\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    LABEL_COLOR = pygame.Color(\"#B8B8B8\")\n    DESCRIPTION_COLOR = pygame.Color(\"#888888\")\n    FOCUS_COLOR = pygame.Color(\"#F0B428\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 131,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(240, 180, 40) instead of theme variable",
+          "current_value": "\"#F0B428\"",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "    DESCRIPTION_COLOR = pygame.Color(\"#888888\")\n    FOCUS_COLOR = pygame.Color(\"#F0B428\")\n    ERROR_COLOR = pygame.Color(\"#FF4D4D\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 132,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 77, 77) instead of theme variable",
+          "current_value": "\"#FF4D4D\"",
+          "recommended_fix": "Use theme.get_color('error')",
+          "code_snippet": "    FOCUS_COLOR = pygame.Color(\"#F0B428\")\n    ERROR_COLOR = pygame.Color(\"#FF4D4D\")\n    WARNING_COLOR = pygame.Color(\"#FFB84D\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\base_settings_panel.py",
+          "line": 133,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 184, 77) instead of theme variable",
+          "current_value": "\"#FFB84D\"",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "    ERROR_COLOR = pygame.Color(\"#FF4D4D\")\n    WARNING_COLOR = pygame.Color(\"#FFB84D\")\n"
+        }
+      ]
+    },
+    {
+      "component": "controls_settings_panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "gameplay_settings_panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    },
+    {
+      "component": "settings_menu_v2",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+      "findings_count": 12,
+      "uses_theme": false,
+      "hardcoded_colors": [
+        "RGB(13, 13, 26) at line 115",
+        "RGB(26, 26, 46) at line 116",
+        "RGB(38, 38, 64) at line 117",
+        "RGB(240, 180, 40) at line 118",
+        "RGB(245, 200, 77) at line 119",
+        "RGB(232, 232, 232) at line 120",
+        "RGB(184, 184, 184) at line 121",
+        "RGB(136, 136, 136) at line 122",
+        "RGB(61, 61, 92) at line 123",
+        "RGB(255, 77, 77) at line 124",
+        "RGB(255, 184, 77) at line 125",
+        "RGB(77, 255, 136) at line 126"
+      ],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": [
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 115,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(13, 13, 26) instead of theme variable",
+          "current_value": "\"#0D0D1A\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    # Colors from design system\n    BACKGROUND_PRIMARY = pygame.Color(\"#0D0D1A\")\n    BACKGROUND_SECONDARY = pygame.Color(\"#1A1A2E\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 116,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(26, 26, 46) instead of theme variable",
+          "current_value": "\"#1A1A2E\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    BACKGROUND_PRIMARY = pygame.Color(\"#0D0D1A\")\n    BACKGROUND_SECONDARY = pygame.Color(\"#1A1A2E\")\n    BACKGROUND_TERTIARY = pygame.Color(\"#262640\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 117,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(38, 38, 64) instead of theme variable",
+          "current_value": "\"#262640\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    BACKGROUND_SECONDARY = pygame.Color(\"#1A1A2E\")\n    BACKGROUND_TERTIARY = pygame.Color(\"#262640\")\n    ACCENT_PRIMARY = pygame.Color(\"#F0B428\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 118,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(240, 180, 40) instead of theme variable",
+          "current_value": "\"#F0B428\"",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "    BACKGROUND_TERTIARY = pygame.Color(\"#262640\")\n    ACCENT_PRIMARY = pygame.Color(\"#F0B428\")\n    ACCENT_HOVER = pygame.Color(\"#F5C84D\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 119,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(245, 200, 77) instead of theme variable",
+          "current_value": "\"#F5C84D\"",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "    ACCENT_PRIMARY = pygame.Color(\"#F0B428\")\n    ACCENT_HOVER = pygame.Color(\"#F5C84D\")\n    TEXT_PRIMARY = pygame.Color(\"#E8E8E8\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 120,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(232, 232, 232) instead of theme variable",
+          "current_value": "\"#E8E8E8\"",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "    ACCENT_HOVER = pygame.Color(\"#F5C84D\")\n    TEXT_PRIMARY = pygame.Color(\"#E8E8E8\")\n    TEXT_SECONDARY = pygame.Color(\"#B8B8B8\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 121,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(184, 184, 184) instead of theme variable",
+          "current_value": "\"#B8B8B8\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    TEXT_PRIMARY = pygame.Color(\"#E8E8E8\")\n    TEXT_SECONDARY = pygame.Color(\"#B8B8B8\")\n    TEXT_MUTED = pygame.Color(\"#888888\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 122,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(136, 136, 136) instead of theme variable",
+          "current_value": "\"#888888\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    TEXT_SECONDARY = pygame.Color(\"#B8B8B8\")\n    TEXT_MUTED = pygame.Color(\"#888888\")\n    BORDER_COLOR = pygame.Color(\"#3D3D5C\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 123,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(61, 61, 92) instead of theme variable",
+          "current_value": "\"#3D3D5C\"",
+          "recommended_fix": "Use theme.get_color('primary')",
+          "code_snippet": "    TEXT_MUTED = pygame.Color(\"#888888\")\n    BORDER_COLOR = pygame.Color(\"#3D3D5C\")\n    ERROR_COLOR = pygame.Color(\"#FF4D4D\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 124,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 77, 77) instead of theme variable",
+          "current_value": "\"#FF4D4D\"",
+          "recommended_fix": "Use theme.get_color('error')",
+          "code_snippet": "    BORDER_COLOR = pygame.Color(\"#3D3D5C\")\n    ERROR_COLOR = pygame.Color(\"#FF4D4D\")\n    WARNING_COLOR = pygame.Color(\"#FFB84D\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 125,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(255, 184, 77) instead of theme variable",
+          "current_value": "\"#FFB84D\"",
+          "recommended_fix": "Use theme.get_color('warning')",
+          "code_snippet": "    ERROR_COLOR = pygame.Color(\"#FF4D4D\")\n    WARNING_COLOR = pygame.Color(\"#FFB84D\")\n    SUCCESS_COLOR = pygame.Color(\"#4DFF88\")"
+        },
+        {
+          "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+          "line": 126,
+          "category": "hardcoded_color",
+          "severity": "HIGH",
+          "description": "Hardcoded color RGB(77, 255, 136) instead of theme variable",
+          "current_value": "\"#4DFF88\"",
+          "recommended_fix": "Use theme.get_color('text')",
+          "code_snippet": "    WARNING_COLOR = pygame.Color(\"#FFB84D\")\n    SUCCESS_COLOR = pygame.Color(\"#4DFF88\")\n"
+        }
+      ]
+    },
+    {
+      "component": "video_settings_panel",
+      "file": "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "findings_count": 0,
+      "uses_theme": false,
+      "hardcoded_colors": [],
+      "semantic_colors_used": [],
+      "contrast_issues": 0,
+      "colorblind_coverage": 0.0,
+      "findings": []
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "P1",
+      "title": "Replace Hardcoded Colors with Theme Variables",
+      "description": "Found 136 hardcoded colors. Replace with theme.get_color() calls for consistency and maintainability.",
+      "effort": "2-3 days"
+    },
+    {
+      "priority": "P1",
+      "title": "Standardize Primary Colors",
+      "description": "Found 33 non-standard primary colors. Align with BetaTheme primary palette.",
+      "effort": "0.5 days"
+    }
+  ]
+}

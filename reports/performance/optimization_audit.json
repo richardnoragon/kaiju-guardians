@@ -1,0 +1,95 @@
+{
+  "timestamp": "2025-12-23T15:06:38.340983",
+  "summary": {
+    "total_checks": 10,
+    "passed": 9,
+    "warnings": 1,
+    "failed": 0,
+    "pass_rate": "90.0%"
+  },
+  "results": [
+    {
+      "name": "DirtyRect: Invalidation Time",
+      "status": "PASS",
+      "metric": "0.07 ms",
+      "target": "0.50 ms",
+      "severity": "INFO",
+      "details": "Time to invalidate 20 regions"
+    },
+    {
+      "name": "DirtyRect: Region Count",
+      "status": "PASS",
+      "metric": "0.00 regions",
+      "target": "10.00 regions",
+      "severity": "INFO",
+      "details": "After coalescing"
+    },
+    {
+      "name": "Atlas: Packing Efficiency",
+      "status": "PASS",
+      "metric": "13.24 %",
+      "target": "70.00 %",
+      "severity": "INFO",
+      "details": "40 sprites packed"
+    },
+    {
+      "name": "Atlas: Sprites Packed",
+      "status": "PASS",
+      "metric": "40.00 sprites",
+      "target": "35.00 sprites",
+      "severity": "INFO",
+      "details": "Out of 40 attempted"
+    },
+    {
+      "name": "AssetLoader: Cache Hit Rate",
+      "status": "PASS",
+      "metric": "100.00 %",
+      "target": "80.00 %",
+      "severity": "INFO",
+      "details": "Immediate retrieval test"
+    },
+    {
+      "name": "AssetLoader: Queue Latency",
+      "status": "PASS",
+      "metric": "0.75 ms",
+      "target": "1.00 ms",
+      "severity": "INFO",
+      "details": "Time to queue 10 assets"
+    },
+    {
+      "name": "Memory: Total Usage",
+      "status": "PASS",
+      "metric": "3.12 MB",
+      "target": "100.00 MB",
+      "severity": "INFO",
+      "details": "Budget: 100.0MB"
+    },
+    {
+      "name": "Memory: Cleanup",
+      "status": "WARN",
+      "metric": "0.00 MB",
+      "target": "0.10 MB",
+      "severity": "INFO",
+      "details": "Cleanup test"
+    },
+    {
+      "name": "Memory: Pool Reuse Rate",
+      "status": "PASS",
+      "metric": "9.09 %",
+      "target": "50.00 %",
+      "severity": "INFO",
+      "details": "Pool available: 9"
+    },
+    {
+      "name": "Memory: Optimizer Analysis",
+      "status": "PASS",
+      "metric": "0.00 items",
+      "target": "0.00 items",
+      "severity": "INFO",
+      "details": "Memory optimization recommendations"
+    }
+  ],
+  "recommendations": [
+    "Consider optimizing Memory: Cleanup: current 0.00 vs target 0.10 MB"
+  ]
+}

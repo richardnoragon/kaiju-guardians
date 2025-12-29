@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Placeholder: Mothra Avatar -->
+  <circle cx="12" cy="8" r="4"/>
+  <path d="M4 14c4 4 12 4 16 0"/>
+  <path d="M4 10c4-4 12-4 16 0"/>
+  <ellipse cx="12" cy="8" rx="8" ry="3"/>
+</svg>

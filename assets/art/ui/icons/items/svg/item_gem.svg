@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Placeholder: Gem -->
+  <polygon points="12,2 20,8 16,22 8,22 4,8"/>
+  <path d="M4 8h16"/>
+  <path d="M8 22l4-14 4 14"/>
+</svg>

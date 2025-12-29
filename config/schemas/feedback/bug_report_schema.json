@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kaijuguardians.com/schemas/feedback/bug_report.json",
+  "title": "Bug Report Schema",
+  "description": "JSON Schema for Kaiju Guardians beta bug reports",
+  "type": "object",
+  "required": [
+    "report_id",
+    "timestamp",
+    "build_version",
+    "platform",
+    "tester_id",
+    "summary",
+    "severity",
+    "category",
+    "steps_to_reproduce",
+    "expected_behavior",
+    "actual_behavior"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this bug report"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the report was submitted"
+    },
+    "build_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$",
+      "description": "Game version (semver format)",
+      "examples": ["0.9.0-beta.1", "1.0.0"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["windows", "macos", "linux"],
+      "description": "Operating system platform"
+    },
+    "tester_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Beta tester's unique identifier"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200,
+      "description": "Brief summary of the bug"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"],
+      "description": "Bug severity level"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "crash_freeze",
+        "performance",
+        "gameplay",
+        "ui_menus",
+        "audio",
+        "visual_graphics",
+        "save_load",
+        "multiplayer",
+        "other"
+      ],
+      "description": "Bug category"
+    },
+    "steps_to_reproduce": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 5
+      },
+      "description": "Ordered steps to reproduce the bug"
+    },
+    "expected_behavior": {
+      "type": "string",
+      "minLength": 10,
+      "description": "What should have happened"
+    },
+    "actual_behavior": {
+      "type": "string",
+      "minLength": 10,
+      "description": "What actually happened"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": ["always", "often", "sometimes", "rarely", "once"],
+      "description": "How often the bug occurs"
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "resolution": {
+          "type": "string",
+          "pattern": "^\\d+x\\d+$",
+          "examples": ["1920x1080", "2560x1440"]
+        },
+        "display_mode": {
+          "type": "string",
+          "enum": ["fullscreen", "windowed", "borderless"]
+        },
+        "graphics_settings": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "ultra", "custom"]
+        },
+        "controller_type": {
+          "type": "string",
+          "enum": ["none", "xbox", "playstation", "switch", "generic", "other"]
+        },
+        "accessibility_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "system_specs": {
+      "type": "object",
+      "properties": {
+        "cpu": {
+          "type": "string"
+        },
+        "gpu": {
+          "type": "string"
+        },
+        "ram_gb": {
+          "type": "number",
+          "minimum": 1
+        },
+        "storage_type": {
+          "type": "string",
+          "enum": ["hdd", "ssd", "nvme"]
+        },
+        "os_version": {
+          "type": "string"
+        },
+        "gpu_driver_version": {
+          "type": "string"
+        }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "filename"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "screenshot",
+              "video",
+              "log",
+              "save",
+              "crash_dump",
+              "other"
+            ]
+          },
+          "filename": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "additional_notes": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "telemetry_session_id": {
+      "type": "string",
+      "description": "Associated telemetry session for correlation"
+    }
+  }
+}

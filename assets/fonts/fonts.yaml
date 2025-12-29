@@ -1,0 +1,299 @@
+# Font Configuration for Kaiju Guardians
+# This file defines font stacks for each supported language
+
+version: "1.0"
+default_language: "en"
+
+# Font directories (relative to assets/fonts/)
+font_directories:
+  latin: "latin"
+  cjk: "cjk"
+  arabic: "arabic"
+  hebrew: "hebrew"
+  cyrillic: "cyrillic"
+  thai: "thai"
+
+# Default font sizes (in pixels)
+font_sizes:
+  heading_large: 48
+  heading_medium: 32
+  heading_small: 24
+  body_large: 20
+  body: 18
+  body_small: 16
+  caption: 14
+  small: 12
+  hud: 16
+  button: 16
+  tooltip: 14
+
+# Size multipliers for specific scripts (CJK needs larger sizes)
+size_multipliers:
+  latin: 1.0
+  cjk: 1.15
+  arabic: 1.1
+  hebrew: 1.05
+  cyrillic: 1.0
+  thai: 1.1
+
+# Language to font stack mappings
+language_fonts:
+  # Latin languages
+  en:
+    name: "English"
+    script: "latin"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Inter"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Open Sans"
+        weights: [400, 600, 700]
+        styles: ["normal", "italic"]
+
+  es:
+    name: "Español"
+    script: "latin"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Inter"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Open Sans"
+        weights: [400, 600, 700]
+        styles: ["normal", "italic"]
+
+  fr:
+    name: "Français"
+    script: "latin"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Inter"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Open Sans"
+        weights: [400, 600, 700]
+        styles: ["normal", "italic"]
+
+  de:
+    name: "Deutsch"
+    script: "latin"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Inter"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Open Sans"
+        weights: [400, 600, 700]
+        styles: ["normal", "italic"]
+
+  it:
+    name: "Italiano"
+    script: "latin"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Inter"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Open Sans"
+        weights: [400, 600, 700]
+        styles: ["normal", "italic"]
+
+  pt:
+    name: "Português"
+    script: "latin"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Inter"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Open Sans"
+        weights: [400, 600, 700]
+        styles: ["normal", "italic"]
+
+  # CJK languages
+  ja:
+    name: "日本語"
+    script: "cjk"
+    fonts:
+      - family: "Noto Sans JP"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Noto Sans CJK JP"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Source Han Sans JP"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+    fallback_to: "en" # Fall back to English fonts for ASCII
+
+  ko:
+    name: "한국어"
+    script: "cjk"
+    fonts:
+      - family: "Noto Sans KR"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Noto Sans CJK KR"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Source Han Sans KR"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+    fallback_to: "en"
+
+  zh:
+    name: "简体中文"
+    script: "cjk"
+    fonts:
+      - family: "Noto Sans SC"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Noto Sans CJK SC"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Source Han Sans SC"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+    fallback_to: "en"
+
+  zh-TW:
+    name: "繁體中文"
+    script: "cjk"
+    fonts:
+      - family: "Noto Sans TC"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Noto Sans CJK TC"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Source Han Sans TC"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+    fallback_to: "en"
+
+  # RTL languages (future support)
+  ar:
+    name: "العربية"
+    script: "arabic"
+    direction: "rtl"
+    fonts:
+      - family: "Noto Sans Arabic"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Amiri"
+        weights: [400, 700]
+        styles: ["normal", "italic"]
+      - family: "Tahoma"
+        weights: [400, 700]
+        styles: ["normal"]
+    fallback_to: "en"
+
+  he:
+    name: "עברית"
+    script: "hebrew"
+    direction: "rtl"
+    fonts:
+      - family: "Noto Sans Hebrew"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "David"
+        weights: [400, 700]
+        styles: ["normal"]
+      - family: "Arial Hebrew"
+        weights: [400, 700]
+        styles: ["normal"]
+    fallback_to: "en"
+
+  # Cyrillic languages
+  ru:
+    name: "Русский"
+    script: "cyrillic"
+    fonts:
+      - family: "Roboto"
+        weights: [400, 500, 700]
+        styles: ["normal", "italic"]
+      - family: "Noto Sans"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "PT Sans"
+        weights: [400, 700]
+        styles: ["normal", "italic"]
+    fallback_to: "en"
+
+  # Thai
+  th:
+    name: "ภาษาไทย"
+    script: "thai"
+    fonts:
+      - family: "Noto Sans Thai"
+        weights: [400, 500, 700]
+        styles: ["normal"]
+      - family: "Tahoma"
+        weights: [400, 700]
+        styles: ["normal"]
+    fallback_to: "en"
+
+# Text expansion factors for layout testing
+# These represent typical expansion when translating from English
+text_expansion:
+  de:
+    factor: 1.35 # German is typically 25-40% longer
+    min_chars: 10 # Only apply to strings longer than this
+  fr:
+    factor: 1.20 # French is typically 15-25% longer
+    min_chars: 10
+  es:
+    factor: 1.25 # Spanish is typically 15-30% longer
+    min_chars: 10
+  it:
+    factor: 1.20 # Italian is typically 15-25% longer
+    min_chars: 10
+  pt:
+    factor: 1.25 # Portuguese is typically 20-30% longer
+    min_chars: 10
+  ja:
+    factor: 0.75 # Japanese is typically shorter in characters but needs more height
+    min_chars: 5
+    height_factor: 1.2 # May need more vertical space
+  ko:
+    factor: 0.85 # Korean tends to be slightly shorter
+    min_chars: 5
+    height_factor: 1.15
+  zh:
+    factor: 0.60 # Chinese is typically much shorter
+    min_chars: 5
+    height_factor: 1.15
+  ru:
+    factor: 1.30 # Russian is typically 25-35% longer
+    min_chars: 10
+  ar:
+    factor: 1.25 # Arabic varies significantly
+    min_chars: 10
+    height_factor: 1.1
+
+# Font loading configuration
+loading:
+  preload_languages: ["en"] # Languages to preload on startup
+  lazy_load: true # Load other languages on demand
+  cache_size_mb: 50 # Maximum font cache size
+  atlas_generation: true # Generate font atlases for performance
+
+# Accessibility settings
+accessibility:
+  min_font_size: 12 # Minimum allowed font size
+  max_font_size: 48 # Maximum allowed font size
+  line_height_multiplier: 1.4 # Default line height
+  dyslexia_friendly_font: "OpenDyslexic" # Optional accessibility font

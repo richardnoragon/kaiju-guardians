@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AuditEntry",
+  "description": "Audit entry schema for tracking system events and actions in the Kaiju Guardians system",
+  "type": "object",
+  "required": ["id", "timestamp", "event_type", "action"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the audit entry (UUID v4)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the action occurred"
+    },
+    "event_type": {
+      "type": "string",
+      "description": "Type of event (e.g., USER_CREATED, ROLE_ASSIGNED, FEATURE_TOGGLED)"
+    },
+    "action": {
+      "type": "string",
+      "description": "Action that was performed (e.g., create, update, delete, login, logout)"
+    },
+    "actor_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Reference to the user who performed the action (null for system actions)"
+    },
+    "target_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "ID of the entity affected by the action"
+    },
+    "target_type": {
+      "type": ["string", "null"],
+      "description": "Type of entity affected by the action (e.g., user, role, achievement, system)"
+    },
+    "details": {
+      "type": "object",
+      "description": "Additional details about the action",
+      "additionalProperties": true
+    },
+    "old_value": {
+      "type": ["object", "null"],
+      "description": "Previous state of the entity (for update events)",
+      "additionalProperties": true
+    },
+    "new_value": {
+      "type": ["object", "null"],
+      "description": "New state of the entity (for update events)",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

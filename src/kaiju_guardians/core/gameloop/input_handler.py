@@ -208,17 +208,31 @@ class InputHandler:
         """
         Check if event should be buffered.
 
+        Input buffering is intended for movement/action inputs that might be
+        missed during frame drops, NOT for one-shot action keys that trigger
+        callbacks (like ESC, ENTER, etc.). Buffering callback-triggering keys
+        causes them to fire twice (once when processed, once when replayed).
+
         Args:
             event: Event to check
 
         Returns:
             True if event should be buffered
         """
-        # Buffer important input events
-        return event.type in (
-            pygame.KEYDOWN,
-            pygame.MOUSEBUTTONDOWN,
-        )
+        if event.type == pygame.KEYDOWN:
+            # Don't buffer keys that have callbacks registered - these are
+            # typically one-shot action keys (ESC, ENTER, P, F-keys, etc.)
+            # that should only fire once per press
+            if event.key in self._key_pressed_callbacks:
+                return False
+            # Buffer other key events (movement keys, etc.)
+            return True
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            # Don't buffer mouse clicks that have callbacks registered
+            if event.button in self._mouse_clicked_callbacks:
+                return False
+            return True
+        return False
 
     # Keyboard state queries
 

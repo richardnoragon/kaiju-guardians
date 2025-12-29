@@ -73,12 +73,16 @@ class GameHUD:
         self._events: List[HUDEvent] = []
         self._max_event_history = 100
 
-        # Create HUD container
+        # Create HUD container - use theme background with custom alpha
+        hud_bg_color = self._theme.get_color("background")
+        hud_bg_with_alpha = pygame.Color(
+            hud_bg_color.r, hud_bg_color.g, hud_bg_color.b, 180
+        )
         self._container = Panel(
             position=(0, 0),
             size=(screen_size[0], 100),
             theme=self._theme,
-            background_color=pygame.Color(30, 30, 30, 180),
+            background_color=hud_bg_with_alpha,
         )
 
         # Create health bar

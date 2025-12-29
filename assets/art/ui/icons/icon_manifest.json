@@ -1,0 +1,2440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "manifest_version": "1.0.0",
+  "created": "2025-12-23T14:45:00Z",
+  "last_updated": "2025-12-23T17:49:01.779936+00:00",
+  "owner": "UX/UI Team",
+  "status": "placeholder_phase",
+  "total_icons": 192,
+  "completion_percentage": 109.9,
+  "style_guide": "docs/design/ui/icon_style_guide.md",
+  "base_path": "assets/art/ui/icons",
+  "sizes": [
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    128
+  ],
+  "densities": [
+    "1x",
+    "2x",
+    "4x"
+  ],
+  "formats": [
+    "svg",
+    "png"
+  ],
+  "variants": {
+    "default": {
+      "foreground": "#FFFFFF",
+      "description": "White icons for dark backgrounds"
+    },
+    "light": {
+      "foreground": "#101820",
+      "description": "Dark icons for light backgrounds"
+    },
+    "disabled": {
+      "foreground": "#B8C4D0",
+      "description": "Muted icons for disabled states"
+    },
+    "primary": {
+      "foreground": "#1E5AB4",
+      "description": "Primary brand color"
+    },
+    "accent": {
+      "foreground": "#F0B428",
+      "description": "Accent/highlight color"
+    },
+    "success": {
+      "foreground": "#00AA78",
+      "description": "Success/positive states"
+    },
+    "error": {
+      "foreground": "#D23C3C",
+      "description": "Error/negative states"
+    },
+    "warning": {
+      "foreground": "#FFC107",
+      "description": "Warning/caution states"
+    },
+    "high_contrast": {
+      "foreground": "#FFFFFF",
+      "background": "#000000",
+      "description": "Maximum contrast for accessibility"
+    }
+  },
+  "categories": {
+    "navigation": {
+      "priority": "HIGH",
+      "phase": 1,
+      "due_week": 22,
+      "icon_count": 20,
+      "completed_count": 20,
+      "directory": "navigation",
+      "icons": [
+        {
+          "id": "N01",
+          "name": "arrow_up",
+          "filename": "nav_arrow_up",
+          "description": "Upward navigation arrow",
+          "keywords": [
+            "up",
+            "north",
+            "ascend"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N02",
+          "name": "arrow_down",
+          "filename": "nav_arrow_down",
+          "description": "Downward navigation arrow",
+          "keywords": [
+            "down",
+            "south",
+            "descend"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N03",
+          "name": "arrow_left",
+          "filename": "nav_arrow_left",
+          "description": "Left navigation arrow",
+          "keywords": [
+            "left",
+            "west",
+            "back",
+            "previous"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N04",
+          "name": "arrow_right",
+          "filename": "nav_arrow_right",
+          "description": "Right navigation arrow",
+          "keywords": [
+            "right",
+            "east",
+            "forward",
+            "next"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N05",
+          "name": "chevron_up",
+          "filename": "nav_chevron_up",
+          "description": "Upward chevron",
+          "keywords": [
+            "expand",
+            "up",
+            "collapse"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N06",
+          "name": "chevron_down",
+          "filename": "nav_chevron_down",
+          "description": "Downward chevron",
+          "keywords": [
+            "collapse",
+            "down",
+            "expand"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N07",
+          "name": "chevron_left",
+          "filename": "nav_chevron_left",
+          "description": "Left chevron",
+          "keywords": [
+            "back",
+            "previous"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N08",
+          "name": "chevron_right",
+          "filename": "nav_chevron_right",
+          "description": "Right chevron",
+          "keywords": [
+            "forward",
+            "next"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N09",
+          "name": "home",
+          "filename": "nav_home",
+          "description": "Home/main menu",
+          "keywords": [
+            "home",
+            "main",
+            "start"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N10",
+          "name": "menu",
+          "filename": "nav_menu",
+          "description": "Hamburger menu",
+          "keywords": [
+            "menu",
+            "navigation",
+            "options"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N11",
+          "name": "close",
+          "filename": "nav_close",
+          "description": "Close/dismiss",
+          "keywords": [
+            "close",
+            "x",
+            "dismiss",
+            "cancel"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N12",
+          "name": "back",
+          "filename": "nav_back",
+          "description": "Back navigation",
+          "keywords": [
+            "back",
+            "return",
+            "previous"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N13",
+          "name": "forward",
+          "filename": "nav_forward",
+          "description": "Forward navigation",
+          "keywords": [
+            "forward",
+            "next",
+            "advance"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N14",
+          "name": "refresh",
+          "filename": "nav_refresh",
+          "description": "Refresh/reload",
+          "keywords": [
+            "refresh",
+            "reload",
+            "sync"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N15",
+          "name": "expand",
+          "filename": "nav_expand",
+          "description": "Expand/fullscreen",
+          "keywords": [
+            "expand",
+            "fullscreen",
+            "maximize"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N16",
+          "name": "collapse",
+          "filename": "nav_collapse",
+          "description": "Collapse/minimize",
+          "keywords": [
+            "collapse",
+            "minimize",
+            "shrink"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N17",
+          "name": "external_link",
+          "filename": "nav_external_link",
+          "description": "External link indicator",
+          "keywords": [
+            "external",
+            "link",
+            "new window"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N18",
+          "name": "scroll_top",
+          "filename": "nav_scroll_top",
+          "description": "Scroll to top",
+          "keywords": [
+            "top",
+            "scroll",
+            "beginning"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N19",
+          "name": "scroll_bottom",
+          "filename": "nav_scroll_bottom",
+          "description": "Scroll to bottom",
+          "keywords": [
+            "bottom",
+            "scroll",
+            "end"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "N20",
+          "name": "breadcrumb",
+          "filename": "nav_breadcrumb",
+          "description": "Breadcrumb navigation",
+          "keywords": [
+            "breadcrumb",
+            "path",
+            "trail"
+          ],
+          "status": "placeholder_complete"
+        }
+      ]
+    },
+    "actions": {
+      "priority": "HIGH",
+      "phase": 1,
+      "due_week": 22,
+      "icon_count": 30,
+      "completed_count": 30,
+      "directory": "actions",
+      "icons": [
+        {
+          "id": "A01",
+          "name": "play",
+          "filename": "action_play",
+          "description": "Play/start",
+          "keywords": [
+            "play",
+            "start",
+            "begin"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A02",
+          "name": "pause",
+          "filename": "action_pause",
+          "description": "Pause",
+          "keywords": [
+            "pause",
+            "hold",
+            "wait"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A03",
+          "name": "stop",
+          "filename": "action_stop",
+          "description": "Stop",
+          "keywords": [
+            "stop",
+            "end",
+            "halt"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A04",
+          "name": "restart",
+          "filename": "action_restart",
+          "description": "Restart/retry",
+          "keywords": [
+            "restart",
+            "retry",
+            "again"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A05",
+          "name": "save",
+          "filename": "action_save",
+          "description": "Save",
+          "keywords": [
+            "save",
+            "store",
+            "disk"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A06",
+          "name": "load",
+          "filename": "action_load",
+          "description": "Load",
+          "keywords": [
+            "load",
+            "open",
+            "restore"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A07",
+          "name": "delete",
+          "filename": "action_delete",
+          "description": "Delete/remove",
+          "keywords": [
+            "delete",
+            "remove",
+            "trash"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A08",
+          "name": "edit",
+          "filename": "action_edit",
+          "description": "Edit/modify",
+          "keywords": [
+            "edit",
+            "modify",
+            "pencil"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A09",
+          "name": "copy",
+          "filename": "action_copy",
+          "description": "Copy",
+          "keywords": [
+            "copy",
+            "duplicate"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A10",
+          "name": "paste",
+          "filename": "action_paste",
+          "description": "Paste",
+          "keywords": [
+            "paste",
+            "clipboard"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A11",
+          "name": "cut",
+          "filename": "action_cut",
+          "description": "Cut",
+          "keywords": [
+            "cut",
+            "scissors"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A12",
+          "name": "undo",
+          "filename": "action_undo",
+          "description": "Undo",
+          "keywords": [
+            "undo",
+            "revert",
+            "back"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A13",
+          "name": "redo",
+          "filename": "action_redo",
+          "description": "Redo",
+          "keywords": [
+            "redo",
+            "forward"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A14",
+          "name": "search",
+          "filename": "action_search",
+          "description": "Search",
+          "keywords": [
+            "search",
+            "find",
+            "magnify"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A15",
+          "name": "filter",
+          "filename": "action_filter",
+          "description": "Filter",
+          "keywords": [
+            "filter",
+            "sort",
+            "funnel"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A16",
+          "name": "sort_asc",
+          "filename": "action_sort_asc",
+          "description": "Sort ascending",
+          "keywords": [
+            "sort",
+            "ascending",
+            "a-z"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A17",
+          "name": "sort_desc",
+          "filename": "action_sort_desc",
+          "description": "Sort descending",
+          "keywords": [
+            "sort",
+            "descending",
+            "z-a"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A18",
+          "name": "zoom_in",
+          "filename": "action_zoom_in",
+          "description": "Zoom in",
+          "keywords": [
+            "zoom",
+            "magnify",
+            "enlarge"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A19",
+          "name": "zoom_out",
+          "filename": "action_zoom_out",
+          "description": "Zoom out",
+          "keywords": [
+            "zoom",
+            "shrink",
+            "reduce"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A20",
+          "name": "download",
+          "filename": "action_download",
+          "description": "Download",
+          "keywords": [
+            "download",
+            "save",
+            "export"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A21",
+          "name": "upload",
+          "filename": "action_upload",
+          "description": "Upload",
+          "keywords": [
+            "upload",
+            "import",
+            "send"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A22",
+          "name": "share",
+          "filename": "action_share",
+          "description": "Share",
+          "keywords": [
+            "share",
+            "send",
+            "social"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A23",
+          "name": "print",
+          "filename": "action_print",
+          "description": "Print",
+          "keywords": [
+            "print",
+            "output"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A24",
+          "name": "settings",
+          "filename": "action_settings",
+          "description": "Settings/preferences",
+          "keywords": [
+            "settings",
+            "config",
+            "gear",
+            "cog"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A25",
+          "name": "help",
+          "filename": "action_help",
+          "description": "Help/support",
+          "keywords": [
+            "help",
+            "support",
+            "question"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A26",
+          "name": "info",
+          "filename": "action_info",
+          "description": "Information",
+          "keywords": [
+            "info",
+            "about",
+            "details"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A27",
+          "name": "lock",
+          "filename": "action_lock",
+          "description": "Lock/secure",
+          "keywords": [
+            "lock",
+            "secure",
+            "password"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A28",
+          "name": "unlock",
+          "filename": "action_unlock",
+          "description": "Unlock",
+          "keywords": [
+            "unlock",
+            "open",
+            "unsecure"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A29",
+          "name": "mute",
+          "filename": "action_mute",
+          "description": "Mute audio",
+          "keywords": [
+            "mute",
+            "silent",
+            "volume off"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "A30",
+          "name": "unmute",
+          "filename": "action_unmute",
+          "description": "Unmute audio",
+          "keywords": [
+            "unmute",
+            "sound",
+            "volume on"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    "status": {
+      "priority": "HIGH",
+      "phase": 1,
+      "due_week": 22,
+      "icon_count": 25,
+      "completed_count": 25,
+      "directory": "status",
+      "icons": [
+        {
+          "id": "S01",
+          "name": "success",
+          "filename": "status_success",
+          "description": "Success/complete",
+          "keywords": [
+            "success",
+            "check",
+            "complete"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S02",
+          "name": "error",
+          "filename": "status_error",
+          "description": "Error/failed",
+          "keywords": [
+            "error",
+            "fail",
+            "x"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S03",
+          "name": "warning",
+          "filename": "status_warning",
+          "description": "Warning/caution",
+          "keywords": [
+            "warning",
+            "caution",
+            "alert"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S04",
+          "name": "info_status",
+          "filename": "status_info",
+          "description": "Information notice",
+          "keywords": [
+            "info",
+            "notice",
+            "information"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S05",
+          "name": "loading",
+          "filename": "status_loading",
+          "description": "Loading spinner",
+          "keywords": [
+            "loading",
+            "spinner",
+            "wait"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S06",
+          "name": "progress",
+          "filename": "status_progress",
+          "description": "Progress indicator",
+          "keywords": [
+            "progress",
+            "loading",
+            "percent"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S07",
+          "name": "pending",
+          "filename": "status_pending",
+          "description": "Pending/waiting",
+          "keywords": [
+            "pending",
+            "wait",
+            "queue"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S08",
+          "name": "syncing",
+          "filename": "status_syncing",
+          "description": "Syncing/updating",
+          "keywords": [
+            "sync",
+            "update",
+            "refresh"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S09",
+          "name": "offline",
+          "filename": "status_offline",
+          "description": "Offline status",
+          "keywords": [
+            "offline",
+            "disconnected"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S10",
+          "name": "online",
+          "filename": "status_online",
+          "description": "Online status",
+          "keywords": [
+            "online",
+            "connected"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S11",
+          "name": "new",
+          "filename": "status_new",
+          "description": "New/unread",
+          "keywords": [
+            "new",
+            "unread",
+            "fresh"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S12",
+          "name": "updated",
+          "filename": "status_updated",
+          "description": "Updated/modified",
+          "keywords": [
+            "updated",
+            "changed",
+            "modified"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S13",
+          "name": "favorite",
+          "filename": "status_favorite",
+          "description": "Favorite/starred",
+          "keywords": [
+            "favorite",
+            "star",
+            "like"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S14",
+          "name": "favorite_outline",
+          "filename": "status_favorite_outline",
+          "description": "Favorite outline",
+          "keywords": [
+            "favorite",
+            "star",
+            "unstarred"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S15",
+          "name": "notification",
+          "filename": "status_notification",
+          "description": "Notification",
+          "keywords": [
+            "notification",
+            "bell",
+            "alert"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S16",
+          "name": "notification_badge",
+          "filename": "status_notification_badge",
+          "description": "Notification with badge",
+          "keywords": [
+            "notification",
+            "unread",
+            "badge"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S17",
+          "name": "achievement",
+          "filename": "status_achievement",
+          "description": "Achievement unlocked",
+          "keywords": [
+            "achievement",
+            "trophy",
+            "unlock"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S18",
+          "name": "locked",
+          "filename": "status_locked",
+          "description": "Locked/unavailable",
+          "keywords": [
+            "locked",
+            "unavailable",
+            "closed"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S19",
+          "name": "unlocked",
+          "filename": "status_unlocked",
+          "description": "Unlocked/available",
+          "keywords": [
+            "unlocked",
+            "available",
+            "open"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S20",
+          "name": "verified",
+          "filename": "status_verified",
+          "description": "Verified/trusted",
+          "keywords": [
+            "verified",
+            "trusted",
+            "check"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S21",
+          "name": "unverified",
+          "filename": "status_unverified",
+          "description": "Unverified",
+          "keywords": [
+            "unverified",
+            "untrusted"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S22",
+          "name": "hidden",
+          "filename": "status_hidden",
+          "description": "Hidden/invisible",
+          "keywords": [
+            "hidden",
+            "invisible",
+            "eye off"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S23",
+          "name": "visible",
+          "filename": "status_visible",
+          "description": "Visible/shown",
+          "keywords": [
+            "visible",
+            "shown",
+            "eye"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S24",
+          "name": "battery_full",
+          "filename": "status_battery_full",
+          "description": "Battery full",
+          "keywords": [
+            "battery",
+            "power",
+            "full"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "S25",
+          "name": "battery_low",
+          "filename": "status_battery_low",
+          "description": "Battery low",
+          "keywords": [
+            "battery",
+            "power",
+            "low"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    "game": {
+      "priority": "MEDIUM",
+      "phase": 2,
+      "due_week": 23,
+      "icon_count": 60,
+      "completed_count": 78,
+      "directory": "game",
+      "icons": [
+        {
+          "id": "G01",
+          "name": "health_full",
+          "filename": "game_health_full",
+          "description": "Full health",
+          "keywords": [
+            "health",
+            "heart",
+            "full",
+            "hp"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G02",
+          "name": "health_half",
+          "filename": "game_health_half",
+          "description": "Half health",
+          "keywords": [
+            "health",
+            "heart",
+            "half"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G03",
+          "name": "health_empty",
+          "filename": "game_health_empty",
+          "description": "Empty health",
+          "keywords": [
+            "health",
+            "heart",
+            "empty",
+            "dead"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G04",
+          "name": "health_plus",
+          "filename": "game_health_plus",
+          "description": "Health pickup",
+          "keywords": [
+            "health",
+            "heal",
+            "restore"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G05",
+          "name": "energy_full",
+          "filename": "game_energy_full",
+          "description": "Full energy",
+          "keywords": [
+            "energy",
+            "mana",
+            "full"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G06",
+          "name": "energy_half",
+          "filename": "game_energy_half",
+          "description": "Half energy",
+          "keywords": [
+            "energy",
+            "mana",
+            "half"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G07",
+          "name": "energy_empty",
+          "filename": "game_energy_empty",
+          "description": "Empty energy",
+          "keywords": [
+            "energy",
+            "mana",
+            "empty"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G08",
+          "name": "energy_plus",
+          "filename": "game_energy_plus",
+          "description": "Energy pickup",
+          "keywords": [
+            "energy",
+            "restore"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G09",
+          "name": "shield_full",
+          "filename": "game_shield_full",
+          "description": "Full shield",
+          "keywords": [
+            "shield",
+            "defense",
+            "full"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G10",
+          "name": "shield_half",
+          "filename": "game_shield_half",
+          "description": "Half shield",
+          "keywords": [
+            "shield",
+            "defense",
+            "half"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G11",
+          "name": "shield_empty",
+          "filename": "game_shield_empty",
+          "description": "Empty shield",
+          "keywords": [
+            "shield",
+            "defense",
+            "empty"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G12",
+          "name": "attack_melee",
+          "filename": "game_attack_melee",
+          "description": "Melee attack",
+          "keywords": [
+            "attack",
+            "melee",
+            "punch",
+            "hit"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G13",
+          "name": "attack_ranged",
+          "filename": "game_attack_ranged",
+          "description": "Ranged attack",
+          "keywords": [
+            "attack",
+            "ranged",
+            "projectile"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G14",
+          "name": "attack_special",
+          "filename": "game_attack_special",
+          "description": "Special attack",
+          "keywords": [
+            "attack",
+            "special",
+            "ultimate"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G15",
+          "name": "defense",
+          "filename": "game_defense",
+          "description": "Defense stat",
+          "keywords": [
+            "defense",
+            "armor",
+            "protect"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G16",
+          "name": "speed",
+          "filename": "game_speed",
+          "description": "Speed stat",
+          "keywords": [
+            "speed",
+            "fast",
+            "agility"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G17",
+          "name": "strength",
+          "filename": "game_strength",
+          "description": "Strength stat",
+          "keywords": [
+            "strength",
+            "power",
+            "might"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G18",
+          "name": "experience",
+          "filename": "game_experience",
+          "description": "Experience points",
+          "keywords": [
+            "xp",
+            "experience",
+            "level"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G19",
+          "name": "level_up",
+          "filename": "game_level_up",
+          "description": "Level up indicator",
+          "keywords": [
+            "level",
+            "up",
+            "upgrade"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G20",
+          "name": "skill_point",
+          "filename": "game_skill_point",
+          "description": "Skill point",
+          "keywords": [
+            "skill",
+            "point",
+            "ability"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G21",
+          "name": "combo",
+          "filename": "game_combo",
+          "description": "Combo counter",
+          "keywords": [
+            "combo",
+            "chain",
+            "multiplier"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G22",
+          "name": "critical_hit",
+          "filename": "game_critical_hit",
+          "description": "Critical hit",
+          "keywords": [
+            "critical",
+            "crit",
+            "damage"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G23",
+          "name": "miss",
+          "filename": "game_miss",
+          "description": "Miss/dodge",
+          "keywords": [
+            "miss",
+            "dodge",
+            "evade"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G24",
+          "name": "block",
+          "filename": "game_block",
+          "description": "Block/parry",
+          "keywords": [
+            "block",
+            "parry",
+            "guard"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G25",
+          "name": "stun",
+          "filename": "game_stun",
+          "description": "Stunned status",
+          "keywords": [
+            "stun",
+            "daze",
+            "dizzy"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G26",
+          "name": "poison",
+          "filename": "game_poison",
+          "description": "Poisoned status",
+          "keywords": [
+            "poison",
+            "toxic",
+            "dot"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G27",
+          "name": "burn",
+          "filename": "game_burn",
+          "description": "Burning status",
+          "keywords": [
+            "burn",
+            "fire",
+            "dot"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G28",
+          "name": "freeze",
+          "filename": "game_freeze",
+          "description": "Frozen status",
+          "keywords": [
+            "freeze",
+            "ice",
+            "cold"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G29",
+          "name": "buff",
+          "filename": "game_buff",
+          "description": "Buff/enhancement",
+          "keywords": [
+            "buff",
+            "enhance",
+            "boost"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G30",
+          "name": "debuff",
+          "filename": "game_debuff",
+          "description": "Debuff/weakness",
+          "keywords": [
+            "debuff",
+            "weaken",
+            "reduce"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G31",
+          "name": "timer",
+          "filename": "game_timer",
+          "description": "Timer/countdown",
+          "keywords": [
+            "timer",
+            "time",
+            "countdown"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G32",
+          "name": "waypoint",
+          "filename": "game_waypoint",
+          "description": "Waypoint marker",
+          "keywords": [
+            "waypoint",
+            "marker",
+            "target"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G33",
+          "name": "objective",
+          "filename": "game_objective",
+          "description": "Objective marker",
+          "keywords": [
+            "objective",
+            "goal",
+            "mission"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G34",
+          "name": "quest",
+          "filename": "game_quest",
+          "description": "Quest indicator",
+          "keywords": [
+            "quest",
+            "mission",
+            "task"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G35",
+          "name": "minimap",
+          "filename": "game_minimap",
+          "description": "Minimap",
+          "keywords": [
+            "minimap",
+            "map",
+            "radar"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G36",
+          "name": "compass",
+          "filename": "game_compass",
+          "description": "Compass",
+          "keywords": [
+            "compass",
+            "direction",
+            "north"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G37",
+          "name": "inventory",
+          "filename": "game_inventory",
+          "description": "Inventory",
+          "keywords": [
+            "inventory",
+            "bag",
+            "items"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G38",
+          "name": "equipment",
+          "filename": "game_equipment",
+          "description": "Equipment",
+          "keywords": [
+            "equipment",
+            "gear",
+            "loadout"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G39",
+          "name": "ability_slot",
+          "filename": "game_ability_slot",
+          "description": "Ability slot",
+          "keywords": [
+            "ability",
+            "slot",
+            "skill"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G40",
+          "name": "cooldown",
+          "filename": "game_cooldown",
+          "description": "Cooldown indicator",
+          "keywords": [
+            "cooldown",
+            "wait",
+            "timer"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G41",
+          "name": "damage_number",
+          "filename": "game_damage_number",
+          "description": "Damage number pop",
+          "keywords": [
+            "damage",
+            "number",
+            "hit"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G42",
+          "name": "heal_number",
+          "filename": "game_heal_number",
+          "description": "Heal number pop",
+          "keywords": [
+            "heal",
+            "number",
+            "restore"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G43",
+          "name": "coin",
+          "filename": "game_coin",
+          "description": "Currency/coin",
+          "keywords": [
+            "coin",
+            "gold",
+            "currency"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G44",
+          "name": "gem",
+          "filename": "game_gem",
+          "description": "Premium currency",
+          "keywords": [
+            "gem",
+            "premium",
+            "currency"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G45",
+          "name": "star",
+          "filename": "game_star",
+          "description": "Star rating",
+          "keywords": [
+            "star",
+            "rating",
+            "score"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G46",
+          "name": "trophy",
+          "filename": "game_trophy",
+          "description": "Trophy/achievement",
+          "keywords": [
+            "trophy",
+            "achievement",
+            "award"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G47",
+          "name": "medal",
+          "filename": "game_medal",
+          "description": "Medal",
+          "keywords": [
+            "medal",
+            "award",
+            "rank"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G48",
+          "name": "rank",
+          "filename": "game_rank",
+          "description": "Rank indicator",
+          "keywords": [
+            "rank",
+            "tier",
+            "level"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G49",
+          "name": "pvp",
+          "filename": "game_pvp",
+          "description": "PvP indicator",
+          "keywords": [
+            "pvp",
+            "versus",
+            "battle"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G50",
+          "name": "coop",
+          "filename": "game_coop",
+          "description": "Co-op indicator",
+          "keywords": [
+            "coop",
+            "team",
+            "multiplayer"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G51",
+          "name": "boss",
+          "filename": "game_boss",
+          "description": "Boss indicator",
+          "keywords": [
+            "boss",
+            "enemy",
+            "strong"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G52",
+          "name": "enemy",
+          "filename": "game_enemy",
+          "description": "Enemy indicator",
+          "keywords": [
+            "enemy",
+            "hostile",
+            "danger"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G53",
+          "name": "ally",
+          "filename": "game_ally",
+          "description": "Ally indicator",
+          "keywords": [
+            "ally",
+            "friend",
+            "team"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G54",
+          "name": "npc",
+          "filename": "game_npc",
+          "description": "NPC indicator",
+          "keywords": [
+            "npc",
+            "character",
+            "talk"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G55",
+          "name": "interaction",
+          "filename": "game_interaction",
+          "description": "Interaction prompt",
+          "keywords": [
+            "interact",
+            "action",
+            "prompt"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G56",
+          "name": "loot",
+          "filename": "game_loot",
+          "description": "Loot/drop",
+          "keywords": [
+            "loot",
+            "drop",
+            "reward"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "G57",
+          "name": "chest",
+          "filename": "game_chest",
+          "description": "Treasure chest",
+          "keywords": [
+            "chest",
+            "treasure",
+            "reward"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G58",
+          "name": "portal",
+          "filename": "game_portal",
+          "description": "Portal/teleport",
+          "keywords": [
+            "portal",
+            "teleport",
+            "warp"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G59",
+          "name": "save_point",
+          "filename": "game_save_point",
+          "description": "Save point",
+          "keywords": [
+            "save",
+            "checkpoint"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "G60",
+          "name": "respawn",
+          "filename": "game_respawn",
+          "description": "Respawn point",
+          "keywords": [
+            "respawn",
+            "revive",
+            "restart"
+          ],
+          "status": "placeholder_complete"
+        }
+      ]
+    },
+    "characters": {
+      "priority": "MEDIUM",
+      "phase": 2,
+      "due_week": 23,
+      "icon_count": 15,
+      "completed_count": 15,
+      "directory": "characters",
+      "icons": [
+        {
+          "id": "C01",
+          "name": "godzilla_portrait",
+          "filename": "char_godzilla_portrait",
+          "description": "Godzilla portrait",
+          "keywords": [
+            "godzilla",
+            "kaiju",
+            "main"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C02",
+          "name": "kong_portrait",
+          "filename": "char_kong_portrait",
+          "description": "Kong portrait",
+          "keywords": [
+            "kong",
+            "ape",
+            "character"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C03",
+          "name": "suko_portrait",
+          "filename": "char_suko_portrait",
+          "description": "Suko portrait",
+          "keywords": [
+            "suko",
+            "kaiju",
+            "character"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C04",
+          "name": "player_generic",
+          "filename": "char_player_generic",
+          "description": "Generic player",
+          "keywords": [
+            "player",
+            "avatar",
+            "user"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C05",
+          "name": "enemy_generic",
+          "filename": "char_enemy_generic",
+          "description": "Generic enemy",
+          "keywords": [
+            "enemy",
+            "hostile",
+            "foe"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C06",
+          "name": "boss_generic",
+          "filename": "char_boss_generic",
+          "description": "Generic boss",
+          "keywords": [
+            "boss",
+            "powerful",
+            "enemy"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C07",
+          "name": "npc_friendly",
+          "filename": "char_npc_friendly",
+          "description": "Friendly NPC",
+          "keywords": [
+            "npc",
+            "friendly",
+            "ally"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C08",
+          "name": "npc_merchant",
+          "filename": "char_npc_merchant",
+          "description": "Merchant NPC",
+          "keywords": [
+            "merchant",
+            "shop",
+            "trade"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C09",
+          "name": "npc_quest",
+          "filename": "char_npc_quest",
+          "description": "Quest giver NPC",
+          "keywords": [
+            "quest",
+            "mission",
+            "giver"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C10",
+          "name": "team_icon",
+          "filename": "char_team_icon",
+          "description": "Team/party icon",
+          "keywords": [
+            "team",
+            "party",
+            "group"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C11",
+          "name": "class_warrior",
+          "filename": "char_class_warrior",
+          "description": "Warrior class",
+          "keywords": [
+            "warrior",
+            "melee",
+            "tank"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C12",
+          "name": "class_ranger",
+          "filename": "char_class_ranger",
+          "description": "Ranger class",
+          "keywords": [
+            "ranger",
+            "ranged",
+            "archer"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C13",
+          "name": "class_mage",
+          "filename": "char_class_mage",
+          "description": "Mage class",
+          "keywords": [
+            "mage",
+            "magic",
+            "caster"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C14",
+          "name": "class_support",
+          "filename": "char_class_support",
+          "description": "Support class",
+          "keywords": [
+            "support",
+            "healer",
+            "buff"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "C15",
+          "name": "profile",
+          "filename": "char_profile",
+          "description": "Profile/account",
+          "keywords": [
+            "profile",
+            "account",
+            "user"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    "items": {
+      "priority": "MEDIUM",
+      "phase": 2,
+      "due_week": 23,
+      "icon_count": 27,
+      "completed_count": 28,
+      "directory": "items",
+      "icons": [
+        {
+          "id": "I01",
+          "name": "powerup_health",
+          "filename": "item_powerup_health",
+          "description": "Health power-up",
+          "keywords": [
+            "powerup",
+            "health",
+            "heal"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I02",
+          "name": "powerup_energy",
+          "filename": "item_powerup_energy",
+          "description": "Energy power-up",
+          "keywords": [
+            "powerup",
+            "energy",
+            "mana"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I03",
+          "name": "powerup_shield",
+          "filename": "item_powerup_shield",
+          "description": "Shield power-up",
+          "keywords": [
+            "powerup",
+            "shield",
+            "defense"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I04",
+          "name": "powerup_speed",
+          "filename": "item_powerup_speed",
+          "description": "Speed power-up",
+          "keywords": [
+            "powerup",
+            "speed",
+            "fast"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I05",
+          "name": "powerup_strength",
+          "filename": "item_powerup_strength",
+          "description": "Strength power-up",
+          "keywords": [
+            "powerup",
+            "strength",
+            "power"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I06",
+          "name": "powerup_invincible",
+          "filename": "item_powerup_invincible",
+          "description": "Invincibility power-up",
+          "keywords": [
+            "powerup",
+            "invincible",
+            "god"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I07",
+          "name": "consumable_potion",
+          "filename": "item_consumable_potion",
+          "description": "Health potion",
+          "keywords": [
+            "potion",
+            "consumable",
+            "heal"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I08",
+          "name": "consumable_elixir",
+          "filename": "item_consumable_elixir",
+          "description": "Energy elixir",
+          "keywords": [
+            "elixir",
+            "consumable",
+            "energy"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I09",
+          "name": "consumable_antidote",
+          "filename": "item_consumable_antidote",
+          "description": "Antidote",
+          "keywords": [
+            "antidote",
+            "cure",
+            "poison"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I10",
+          "name": "weapon_sword",
+          "filename": "item_weapon_sword",
+          "description": "Sword weapon",
+          "keywords": [
+            "weapon",
+            "sword",
+            "melee"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I11",
+          "name": "weapon_hammer",
+          "filename": "item_weapon_hammer",
+          "description": "Hammer weapon",
+          "keywords": [
+            "weapon",
+            "hammer",
+            "crush"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I12",
+          "name": "weapon_bow",
+          "filename": "item_weapon_bow",
+          "description": "Bow weapon",
+          "keywords": [
+            "weapon",
+            "bow",
+            "ranged"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I13",
+          "name": "weapon_staff",
+          "filename": "item_weapon_staff",
+          "description": "Staff weapon",
+          "keywords": [
+            "weapon",
+            "staff",
+            "magic"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I14",
+          "name": "armor_helmet",
+          "filename": "item_armor_helmet",
+          "description": "Helmet armor",
+          "keywords": [
+            "armor",
+            "helmet",
+            "head"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I15",
+          "name": "armor_chest",
+          "filename": "item_armor_chest",
+          "description": "Chest armor",
+          "keywords": [
+            "armor",
+            "chest",
+            "body"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I16",
+          "name": "armor_gloves",
+          "filename": "item_armor_gloves",
+          "description": "Glove armor",
+          "keywords": [
+            "armor",
+            "gloves",
+            "hands"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I17",
+          "name": "armor_boots",
+          "filename": "item_armor_boots",
+          "description": "Boot armor",
+          "keywords": [
+            "armor",
+            "boots",
+            "feet"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I18",
+          "name": "accessory_ring",
+          "filename": "item_accessory_ring",
+          "description": "Ring accessory",
+          "keywords": [
+            "accessory",
+            "ring",
+            "finger"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I19",
+          "name": "accessory_amulet",
+          "filename": "item_accessory_amulet",
+          "description": "Amulet accessory",
+          "keywords": [
+            "accessory",
+            "amulet",
+            "neck"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I20",
+          "name": "collectible_crystal",
+          "filename": "item_collectible_crystal",
+          "description": "Crystal collectible",
+          "keywords": [
+            "collectible",
+            "crystal",
+            "gem"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I21",
+          "name": "collectible_orb",
+          "filename": "item_collectible_orb",
+          "description": "Orb collectible",
+          "keywords": [
+            "collectible",
+            "orb",
+            "sphere"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I22",
+          "name": "collectible_shard",
+          "filename": "item_collectible_shard",
+          "description": "Shard collectible",
+          "keywords": [
+            "collectible",
+            "shard",
+            "piece"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I23",
+          "name": "key_normal",
+          "filename": "item_key_normal",
+          "description": "Normal key",
+          "keywords": [
+            "key",
+            "unlock",
+            "access"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I24",
+          "name": "key_master",
+          "filename": "item_key_master",
+          "description": "Master key",
+          "keywords": [
+            "key",
+            "master",
+            "unlock"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I25",
+          "name": "scroll",
+          "filename": "item_scroll",
+          "description": "Scroll item",
+          "keywords": [
+            "scroll",
+            "document",
+            "read"
+          ],
+          "status": "placeholder_complete"
+        },
+        {
+          "id": "I26",
+          "name": "map_item",
+          "filename": "item_map",
+          "description": "Map item",
+          "keywords": [
+            "map",
+            "navigation",
+            "location"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "I27",
+          "name": "gift",
+          "filename": "item_gift",
+          "description": "Gift/reward box",
+          "keywords": [
+            "gift",
+            "reward",
+            "present"
+          ],
+          "status": "not_started"
+        }
+      ]
+    },
+    "misc": {
+      "priority": "LOW",
+      "phase": 3,
+      "due_week": 24,
+      "icon_count": 15,
+      "completed_count": 15,
+      "directory": "misc",
+      "icons": [
+        {
+          "id": "M01",
+          "name": "feedback",
+          "filename": "misc_feedback",
+          "description": "Feedback",
+          "keywords": [
+            "feedback",
+            "comment",
+            "rate"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M02",
+          "name": "bug_report",
+          "filename": "misc_bug_report",
+          "description": "Bug report",
+          "keywords": [
+            "bug",
+            "report",
+            "issue"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M03",
+          "name": "screenshot",
+          "filename": "misc_screenshot",
+          "description": "Screenshot",
+          "keywords": [
+            "screenshot",
+            "capture",
+            "image"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M04",
+          "name": "record",
+          "filename": "misc_record",
+          "description": "Record/replay",
+          "keywords": [
+            "record",
+            "replay",
+            "video"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M05",
+          "name": "controller",
+          "filename": "misc_controller",
+          "description": "Controller",
+          "keywords": [
+            "controller",
+            "gamepad",
+            "input"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M06",
+          "name": "keyboard",
+          "filename": "misc_keyboard",
+          "description": "Keyboard",
+          "keywords": [
+            "keyboard",
+            "input",
+            "keys"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M07",
+          "name": "mouse",
+          "filename": "misc_mouse",
+          "description": "Mouse",
+          "keywords": [
+            "mouse",
+            "cursor",
+            "input"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M08",
+          "name": "touch",
+          "filename": "misc_touch",
+          "description": "Touch input",
+          "keywords": [
+            "touch",
+            "tap",
+            "gesture"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M09",
+          "name": "language",
+          "filename": "misc_language",
+          "description": "Language selection",
+          "keywords": [
+            "language",
+            "locale",
+            "translate"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M10",
+          "name": "accessibility",
+          "filename": "misc_accessibility",
+          "description": "Accessibility",
+          "keywords": [
+            "accessibility",
+            "a11y",
+            "wcag"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M11",
+          "name": "theme",
+          "filename": "misc_theme",
+          "description": "Theme selection",
+          "keywords": [
+            "theme",
+            "dark",
+            "light"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M12",
+          "name": "volume",
+          "filename": "misc_volume",
+          "description": "Volume control",
+          "keywords": [
+            "volume",
+            "sound",
+            "audio"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M13",
+          "name": "brightness",
+          "filename": "misc_brightness",
+          "description": "Brightness",
+          "keywords": [
+            "brightness",
+            "display",
+            "light"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M14",
+          "name": "fullscreen",
+          "filename": "misc_fullscreen",
+          "description": "Fullscreen toggle",
+          "keywords": [
+            "fullscreen",
+            "screen",
+            "expand"
+          ],
+          "status": "not_started"
+        },
+        {
+          "id": "M15",
+          "name": "credits",
+          "filename": "misc_credits",
+          "description": "Credits",
+          "keywords": [
+            "credits",
+            "about",
+            "team"
+          ],
+          "status": "not_started"
+        }
+      ]
+    }
+  }
+}

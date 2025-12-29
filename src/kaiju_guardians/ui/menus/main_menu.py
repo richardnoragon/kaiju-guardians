@@ -1,10 +1,18 @@
-"""Main menu implementation backed by pygame_gui."""
+"""Main menu implementation backed by pygame_gui.
+
+DEPRECATED: This module is deprecated as of 2025-12-24.
+Use MainMenuV2 from kaiju_guardians.ui.menus.main_menu_v2 instead.
+
+This legacy implementation will be removed in version 2.0.
+See docs/migration/main_menu_v1_to_v2.md for migration guide.
+"""
 
 from __future__ import annotations
 
 import importlib
 import logging
 import time
+import warnings
 from dataclasses import dataclass
 from enum import Enum, auto
 from pathlib import Path
@@ -125,7 +133,18 @@ class MenuCallbackError(RuntimeError):
 
 
 class MainMenu:
-    """Primary beta navigation menu using pygame_gui widgets."""
+    """Primary beta navigation menu using pygame_gui widgets.
+
+    .. deprecated:: 2025-12-24
+        This class is deprecated. Use :class:`MainMenuV2` instead.
+        See docs/migration/main_menu_v1_to_v2.md for migration guide.
+
+    This legacy implementation will be removed in version 2.0.
+    """
+
+    # Deprecation tracking
+    _deprecation_warning_issued = False
+    _instance_count = 0
 
     def __init__(
         self,
@@ -138,6 +157,24 @@ class MainMenu:
         layout_manager: Optional[ResponsiveLayoutManager] = None,
         event_logger: Optional[Callable[[MainMenuEvent], None]] = None,
     ) -> None:
+        # Issue deprecation warning (only once per process unless forced)
+        MainMenu._instance_count += 1
+        if not MainMenu._deprecation_warning_issued:
+            warnings.warn(
+                "MainMenu is deprecated and will be removed in version 2.0. "
+                "Please migrate to MainMenuV2. See docs/migration/main_menu_v1_to_v2.md",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            MainMenu._deprecation_warning_issued = True
+
+        # Log usage for monitoring
+        logger.warning(
+            "Deprecated MainMenu instantiated (instance #%d). "
+            "Consider migrating to MainMenuV2.",
+            MainMenu._instance_count,
+        )
+
         pygame.init()  # pylint: disable=no-member
         pygame.font.init()  # pylint: disable=no-member
 
@@ -471,16 +508,29 @@ class MainMenu:
                 # pragma: no cover - defensive
                 logger.warning("Failed to load main menu background: %s", exc)
 
-        top_color = pygame.Color(18, 28, 58)
-        bottom_color = pygame.Color(64, 30, 84)
+        # Gradient colors - use theme colors if available
+        theme = getattr(self, "_theme", None)
+        if theme:
+            bg = theme.get_color("background")
+            primary = theme.get_color("primary")
+            top_color = pygame.Color(bg.r, bg.g + 10, bg.b + 30)
+            bottom_color = pygame.Color(primary.r, primary.g, primary.b + 20)
+        else:
+            top_color = pygame.Color(18, 28, 58)
+            bottom_color = pygame.Color(64, 30, 84)
         width, height = self._resolution
         for y in range(height):
             blend = y / max(height - 1, 1)
             color = top_color.lerp(bottom_color, blend)
             pygame.draw.line(surface, color, (0, y), (width, y), 1)
 
+        # Dark overlay for readability - use theme background with alpha
         overlay = pygame.Surface(self._resolution, SRCALPHA)
-        overlay.fill((16, 16, 22, 140))
+        if theme:
+            bg = theme.get_color("background")
+            overlay.fill((bg.r, bg.g, bg.b + 6, 140))
+        else:
+            overlay.fill((16, 16, 22, 140))
         surface.blit(overlay, (0, 0))
         return cast(PygameModule.Surface, surface)
 

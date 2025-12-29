@@ -15,7 +15,7 @@ from kaiju_guardians.rendering.accessibility.colorblind_shaders import (
 )
 from kaiju_guardians.telemetry.ux.models import TextScale
 from kaiju_guardians.ui.interfaces import UIComponentState
-from kaiju_guardians.ui.menus.main_menu import MainMenu
+from kaiju_guardians.ui.menus import MainMenuV2  # Updated to use MainMenuV2
 from kaiju_guardians.ui.themes.high_contrast_theme import HighContrastTheme
 from kaiju_guardians.ui.themes.text_scaling import TextScalingController
 from kaiju_guardians.utils.pygame_compat import pygame
@@ -82,7 +82,7 @@ def capture_main_menu_frame(config: VisualCaptureConfig) -> np.ndarray:
     canvas = pygame.Surface(config.resolution).convert()
     canvas.fill((0, 0, 0))
 
-    menu = MainMenu(config.resolution)
+    menu = MainMenuV2(config.resolution)  # Updated to use MainMenuV2
     for _ in range(config.frames):
         pygame.event.pump()
         menu.update(config.delta_time)

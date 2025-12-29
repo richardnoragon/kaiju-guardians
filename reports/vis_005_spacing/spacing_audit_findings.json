@@ -1,0 +1,435 @@
+{
+  "timestamp": "2025-12-23T19:09:26.422839+00:00",
+  "total_files_scanned": 52,
+  "total_findings": 40,
+  "findings_by_severity": {
+    "high": 0,
+    "medium": 0,
+    "low": 40
+  },
+  "findings_by_category": {
+    "spacing": 31,
+    "position": 8,
+    "offset": 1
+  },
+  "findings_by_file": {
+    "src\\kaiju_guardians\\ui\\components\\button.py": 1,
+    "src\\kaiju_guardians\\ui\\components\\health_bar.py": 1,
+    "src\\kaiju_guardians\\ui\\components\\label.py": 2,
+    "src\\kaiju_guardians\\ui\\core\\ui_component_base.py": 2,
+    "src\\kaiju_guardians\\ui\\factories\\component_factory.py": 1,
+    "src\\kaiju_guardians\\ui\\feedback\\feedback_menu.py": 2,
+    "src\\kaiju_guardians\\ui\\hud\\game_hud.py": 1,
+    "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py": 1,
+    "src\\kaiju_guardians\\ui\\menus\\settings_menu.py": 6,
+    "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py": 3,
+    "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py": 1,
+    "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py": 5,
+    "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py": 4,
+    "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py": 1,
+    "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py": 9
+  },
+  "findings": [
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\components\\button.py",
+      "line_number": 34,
+      "code_snippet": "size: Tuple[int, int] = (150, 50),",
+      "actual_value": 50,
+      "recommended_value": 48,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\components\\health_bar.py",
+      "line_number": 231,
+      "code_snippet": "self._draw_dot_pattern(surface, rect, spacing=6)",
+      "actual_value": 6,
+      "recommended_value": 4,
+      "context": "spacing",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\components\\label.py",
+      "line_number": 62,
+      "code_snippet": "initial_size = (100, 30)",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\components\\label.py",
+      "line_number": 62,
+      "code_snippet": "initial_size = (100, 30)",
+      "actual_value": 30,
+      "recommended_value": 28,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\core\\ui_component_base.py",
+      "line_number": 106,
+      "code_snippet": "size: Tuple[int, int] = (100, 50),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\core\\ui_component_base.py",
+      "line_number": 106,
+      "code_snippet": "size: Tuple[int, int] = (100, 50),",
+      "actual_value": 50,
+      "recommended_value": 48,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\factories\\component_factory.py",
+      "line_number": 54,
+      "code_snippet": "size: Tuple[int, int] = (150, 50),",
+      "actual_value": 50,
+      "recommended_value": 48,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\feedback\\feedback_menu.py",
+      "line_number": 77,
+      "code_snippet": "position: Tuple[int, int] = (100, 100)",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\feedback\\feedback_menu.py",
+      "line_number": 77,
+      "code_snippet": "position: Tuple[int, int] = (100, 100)",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\hud\\game_hud.py",
+      "line_number": 100,
+      "code_snippet": "position=(20, 55),",
+      "actual_value": 55,
+      "recommended_value": 56,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\pause_menu_v2.py",
+      "line_number": 546,
+      "code_snippet": "y_offset = 10",
+      "actual_value": 10,
+      "recommended_value": 8,
+      "context": "y_offset",
+      "severity": "low",
+      "category": "offset"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "line_number": 426,
+      "code_snippet": "position=(20, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "line_number": 448,
+      "code_snippet": "position=(20, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "line_number": 478,
+      "code_snippet": "position=(20, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "line_number": 519,
+      "code_snippet": "position=(20, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "line_number": 541,
+      "code_snippet": "(20, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings_menu.py",
+      "line_number": 548,
+      "code_snippet": "(220, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 423,
+      "code_snippet": "value_range=(75, 200),",
+      "actual_value": 75,
+      "recommended_value": 80,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 495,
+      "code_snippet": "value_range=(0, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 557,
+      "code_snippet": "value_range=(50, 200),",
+      "actual_value": 50,
+      "recommended_value": 48,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 452,
+      "code_snippet": "value_range=(0, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 454,
+      "code_snippet": "value_range=(10, 100),",
+      "actual_value": 10,
+      "recommended_value": 8,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 454,
+      "code_snippet": "value_range=(10, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 488,
+      "code_snippet": "value_range=(10, 100),",
+      "actual_value": 10,
+      "recommended_value": 8,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 488,
+      "code_snippet": "value_range=(10, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 520,
+      "code_snippet": "value_range=(0, 50),",
+      "actual_value": 50,
+      "recommended_value": 48,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 515,
+      "code_snippet": "value_range=(25, 200),",
+      "actual_value": 25,
+      "recommended_value": 24,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 549,
+      "code_snippet": "value_range=(25, 200),",
+      "actual_value": 25,
+      "recommended_value": 24,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 623,
+      "code_snippet": "value_range=(25, 100),",
+      "actual_value": 25,
+      "recommended_value": 24,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 623,
+      "code_snippet": "value_range=(25, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\settings_menu_v2.py",
+      "line_number": 477,
+      "code_snippet": "relative_rect=pygame.Rect(20, 60, dialog_width - 40, 50),",
+      "actual_value": 60,
+      "recommended_value": 64,
+      "context": "rect_position",
+      "severity": "low",
+      "category": "position"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 74,
+      "code_snippet": "if (w, h) == (8, 5):",
+      "actual_value": 5,
+      "recommended_value": 4,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 76,
+      "code_snippet": "elif (w, h) == (16, 9):",
+      "actual_value": 9,
+      "recommended_value": 8,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 78,
+      "code_snippet": "elif (w, h) == (4, 3):",
+      "actual_value": 3,
+      "recommended_value": 2,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 80,
+      "code_snippet": "elif (w, h) == (21, 9):",
+      "actual_value": 21,
+      "recommended_value": 20,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 80,
+      "code_snippet": "elif (w, h) == (21, 9):",
+      "actual_value": 9,
+      "recommended_value": 8,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 82,
+      "code_snippet": "elif (w, h) == (32, 9):",
+      "actual_value": 9,
+      "recommended_value": 8,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 420,
+      "code_snippet": "value_range=(30, 240),",
+      "actual_value": 30,
+      "recommended_value": 28,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 532,
+      "code_snippet": "value_range=(0, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    },
+    {
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 565,
+      "code_snippet": "value_range=(0, 100),",
+      "actual_value": 100,
+      "recommended_value": 96,
+      "context": "tuple_position",
+      "severity": "low",
+      "category": "spacing"
+    }
+  ],
+  "summary": "Spacing Audit completed at 2025-12-23T19:09:26.422839+00:00\nFiles scanned: 52\nTotal findings: 40\n\nFindings by Severity:\n  - HIGH: 0\n  - MEDIUM: 0\n  - LOW: 40\n\nTop files with issues:\n  - src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py: 9 findings\n  - src\\kaiju_guardians\\ui\\menus\\settings_menu.py: 6 findings\n  - src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py: 5 findings\n  - src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py: 4 findings\n  - src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py: 3 findings"
+}

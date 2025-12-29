@@ -1,8 +1,8 @@
 # SpecKit Constitution: Kaiju Guardians - Earth's Protectors
 
 > **Project Constitution**: Defines the standards, specifications, and architectural principles for Kaiju Guardians  
-> **Version**: 1.0.0  
-> **Last Updated**: 2025-10-22  
+> **Version**: 1.1.0  
+> **Last Updated**: 2025-12-25  
 > **Status**: Active
 
 ---
@@ -19,6 +19,11 @@
 8. [Quality Gates](#quality-gates)
 9. [Development Workflow](#development-workflow)
 10. [Design Patterns](#design-patterns)
+11. [User Account System](#user-account-system)
+12. [Role-Based Access Control](#role-based-access-control)
+13. [Achievement System](#achievement-system)
+14. [Developer & Admin Tools](#developer--admin-tools)
+15. [Testing & Sandbox Requirements](#testing--sandbox-requirements)
 
 ---
 
@@ -1028,6 +1033,315 @@ class CommandHistory:
 
 ---
 
+## 👤 User Account System
+
+### System Overview
+
+This section defines requirements for user database, role-based access (Player, Admin, Developer), achievement and level tracking, developer-only access paths, admin testing controls, and scalable architecture across three implementation levels (Basic → Intermediate → Advanced).
+
+### System Roles
+
+| Role          | Description                              | Permissions                                         |
+| ------------- | ---------------------------------------- | --------------------------------------------------- |
+| **Player**    | Standard user                            | Play game, view achievements, progress levels       |
+| **Admin**     | Elevated user for testing and management | Manage users, assign roles, toggle restrictions     |
+| **Developer** | Permanent system-level role              | Full access to all features, debug tools, overrides |
+
+### User Accounts
+
+#### Basic Level
+
+- Users can create an account by entering a username
+- No authentication or password required
+- User data stored in a simple JSON file
+- If username exists, load existing profile
+
+#### Intermediate Level
+
+- User database split into multiple JSON files (e.g., `users.json`, `roles.json`)
+- Track:
+  - Username
+  - Level
+  - Achievements
+  - Roles
+  - Last login timestamp
+- UI screen for account creation and loading
+
+#### Advanced Level
+
+- Add:
+  - Profile creation date
+  - Achievement timestamps
+  - Session statistics
+  - Schema versioning for migrations
+- Optional guest mode
+- Optional PIN (non-secure, for household use)
+
+---
+
+## 🔑 Role-Based Access Control
+
+### Player Role
+
+**Default role for all new accounts**
+
+**Permissions**:
+
+- Play the game
+- View achievements
+- Progress levels
+
+### Admin Role
+
+#### Basic Level
+
+- Hard-coded admin account
+- Can toggle its own restrictions for testing
+
+#### Intermediate Level
+
+- Admin role stored in database
+- Admin can:
+  - View all users
+  - Assign/remove roles (except developer)
+  - Toggle feature restrictions
+
+#### Advanced Level
+
+- Admin can:
+  - Manage global feature flags
+  - Run audit logs
+  - Simulate restricted roles
+  - Access an in-game admin panel
+
+### Developer Role
+
+#### Basic Level
+
+- Hard-coded developer account
+- Always has full access
+
+#### Intermediate Level
+
+- Developer role stored in database but cannot be removed
+- Developer can:
+  - Access debug menus
+  - Override admin restrictions
+  - View/edit raw database
+
+#### Advanced Level
+
+- Developer access is permanent and non-removable
+- Developer can:
+  - Open a hidden console (e.g., F12)
+  - Run debug commands
+  - Toggle test modes (god mode, skip levels, unlock all)
+  - Override all restrictions and feature flags
+  - Access debug overlays (FPS, collisions, event logs)
+
+---
+
+## 🗄️ User Database Requirements
+
+### Basic Level
+
+Single JSON file storing:
+
+- Username
+- Level
+- Achievements
+
+### Intermediate Level
+
+Modular JSON structure:
+
+- `users.json`
+- `roles.json`
+
+Store:
+
+- Roles list
+- Last login
+- Achievement list
+
+### Advanced Level
+
+Modular JSON structure:
+
+- `users`
+- `roles`
+- `achievements`
+- `user_roles` (join table)
+
+Support:
+
+- Timestamps
+- Metadata
+- Versioning
+- Migration paths
+
+---
+
+## 🏆 Achievement System
+
+### Basic Level
+
+- Achievements stored as strings in user profile
+
+### Intermediate Level
+
+- Achievements stored with:
+  - ID
+  - Description
+  - Unlock conditions
+
+### Advanced Level
+
+- Achievements stored in database with:
+  - Timestamp
+  - Metadata (e.g., score at unlock)
+  - Category (progression, skill, hidden)
+
+---
+
+## 🖥️ UI Requirements for User System
+
+### Basic Level
+
+Simple text-based menu for:
+
+- Create account
+- Load account
+- Play game
+
+### Intermediate Level
+
+Role-based menu visibility:
+
+- Player menu
+- Admin menu
+- Developer menu
+
+### Advanced Level
+
+- Developer console (toggle key)
+- Debug overlays
+- Admin management panel
+- Guest mode selection screen
+
+---
+
+## 🛠️ Developer & Admin Tools
+
+### Developer Tools
+
+#### Basic Level
+
+- Developer account bypasses all restrictions
+
+#### Intermediate Level
+
+Developer menu includes:
+
+- Database viewer
+- Achievement unlocker
+- Level editor
+- Test mode toggles
+
+#### Advanced Level
+
+Hidden console with commands:
+
+```
+/setlevel <user> <level>
+/unlockall <user>
+/forcerole <user> <role>
+/dumpdb
+/godmode on
+```
+
+Debug overlays:
+
+- FPS
+- Collision boxes
+- Event logs
+
+### Admin Tools
+
+#### Basic Level
+
+- Admin can toggle its own restrictions
+
+#### Intermediate Level
+
+Admin can:
+
+- Assign/remove roles
+- Restrict features
+- View user list
+
+#### Advanced Level
+
+Admin can:
+
+- Enable/disable global features
+- Run audit logs
+- Simulate restricted roles
+- Manage user accounts via UI
+
+---
+
+## 🧪 Testing & Sandbox Requirements
+
+### Intermediate Level
+
+- Developer can create temporary test users
+
+### Advanced Level
+
+Sandbox mode:
+
+- Temporary user data
+- Resettable environment
+- No impact on real database
+
+---
+
+## 📋 Non-Functional Requirements (User System)
+
+### Performance
+
+- Must run smoothly on standard hardware
+- Developer overlays must not significantly degrade performance
+
+### Maintainability
+
+- Code must be modular and documented
+- Database schema must support future migrations
+
+### Scalability
+
+- System must support:
+  - Additional roles
+  - Additional achievements
+  - Additional game modes
+
+### Governance
+
+- All role changes must be traceable (Advanced level)
+- Developer role must remain immutable
+
+---
+
+## 🔮 Future Extensions (User System)
+
+- Cloud sync for user profiles
+- Online leaderboards
+- Multi-user local profiles
+- Plugin system for achievements or levels
+
+---
+
 ## 📊 Metrics and Monitoring
 
 ### Development Metrics
@@ -1077,9 +1391,10 @@ This constitution can be amended through:
 
 ### Version History
 
-| Version | Date       | Changes              | Author           |
-| ------- | ---------- | -------------------- | ---------------- |
-| 1.0.0   | 2025-10-22 | Initial constitution | Development Team |
+| Version | Date       | Changes                                                                                                        | Author           |
+| ------- | ---------- | -------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 1.0.0   | 2025-10-22 | Initial constitution                                                                                           | Development Team |
+| 1.1.0   | 2025-12-25 | Added User Account System, Role-Based Access Control, Achievement System, Developer & Admin Tools requirements | Richard          |
 
 ---
 
@@ -1189,7 +1504,7 @@ All contributors are expected to familiarize themselves with this document and f
 
 ---
 
-_Document Version: 1.0.0_  
-_Last Updated: 2025-10-22_  
+_Document Version: 1.1.0_  
+_Last Updated: 2025-12-25_  
 _Status: Active_  
 _Maintained by: Kaiju Guardians Development Team_

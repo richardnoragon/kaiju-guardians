@@ -1,0 +1,39 @@
+{
+  "category": "misc",
+  "description": "Miscellaneous utility and system icons",
+  "priority": "LOW",
+  "phase": 3,
+  "due_week": 24,
+  "icon_count": 15,
+  "completed_count": 0,
+  "completion_percentage": 0,
+  "last_updated": "2025-12-23T14:45:00Z",
+  "style_requirements": {
+    "stroke_width": "2px",
+    "corner_radius_external": "2px",
+    "corner_radius_internal": "1px",
+    "base_size": "24x24px"
+  },
+  "icons": [
+    { "id": "M01", "name": "feedback", "status": "not_started", "notes": "" },
+    { "id": "M02", "name": "bug_report", "status": "not_started", "notes": "" },
+    { "id": "M03", "name": "screenshot", "status": "not_started", "notes": "" },
+    { "id": "M04", "name": "record", "status": "not_started", "notes": "" },
+    { "id": "M05", "name": "controller", "status": "not_started", "notes": "" },
+    { "id": "M06", "name": "keyboard", "status": "not_started", "notes": "" },
+    { "id": "M07", "name": "mouse", "status": "not_started", "notes": "" },
+    { "id": "M08", "name": "touch", "status": "not_started", "notes": "" },
+    { "id": "M09", "name": "language", "status": "not_started", "notes": "" },
+    {
+      "id": "M10",
+      "name": "accessibility",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "M11", "name": "theme", "status": "not_started", "notes": "" },
+    { "id": "M12", "name": "volume", "status": "not_started", "notes": "" },
+    { "id": "M13", "name": "brightness", "status": "not_started", "notes": "" },
+    { "id": "M14", "name": "fullscreen", "status": "not_started", "notes": "" },
+    { "id": "M15", "name": "credits", "status": "not_started", "notes": "" }
+  ]
+}

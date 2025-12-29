@@ -3,11 +3,12 @@ UI Component Base Class
 
 Provides the base implementation for UI components, handling common
 functionality like positioning, bounds checking, state management,
-and event callbacks.
+event callbacks, and accessibility support.
 """
 
 import time
 import uuid
+from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import pygame
@@ -21,6 +22,64 @@ from kaiju_guardians.ui.interfaces import (
 )
 
 
+@dataclass
+class AccessibilityInfo:
+    """Accessibility metadata for UI components (WCAG 2.1 AA compliance)."""
+
+    role: str = "generic"
+    name: str = ""
+    description: str = ""
+    value_min: Optional[float] = None
+    value_max: Optional[float] = None
+    value_now: Optional[float] = None
+    value_text: str = ""
+    live_region: str = ""  # "polite", "assertive", or ""
+    expanded: Optional[bool] = None
+    selected: Optional[bool] = None
+    checked: Optional[bool] = None
+    disabled: bool = False
+    hidden: bool = False
+    label_id: str = ""
+    described_by: str = ""
+    controls: str = ""
+    owns: str = ""
+    flow_to: str = ""
+    custom_properties: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Export accessibility info as dictionary for telemetry."""
+        result = {
+            "role": self.role,
+            "name": self.name,
+            "description": self.description,
+            "disabled": self.disabled,
+            "hidden": self.hidden,
+        }
+        if self.value_min is not None:
+            result["aria-valuemin"] = self.value_min
+        if self.value_max is not None:
+            result["aria-valuemax"] = self.value_max
+        if self.value_now is not None:
+            result["aria-valuenow"] = self.value_now
+        if self.value_text:
+            result["aria-valuetext"] = self.value_text
+        if self.live_region:
+            result["aria-live"] = self.live_region
+        if self.expanded is not None:
+            result["aria-expanded"] = self.expanded
+        if self.selected is not None:
+            result["aria-selected"] = self.selected
+        if self.checked is not None:
+            result["aria-checked"] = self.checked
+        if self.label_id:
+            result["aria-labelledby"] = self.label_id
+        if self.described_by:
+            result["aria-describedby"] = self.described_by
+        if self.custom_properties:
+            result.update(self.custom_properties)
+        return result
+
+
 class UIComponentBase(IUIComponent):
     """
     Base implementation for UI components.
@@ -32,7 +91,13 @@ class UIComponentBase(IUIComponent):
     - Event callback registration
     - Bounds checking
     - Focus management
+    - Accessibility support (WCAG 2.1 AA)
     """
+
+    # Standard focus ring configuration for accessibility
+    FOCUS_RING_WIDTH: int = 4
+    FOCUS_RING_OFFSET: int = 2
+    FOCUS_RING_COLOR: Tuple[int, int, int] = (240, 180, 40)  # Accent color
 
     def __init__(
         self,
@@ -42,6 +107,9 @@ class UIComponentBase(IUIComponent):
         visible: bool = True,
         enabled: bool = True,
         focusable: bool = True,
+        accessible_name: str = "",
+        accessible_role: str = "generic",
+        accessible_description: str = "",
     ):
         """
         Initialize base component.
@@ -53,6 +121,9 @@ class UIComponentBase(IUIComponent):
             visible: Initial visibility
             enabled: Initial enabled state
             focusable: Whether component can receive focus
+            accessible_name: Screen reader accessible name
+            accessible_role: ARIA role for the component
+            accessible_description: Extended description for screen readers
         """
         self._component_id = component_id or f"component_{uuid.uuid4().hex[:8]}"
         self._position = position
@@ -63,6 +134,15 @@ class UIComponentBase(IUIComponent):
         self._state = UIComponentState.NORMAL
         self._has_focus = False
 
+        # Accessibility support (WCAG 2.1 AA compliance)
+        self._accessibility = AccessibilityInfo(
+            role=accessible_role,
+            name=accessible_name,
+            description=accessible_description,
+            disabled=not enabled,
+            hidden=not visible,
+        )
+
         # Event callbacks
         self._callbacks: Dict[UIEventType, List[UICallback]] = {}
 
@@ -72,6 +152,10 @@ class UIComponentBase(IUIComponent):
 
         # Animation support
         self._animation_time = 0.0
+
+        # Touch/gesture support
+        self._touch_start_time: Optional[float] = None
+        self._touch_start_pos: Optional[Tuple[int, int]] = None
 
     # -------------------------------------------------------------------------
     # Properties
@@ -145,6 +229,48 @@ class UIComponentBase(IUIComponent):
     def has_focus(self) -> bool:
         """Whether component currently has focus"""
         return self._has_focus
+
+    @property
+    def accessible_name(self) -> str:
+        """Screen reader accessible name for the component."""
+        return self._accessibility.name
+
+    @accessible_name.setter
+    def accessible_name(self, value: str) -> None:
+        """Set screen reader accessible name."""
+        self._accessibility.name = value
+
+    @property
+    def accessible_role(self) -> str:
+        """ARIA role for the component."""
+        return self._accessibility.role
+
+    @accessible_role.setter
+    def accessible_role(self, value: str) -> None:
+        """Set ARIA role."""
+        self._accessibility.role = value
+
+    @property
+    def accessible_description(self) -> str:
+        """Extended description for screen readers."""
+        return self._accessibility.description
+
+    @accessible_description.setter
+    def accessible_description(self, value: str) -> None:
+        """Set extended description."""
+        self._accessibility.description = value
+
+    @property
+    def accessibility_info(self) -> AccessibilityInfo:
+        """Full accessibility metadata for the component."""
+        # Sync state with accessibility info
+        self._accessibility.disabled = not self._enabled
+        self._accessibility.hidden = not self._visible
+        return self._accessibility
+
+    def get_accessibility_dict(self) -> Dict[str, Any]:
+        """Export accessibility info as dictionary for telemetry/testing."""
+        return self.accessibility_info.to_dict()
 
     # -------------------------------------------------------------------------
     # Core Methods
@@ -355,3 +481,89 @@ class UIComponentBase(IUIComponent):
             timestamp=time.time(),
         )
         self.on_event(ui_event)
+
+    # -------------------------------------------------------------------------
+    # Accessibility Helpers
+    # -------------------------------------------------------------------------
+
+    def render_focus_ring(
+        self,
+        surface: pygame.Surface,
+        bounds: Optional[pygame.Rect] = None,
+        color: Optional[Tuple[int, int, int]] = None,
+        width: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> None:
+        """
+        Render a standardized focus ring around the component.
+
+        Used for WCAG 2.4.7 Focus Visible compliance.
+
+        Args:
+            surface: Surface to render to
+            bounds: Custom bounds (uses component bounds if None)
+            color: Ring color (uses FOCUS_RING_COLOR if None)
+            width: Ring width in pixels (uses FOCUS_RING_WIDTH if None)
+            offset: Offset from bounds (uses FOCUS_RING_OFFSET if None)
+        """
+        if not self._has_focus:
+            return
+
+        ring_bounds = bounds or self.bounds
+        ring_color = color or self.FOCUS_RING_COLOR
+        ring_width = width or self.FOCUS_RING_WIDTH
+        ring_offset = offset or self.FOCUS_RING_OFFSET
+
+        # Expand bounds by offset
+        focus_rect = pygame.Rect(
+            ring_bounds.x - ring_offset,
+            ring_bounds.y - ring_offset,
+            ring_bounds.width + (ring_offset * 2),
+            ring_bounds.height + (ring_offset * 2),
+        )
+
+        pygame.draw.rect(
+            surface,
+            ring_color,
+            focus_rect,
+            width=ring_width,
+            border_radius=max(1, ring_offset + 2),
+        )
+
+    def announce_to_screen_reader(self, message: str, priority: str = "polite") -> None:
+        """
+        Queue a message to be announced by screen readers.
+
+        Args:
+            message: Text to announce
+            priority: "polite" (waits for pause) or "assertive" (interrupts)
+        """
+        # Store announcement for screen reader integration
+        self._accessibility.live_region = priority
+        self._fire_event(
+            UIEventType.VALUE_CHANGED,
+            {
+                "announcement": message,
+                "priority": priority,
+                "component_id": self._component_id,
+            },
+        )
+
+    def get_minimum_touch_target(self) -> Tuple[int, int]:
+        """
+        Get minimum touch target size for WCAG 2.5.5 compliance.
+
+        Returns:
+            Minimum (width, height) in pixels (48x48 recommended)
+        """
+        return (48, 48)
+
+    def meets_touch_target_size(self) -> bool:
+        """
+        Check if component meets minimum touch target size requirements.
+
+        Returns:
+            True if size meets WCAG 2.5.5 (48x48px minimum)
+        """
+        min_w, min_h = self.get_minimum_touch_target()
+        return self._size[0] >= min_w and self._size[1] >= min_h

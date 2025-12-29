@@ -53,14 +53,22 @@ class BetaTheme(DefaultTheme):
         )
 
         # Expanded spacing set for touch-friendly hit areas.
+        # Design System v2.0 compliant - all values on 4px grid
         self._spacing.update(
             {
-                "padding": 14,
-                "padding_small": 8,
-                "padding_large": 24,
-                "margin": 8,
-                "margin_small": 4,
-                "margin_large": 16,
+                # Override base padding for touch targets (rounded to nearest 4px)
+                "padding": 12,  # md (was 14, normalized to 12)
+                "padding_small": 8,  # sm
+                "padding_large": 24,  # xl
+                "margin": 8,  # sm
+                "margin_small": 4,  # xs
+                "margin_large": 16,  # lg
+                # Touch-specific spacing
+                "touch_padding": 16,  # lg - minimum for touch targets
+                "touch_margin": 8,  # sm
+                # Focus ring (WCAG 2.4.7 compliance) - slightly larger for beta
+                "focus_ring_width": 4,  # Larger focus ring for beta visibility
+                "focus_ring_offset": 2,  # Gap between element and focus ring
             }
         )
 
@@ -72,11 +80,12 @@ class BetaTheme(DefaultTheme):
             }
         )
 
+        # Border radii - Design System v2.0 aligned
         self._border_radii.update(
             {
-                "button": 9,
-                "panel": 6,
-                "dialog": 10,
+                "button": 6,  # MD - buttons, cards
+                "panel": 9,  # LG - panels, modals
+                "dialog": 10,  # XL - dialogs, popups
             }
         )
 

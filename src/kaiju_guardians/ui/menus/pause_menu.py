@@ -68,12 +68,17 @@ class PauseMenu:
             size=(panel_width, panel_height),
         )
 
-        # Create title
+        # Create title - use theme warning color (yellow) for pause emphasis
+        title_color = (
+            self._theme.get_color("warning")
+            if self._theme
+            else pygame.Color(255, 235, 59)
+        )
         self._title_label = self._factory.create_label(
             text="PAUSED",
             position=(panel_x + 100, panel_y + 50),
-            font_size=36,
-            color=pygame.Color(255, 235, 59),
+            font_size=32,  # Typography.H3
+            color=title_color,
         )
 
         # Create buttons
@@ -81,7 +86,7 @@ class PauseMenu:
         button_height = 55
         button_x = panel_x + (panel_width - button_width) // 2
         button_start_y = panel_y + 130
-        button_spacing = 75
+        button_spacing = 80  # Design System v2.0: SpacingScale.MASSIVE
 
         self._resume_button = self._factory.create_button(
             text="Resume",

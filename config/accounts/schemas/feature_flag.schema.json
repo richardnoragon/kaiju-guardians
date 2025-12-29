@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FeatureFlag",
+  "description": "Feature flag schema for enabling/disabling features in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "is_enabled",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the feature flag (UUID v4)"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Name of the feature flag"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Description of what the feature flag controls"
+    },
+    "is_enabled": {
+      "type": "boolean",
+      "description": "Flag indicating whether the feature is currently enabled"
+    },
+    "role_override": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Role ID that can bypass the flag (access even when disabled)"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata for the feature flag",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the feature flag was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the feature flag was last updated"
+    },
+    "modified_by": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "User ID who last modified the feature flag"
+    }
+  },
+  "additionalProperties": false
+}

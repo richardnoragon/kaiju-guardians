@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserAchievement",
+  "description": "User achievement schema tracking unlocked achievements for users in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "id",
+    "user_id",
+    "achievement_id",
+    "unlocked_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the user achievement record (UUID v4)"
+    },
+    "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the user who unlocked the achievement"
+    },
+    "achievement_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the achievement that was unlocked"
+    },
+    "unlocked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the achievement was unlocked"
+    },
+    "progress": {
+      "type": "integer",
+      "description": "Progress towards unlocking the achievement (optional, for achievements with multiple stages)"
+    }
+  },
+  "additionalProperties": false
+}

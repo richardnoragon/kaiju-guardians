@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Achievement",
+  "description": "Achievement schema defining accomplishments and milestones in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "category",
+    "points",
+    "is_hidden",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the achievement (UUID v4)"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Display name of the achievement"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the achievement requirements"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "combat",
+        "exploration",
+        "social",
+        "progression",
+        "skill",
+        "hidden",
+        "collection"
+      ],
+      "description": "Category grouping for the achievement"
+    },
+    "points": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Point value awarded for unlocking this achievement"
+    },
+    "is_hidden": {
+      "type": "boolean",
+      "description": "Flag indicating whether the achievement is hidden from users until unlocked"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Flag indicating whether the achievement can be unlocked"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Asset path for the achievement icon"
+    },
+    "unlock_condition": {
+      "type": "object",
+      "description": "Dictionary defining the conditions required to unlock this achievement"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the achievement was created"
+    }
+  },
+  "additionalProperties": false
+}

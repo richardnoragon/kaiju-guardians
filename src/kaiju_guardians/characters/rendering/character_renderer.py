@@ -325,19 +325,23 @@ class CharacterRenderer:
         # Create a simple colored rectangle as placeholder
         sprite = pygame.Surface(self.DEFAULT_CHARACTER_SIZE)
 
-        # Color based on character type
+        # Color based on character name or type
+        char_name = (
+            self._character.name.lower() if hasattr(self._character, "name") else ""
+        )
+        char_type = ""
         if hasattr(self._character, "character_type"):
             char_type = self._character.character_type.lower()
-            if "godzilla" in char_type:
-                color = (100, 150, 255)  # Blue for Godzilla
-            elif "kong" in char_type:
-                color = (150, 100, 50)  # Brown for Kong
-            elif "suko" in char_type:
-                color = (255, 150, 50)  # Orange for Suko
-            else:
-                color = (150, 150, 150)  # Gray default
+
+        # Check both name and type for character identification
+        if "godzilla" in char_name or "godzilla" in char_type or "abyssal" in char_type:
+            color = (100, 150, 255)  # Blue for Godzilla
+        elif "kong" in char_name or "kong" in char_type or "primal" in char_type:
+            color = (150, 100, 50)  # Brown for Kong
+        elif "suko" in char_name or "suko" in char_type or "tunnel" in char_type:
+            color = (255, 150, 50)  # Orange for Suko
         else:
-            color = (150, 150, 150)
+            color = (150, 150, 150)  # Gray default
 
         sprite.fill(color)
         self._current_sprite = sprite

@@ -1,0 +1,89 @@
+{
+  "category": "characters",
+  "description": "Character portraits and class icons",
+  "priority": "MEDIUM",
+  "phase": 2,
+  "due_week": 23,
+  "icon_count": 15,
+  "completed_count": 0,
+  "completion_percentage": 0,
+  "last_updated": "2025-12-23T14:45:00Z",
+  "style_requirements": {
+    "stroke_width": "2px",
+    "corner_radius_external": "2px",
+    "corner_radius_internal": "1px",
+    "base_size": "24x24px"
+  },
+  "icons": [
+    {
+      "id": "C01",
+      "name": "godzilla_portrait",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C02",
+      "name": "kong_portrait",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C03",
+      "name": "suko_portrait",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C04",
+      "name": "player_generic",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C05",
+      "name": "enemy_generic",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C06",
+      "name": "boss_generic",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C07",
+      "name": "npc_friendly",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C08",
+      "name": "npc_merchant",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "C09", "name": "npc_quest", "status": "not_started", "notes": "" },
+    { "id": "C10", "name": "team_icon", "status": "not_started", "notes": "" },
+    {
+      "id": "C11",
+      "name": "class_warrior",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "C12",
+      "name": "class_ranger",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "C13", "name": "class_mage", "status": "not_started", "notes": "" },
+    {
+      "id": "C14",
+      "name": "class_support",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "C15", "name": "profile", "status": "not_started", "notes": "" }
+  ]
+}

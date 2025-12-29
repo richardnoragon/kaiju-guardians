@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kaijuguardians.com/schemas/feedback/accessibility_issue.json",
+  "title": "Accessibility Issue Schema",
+  "description": "JSON Schema for Kaiju Guardians accessibility issue reports",
+  "type": "object",
+  "required": [
+    "issue_id",
+    "timestamp",
+    "build_version",
+    "tester_id",
+    "summary",
+    "category",
+    "severity",
+    "accessibility_settings",
+    "location",
+    "description",
+    "usability_impact"
+  ],
+  "properties": {
+    "issue_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "build_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$"
+    },
+    "tester_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "vision",
+        "audio",
+        "motor",
+        "cognitive",
+        "screen_reader",
+        "multiple"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "accessibility_settings": {
+      "type": "object",
+      "properties": {
+        "colorblind_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "protanopia",
+            "deuteranopia",
+            "tritanopia",
+            "monochrome"
+          ]
+        },
+        "high_contrast": {
+          "type": "string",
+          "enum": ["off", "dark", "light", "yellow_black", "green_black"]
+        },
+        "text_scale": {
+          "type": "string",
+          "enum": ["100", "125", "150", "200"]
+        },
+        "motion_reduction": {
+          "type": "string",
+          "enum": ["off", "reduced", "minimal"]
+        },
+        "subtitles_enabled": {
+          "type": "boolean"
+        },
+        "screen_reader": {
+          "type": "string",
+          "enum": ["none", "nvda", "jaws", "voiceover", "orca", "other"]
+        },
+        "other_settings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Where in the game the issue occurs"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 3000
+    },
+    "expected_behavior": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "usability_impact": {
+      "type": "string",
+      "enum": [
+        "cannot_play",
+        "significant_difficulty",
+        "requires_workaround",
+        "minor_inconvenience"
+      ]
+    },
+    "assistive_technology": {
+      "type": "object",
+      "properties": {
+        "screen_reader_name": {
+          "type": "string"
+        },
+        "screen_reader_version": {
+          "type": "string"
+        },
+        "magnification_software": {
+          "type": "string"
+        },
+        "alternative_input_device": {
+          "type": "string"
+        },
+        "other": {
+          "type": "string"
+        }
+      }
+    },
+    "wcag_reference": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "WCAG success criterion (e.g., 1.4.3)"
+    },
+    "workaround": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "filename"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["screenshot", "video", "audio", "other"]
+          },
+          "filename": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "personal_context": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional context about tester's accessibility needs"
+    },
+    "additional_notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

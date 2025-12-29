@@ -1,0 +1,151 @@
+{
+  "category": "items",
+  "description": "Item, power-up, and equipment icons",
+  "priority": "MEDIUM",
+  "phase": 2,
+  "due_week": 23,
+  "icon_count": 27,
+  "completed_count": 0,
+  "completion_percentage": 0,
+  "last_updated": "2025-12-23T14:45:00Z",
+  "style_requirements": {
+    "stroke_width": "2px",
+    "corner_radius_external": "2px",
+    "corner_radius_internal": "1px",
+    "base_size": "24x24px"
+  },
+  "icons": [
+    {
+      "id": "I01",
+      "name": "powerup_health",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I02",
+      "name": "powerup_energy",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I03",
+      "name": "powerup_shield",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I04",
+      "name": "powerup_speed",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I05",
+      "name": "powerup_strength",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I06",
+      "name": "powerup_invincible",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I07",
+      "name": "consumable_potion",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I08",
+      "name": "consumable_elixir",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I09",
+      "name": "consumable_antidote",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I10",
+      "name": "weapon_sword",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I11",
+      "name": "weapon_hammer",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "I12", "name": "weapon_bow", "status": "not_started", "notes": "" },
+    {
+      "id": "I13",
+      "name": "weapon_staff",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I14",
+      "name": "armor_helmet",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I15",
+      "name": "armor_chest",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I16",
+      "name": "armor_gloves",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I17",
+      "name": "armor_boots",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I18",
+      "name": "accessory_ring",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I19",
+      "name": "accessory_amulet",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I20",
+      "name": "collectible_crystal",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I21",
+      "name": "collectible_orb",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "I22",
+      "name": "collectible_shard",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "I23", "name": "key_normal", "status": "not_started", "notes": "" },
+    { "id": "I24", "name": "key_master", "status": "not_started", "notes": "" },
+    { "id": "I25", "name": "scroll", "status": "not_started", "notes": "" },
+    { "id": "I26", "name": "map_item", "status": "not_started", "notes": "" },
+    { "id": "I27", "name": "gift", "status": "not_started", "notes": "" }
+  ]
+}

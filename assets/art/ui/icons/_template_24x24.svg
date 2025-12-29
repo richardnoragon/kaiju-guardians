@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Kaiju Guardians Icon Template - 24x24px Base Size
+  
+  Style Guide Requirements:
+  - Stroke width: 2px (uniform)
+  - Corner radius: 2px external, 1px internal
+  - Safe zone: 2px padding (draw within 20x20px area)
+  - Optical centering: Visually balanced
+  - Pixel alignment: All strokes on pixel boundaries
+  
+  How to use:
+  1. Copy this template
+  2. Rename to match icon naming convention (e.g., nav_arrow_left.svg)
+  3. Draw icon within the 20x20px active area (2-22px bounds)
+  4. Use stroke-width="2" for all paths
+  5. Export to PNG at 1x, 2x, 4x densities
+  
+  Color tokens (use CSS/style for coloring):
+  - Default: #FFFFFF (white on dark)
+  - Light: #101820 (dark on light)
+  - Primary: #1E5AB4
+  - Accent: #F0B428
+  - Success: #00AA78
+  - Error: #D23C3C
+  - Warning: #FFC107
+  
+  See docs/design/ui/icon_style_guide.md for complete specifications.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" 
+     viewBox="0 0 24 24" 
+     width="24" 
+     height="24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+  
+  <!-- Safe zone guide (remove before export) -->
+  <!-- <rect x="2" y="2" width="20" height="20" stroke="#FF00FF" stroke-width="0.5" fill="none" opacity="0.3"/> -->
+  
+  <!-- Icon content goes here -->
+  <!-- Example: Arrow Right -->
+  <!-- <path d="M5 12h14M12 5l7 7-7 7"/> -->
+  
+  <!-- PLACEHOLDER: Replace with actual icon path -->
+  <circle cx="12" cy="12" r="8" stroke-dasharray="4 2" opacity="0.5"/>
+  <text x="12" y="13" text-anchor="middle" font-size="4" fill="currentColor" stroke="none">ICON</text>
+  
+</svg>

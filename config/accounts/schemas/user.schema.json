@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User",
+  "description": "User account schema representing a player or guardian in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "id",
+    "username",
+    "created_at",
+    "updated_at",
+    "is_active",
+    "is_developer"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the user (UUID v4)"
+    },
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "description": "Unique username for the user account"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999,
+      "default": 1,
+      "description": "Player level (1-999)"
+    },
+    "last_login": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Timestamp of last login (null if never logged in)"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the user account was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the user account was last updated"
+    },
+    "pin_hash": {
+      "type": ["string", "null"],
+      "description": "Hashed PIN code for authentication (null if no PIN set)"
+    },
+    "pin_salt": {
+      "type": ["string", "null"],
+      "description": "Random salt for PIN hashing (null if no PIN set)"
+    },
+    "profile_data": {
+      "type": "object",
+      "description": "Additional profile metadata",
+      "default": {}
+    },
+    "is_guest": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flag indicating whether this is a guest account"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Flag indicating whether the user account is active"
+    },
+    "is_developer": {
+      "type": "boolean",
+      "description": "Flag indicating whether the user has developer privileges"
+    },
+    "session_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Total number of sessions"
+    },
+    "total_playtime_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Total playtime in seconds"
+    }
+  },
+  "additionalProperties": false
+}

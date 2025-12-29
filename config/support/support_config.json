@@ -1,0 +1,315 @@
+{
+  "version": "1.0.0",
+  "environment": "production",
+  "support": {
+    "channels": {
+      "discord": {
+        "enabled": true,
+        "server_id": "YOUR_DISCORD_SERVER_ID",
+        "channels": {
+          "installation_help": "installation-help",
+          "accessibility_help": "accessibility-help",
+          "bug_reports": "bug-reports",
+          "faq": "faq",
+          "known_issues": "known-issues",
+          "announcements": "beta-updates"
+        },
+        "roles": {
+          "beta_tester": "Beta Tester",
+          "support_mod": "Support Mod",
+          "tech_support": "Tech Support",
+          "developer": "Developer",
+          "admin": "Admin"
+        },
+        "bot": {
+          "prefix": "/",
+          "commands": [
+            "ticket",
+            "faq",
+            "known-issues",
+            "system-check",
+            "crash-report",
+            "accessibility",
+            "escalate"
+          ]
+        }
+      },
+      "email": {
+        "enabled": true,
+        "address": "support@kaijuguardians.com",
+        "auto_reply": true,
+        "sla_hours": 24,
+        "categories": [
+          "installation",
+          "crash",
+          "performance",
+          "accessibility",
+          "account",
+          "feedback",
+          "other"
+        ]
+      },
+      "portal": {
+        "enabled": true,
+        "url": "beta.kaijuguardians.com/support",
+        "features": [
+          "ticket_submission",
+          "ticket_tracking",
+          "faq_search",
+          "known_issues"
+        ]
+      }
+    },
+    "hours": {
+      "timezone": "America/Los_Angeles",
+      "live_support": {
+        "start": "08:00",
+        "end": "20:00",
+        "days": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ]
+      },
+      "shifts": [
+        {
+          "name": "Shift A",
+          "start": "08:00",
+          "end": "14:00"
+        },
+        {
+          "name": "Shift B",
+          "start": "14:00",
+          "end": "20:00"
+        }
+      ]
+    },
+    "sla": {
+      "response_time": {
+        "critical": {
+          "minutes": 15,
+          "escalate_after": 30
+        },
+        "high": {
+          "minutes": 30,
+          "escalate_after": 60
+        },
+        "medium": {
+          "minutes": 60,
+          "escalate_after": 120
+        },
+        "low": {
+          "minutes": 120,
+          "escalate_after": 240
+        }
+      },
+      "resolution_time": {
+        "critical": {
+          "hours": 4,
+          "target": 2
+        },
+        "high": {
+          "hours": 8,
+          "target": 4
+        },
+        "medium": {
+          "hours": 24,
+          "target": 12
+        },
+        "low": {
+          "hours": 72,
+          "target": 48
+        }
+      }
+    },
+    "routing": {
+      "auto_assign": true,
+      "round_robin": true,
+      "specialist_queues": {
+        "accessibility": ["a11y_specialist"],
+        "technical": ["tech_support_1", "tech_support_2"],
+        "general": ["mod_1", "mod_2"]
+      },
+      "escalation_rules": [
+        {
+          "condition": "priority == critical",
+          "action": "escalate_immediately",
+          "target": "tier_2"
+        },
+        {
+          "condition": "response_time > sla",
+          "action": "auto_escalate",
+          "notify": ["team_lead"]
+        },
+        {
+          "condition": "category == crash && multiple_reports",
+          "action": "flag_for_dev",
+          "threshold": 3
+        }
+      ]
+    },
+    "escalation": {
+      "tiers": {
+        "tier_1": {
+          "name": "Community Moderators",
+          "capabilities": ["basic_support", "faq", "known_issues"],
+          "escalate_to": "tier_2"
+        },
+        "tier_2": {
+          "name": "Technical Support",
+          "capabilities": [
+            "advanced_support",
+            "crash_analysis",
+            "performance_debugging"
+          ],
+          "escalate_to": "tier_3"
+        },
+        "tier_3": {
+          "name": "Development Team",
+          "capabilities": ["code_fixes", "hotfix_deployment", "system_access"],
+          "escalate_to": null
+        }
+      },
+      "on_call": {
+        "enabled": true,
+        "rotation": "weekly",
+        "notification": ["slack", "email", "phone"]
+      }
+    },
+    "notifications": {
+      "new_ticket": {
+        "slack": true,
+        "email": false
+      },
+      "escalation": {
+        "slack": true,
+        "email": true
+      },
+      "sla_breach": {
+        "slack": true,
+        "email": true
+      },
+      "critical_issue": {
+        "slack": true,
+        "email": true,
+        "phone": true
+      }
+    }
+  },
+  "staffing": {
+    "roles": [
+      {
+        "title": "Community Moderator",
+        "count": 2,
+        "tier": 1,
+        "queues": ["general", "installation"],
+        "permissions": ["respond", "tag", "close", "escalate"]
+      },
+      {
+        "title": "Technical Support Engineer",
+        "count": 1,
+        "tier": 2,
+        "queues": ["technical", "crash", "performance"],
+        "permissions": [
+          "respond",
+          "tag",
+          "close",
+          "escalate",
+          "assign",
+          "view_logs"
+        ]
+      },
+      {
+        "title": "Accessibility Specialist",
+        "count": 1,
+        "tier": 2,
+        "queues": ["accessibility"],
+        "permissions": ["respond", "tag", "close", "escalate"]
+      },
+      {
+        "title": "Community Manager",
+        "count": 1,
+        "tier": "lead",
+        "queues": ["all"],
+        "permissions": ["all"]
+      }
+    ],
+    "capacity": {
+      "testers_supported": 100,
+      "tickets_per_day_expected": 50,
+      "concurrent_threads_per_agent": 5
+    }
+  },
+  "faq": {
+    "source": "docs/beta/faq.md",
+    "categories": [
+      "installation",
+      "gameplay",
+      "accessibility",
+      "technical",
+      "beta_program",
+      "account"
+    ],
+    "auto_update": {
+      "enabled": true,
+      "trigger_threshold": 3,
+      "approval_required": true
+    }
+  },
+  "known_issues": {
+    "source": "docs/beta/known_issues.md",
+    "auto_sync": true,
+    "display_limit": 20
+  },
+  "metrics": {
+    "track": [
+      "ticket_volume",
+      "response_time",
+      "resolution_time",
+      "escalation_rate",
+      "satisfaction_score",
+      "first_contact_resolution",
+      "agent_utilization"
+    ],
+    "reporting": {
+      "daily_summary": true,
+      "weekly_report": true,
+      "real_time_dashboard": true
+    },
+    "targets": {
+      "response_time_avg": 30,
+      "resolution_time_avg": 4,
+      "satisfaction_score": 4.5,
+      "first_contact_resolution": 0.7,
+      "escalation_rate": 0.15
+    }
+  },
+  "integrations": {
+    "discord_bot": {
+      "enabled": true,
+      "webhook_url": "YOUR_DISCORD_WEBHOOK_URL"
+    },
+    "slack": {
+      "enabled": true,
+      "workspace": "kaiju-guardians",
+      "channels": {
+        "support_alerts": "#support-alerts",
+        "escalations": "#escalations"
+      }
+    },
+    "analytics": {
+      "enabled": true,
+      "provider": "internal",
+      "dashboard_url": "internal.kaijuguardians.com/support-dashboard"
+    },
+    "crash_reporter": {
+      "enabled": true,
+      "link_tickets": true,
+      "auto_create_ticket": false
+    }
+  }
+}

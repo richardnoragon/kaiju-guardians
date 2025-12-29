@@ -1,7 +1,12 @@
 """
 Label Component
 
-Simple text display UI component.
+Simple text display UI component with accessibility support.
+
+Accessibility Features:
+- Automatic accessible_name from text content
+- Support for aria-live regions for dynamic content
+- Screen reader announcements for text changes
 """
 
 from typing import Optional, Tuple
@@ -21,6 +26,12 @@ class Label(UIComponentBase):
     - Automatic size calculation
     - Text alignment options
     - Color customization
+    - WCAG 2.1 AA compliant accessibility
+
+    Accessibility:
+    - role: "text" (static) or "status" (live region)
+    - accessible_name: text content
+    - live_region: "polite" for dynamic labels
     """
 
     def __init__(
@@ -31,6 +42,8 @@ class Label(UIComponentBase):
         font_size: int = 16,
         color: Optional[pygame.Color] = None,
         component_id: Optional[str] = None,
+        is_live_region: bool = False,
+        accessible_description: Optional[str] = None,
     ):
         """
         Initialize label component.
@@ -42,6 +55,8 @@ class Label(UIComponentBase):
             font_size: Font size
             color: Custom text color (overrides theme)
             component_id: Unique ID
+            is_live_region: If True, announces text changes to screen readers
+            accessible_description: Optional description for screen readers
         """
         # Calculate initial size based on text
         initial_size = (100, 30)
@@ -57,10 +72,23 @@ class Label(UIComponentBase):
         self._theme = theme
         self._font_size = font_size
         self._custom_color = color
+        self._is_live_region = is_live_region
+        self._accessible_description_text = accessible_description
 
         # Text rendering cache
         self._text_surface: Optional[pygame.Surface] = None
         self._needs_text_update = True
+
+        # Initialize accessibility info
+        self._update_accessibility_info()
+
+    def _update_accessibility_info(self) -> None:
+        """Update accessibility information based on current state."""
+        # Use property setters to update accessibility
+        self.accessible_role = "status" if self._is_live_region else "text"
+        self.accessible_name = self._text
+        if self._accessible_description_text:
+            self.accessible_description = self._accessible_description_text
 
     @property
     def text(self) -> str:
@@ -69,9 +97,26 @@ class Label(UIComponentBase):
 
     @text.setter
     def text(self, value: str) -> None:
-        """Set label text"""
+        """Set label text and announce change if live region."""
+        old_text = self._text
         self._text = value
         self._needs_text_update = True
+        self._update_accessibility_info()
+
+        # Announce text change for live regions
+        if self._is_live_region and old_text != value and value:
+            self.announce_to_screen_reader(value)
+
+    @property
+    def is_live_region(self) -> bool:
+        """Whether this label announces changes to screen readers."""
+        return self._is_live_region
+
+    @is_live_region.setter
+    def is_live_region(self, value: bool) -> None:
+        """Set whether this label is a live region."""
+        self._is_live_region = value
+        self._update_accessibility_info()
 
     def update(self, delta_time: float) -> None:
         """Update label"""

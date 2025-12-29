@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SchemaVersion",
+  "description": "Schema version tracking schema for managing database schema migrations in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "version",
+    "applied_at",
+    "description"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Version identifier for the schema migration"
+    },
+    "applied_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the schema version was applied"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the schema changes in this version"
+    }
+  },
+  "additionalProperties": false
+}

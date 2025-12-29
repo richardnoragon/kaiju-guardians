@@ -73,3 +73,49 @@ def test_input_event_records_latency() -> None:
 
     metrics = overlay.get_overlay_metrics()
     assert metrics["latency_avg_ms"] >= 0.0
+
+
+def test_accessibility_info_default_values() -> None:
+    """Test WCAG 4.1.2 compliance: Name, Role, Value (Level A)."""
+    overlay = DebugOverlay()
+
+    # Verify default accessibility attributes
+    assert overlay.accessible_name == "Debug Overlay Panel"
+    assert overlay.accessible_role == "region"
+    assert "debug information overlay" in overlay.accessible_description.lower()
+
+    # Verify get_accessibility_info method
+    info = overlay.get_accessibility_info()
+    assert info["name"] == "Debug Overlay Panel"
+    assert info["role"] == "region"
+    assert info["hidden"] is True  # Overlay starts hidden
+    assert info["aria-live"] == "polite"
+    assert info["aria-atomic"] is True
+    assert info["metrics"] is None  # No metrics when hidden
+
+
+def test_accessibility_info_when_visible() -> None:
+    """Test accessibility info includes metrics when overlay is visible."""
+    metrics = {"fps": 60.0, "frame_ms": 16.67}
+    overlay = DebugOverlay(metrics_provider=lambda: metrics)
+    overlay.toggle()  # Make visible
+
+    info = overlay.get_accessibility_info()
+    assert info["hidden"] is False
+    assert info["metrics"] is not None
+    assert info["metrics"]["fps"] == pytest.approx(60.0, rel=1e-3)
+
+
+def test_accessibility_name_override() -> None:
+    """Test custom accessibility attributes can be provided."""
+    overlay = DebugOverlay(
+        accessible_name="Custom Debug Panel",
+        accessible_description="Custom description for testing",
+    )
+
+    assert overlay.accessible_name == "Custom Debug Panel"
+    assert overlay.accessible_description == "Custom description for testing"
+
+    info = overlay.get_accessibility_info()
+    assert info["name"] == "Custom Debug Panel"
+    assert info["description"] == "Custom description for testing"

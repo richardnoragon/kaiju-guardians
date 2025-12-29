@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from enum import Enum
 from typing import Callable, Deque, Dict, List, Optional, Tuple
 
 # Rectangles are represented as ``(x, y, width, height)`` tuples to avoid
@@ -17,17 +18,164 @@ _SAFE_ASPECT = 16 / 9
 _MIN_CONTENT_HEIGHT = 240
 
 
+class LayoutBreakpoint(Enum):
+    """Standard resolution breakpoints for responsive design."""
+
+    MINIMUM_SPEC = "minimum_spec"  # 1280x720
+    STANDARD_16_9 = "standard_16_9"  # 1920x1080
+    HIGH_DPI = "high_dpi"  # 2560x1440
+    FOUR_K = "4k"  # 3840x2160
+    ULTRAWIDE_21_9 = "ultrawide_21_9"  # 2560x1080, 3440x1440
+    ULTRAWIDE_32_9 = "ultrawide_32_9"  # 3840x1080, 5120x1440
+
+
+@dataclass(frozen=True)
+class BreakpointConfig:
+    """Configuration for a specific layout breakpoint."""
+
+    name: str
+    min_width: int
+    min_height: int
+    max_width: int
+    max_height: int
+    ui_scale: float
+    aspect_min: float
+    aspect_max: float
+    touch_target_size: int = 48
+    focus_ring_width: int = 4
+
+
+# Standard breakpoint configurations
+BREAKPOINT_CONFIGS: Dict[LayoutBreakpoint, BreakpointConfig] = {
+    LayoutBreakpoint.MINIMUM_SPEC: BreakpointConfig(
+        name="minimum_spec",
+        min_width=1280,
+        min_height=720,
+        max_width=1919,
+        max_height=1079,
+        ui_scale=0.75,
+        aspect_min=1.7,
+        aspect_max=1.85,
+        touch_target_size=44,
+        focus_ring_width=3,
+    ),
+    LayoutBreakpoint.STANDARD_16_9: BreakpointConfig(
+        name="standard_16_9",
+        min_width=1920,
+        min_height=1080,
+        max_width=2559,
+        max_height=1439,
+        ui_scale=1.0,
+        aspect_min=1.7,
+        aspect_max=1.85,
+        touch_target_size=48,
+        focus_ring_width=4,
+    ),
+    LayoutBreakpoint.HIGH_DPI: BreakpointConfig(
+        name="high_dpi",
+        min_width=2560,
+        min_height=1440,
+        max_width=3839,
+        max_height=2159,
+        ui_scale=1.0,
+        aspect_min=1.7,
+        aspect_max=1.85,
+        touch_target_size=48,
+        focus_ring_width=4,
+    ),
+    LayoutBreakpoint.FOUR_K: BreakpointConfig(
+        name="4k",
+        min_width=3840,
+        min_height=2160,
+        max_width=7680,
+        max_height=4320,
+        ui_scale=1.25,
+        aspect_min=1.7,
+        aspect_max=1.85,
+        touch_target_size=56,
+        focus_ring_width=5,
+    ),
+    LayoutBreakpoint.ULTRAWIDE_21_9: BreakpointConfig(
+        name="ultrawide_21_9",
+        min_width=2560,
+        min_height=1080,
+        max_width=5120,
+        max_height=2160,
+        ui_scale=1.0,
+        aspect_min=2.2,
+        aspect_max=2.5,
+        touch_target_size=48,
+        focus_ring_width=4,
+    ),
+    LayoutBreakpoint.ULTRAWIDE_32_9: BreakpointConfig(
+        name="ultrawide_32_9",
+        min_width=3840,
+        min_height=1080,
+        max_width=7680,
+        max_height=2160,
+        ui_scale=1.0,
+        aspect_min=3.0,
+        aspect_max=4.0,
+        touch_target_size=48,
+        focus_ring_width=4,
+    ),
+}
+
+
 @dataclass(frozen=True)
 class ResponsiveLayoutDecision:
     """Resolved layout metadata for a given resolution."""
 
     resolution: Tuple[int, int]
     profile: str
+    breakpoint: LayoutBreakpoint
     aspect_ratio: float
     safe_area: RectTuple
     ui_scale: float
     pillarbox: int
     letterbox: int
+    touch_target_size: int = 48
+    focus_ring_width: int = 4
+    grid_columns: int = 12
+    grid_gutter: int = 16
+
+
+@dataclass(frozen=True)
+class GridCell:
+    """A cell in the responsive grid system."""
+
+    column: int
+    span: int
+    row: int
+    row_span: int = 1
+
+
+@dataclass
+class GridLayout:
+    """Responsive grid layout for component positioning."""
+
+    columns: int
+    gutter: int
+    margin: int
+    container_rect: RectTuple
+    cells: List[GridCell] = field(default_factory=list)
+
+    def get_cell_rect(self, cell: GridCell) -> RectTuple:
+        """Calculate the rectangle for a grid cell."""
+        container_x, container_y, container_w, container_h = self.container_rect
+
+        total_gutter = self.gutter * (self.columns - 1)
+        column_width = (container_w - total_gutter - (self.margin * 2)) / self.columns
+
+        x = container_x + self.margin + (cell.column * (column_width + self.gutter))
+        width = (cell.span * column_width) + ((cell.span - 1) * self.gutter)
+
+        # Assume equal row heights for simplicity
+        row_height = 60  # Base row height
+        y = container_y + self.margin + (cell.row * (row_height + self.gutter))
+        height = (cell.row_span * row_height) + ((cell.row_span - 1) * self.gutter)
+
+        return (int(x), int(y), int(width), int(height))
 
 
 @dataclass(frozen=True)
@@ -75,6 +223,65 @@ class ResponsiveLayoutManager:
 
         return [event.to_dict() for event in self._events]
 
+    def _detect_breakpoint(
+        self, width: int, height: int, aspect_ratio: float
+    ) -> Tuple[LayoutBreakpoint, BreakpointConfig]:
+        """Detect the appropriate breakpoint for the given resolution."""
+        # Check ultrawide first (by aspect ratio)
+        if aspect_ratio >= 3.0:
+            return (
+                LayoutBreakpoint.ULTRAWIDE_32_9,
+                BREAKPOINT_CONFIGS[LayoutBreakpoint.ULTRAWIDE_32_9],
+            )
+        elif aspect_ratio >= 2.2:
+            return (
+                LayoutBreakpoint.ULTRAWIDE_21_9,
+                BREAKPOINT_CONFIGS[LayoutBreakpoint.ULTRAWIDE_21_9],
+            )
+
+        # Standard aspect ratios - check by resolution
+        if width >= 3840 and height >= 2160:
+            return LayoutBreakpoint.FOUR_K, BREAKPOINT_CONFIGS[LayoutBreakpoint.FOUR_K]
+        elif width >= 2560 and height >= 1440:
+            return (
+                LayoutBreakpoint.HIGH_DPI,
+                BREAKPOINT_CONFIGS[LayoutBreakpoint.HIGH_DPI],
+            )
+        elif width >= 1920 and height >= 1080:
+            return (
+                LayoutBreakpoint.STANDARD_16_9,
+                BREAKPOINT_CONFIGS[LayoutBreakpoint.STANDARD_16_9],
+            )
+        else:
+            return (
+                LayoutBreakpoint.MINIMUM_SPEC,
+                BREAKPOINT_CONFIGS[LayoutBreakpoint.MINIMUM_SPEC],
+            )
+
+    def create_grid_layout(
+        self,
+        resolution: Tuple[int, int],
+        columns: int = 12,
+        gutter: Optional[int] = None,
+        margin: Optional[int] = None,
+    ) -> GridLayout:
+        """Create a responsive grid layout for the given resolution."""
+        decision = self.resolve(resolution)
+        safe_x, safe_y, safe_w, safe_h = decision.safe_area
+
+        # Scale gutter and margin based on breakpoint
+        if gutter is None:
+            gutter = int(decision.grid_gutter * decision.ui_scale)
+        if margin is None:
+            margin = int(24 * decision.ui_scale)
+
+        return GridLayout(
+            columns=columns,
+            gutter=gutter,
+            margin=margin,
+            container_rect=decision.safe_area,
+        )
+
     def resolve(self, resolution: Tuple[int, int]) -> ResponsiveLayoutDecision:
         """Return the layout decision for the provided resolution."""
 
@@ -106,26 +313,28 @@ class ResponsiveLayoutManager:
 
         safe_area: RectTuple = (safe_left, safe_top, safe_width, safe_height)
 
+        # Detect breakpoint and get configuration
+        breakpoint, config = self._detect_breakpoint(width, height, aspect_ratio)
+
         ui_scale = min(safe_width / 1920.0, safe_height / 1080.0)
         ui_scale = max(_MIN_SCALE, min(_MAX_SCALE, ui_scale))
 
-        if width <= 1280 and height <= 720:
-            profile = "minimum_spec"
-        elif aspect_ratio < 2.2:
-            profile = "standard_16_9"
-        elif aspect_ratio < 3.0:
-            profile = "ultrawide_21_9"
-        else:
-            profile = "ultrawide_32_9"
+        # Use breakpoint config for profile name
+        profile = config.name
 
         decision = ResponsiveLayoutDecision(
             resolution=resolution,
             profile=profile,
+            breakpoint=breakpoint,
             aspect_ratio=aspect_ratio,
             safe_area=safe_area,
             ui_scale=round(ui_scale, 4),
             pillarbox=pillarbox,
             letterbox=letterbox,
+            touch_target_size=config.touch_target_size,
+            focus_ring_width=config.focus_ring_width,
+            grid_columns=12,
+            grid_gutter=int(16 * ui_scale),
         )
 
         self._record_event(
@@ -133,11 +342,13 @@ class ResponsiveLayoutManager:
             {
                 "resolution": list(resolution),
                 "profile": profile,
+                "breakpoint": breakpoint.value,
                 "aspect_ratio": aspect_ratio,
                 "safe_area": list(safe_area),
                 "ui_scale": decision.ui_scale,
                 "pillarbox": pillarbox,
                 "letterbox": letterbox,
+                "touch_target_size": config.touch_target_size,
             },
         )
 

@@ -351,6 +351,17 @@ class GameLoop:
             if self.input_handler:
                 self.input_handler.process_events()
 
+                # Check for quit request immediately after processing input
+                # This ensures quit works even when paused
+                if self.input_handler.quit_requested:
+                    logger.info("Quit requested via input handler")
+                    self.stop()
+                    break
+
+            # Check if loop was stopped (e.g., by ESC key callback)
+            if not self._running:
+                break
+
             # Skip updates if paused
             if not self._paused:
                 # Accumulate frame time

@@ -55,6 +55,7 @@ class ComponentFactory:
         on_click: Optional[Callable[[UIEvent], None]] = None,
         font_size: int = 16,
         component_id: Optional[str] = None,
+        accessible_description: str = "",
     ) -> Button:
         """
         Create a button component.
@@ -66,6 +67,7 @@ class ComponentFactory:
             on_click: Click callback
             font_size: Font size
             component_id: Unique ID
+            accessible_description: Screen reader description (VIS-011)
 
         Returns:
             Button instance
@@ -78,6 +80,7 @@ class ComponentFactory:
             on_click=on_click,
             font_size=font_size,
             component_id=component_id,
+            accessible_description=accessible_description,
         )
 
     # -------------------------------------------------------------------------

@@ -1,0 +1,74 @@
+{
+  "category": "status",
+  "description": "Status indicator and feedback icons",
+  "priority": "HIGH",
+  "phase": 1,
+  "due_week": 22,
+  "icon_count": 25,
+  "completed_count": 0,
+  "completion_percentage": 0,
+  "last_updated": "2025-12-23T14:45:00Z",
+  "style_requirements": {
+    "stroke_width": "2px",
+    "corner_radius_external": "2px",
+    "corner_radius_internal": "1px",
+    "base_size": "24x24px"
+  },
+  "icons": [
+    { "id": "S01", "name": "success", "status": "not_started", "notes": "" },
+    { "id": "S02", "name": "error", "status": "not_started", "notes": "" },
+    { "id": "S03", "name": "warning", "status": "not_started", "notes": "" },
+    {
+      "id": "S04",
+      "name": "info_status",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "S05", "name": "loading", "status": "not_started", "notes": "" },
+    { "id": "S06", "name": "progress", "status": "not_started", "notes": "" },
+    { "id": "S07", "name": "pending", "status": "not_started", "notes": "" },
+    { "id": "S08", "name": "syncing", "status": "not_started", "notes": "" },
+    { "id": "S09", "name": "offline", "status": "not_started", "notes": "" },
+    { "id": "S10", "name": "online", "status": "not_started", "notes": "" },
+    { "id": "S11", "name": "new", "status": "not_started", "notes": "" },
+    { "id": "S12", "name": "updated", "status": "not_started", "notes": "" },
+    { "id": "S13", "name": "favorite", "status": "not_started", "notes": "" },
+    {
+      "id": "S14",
+      "name": "favorite_outline",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "S15",
+      "name": "notification",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "S16",
+      "name": "notification_badge",
+      "status": "not_started",
+      "notes": ""
+    },
+    {
+      "id": "S17",
+      "name": "achievement",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "S18", "name": "locked", "status": "not_started", "notes": "" },
+    { "id": "S19", "name": "unlocked", "status": "not_started", "notes": "" },
+    { "id": "S20", "name": "verified", "status": "not_started", "notes": "" },
+    { "id": "S21", "name": "unverified", "status": "not_started", "notes": "" },
+    { "id": "S22", "name": "hidden", "status": "not_started", "notes": "" },
+    { "id": "S23", "name": "visible", "status": "not_started", "notes": "" },
+    {
+      "id": "S24",
+      "name": "battery_full",
+      "status": "not_started",
+      "notes": ""
+    },
+    { "id": "S25", "name": "battery_low", "status": "not_started", "notes": "" }
+  ]
+}

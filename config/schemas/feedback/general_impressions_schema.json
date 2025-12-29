@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kaijuguardians.com/schemas/feedback/general_impressions.json",
+  "title": "General Impressions Schema",
+  "description": "JSON Schema for Kaiju Guardians general impressions feedback",
+  "type": "object",
+  "required": [
+    "impression_id",
+    "timestamp",
+    "build_version",
+    "tester_id",
+    "overall_rating",
+    "sentiment",
+    "enjoyed_most",
+    "could_be_improved",
+    "free_form_feedback"
+  ],
+  "properties": {
+    "impression_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "build_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$"
+    },
+    "tester_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "total_play_time_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "overall_rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": ["loved_it", "liked_it", "neutral", "had_issues", "disappointed"]
+    },
+    "enjoyed_most": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "could_be_improved": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "memorable_moment": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "areas_experienced": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "tutorial",
+          "temple_of_titans",
+          "crystal_caverns",
+          "sukos_tunnel_run",
+          "main_menu",
+          "settings",
+          "accessibility",
+          "coop_multiplayer"
+        ]
+      }
+    },
+    "comparison_to_expectations": {
+      "type": "string",
+      "enum": ["exceeded", "met", "below"]
+    },
+    "nps_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Net Promoter Score - would recommend?"
+    },
+    "target_audience_fit": {
+      "type": "string",
+      "enum": [
+        "very_appropriate",
+        "mostly_appropriate",
+        "some_concerns",
+        "not_appropriate"
+      ]
+    },
+    "target_audience_concerns": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "likelihood_to_play": {
+      "type": "string",
+      "enum": ["day_one", "wait_for_reviews", "maybe_later", "unlikely"]
+    },
+    "free_form_feedback": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 5000
+    },
+    "testimonial_consent": {
+      "type": "boolean",
+      "description": "Permission to use quote in marketing"
+    },
+    "testimonial_quote": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kaijuguardians.com/schemas/feedback/ux_ui_feedback.json",
+  "title": "UX/UI Feedback Schema",
+  "description": "JSON Schema for Kaiju Guardians UX/UI feedback submissions",
+  "type": "object",
+  "required": [
+    "feedback_id",
+    "timestamp",
+    "build_version",
+    "tester_id",
+    "summary",
+    "feedback_type",
+    "game_area",
+    "description"
+  ],
+  "properties": {
+    "feedback_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this feedback"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "build_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$"
+    },
+    "tester_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "feedback_type": {
+      "type": "string",
+      "enum": [
+        "navigation",
+        "clarity",
+        "visual_design",
+        "responsiveness",
+        "consistency",
+        "accessibility",
+        "suggestion"
+      ],
+      "description": "Type of UX/UI feedback"
+    },
+    "game_area": {
+      "type": "string",
+      "enum": [
+        "main_menu",
+        "settings_menu",
+        "hud",
+        "pause_menu",
+        "inventory",
+        "map_objectives",
+        "dialogue_subtitles",
+        "tutorial",
+        "loading_screens",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 3000
+    },
+    "current_experience": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "What happens now"
+    },
+    "desired_experience": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "What should happen"
+    },
+    "impact": {
+      "type": "string",
+      "enum": ["major", "moderate", "minor"]
+    },
+    "user_context": {
+      "type": "object",
+      "properties": {
+        "experience_level": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "experienced"]
+        },
+        "play_style": {
+          "type": "string",
+          "enum": ["casual", "completionist", "speedrunner", "explorer"]
+        },
+        "session_length": {
+          "type": "string",
+          "enum": ["short", "medium", "long"]
+        },
+        "input_method": {
+          "type": "string",
+          "enum": ["keyboard_mouse", "controller", "both"]
+        }
+      }
+    },
+    "comparison": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Comparison to other games"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "filename"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["screenshot", "mockup", "video", "other"]
+          },
+          "filename": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "additional_notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

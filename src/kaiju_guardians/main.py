@@ -4,8 +4,9 @@ Kaiju Guardians: Earth's Protectors - Main Entry Point
 A cooperative action-adventure game featuring heroic kaiju.
 """
 
-import sys
 import argparse
+import logging
+import sys
 from pathlib import Path
 
 # Add src to path for development
@@ -29,37 +30,67 @@ def main():
     """Main entry point for the game."""
     args = parse_arguments()
 
-    print("🦖 Kaiju Guardians: Earth's Protectors")
+    # Configure logging
+    log_level = logging.DEBUG if args.debug else logging.INFO
+    logging.basicConfig(
+        level=log_level, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    )
+
+    print("[*] Kaiju Guardians: Earth's Protectors")
     print("=" * 50)
 
     if args.debug:
-        print("🐛 Debug mode enabled")
+        print("[DEBUG] Debug mode enabled")
 
-    print(f"🖥️ Resolution: {args.resolution}")
-    print(f"🪟 Windowed: {args.windowed}")
+    # Parse resolution
+    try:
+        width, height = map(int, args.resolution.split("x"))
+        resolution = (width, height)
+    except ValueError:
+        print(f"[ERROR] Invalid resolution format: {args.resolution}")
+        print("   Use format: WIDTHxHEIGHT (e.g., 1280x720)")
+        return 1
+
+    print(f"[*] Resolution: {resolution[0]}x{resolution[1]}")
+    print(f"[*] Windowed: {args.windowed}")
 
     try:
-        # Import game systems (will be implemented later)
-        # from kaiju_guardians.core import GameLoop
-        # from kaiju_guardians.core import StateManager
+        from kaiju_guardians.core.gameloop.game_application import GameApplication
 
-        print("🎮 Initializing game systems...")
+        print("[*] Initializing game systems...")
 
-        # TODO: Initialize pygame
-        # TODO: Initialize game systems
-        # TODO: Start main game loop
+        # Create and initialize game application
+        app = GameApplication(
+            title="Kaiju Guardians: Earth's Protectors",
+            resolution=resolution,
+            target_fps=60,
+            enable_vsync=True,
+            fullscreen=not args.windowed,
+        )
 
-        print("🚀 Game would start here!")
-        print("📝 Note: Game systems not yet implemented")
-        print("📁 Project structure has been successfully reorganized!")
+        # Initialize all game systems
+        app.initialize()
 
+        print("[*] Starting game...")
+
+        # Run the game (blocking call)
+        app.run()
+
+        # Clean shutdown
+        app.shutdown()
+
+        print("[*] Thanks for playing!")
         return 0
 
     except KeyboardInterrupt:
-        print("\n👋 Game interrupted by user")
+        print("\n[*] Game interrupted by user")
         return 0
     except Exception as e:
-        print(f"\n❌ Game crashed: {e}")
+        print(f"\n[ERROR] Game crashed: {e}")
+        if args.debug:
+            import traceback
+
+            traceback.print_exc()
         return 1
 
 

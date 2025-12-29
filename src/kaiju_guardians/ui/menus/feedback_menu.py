@@ -22,6 +22,10 @@ from kaiju_guardians.qa.feedback.screenshot_capture import (
     FeedbackScreenshotCapture,
     ScreenshotCaptureError,
 )
+from kaiju_guardians.ui.core.motion_reduction_mixin import (
+    MotionReductionMixin,
+    TransitionType,
+)
 from kaiju_guardians.utils.pygame_compat import pygame
 
 pygame_gui = importlib.import_module("pygame_gui")
@@ -68,8 +72,16 @@ class FeedbackMenuEvent:
         return payload
 
 
-class FeedbackMenu:
-    """UI panel allowing testers to file structured UX feedback."""
+class FeedbackMenu(MotionReductionMixin):
+    """UI panel allowing testers to file structured UX feedback.
+
+    Motion reduction support (WCAG 2.3.3) enabled.
+    """
+
+    # Animation durations (subject to motion reduction)
+    _DIALOG_SHOW_MS = 200
+    _DIALOG_HIDE_MS = 150
+    _DROPDOWN_ANIMATION_MS = 150
 
     def __init__(
         self,
@@ -79,6 +91,9 @@ class FeedbackMenu:
         capture_service: Optional[FeedbackScreenshotCapture] = None,
         event_logger: Optional[Callable[[FeedbackMenuEvent], None]] = None,
     ) -> None:
+        # Initialize motion reduction mixin (WCAG 2.3.3 compliance)
+        self._init_motion_reduction()
+
         pygame.init()  # pylint: disable=no-member
         pygame.font.init()  # pylint: disable=no-member
 

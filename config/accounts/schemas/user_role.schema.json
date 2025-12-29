@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserRole",
+  "description": "User-Role association schema linking users to roles in the Kaiju Guardians system",
+  "type": "object",
+  "required": [
+    "id",
+    "user_id",
+    "role_id",
+    "assigned_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the user-role association (UUID v4)"
+    },
+    "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the user ID"
+    },
+    "role_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the role ID"
+    },
+    "assigned_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the role was assigned to the user"
+    },
+    "assigned_by": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the user who assigned this role (optional)"
+    }
+  },
+  "additionalProperties": false
+}

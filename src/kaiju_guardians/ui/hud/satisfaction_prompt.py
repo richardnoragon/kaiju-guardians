@@ -94,7 +94,8 @@ class SatisfactionPromptHUD:
             object_id=ObjectID(class_id=PROMPT_CLASS_ID, object_id="#title"),
         )
         self._message = UILabel(
-            relative_rect=Rect(16, 50, panel_width - 32, 24),
+            # Design System v2.0: y=48 (SpacingScale.XXXL) instead of 50
+            relative_rect=Rect(16, 48, panel_width - 32, 24),
             text="Give us a quick rating to keep improving the beta!",
             manager=self._manager,
             container=self._panel,

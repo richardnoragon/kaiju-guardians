@@ -1,0 +1,980 @@
+{
+  "timestamp": "2025-12-23T13:36:58Z",
+  "audit_type": "localization_preparation",
+  "summary": {
+    "total_hardcoded_strings": 81,
+    "hardcoded_by_severity": {
+      "high": 10,
+      "medium": 30,
+      "low": 41
+    },
+    "total_layout_issues": 11,
+    "layout_by_severity": {
+      "high": 0,
+      "medium": 11
+    },
+    "total_font_issues": 14,
+    "languages_with_font_issues": [
+      "en",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "ja",
+      "ko",
+      "zh",
+      "zh-TW",
+      "ar",
+      "he",
+      "ru",
+      "th"
+    ],
+    "localization_readiness_score": 35.0
+  },
+  "hardcoded_strings": [
+    {
+      "text": "Start Game",
+      "file_path": "src\\kaiju_guardians\\ui\\__init__.py",
+      "line_number": 28,
+      "context": "keyword:text",
+      "severity": "LOW",
+      "suggested_key": "start_game_365f992a"
+    },
+    {
+      "text": "Form not initialized",
+      "file_path": "src\\kaiju_guardians\\ui\\feedback\\feedback_form.py",
+      "line_number": 538,
+      "context": "unknown",
+      "severity": "LOW",
+      "suggested_key": "form_not_initialized_f563e140"
+    },
+    {
+      "text": "Title is required",
+      "file_path": "src\\kaiju_guardians\\ui\\feedback\\feedback_form.py",
+      "line_number": 542,
+      "context": "unknown",
+      "severity": "LOW",
+      "suggested_key": "title_is_required_2485113d"
+    },
+    {
+      "text": "Feedback content is required",
+      "file_path": "src\\kaiju_guardians\\ui\\feedback\\feedback_form.py",
+      "line_number": 546,
+      "context": "unknown",
+      "severity": "MEDIUM",
+      "suggested_key": "feedback_content_is_required_4251a163"
+    },
+    {
+      "text": "Thank you for your feedback!",
+      "file_path": "src\\kaiju_guardians\\ui\\feedback\\feedback_form.py",
+      "line_number": 613,
+      "context": "unknown",
+      "severity": "MEDIUM",
+      "suggested_key": "thank_you_for_your_feedback_71fa63b4"
+    },
+    {
+      "text": "↑↓ Navigate  |  Enter Select  |  Esc Back  |  Tab Quick Settings",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\main_menu_v2.py",
+      "line_number": 614,
+      "context": "keyword:text",
+      "severity": "HIGH",
+      "suggested_key": "navigate_enter_select_esc_back_tab_quick_5f33dcb7"
+    },
+    {
+      "text": "body",
+      "file_path": "src\\kaiju_guardians\\ui\\themes\\text_scaling.py",
+      "line_number": 210,
+      "context": "keyword:text",
+      "severity": "LOW",
+      "suggested_key": "body_02083f45"
+    },
+    {
+      "text": "Hello World",
+      "file_path": "src\\kaiju_guardians\\ui\\themes\\text_scaling.py",
+      "line_number": 217,
+      "context": "keyword:text",
+      "severity": "LOW",
+      "suggested_key": "hello_world_0a4d55a8"
+    },
+    {
+      "text": "Colorblind mode selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 149,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "colorblind_mode_selection_5fe4b332"
+    },
+    {
+      "text": "Text size selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 162,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "text_size_selection_b69b7e1b"
+    },
+    {
+      "text": "UI scale slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 177,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "ui_scale_slider_7bddda01"
+    },
+    {
+      "text": "High contrast mode toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 189,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "high_contrast_mode_toggle_ab0711df"
+    },
+    {
+      "text": "Motion reduction selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 202,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "motion_reduction_selection_836165b2"
+    },
+    {
+      "text": "Screen shake toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 214,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "screen_shake_toggle_6cbf1094"
+    },
+    {
+      "text": "Subtitles toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 227,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "subtitles_toggle_dc867c7b"
+    },
+    {
+      "text": "Subtitle size selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 240,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "subtitle_size_selection_6e0dc4f4"
+    },
+    {
+      "text": "Subtitle background selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 253,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "subtitle_background_selection_e45a7c06"
+    },
+    {
+      "text": "Subtitle background opacity slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 268,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "subtitle_background_opacity_slider_658914e1"
+    },
+    {
+      "text": "Speaker identification toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 280,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "speaker_identification_toggle_d2c42f2e"
+    },
+    {
+      "text": "Sound captions toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 292,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "sound_captions_toggle_e8445e4f"
+    },
+    {
+      "text": "Audio cues toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 305,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "audio_cues_toggle_6aae55cd"
+    },
+    {
+      "text": "Screen reader toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 317,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "screen_reader_toggle_ba38ef02"
+    },
+    {
+      "text": "Navigation sounds toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 329,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "navigation_sounds_toggle_ebd0061b"
+    },
+    {
+      "text": "Hold to confirm toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 342,
+      "context": "keyword:label",
+      "severity": "HIGH",
+      "suggested_key": "hold_to_confirm_toggle_6b66520c"
+    },
+    {
+      "text": "Input timing slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 357,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "input_timing_slider_484c64da"
+    },
+    {
+      "text": "Focus indicators toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 369,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "focus_indicators_toggle_5896d534"
+    },
+    {
+      "text": "Sticky keys toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\accessibility_settings_panel.py",
+      "line_number": 381,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "sticky_keys_toggle_e4b23a77"
+    },
+    {
+      "text": "Master volume slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 154,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "master_volume_slider_6a72fb65"
+    },
+    {
+      "text": "Music volume slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 169,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "music_volume_slider_884c9cca"
+    },
+    {
+      "text": "Sound effects volume slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 184,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "sound_effects_volume_slider_d10872b2"
+    },
+    {
+      "text": "Voice volume slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 199,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "voice_volume_slider_6e97b033"
+    },
+    {
+      "text": "Audio output device selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 255,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "audio_output_device_selection_89183275"
+    },
+    {
+      "text": "Spatial audio toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 267,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "spatial_audio_toggle_7ab9623e"
+    },
+    {
+      "text": "Dynamic range compression selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\audio_settings_panel.py",
+      "line_number": 280,
+      "context": "keyword:label",
+      "severity": "HIGH",
+      "suggested_key": "dynamic_range_compression_selection_427753ee"
+    },
+    {
+      "text": "Controller type selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 220,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "controller_type_selection_24f34abf"
+    },
+    {
+      "text": "Control preset selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 232,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "control_preset_selection_caef537a"
+    },
+    {
+      "text": "Mouse sensitivity slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 248,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "mouse_sensitivity_slider_e765bcb2"
+    },
+    {
+      "text": "Stick sensitivity slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 263,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "stick_sensitivity_slider_65bc77d0"
+    },
+    {
+      "text": "Deadzone slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 278,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "deadzone_slider_8211c6b2"
+    },
+    {
+      "text": "Invert X axis toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 290,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "invert_x_axis_toggle_cd25401d"
+    },
+    {
+      "text": "Invert Y axis toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 301,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "invert_y_axis_toggle_fae6cbae"
+    },
+    {
+      "text": "Vibration toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\controls_settings_panel.py",
+      "line_number": 313,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "vibration_toggle_cf38d865"
+    },
+    {
+      "text": "Difficulty selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 227,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "difficulty_selection_146cefa3"
+    },
+    {
+      "text": "Enemy damage slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 242,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "enemy_damage_slider_3bf5a29f"
+    },
+    {
+      "text": "Player damage slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 257,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "player_damage_slider_9fba3f9e"
+    },
+    {
+      "text": "Aim assist toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 269,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "aim_assist_toggle_57d21c88"
+    },
+    {
+      "text": "Auto heal toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 281,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "auto_heal_toggle_a44a649e"
+    },
+    {
+      "text": "HUD preset selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 295,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "hud_preset_selection_9449b18f"
+    },
+    {
+      "text": "Health bar toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 307,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "health_bar_toggle_491cacaa"
+    },
+    {
+      "text": "Minimap toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 319,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "minimap_toggle_161e8cfd"
+    },
+    {
+      "text": "Damage numbers toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 331,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "damage_numbers_toggle_0f8ffcbd"
+    },
+    {
+      "text": "HUD opacity slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 346,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "hud_opacity_slider_86c3cf79"
+    },
+    {
+      "text": "Tutorials toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 359,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "tutorials_toggle_8967394f"
+    },
+    {
+      "text": "Hints toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 371,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "hints_toggle_31572f46"
+    },
+    {
+      "text": "Tooltips toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 383,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "tooltips_toggle_dc61f243"
+    },
+    {
+      "text": "Auto-save frequency selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 397,
+      "context": "keyword:label",
+      "severity": "HIGH",
+      "suggested_key": "auto_save_frequency_selection_2c4e2da0"
+    },
+    {
+      "text": "Confirm overwrite toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 409,
+      "context": "keyword:label",
+      "severity": "HIGH",
+      "suggested_key": "confirm_overwrite_toggle_bcf9ef04"
+    },
+    {
+      "text": "Co-op mode toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 422,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "co_op_mode_toggle_d121179f"
+    },
+    {
+      "text": "Friendly fire toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 434,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "friendly_fire_toggle_57cd415f"
+    },
+    {
+      "text": "Shared lives toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 446,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "shared_lives_toggle_6ea34116"
+    },
+    {
+      "text": "Language selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\gameplay_settings_panel.py",
+      "line_number": 461,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "language_selection_4715fce1"
+    },
+    {
+      "text": "Display resolution selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 169,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "display_resolution_selection_959e7560"
+    },
+    {
+      "text": "Display mode selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 183,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "display_mode_selection_a9574bf7"
+    },
+    {
+      "text": "Vertical sync toggle",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 195,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "vertical_sync_toggle_027c5030"
+    },
+    {
+      "text": "Frame rate limit slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 210,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "frame_rate_limit_slider_9f48e63b"
+    },
+    {
+      "text": "Graphics quality preset selection",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 224,
+      "context": "keyword:label",
+      "severity": "MEDIUM",
+      "suggested_key": "graphics_quality_preset_selection_7de2222d"
+    },
+    {
+      "text": "Brightness slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 302,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "brightness_slider_a427c80c"
+    },
+    {
+      "text": "Gamma slider",
+      "file_path": "src\\kaiju_guardians\\ui\\menus\\settings\\video_settings_panel.py",
+      "line_number": 317,
+      "context": "keyword:label",
+      "severity": "LOW",
+      "suggested_key": "gamma_slider_5ffd14bd"
+    },
+    {
+      "text": "Welcome to the movement tutorial. Use arrow keys or W A S D to move your character.",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1090,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "welcome_to_the_movement_tutorial_use_arr_77303816"
+    },
+    {
+      "text": "Hi! Press the arrow keys to walk around!",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1091,
+      "context": "keyword:text",
+      "severity": "HIGH",
+      "suggested_key": "hi_press_the_arrow_keys_to_walk_around_8dd364bd"
+    },
+    {
+      "text": "Move in all four directions using arrow keys or W A S D",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1101,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "move_in_all_four_directions_using_arrow__b7903c80"
+    },
+    {
+      "text": "Walk around! Try going up, down, left, and right!",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1102,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "walk_around_try_going_up_down_left_and_r_6cd41642"
+    },
+    {
+      "text": "Hint: Use W A S D keys or arrow keys to move",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1126,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "hint_use_w_a_s_d_keys_or_arrow_keys_to_m_f875d208"
+    },
+    {
+      "text": "Congratulations! You have completed the movement tutorial.",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1137,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "congratulations_you_have_completed_the_m_43cb3b97"
+    },
+    {
+      "text": "Awesome! You did it! Now you can move anywhere!",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1138,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "awesome_you_did_it_now_you_can_move_anyw_7f70db41"
+    },
+    {
+      "text": "Combat tutorial. Press Space bar or A button on controller to attack.",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1165,
+      "context": "keyword:text",
+      "severity": "HIGH",
+      "suggested_key": "combat_tutorial_press_space_bar_or_a_but_e865b4b2"
+    },
+    {
+      "text": "Press Space to perform a basic attack",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1175,
+      "context": "keyword:text",
+      "severity": "HIGH",
+      "suggested_key": "press_space_to_perform_a_basic_attack_f761a7a7"
+    },
+    {
+      "text": "Press Shift to dodge and avoid enemy attacks",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1202,
+      "context": "keyword:text",
+      "severity": "HIGH",
+      "suggested_key": "press_shift_to_dodge_and_avoid_enemy_att_3d618b00"
+    },
+    {
+      "text": "Press SHIFT to dodge away!",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1203,
+      "context": "keyword:text",
+      "severity": "HIGH",
+      "suggested_key": "press_shift_to_dodge_away_0c6afba9"
+    },
+    {
+      "text": "Congratulations! You have completed the basic combat tutorial.",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_manager.py",
+      "line_number": 1222,
+      "context": "keyword:text",
+      "severity": "MEDIUM",
+      "suggested_key": "congratulations_you_have_completed_the_b_2189df36"
+    },
+    {
+      "text": "tutorial_restart",
+      "file_path": "src\\kaiju_guardians\\gameplay\\tutorial\\tutorial_sequence.py",
+      "line_number": 77,
+      "context": "unknown",
+      "severity": "LOW",
+      "suggested_key": "tutorial_restart_54df0258"
+    }
+  ],
+  "layout_issues": [
+    {
+      "element": "apply_cfea419c",
+      "original_text": "Apply",
+      "language": "de",
+      "expanded_text": "Applynis",
+      "expansion_ratio": 1.6,
+      "issue_description": "Text expands by 60% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "close_bbfa773e",
+      "original_text": "Close",
+      "language": "de",
+      "expanded_text": "Closeche",
+      "expansion_ratio": 1.6,
+      "issue_description": "Text expands by 60% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "dodge_fa62f1e6",
+      "original_text": "Dodge!",
+      "language": "de",
+      "expanded_text": "Dodge!keit",
+      "expansion_ratio": 1.67,
+      "issue_description": "Text expands by 67% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "gamma_cba508b1",
+      "original_text": "Gamma",
+      "language": "de",
+      "expanded_text": "Gammanis",
+      "expansion_ratio": 1.6,
+      "issue_description": "Text expands by 60% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "godzilla_80a8323a",
+      "original_text": "GODZILLA",
+      "language": "de",
+      "expanded_text": "GODZILLAschaf",
+      "expansion_ratio": 1.62,
+      "issue_description": "Text expands by 62% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "minimap_03000e5d",
+      "original_text": "Minimap",
+      "language": "de",
+      "expanded_text": "Minimaplein",
+      "expansion_ratio": 1.57,
+      "issue_description": "Text expands by 57% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "paused_cd5d07c9",
+      "original_text": "PAUSED",
+      "language": "de",
+      "expanded_text": "PAUSEDkeit",
+      "expansion_ratio": 1.67,
+      "issue_description": "Text expands by 67% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "save_efc007a3",
+      "original_text": "Save",
+      "language": "de",
+      "expanded_text": "Savelei",
+      "expansion_ratio": 1.75,
+      "issue_description": "Text expands by 75% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "summary_12b71c3e",
+      "original_text": "Summary",
+      "language": "de",
+      "expanded_text": "Summarylein",
+      "expansion_ratio": 1.57,
+      "issue_description": "Text expands by 57% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "test_640ab2ba",
+      "original_text": "Test",
+      "language": "de",
+      "expanded_text": "Testnis",
+      "expansion_ratio": 1.75,
+      "issue_description": "Text expands by 75% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    },
+    {
+      "element": "vsync_04688b46",
+      "original_text": "VSync",
+      "language": "de",
+      "expanded_text": "VSyncung",
+      "expansion_ratio": 1.6,
+      "issue_description": "Text expands by 60% for DE",
+      "severity": "MEDIUM",
+      "recommendation": "Verify layout handles expansion"
+    }
+  ],
+  "font_issues": [
+    {
+      "language": "en",
+      "missing_fonts": [
+        "Roboto",
+        "Inter",
+        "Open Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Inter, Open Sans"
+    },
+    {
+      "language": "es",
+      "missing_fonts": [
+        "Roboto",
+        "Inter",
+        "Open Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Inter, Open Sans"
+    },
+    {
+      "language": "fr",
+      "missing_fonts": [
+        "Roboto",
+        "Inter",
+        "Open Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Inter, Open Sans"
+    },
+    {
+      "language": "de",
+      "missing_fonts": [
+        "Roboto",
+        "Inter",
+        "Open Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Inter, Open Sans"
+    },
+    {
+      "language": "it",
+      "missing_fonts": [
+        "Roboto",
+        "Inter",
+        "Open Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Inter, Open Sans"
+    },
+    {
+      "language": "pt",
+      "missing_fonts": [
+        "Roboto",
+        "Inter",
+        "Open Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Inter, Open Sans"
+    },
+    {
+      "language": "ja",
+      "missing_fonts": [
+        "Noto Sans JP",
+        "Noto Sans CJK JP",
+        "Source Han Sans JP"
+      ],
+      "severity": "HIGH",
+      "recommendation": "Install: Noto Sans JP, Noto Sans CJK JP, Source Han Sans JP"
+    },
+    {
+      "language": "ko",
+      "missing_fonts": [
+        "Noto Sans KR",
+        "Noto Sans CJK KR",
+        "Source Han Sans KR"
+      ],
+      "severity": "HIGH",
+      "recommendation": "Install: Noto Sans KR, Noto Sans CJK KR, Source Han Sans KR"
+    },
+    {
+      "language": "zh",
+      "missing_fonts": [
+        "Noto Sans SC",
+        "Noto Sans CJK SC",
+        "Source Han Sans SC"
+      ],
+      "severity": "HIGH",
+      "recommendation": "Install: Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC"
+    },
+    {
+      "language": "zh-TW",
+      "missing_fonts": [
+        "Noto Sans TC",
+        "Noto Sans CJK TC",
+        "Source Han Sans TC"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Noto Sans TC, Noto Sans CJK TC, Source Han Sans TC"
+    },
+    {
+      "language": "ar",
+      "missing_fonts": [
+        "Noto Sans Arabic",
+        "Amiri",
+        "Tahoma"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Noto Sans Arabic, Amiri, Tahoma"
+    },
+    {
+      "language": "he",
+      "missing_fonts": [
+        "Noto Sans Hebrew",
+        "David",
+        "Arial Hebrew"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Noto Sans Hebrew, David, Arial Hebrew"
+    },
+    {
+      "language": "ru",
+      "missing_fonts": [
+        "Roboto",
+        "Noto Sans",
+        "PT Sans"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Roboto, Noto Sans, PT Sans"
+    },
+    {
+      "language": "th",
+      "missing_fonts": [
+        "Noto Sans Thai",
+        "Tahoma"
+      ],
+      "severity": "MEDIUM",
+      "recommendation": "Install: Noto Sans Thai, Tahoma"
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "P0",
+      "category": "text_extraction",
+      "title": "Externalize high-priority hardcoded strings",
+      "description": "Found 10 high-priority hardcoded strings that should be moved to localization files",
+      "estimated_effort": "100 minutes",
+      "action": "Run extract_ui_text.py and update source files"
+    },
+    {
+      "priority": "P0",
+      "category": "font_support",
+      "title": "Install CJK fonts",
+      "description": "Missing fonts for East Asian language support",
+      "estimated_effort": "30 minutes",
+      "action": "Download and install Noto Sans CJK fonts"
+    },
+    {
+      "priority": "P1",
+      "category": "text_extraction",
+      "title": "Externalize medium-priority strings",
+      "description": "Found 30 additional strings to externalize",
+      "estimated_effort": "150 minutes",
+      "action": "Review and externalize strings"
+    }
+  ],
+  "metadata": {
+    "source_directories": [
+      "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\ui",
+      "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\gameplay\\tutorial",
+      "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\characters\\ui",
+      "C:\\Users\\HP1\\kaiju-guardians\\src\\kaiju_guardians\\combat"
+    ],
+    "target_languages": [
+      "en",
+      "es",
+      "fr",
+      "de",
+      "ja"
+    ],
+    "localization_path": "C:\\Users\\HP1\\kaiju-guardians\\assets\\data\\localization"
+  }
+}

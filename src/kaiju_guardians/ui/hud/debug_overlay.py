@@ -1,4 +1,8 @@
-"""Runtime debug overlay for FPS and input latency probes."""
+"""Runtime debug overlay for FPS and input latency probes.
+
+Provides WCAG 4.1.2 Name, Role, Value (Level A) compliance with
+accessible_name and accessible_description attributes.
+"""
 
 from __future__ import annotations
 
@@ -6,7 +10,7 @@ import logging
 import time
 from collections import deque
 from dataclasses import dataclass
-from typing import Callable, Deque, Dict, List, Optional
+from typing import Any, Callable, Deque, Dict, List, Optional
 
 from kaiju_guardians.utils.pygame_compat import pygame
 
@@ -79,13 +83,30 @@ class InputLatencyProbe:
 
 
 class DebugOverlay:
-    """Renders a compact diagnostics panel toggled via F9."""
+    """Renders a compact diagnostics panel toggled via F9.
+
+    Accessibility (WCAG 4.1.2 Name, Role, Value - Level A):
+        - accessible_name: "Debug Overlay Panel"
+        - accessible_role: "region"
+        - accessible_description: "Development debug information overlay
+          displaying FPS, frame time, and input latency metrics"
+    """
+
+    # Accessibility attributes (WCAG 4.1.2 compliance)
+    accessible_name: str = "Debug Overlay Panel"
+    accessible_role: str = "region"
+    accessible_description: str = (
+        "Development debug information overlay displaying FPS, "
+        "frame time, and input latency metrics"
+    )
 
     def __init__(
         self,
         metrics_provider: Optional[Callable[[], Dict[str, float]]] = None,
         *,
         font: Optional[pygame.font.Font] = None,
+        accessible_name: Optional[str] = None,
+        accessible_description: Optional[str] = None,
     ) -> None:
         self._metrics_provider = metrics_provider
         self._latency_probe = InputLatencyProbe()
@@ -93,6 +114,12 @@ class DebugOverlay:
         self._events: List[DebugOverlayEvent] = []
         self._font = font or pygame.font.Font(None, 20)
         self._surface_size = (300, 130)
+
+        # Override default accessibility attributes if provided
+        if accessible_name is not None:
+            self.accessible_name = accessible_name
+        if accessible_description is not None:
+            self.accessible_description = accessible_description
 
     @property
     def visible(self) -> bool:
@@ -127,18 +154,35 @@ class DebugOverlay:
             f"Input Latency: {metrics['latency_avg_ms']:.2f} ms",
             f"Latency Peak: {metrics['latency_peak_ms']:.2f} ms",
         ]
-        y_offset = 10
+        y_offset = 8  # Design System v2.0: SpacingScale.SM
         for line in lines:
             text_surface = self._font.render(line, True, (190, 232, 255))
             overlay_surface.blit(text_surface, (12, y_offset))
-            y_offset += 26
-        surface.blit(overlay_surface, (15, 15))
+            y_offset += 24  # Design System v2.0: SpacingScale.XL
+        surface.blit(overlay_surface, (16, 16))  # Design System v2.0: SpacingScale.LG
 
     def get_event_history(self) -> List[Dict[str, object]]:
         return [event.to_dict() for event in self._events]
 
     def get_overlay_metrics(self) -> Dict[str, float]:
         return self._fetch_metrics()
+
+    def get_accessibility_info(self) -> Dict[str, Any]:
+        """Get accessibility metadata for screen readers (WCAG 4.1.2).
+
+        Returns:
+            Dictionary containing accessible name, role, description,
+            visibility state, and current metrics for assistive technologies.
+        """
+        return {
+            "name": self.accessible_name,
+            "role": self.accessible_role,
+            "description": self.accessible_description,
+            "hidden": not self._visible,
+            "aria-live": "polite",  # Updates should be announced politely
+            "aria-atomic": True,  # Announce entire region on change
+            "metrics": self._fetch_metrics() if self._visible else None,
+        }
 
     def _fetch_metrics(self) -> Dict[str, float]:
         provider_metrics = self._metrics_provider() if self._metrics_provider else {}
