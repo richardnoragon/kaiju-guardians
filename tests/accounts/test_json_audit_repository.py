@@ -62,11 +62,11 @@ def _utcnow() -> datetime:
 
 def create_test_entry(
     entry_id: str | None = None,
-    event_type: str = "TEST_EVENT",
-    action: str = "test",
+    event_type: str = "USER_CREATED",
+    action: str = "create",
     actor_id: str | None = None,
     target_id: str | None = None,
-    target_type: str | None = "test",
+    target_type: str | None = "user",
     details: dict[str, Any] | None = None,
     old_value: Any = None,
     new_value: Any = None,
@@ -336,10 +336,10 @@ class TestJSONAuditRepositoryLogEvent:
     async def test_logs_new_event(self, repository):
         """Should log a new audit event."""
         await repository.ensure_file_exists()
-        entry = create_test_entry(event_type="TEST_EVENT")
+        entry = create_test_entry(event_type="USER_LOGIN")
         result = await repository.log_event(entry)
         assert result.id == entry.id
-        assert result.event_type == "TEST_EVENT"
+        assert result.event_type == "USER_LOGIN"
 
     @pytest.mark.asyncio
     async def test_generates_id_if_not_provided(self, repository):
@@ -362,13 +362,13 @@ class TestJSONAuditRepositoryLogEvent:
     async def test_persists_entry_to_file(self, repository, temp_file):
         """Should persist entry to file."""
         await repository.ensure_file_exists()
-        entry = create_test_entry(event_type="PERSISTED_EVENT")
+        entry = create_test_entry(event_type="USER_UPDATED")
         await repository.log_event(entry)
 
         with open(temp_file, "r", encoding="utf-8") as f:
             data = json.load(f)
         assert len(data) == 1
-        assert data[0]["event_type"] == "PERSISTED_EVENT"
+        assert data[0]["event_type"] == "USER_UPDATED"
 
     @pytest.mark.asyncio
     async def test_updates_indexes_on_log(self, repository):
@@ -380,13 +380,13 @@ class TestJSONAuditRepositoryLogEvent:
         entry = create_test_entry(
             actor_id=test_actor_id,
             target_id=test_target_id,
-            event_type="INDEXED_EVENT",
+            event_type="ROLE_ASSIGNED",
         )
         await repository.log_event(entry)
 
         assert test_actor_id in repository._actor_index
         assert test_target_id in repository._target_index
-        assert "INDEXED_EVENT" in repository._event_type_index
+        assert "ROLE_ASSIGNED" in repository._event_type_index
 
     @pytest.mark.asyncio
     async def test_raises_on_invalid_entry(self, repository):
@@ -852,9 +852,14 @@ class TestJSONAuditRepositoryLogRotation:
     async def test_rotate_log_creates_archive(self, repository, temp_file):
         """Should create archive file on rotation."""
         await repository.ensure_file_exists()
-        # Add some entries
+        # Add some entries using valid event types from AuditEventType enum
+        valid_event_types = [
+            "USER_CREATED", "USER_UPDATED", "USER_LOGIN", "USER_LOGOUT",
+            "ROLE_CREATED", "ROLE_ASSIGNED", "FEATURE_TOGGLED", 
+            "ACHIEVEMENT_UNLOCKED", "SESSION_STARTED", "SESSION_ENDED"
+        ]
         for i in range(10):
-            entry = create_test_entry(event_type=f"EVENT_{i}")
+            entry = create_test_entry(event_type=valid_event_types[i % len(valid_event_types)])
             await repository.log_event(entry)
 
         archive_path = await repository.rotate_log()
@@ -865,8 +870,13 @@ class TestJSONAuditRepositoryLogRotation:
     async def test_rotate_log_clears_current_log(self, repository, temp_file):
         """Should clear current log after rotation."""
         await repository.ensure_file_exists()
+        valid_event_types = [
+            "USER_CREATED", "USER_UPDATED", "USER_LOGIN", "USER_LOGOUT",
+            "ROLE_CREATED", "ROLE_ASSIGNED", "FEATURE_TOGGLED", 
+            "ACHIEVEMENT_UNLOCKED", "SESSION_STARTED", "SESSION_ENDED"
+        ]
         for i in range(10):
-            entry = create_test_entry(event_type=f"EVENT_{i}")
+            entry = create_test_entry(event_type=valid_event_types[i % len(valid_event_types)])
             await repository.log_event(entry)
 
         await repository.rotate_log()
@@ -1362,13 +1372,13 @@ class TestJSONAuditRepositoryUseCases:
 
         # Create with valid UUID for actor_id
         actor_id = str(uuid.uuid4())
-        entry = create_test_entry(event_type="LIFECYCLE_TEST", actor_id=actor_id)
+        entry = create_test_entry(event_type="USER_CREATED", actor_id=actor_id)
         logged = await repository.log_event(entry)
         assert logged.id == entry.id
 
         # Read
         retrieved = await repository.get_by_id(entry.id)
-        assert retrieved.event_type == "LIFECYCLE_TEST"
+        assert retrieved.event_type == "USER_CREATED"
 
         # Query
         entries = await repository.get_by_actor(actor_id)

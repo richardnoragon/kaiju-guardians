@@ -14,8 +14,8 @@
   "properties": {
     "id": {
       "type": "string",
-      "format": "uuid",
-      "description": "Unique identifier for the feature flag (UUID v4)"
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Unique identifier for the feature flag (snake_case)"
     },
     "name": {
       "type": "string",
@@ -34,7 +34,6 @@
     },
     "role_override": {
       "type": ["string", "null"],
-      "format": "uuid",
       "description": "Role ID that can bypass the flag (access even when disabled)"
     },
     "metadata": {
@@ -54,7 +53,6 @@
     },
     "modified_by": {
       "type": ["string", "null"],
-      "format": "uuid",
       "description": "User ID who last modified the feature flag"
     }
   },

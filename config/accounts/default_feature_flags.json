@@ -1,0 +1,170 @@
+{
+  "$schema": "./schemas/feature_flag.schema.json",
+  "_comment": "Default feature flags configuration for the accounts system. These define the initial feature flag definitions loaded when the system is first initialized.",
+  "_version": "1.0.0",
+  "default_feature_flags": {
+    "development": [
+      {
+        "id": "debug_mode",
+        "name": "Debug Mode",
+        "description": "Enable debug mode with additional logging and diagnostic tools",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "developer_console",
+        "name": "Developer Console",
+        "description": "Enable the F12 developer console for debug commands",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "debug_overlays",
+        "name": "Debug Overlays",
+        "description": "Show debug overlays (FPS, collision boxes, event log)",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "performance_metrics",
+        "name": "Performance Metrics",
+        "description": "Collect and display performance metrics during gameplay",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "sandbox_mode",
+        "name": "Sandbox Mode",
+        "description": "Enable sandbox mode for safe testing without affecting live data",
+        "is_enabled": false,
+        "role_override": "developer"
+      }
+    ],
+    "gameplay": [
+      {
+        "id": "god_mode",
+        "name": "God Mode",
+        "description": "Enable invincibility for testing",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "skip_tutorials",
+        "name": "Skip Tutorials",
+        "description": "Allow skipping tutorial sequences",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "unlock_all_zones",
+        "name": "Unlock All Zones",
+        "description": "Enable access to all game zones without progression",
+        "is_enabled": false,
+        "role_override": "developer"
+      },
+      {
+        "id": "auto_save",
+        "name": "Auto Save",
+        "description": "Automatically save game progress at checkpoints",
+        "is_enabled": true,
+        "role_override": null
+      }
+    ],
+    "administration": [
+      {
+        "id": "admin_panel",
+        "name": "Admin Panel",
+        "description": "Enable access to the admin panel for user and system management",
+        "is_enabled": true,
+        "role_override": "admin"
+      }
+    ],
+    "experimental": [
+      {
+        "id": "beta_features",
+        "name": "Beta Features",
+        "description": "Enable experimental beta features that are still in development",
+        "is_enabled": false,
+        "role_override": null
+      },
+      {
+        "id": "multiplayer_preview",
+        "name": "Multiplayer Preview",
+        "description": "Preview multiplayer features (not yet functional)",
+        "is_enabled": false,
+        "role_override": "developer"
+      }
+    ],
+    "analytics": [
+      {
+        "id": "telemetry",
+        "name": "Telemetry",
+        "description": "Enable anonymous usage telemetry for game improvement",
+        "is_enabled": false,
+        "role_override": null
+      }
+    ],
+    "ui": [
+      {
+        "id": "achievement_notifications",
+        "name": "Achievement Notifications",
+        "description": "Show popup notifications when achievements are unlocked",
+        "is_enabled": true,
+        "role_override": null
+      }
+    ]
+  },
+  "feature_flag_settings": {
+    "cache_ttl_seconds": 60,
+    "allow_runtime_toggle": true,
+    "persist_state_changes": true,
+    "require_admin_for_toggle": false,
+    "developer_bypass_enabled": true,
+    "audit_state_changes": true,
+    "default_enabled_state": false
+  },
+  "role_override_behavior": {
+    "description": "When role_override is set, users with that role (or higher priority) can access the feature regardless of is_enabled state",
+    "priority_order": ["developer", "admin", "player"],
+    "developer_has_all_access": true
+  },
+  "metadata_schema": {
+    "category": {
+      "type": "string",
+      "allowed_values": [
+        "development",
+        "gameplay",
+        "administration",
+        "experimental",
+        "analytics",
+        "ui",
+        "future",
+        "cheats"
+      ]
+    },
+    "affects": {
+      "type": "array",
+      "description": "List of systems or features affected by this flag"
+    },
+    "shortcut": {
+      "type": "string",
+      "description": "Keyboard shortcut to toggle the feature"
+    },
+    "command": {
+      "type": "string",
+      "description": "Console command associated with the feature"
+    },
+    "warning": {
+      "type": "string",
+      "description": "Warning message displayed when enabling the feature"
+    },
+    "eta": {
+      "type": "string",
+      "description": "Estimated availability date for future features"
+    },
+    "default": {
+      "type": "boolean",
+      "description": "Whether this feature is enabled by default for new users"
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "$schema": "./schemas/achievement.schema.json",
+  "_comment": "Default achievements configuration for the accounts system. These define the initial achievement definitions loaded when the system is first initialized.",
+  "_version": "1.0.0",
+  "default_achievements": {
+    "progression": [
+      {
+        "id": "first_steps",
+        "name": "First Steps",
+        "description": "Complete the tutorial",
+        "icon": "achievements/first_steps.png",
+        "points": 10,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "tutorial"
+        }
+      },
+      {
+        "id": "temple_explorer",
+        "name": "Temple Explorer",
+        "description": "Complete the Temple of Titans zone",
+        "icon": "achievements/temple_explorer.png",
+        "points": 25,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "temple_of_titans"
+        }
+      },
+      {
+        "id": "crystal_crawler",
+        "name": "Crystal Crawler",
+        "description": "Complete the Crystal Caverns zone",
+        "icon": "achievements/crystal_crawler.png",
+        "points": 25,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "crystal_caverns"
+        }
+      },
+      {
+        "id": "tunnel_runner",
+        "name": "Tunnel Runner",
+        "description": "Complete Suko's Tunnel Run zone",
+        "icon": "achievements/tunnel_runner.png",
+        "points": 25,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "sukos_tunnel_run"
+        }
+      },
+      {
+        "id": "city_defender",
+        "name": "City Defender",
+        "description": "Complete the Coastal City zone",
+        "icon": "achievements/city_defender.png",
+        "points": 25,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "coastal_city"
+        }
+      },
+      {
+        "id": "volcano_veteran",
+        "name": "Volcano Veteran",
+        "description": "Complete the Volcanic Ridge zone",
+        "icon": "achievements/volcano_veteran.png",
+        "points": 25,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "volcanic_ridge"
+        }
+      },
+      {
+        "id": "arena_champion",
+        "name": "Arena Champion",
+        "description": "Complete the Titan Arena zone",
+        "icon": "achievements/arena_champion.png",
+        "points": 50,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "titan_arena"
+        }
+      },
+      {
+        "id": "sky_conqueror",
+        "name": "Sky Conqueror",
+        "description": "Complete the Sky Rift zone",
+        "icon": "achievements/sky_conqueror.png",
+        "points": 75,
+        "unlock_condition": {
+          "type": "zone_completed",
+          "value": "sky_rift"
+        }
+      },
+      {
+        "id": "rift_sovereign_slayer",
+        "name": "Rift Sovereign Slayer",
+        "description": "Defeat the Rift Sovereign final boss",
+        "icon": "achievements/rift_sovereign_slayer.png",
+        "points": 100,
+        "unlock_condition": {
+          "type": "enemy_defeated",
+          "value": "rift_sovereign"
+        }
+      },
+      {
+        "id": "level_10",
+        "name": "Rising Guardian",
+        "description": "Reach level 10",
+        "icon": "achievements/level_10.png",
+        "points": 20,
+        "unlock_condition": {
+          "type": "level_reached",
+          "value": 10
+        }
+      },
+      {
+        "id": "level_25",
+        "name": "Seasoned Guardian",
+        "description": "Reach level 25",
+        "icon": "achievements/level_25.png",
+        "points": 50,
+        "unlock_condition": {
+          "type": "level_reached",
+          "value": 25
+        }
+      },
+      {
+        "id": "level_50",
+        "name": "Elite Guardian",
+        "description": "Reach level 50",
+        "icon": "achievements/level_50.png",
+        "points": 100,
+        "unlock_condition": {
+          "type": "level_reached",
+          "value": 50
+        }
+      },
+      {
+        "id": "level_max",
+        "name": "Ultimate Guardian",
+        "description": "Reach maximum level",
+        "icon": "achievements/level_max.png",
+        "points": 200,
+        "unlock_condition": {
+          "type": "level_reached",
+          "value": 99
+        }
+      },
+      {
+        "id": "time_played_1h",
+        "name": "Dedicated Guardian",
+        "description": "Play for 1 hour total",
+        "icon": "achievements/time_played_1h.png",
+        "points": 10,
+        "unlock_condition": {
+          "type": "time_played",
+          "value": 3600
+        }
+      },
+      {
+        "id": "time_played_10h",
+        "name": "Committed Guardian",
+        "description": "Play for 10 hours total",
+        "icon": "achievements/time_played_10h.png",
+        "points": 50,
+        "unlock_condition": {
+          "type": "time_played",
+          "value": 36000
+        }
+      }
+    ],
+    "skill": [
+      {
+        "id": "kaiju_slayer",
+        "name": "Kaiju Slayer",
+        "description": "Defeat 100 enemies",
+        "icon": "achievements/kaiju_slayer.png",
+        "points": 50,
+        "unlock_condition": {
+          "type": "enemy_defeated",
+          "value": 100
+        }
+      },
+      {
+        "id": "kaiju_hunter",
+        "name": "Kaiju Hunter",
+        "description": "Defeat 500 enemies",
+        "icon": "achievements/kaiju_hunter.png",
+        "points": 100,
+        "unlock_condition": {
+          "type": "enemy_defeated",
+          "value": 500
+        }
+      },
+      {
+        "id": "kaiju_legend",
+        "name": "Kaiju Legend",
+        "description": "Defeat 1000 enemies",
+        "icon": "achievements/kaiju_legend.png",
+        "points": 200,
+        "unlock_condition": {
+          "type": "enemy_defeated",
+          "value": 1000
+        }
+      },
+      {
+        "id": "speed_runner",
+        "name": "Speed Runner",
+        "description": "Complete any zone in under 5 minutes",
+        "icon": "achievements/speed_runner.png",
+        "points": 75,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "zone_completed_under_5_minutes"
+        }
+      },
+      {
+        "id": "no_damage",
+        "name": "Untouchable",
+        "description": "Complete a zone without taking damage",
+        "icon": "achievements/no_damage.png",
+        "points": 100,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "zone_no_damage"
+        }
+      },
+      {
+        "id": "combo_master",
+        "name": "Combo Master",
+        "description": "Achieve a 50-hit combo",
+        "icon": "achievements/combo_master.png",
+        "points": 50,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "combo_50"
+        }
+      }
+    ],
+    "collection": [
+      {
+        "id": "collector",
+        "name": "Collector",
+        "description": "Collect 100 items",
+        "icon": "achievements/collector.png",
+        "points": 30,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "items_collected_100"
+        }
+      },
+      {
+        "id": "master_collector",
+        "name": "Master Collector",
+        "description": "Collect all collectible items",
+        "icon": "achievements/master_collector.png",
+        "points": 150,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "all_items_collected"
+        }
+      }
+    ],
+    "hidden": [
+      {
+        "id": "secret_finder",
+        "name": "???",
+        "description": "Find the hidden area",
+        "icon": "achievements/secret.png",
+        "points": 100,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "secret_area_found"
+        },
+        "is_hidden": true
+      },
+      {
+        "id": "easter_egg",
+        "name": "???",
+        "description": "Discover the developer's secret message",
+        "icon": "achievements/easter_egg.png",
+        "points": 50,
+        "unlock_condition": {
+          "type": "custom",
+          "value": "easter_egg_found"
+        },
+        "is_hidden": true
+      }
+    ]
+  },
+  "achievement_settings": {
+    "enable_notifications": true,
+    "notification_duration_ms": 3000,
+    "show_hidden_achievements": false,
+    "max_recent_unlocks_displayed": 5,
+    "enable_progress_tracking": true,
+    "enable_leaderboard": false,
+    "point_multiplier": 1.0
+  },
+  "unlock_condition_types": {
+    "zone_completed": {
+      "description": "Triggers when player completes specified zone",
+      "parameters": ["zone_id"]
+    },
+    "enemy_defeated": {
+      "description": "Triggers when defeating enemies (count or specific enemy)",
+      "parameters": ["count_or_enemy_id"]
+    },
+    "level_reached": {
+      "description": "Triggers when player reaches specified level",
+      "parameters": ["level"]
+    },
+    "time_played": {
+      "description": "Triggers after specified playtime in seconds",
+      "parameters": ["seconds"]
+    },
+    "custom": {
+      "description": "Custom unlock condition evaluated by game logic",
+      "parameters": ["condition_key"]
+    }
+  }
+}

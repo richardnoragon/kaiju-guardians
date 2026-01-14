@@ -1,0 +1,6 @@
+{
+  "$schema": "../../config/accounts/schemas/schema_version.schema.json",
+  "version": "1.0.0",
+  "migrated_at": "2025-12-31T00:00:00Z",
+  "migrations_applied": ["001_initial"]
+}

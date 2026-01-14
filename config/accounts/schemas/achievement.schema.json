@@ -15,8 +15,8 @@
   "properties": {
     "id": {
       "type": "string",
-      "format": "uuid",
-      "description": "Unique identifier for the achievement (UUID v4)"
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Unique identifier for the achievement (snake_case)"
     },
     "name": {
       "type": "string",

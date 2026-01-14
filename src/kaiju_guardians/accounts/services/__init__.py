@@ -31,6 +31,16 @@ from .audit_service import (
     AuditStatistics,
     UserActivitySummary,
 )
+from .feature_flag_service import (
+    CachedFeatureFlags,
+    FeatureAccessResult,
+    FeatureDisabledError,
+    FeatureFlagService,
+    FeatureFlagServiceError,
+    FeatureFlagStatistics,
+    FeatureNotFoundError,
+    FeatureToggleResult,
+)
 from .permission_service import CachedPermissions, PermissionService
 from .session_manager import (
     AccountInactiveError,
@@ -77,4 +87,13 @@ __all__ = [
     "UserActivitySummary",
     "AuditServiceError",
     "AuditLogError",
+    # Feature Flag Service
+    "FeatureFlagService",
+    "FeatureToggleResult",
+    "FeatureAccessResult",
+    "FeatureFlagStatistics",
+    "CachedFeatureFlags",
+    "FeatureFlagServiceError",
+    "FeatureNotFoundError",
+    "FeatureDisabledError",
 ]

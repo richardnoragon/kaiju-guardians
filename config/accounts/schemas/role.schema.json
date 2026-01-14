@@ -3,35 +3,44 @@
   "title": "Role",
   "description": "Role schema defining user roles and permissions in the Kaiju Guardians system",
   "type": "object",
-  "required": [
-    "id",
-    "name",
-    "description",
-    "is_protected",
-    "created_at"
-  ],
+  "required": ["id", "name", "created_at"],
   "properties": {
     "id": {
       "type": "string",
-      "format": "uuid",
-      "description": "Unique identifier for the role (UUID v4)"
+      "pattern": "^[a-z][a-z0-9_]{0,49}$",
+      "description": "Unique identifier for the role (lowercase, underscores allowed)"
     },
     "name": {
       "type": "string",
-      "enum": [
-        "player",
-        "guardian",
-        "admin"
-      ],
-      "description": "Role name defining the user access level"
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Display name for the role"
     },
     "description": {
       "type": "string",
+      "default": "",
       "description": "Human-readable description of the role and its permissions"
     },
-    "is_protected": {
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "default": [],
+      "description": "List of permission identifiers granted by this role"
+    },
+    "is_system_role": {
       "type": "boolean",
-      "description": "Flag indicating whether the role is protected from deletion or modification"
+      "default": false,
+      "description": "Flag indicating whether this is a system role (cannot be deleted)"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 0,
+      "description": "Role priority (higher values = more authority)"
     },
     "created_at": {
       "type": "string",

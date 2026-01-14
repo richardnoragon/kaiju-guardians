@@ -224,8 +224,8 @@ class TestAuditEntryCreation:
         """Should create entry with default values."""
         entry = AuditEntry()
         assert len(entry.id) == 36
-        assert entry.event_type == ""
-        assert entry.action == ""
+        assert entry.event_type is None
+        assert entry.action is None
         assert entry.actor_id is None
         assert entry.target_id is None
         assert entry.target_type is None

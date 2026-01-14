@@ -1,0 +1,377 @@
+[
+  {
+    "id": "first_steps",
+    "name": "First Steps",
+    "description": "Complete the tutorial",
+    "category": "progression",
+    "icon": "achievements/first_steps.png",
+    "points": 10,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "tutorial"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "temple_explorer",
+    "name": "Temple Explorer",
+    "description": "Complete the Temple of Titans zone",
+    "category": "progression",
+    "icon": "achievements/temple_explorer.png",
+    "points": 25,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "temple_of_titans"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "crystal_crawler",
+    "name": "Crystal Crawler",
+    "description": "Complete the Crystal Caverns zone",
+    "category": "progression",
+    "icon": "achievements/crystal_crawler.png",
+    "points": 25,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "crystal_caverns"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "tunnel_runner",
+    "name": "Tunnel Runner",
+    "description": "Complete Suko's Tunnel Run zone",
+    "category": "progression",
+    "icon": "achievements/tunnel_runner.png",
+    "points": 25,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "sukos_tunnel_run"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "city_defender",
+    "name": "City Defender",
+    "description": "Complete the Coastal City zone",
+    "category": "progression",
+    "icon": "achievements/city_defender.png",
+    "points": 25,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "coastal_city"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "volcano_veteran",
+    "name": "Volcano Veteran",
+    "description": "Complete the Volcanic Ridge zone",
+    "category": "progression",
+    "icon": "achievements/volcano_veteran.png",
+    "points": 25,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "volcanic_ridge"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "arena_champion",
+    "name": "Arena Champion",
+    "description": "Complete the Titan Arena zone",
+    "category": "progression",
+    "icon": "achievements/arena_champion.png",
+    "points": 50,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "titan_arena"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "sky_conqueror",
+    "name": "Sky Conqueror",
+    "description": "Complete the Sky Rift zone",
+    "category": "progression",
+    "icon": "achievements/sky_conqueror.png",
+    "points": 75,
+    "unlock_condition": {
+      "type": "zone_completed",
+      "value": "sky_rift"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "rift_sovereign_slayer",
+    "name": "Rift Sovereign Slayer",
+    "description": "Defeat the Rift Sovereign final boss",
+    "category": "progression",
+    "icon": "achievements/rift_sovereign_slayer.png",
+    "points": 100,
+    "unlock_condition": {
+      "type": "enemy_defeated",
+      "value": "rift_sovereign"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "kaiju_slayer",
+    "name": "Kaiju Slayer",
+    "description": "Defeat 100 enemies",
+    "category": "skill",
+    "icon": "achievements/kaiju_slayer.png",
+    "points": 50,
+    "unlock_condition": {
+      "type": "enemy_defeated",
+      "value": 100
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "kaiju_hunter",
+    "name": "Kaiju Hunter",
+    "description": "Defeat 500 enemies",
+    "category": "skill",
+    "icon": "achievements/kaiju_hunter.png",
+    "points": 100,
+    "unlock_condition": {
+      "type": "enemy_defeated",
+      "value": 500
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "kaiju_legend",
+    "name": "Kaiju Legend",
+    "description": "Defeat 1000 enemies",
+    "category": "skill",
+    "icon": "achievements/kaiju_legend.png",
+    "points": 200,
+    "unlock_condition": {
+      "type": "enemy_defeated",
+      "value": 1000
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "level_10",
+    "name": "Rising Guardian",
+    "description": "Reach level 10",
+    "category": "progression",
+    "icon": "achievements/level_10.png",
+    "points": 20,
+    "unlock_condition": {
+      "type": "level_reached",
+      "value": 10
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "level_25",
+    "name": "Seasoned Guardian",
+    "description": "Reach level 25",
+    "category": "progression",
+    "icon": "achievements/level_25.png",
+    "points": 50,
+    "unlock_condition": {
+      "type": "level_reached",
+      "value": 25
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "level_50",
+    "name": "Elite Guardian",
+    "description": "Reach level 50",
+    "category": "progression",
+    "icon": "achievements/level_50.png",
+    "points": 100,
+    "unlock_condition": {
+      "type": "level_reached",
+      "value": 50
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "level_max",
+    "name": "Ultimate Guardian",
+    "description": "Reach maximum level",
+    "category": "progression",
+    "icon": "achievements/level_max.png",
+    "points": 200,
+    "unlock_condition": {
+      "type": "level_reached",
+      "value": 99
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "speed_runner",
+    "name": "Speed Runner",
+    "description": "Complete any zone in under 5 minutes",
+    "category": "skill",
+    "icon": "achievements/speed_runner.png",
+    "points": 75,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "zone_completed_under_5_minutes"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "no_damage",
+    "name": "Untouchable",
+    "description": "Complete a zone without taking damage",
+    "category": "skill",
+    "icon": "achievements/no_damage.png",
+    "points": 100,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "zone_no_damage"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "combo_master",
+    "name": "Combo Master",
+    "description": "Achieve a 50-hit combo",
+    "category": "skill",
+    "icon": "achievements/combo_master.png",
+    "points": 50,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "combo_50"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "time_played_1h",
+    "name": "Dedicated Guardian",
+    "description": "Play for 1 hour total",
+    "category": "progression",
+    "icon": "achievements/time_played_1h.png",
+    "points": 10,
+    "unlock_condition": {
+      "type": "time_played",
+      "value": 3600
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "time_played_10h",
+    "name": "Committed Guardian",
+    "description": "Play for 10 hours total",
+    "category": "progression",
+    "icon": "achievements/time_played_10h.png",
+    "points": 50,
+    "unlock_condition": {
+      "type": "time_played",
+      "value": 36000
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "secret_finder",
+    "name": "???",
+    "description": "Find the hidden area",
+    "category": "hidden",
+    "icon": "achievements/secret.png",
+    "points": 100,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "secret_area_found"
+    },
+    "is_hidden": true,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "easter_egg",
+    "name": "???",
+    "description": "Discover the developer's secret message",
+    "category": "hidden",
+    "icon": "achievements/easter_egg.png",
+    "points": 50,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "easter_egg_found"
+    },
+    "is_hidden": true,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "collector",
+    "name": "Collector",
+    "description": "Collect 100 items",
+    "category": "collection",
+    "icon": "achievements/collector.png",
+    "points": 30,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "items_collected_100"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "master_collector",
+    "name": "Master Collector",
+    "description": "Collect all collectible items",
+    "category": "collection",
+    "icon": "achievements/master_collector.png",
+    "points": 150,
+    "unlock_condition": {
+      "type": "custom",
+      "value": "all_items_collected"
+    },
+    "is_hidden": false,
+    "is_active": true,
+    "created_at": "2025-12-31T00:00:00Z"
+  }
+]

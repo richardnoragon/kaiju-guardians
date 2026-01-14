@@ -1,0 +1,197 @@
+[
+  {
+    "id": "debug_mode",
+    "name": "Debug Mode",
+    "description": "Enable debug mode with additional logging and diagnostic tools",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "development",
+      "affects": ["logging", "diagnostics"]
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "developer_console",
+    "name": "Developer Console",
+    "description": "Enable the F12 developer console for debug commands",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "development",
+      "shortcut": "F12"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "debug_overlays",
+    "name": "Debug Overlays",
+    "description": "Show debug overlays (FPS, collision boxes, event log)",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "development",
+      "overlays": ["fps", "collision", "event_log", "session_info"]
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "admin_panel",
+    "name": "Admin Panel",
+    "description": "Enable access to the admin panel for user and system management",
+    "is_enabled": true,
+    "role_override": "admin",
+    "metadata": {
+      "category": "administration"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "god_mode",
+    "name": "God Mode",
+    "description": "Enable invincibility for testing",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "cheats",
+      "command": "/godmode"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "skip_tutorials",
+    "name": "Skip Tutorials",
+    "description": "Allow skipping tutorial sequences",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "gameplay"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "unlock_all_zones",
+    "name": "Unlock All Zones",
+    "description": "Enable access to all game zones without progression",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "cheats",
+      "command": "/unlock zones"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "beta_features",
+    "name": "Beta Features",
+    "description": "Enable experimental beta features that are still in development",
+    "is_enabled": false,
+    "role_override": null,
+    "metadata": {
+      "category": "experimental",
+      "warning": "May cause instability"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "multiplayer_preview",
+    "name": "Multiplayer Preview",
+    "description": "Preview multiplayer features (not yet functional)",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "future",
+      "eta": "2026-Q2"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "performance_metrics",
+    "name": "Performance Metrics",
+    "description": "Collect and display performance metrics during gameplay",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "development",
+      "metrics": ["fps", "memory", "cpu", "gpu"]
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "telemetry",
+    "name": "Telemetry",
+    "description": "Enable anonymous usage telemetry for game improvement",
+    "is_enabled": false,
+    "role_override": null,
+    "metadata": {
+      "category": "analytics",
+      "privacy": "anonymous"
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "achievement_notifications",
+    "name": "Achievement Notifications",
+    "description": "Show popup notifications when achievements are unlocked",
+    "is_enabled": true,
+    "role_override": null,
+    "metadata": {
+      "category": "ui",
+      "default": true
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "auto_save",
+    "name": "Auto Save",
+    "description": "Automatically save game progress at checkpoints",
+    "is_enabled": true,
+    "role_override": null,
+    "metadata": {
+      "category": "gameplay",
+      "interval_seconds": 300,
+      "default": true
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  },
+  {
+    "id": "sandbox_mode",
+    "name": "Sandbox Mode",
+    "description": "Enable sandbox mode for safe testing without affecting live data",
+    "is_enabled": false,
+    "role_override": "developer",
+    "metadata": {
+      "category": "development",
+      "data_isolation": true
+    },
+    "created_at": "2025-12-31T00:00:00Z",
+    "updated_at": "2025-12-31T00:00:00Z",
+    "modified_by": null
+  }
+]

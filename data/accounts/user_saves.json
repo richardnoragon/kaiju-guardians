@@ -1,0 +1,36 @@
+{
+  "$schema": "../../config/accounts/schemas/user_saves.schema.json",
+  "version": "1.0.0",
+  "slots": [
+    {
+      "slot_id": 1,
+      "owner_id": null,
+      "owner_username": null,
+      "created_at": null,
+      "updated_at": null,
+      "is_locked": false
+    },
+    {
+      "slot_id": 2,
+      "owner_id": null,
+      "owner_username": null,
+      "created_at": null,
+      "updated_at": null,
+      "is_locked": false
+    },
+    {
+      "slot_id": 3,
+      "owner_id": null,
+      "owner_username": null,
+      "created_at": null,
+      "updated_at": null,
+      "is_locked": false
+    }
+  ],
+  "orphaned_saves": [],
+  "metadata": {
+    "max_global_slots": 3,
+    "allow_orphaned_access": true,
+    "last_cleanup": null
+  }
+}

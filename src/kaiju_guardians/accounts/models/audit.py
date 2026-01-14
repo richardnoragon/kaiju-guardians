@@ -314,17 +314,21 @@ class AuditEntry:
         """Validate audit entry data.
 
         Checks that:
-        - id is not empty
+        - id is not empty (any non-empty string is valid)
         - event_type is set and is a valid AuditEventType (required)
         - action is set and is a valid AuditAction (required)
         - actor_id, if set, is not empty
         - target_id, if set, is not empty
 
+        Note: ID validation is lenient - accepts any non-empty string.
+        This allows for UUIDs, short IDs from test fixtures, and
+        legacy ID formats from external systems.
+
         Returns:
             True if all validation checks pass, False otherwise.
         """
-        # Validate id is not empty
-        if not self.id:
+        # Validate id is not empty (lenient - accepts any non-empty string)
+        if not self.id or not isinstance(self.id, str) or len(self.id.strip()) == 0:
             return False
 
         # Validate required fields - convert enum to string for validation
@@ -348,12 +352,22 @@ class AuditEntry:
             return False
 
         # Validate actor_id if set is not empty
-        if self.actor_id is not None and not self.actor_id:
-            return False
+        if self.actor_id is not None:
+            if (
+                not self.actor_id
+                or not isinstance(self.actor_id, str)
+                or len(self.actor_id.strip()) == 0
+            ):
+                return False
 
         # Validate target_id if set is not empty
-        if self.target_id is not None and not self.target_id:
-            return False
+        if self.target_id is not None:
+            if (
+                not self.target_id
+                or not isinstance(self.target_id, str)
+                or len(self.target_id.strip()) == 0
+            ):
+                return False
 
         return True
 

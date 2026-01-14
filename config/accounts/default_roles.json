@@ -1,0 +1,97 @@
+{
+  "$schema": "./schemas/role.schema.json",
+  "_comment": "Default roles configuration for the accounts system. These define the initial role definitions loaded when the system is first initialized.",
+  "_version": "1.0.0",
+  "default_roles": [
+    {
+      "id": "player",
+      "name": "Player",
+      "description": "Standard player role with game access",
+      "permissions": [
+        "play_game",
+        "view_achievements",
+        "view_progress",
+        "change_settings"
+      ],
+      "is_system_role": true,
+      "priority": 100
+    },
+    {
+      "id": "admin",
+      "name": "Administrator",
+      "description": "Administrative role for user management",
+      "permissions": [
+        "play_game",
+        "view_achievements",
+        "view_progress",
+        "change_settings",
+        "view_all_users",
+        "manage_roles",
+        "toggle_features",
+        "view_audit_log",
+        "simulate_roles"
+      ],
+      "is_system_role": true,
+      "priority": 500
+    },
+    {
+      "id": "developer",
+      "name": "Developer",
+      "description": "Full system access for development",
+      "permissions": [
+        "play_game",
+        "view_achievements",
+        "view_progress",
+        "change_settings",
+        "view_all_users",
+        "manage_roles",
+        "toggle_features",
+        "view_audit_log",
+        "simulate_roles",
+        "access_debug_menu",
+        "access_console",
+        "override_restrictions",
+        "edit_database",
+        "god_mode",
+        "skip_levels",
+        "unlock_all",
+        "view_debug_overlays"
+      ],
+      "is_system_role": true,
+      "priority": 1000
+    }
+  ],
+  "role_settings": {
+    "auto_assign_default_role": true,
+    "default_role_id": "player",
+    "allow_custom_roles": true,
+    "max_custom_roles": 10,
+    "protect_system_roles": true,
+    "require_confirmation_for_admin": true
+  },
+  "permission_categories": {
+    "gameplay": [
+      "play_game",
+      "view_achievements",
+      "view_progress",
+      "change_settings"
+    ],
+    "administration": [
+      "view_all_users",
+      "manage_roles",
+      "toggle_features",
+      "view_audit_log",
+      "simulate_roles"
+    ],
+    "development": [
+      "access_debug_menu",
+      "access_console",
+      "override_restrictions",
+      "edit_database",
+      "god_mode",
+      "skip_levels",
+      "unlock_all",
+      "view_debug_overlays"
+    ]
+  }
+}

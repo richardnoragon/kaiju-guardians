@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "user_saves.schema.json",
+  "title": "User Saves Mapping",
+  "description": "Maps save slots to user accounts for ownership tracking",
+  "type": "object",
+  "required": ["version", "slots"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "slots": {
+      "type": "array",
+      "description": "Global save slot mappings",
+      "items": {
+        "type": "object",
+        "required": ["slot_id"],
+        "properties": {
+          "slot_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The save slot identifier (1-based)"
+          },
+          "owner_id": {
+            "type": ["string", "null"],
+            "description": "UUID of the owning user account, null if empty"
+          },
+          "owner_username": {
+            "type": ["string", "null"],
+            "description": "Username for display purposes"
+          },
+          "created_at": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "When the save was created"
+          },
+          "updated_at": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "When the save was last updated"
+          },
+          "is_locked": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the slot is locked for editing"
+          }
+        }
+      }
+    },
+    "orphaned_saves": {
+      "type": "array",
+      "description": "Save slots whose owners were deleted",
+      "items": {
+        "type": "object",
+        "required": ["slot_id", "former_owner_id"],
+        "properties": {
+          "slot_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "former_owner_id": {
+            "type": "string",
+            "description": "UUID of the deleted user"
+          },
+          "former_owner_username": {
+            "type": ["string", "null"]
+          },
+          "orphaned_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "max_global_slots": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3,
+          "description": "Maximum number of global save slots"
+        },
+        "allow_orphaned_access": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether orphaned saves can be claimed by other users"
+        },
+        "last_cleanup": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Last time orphaned saves were cleaned up"
+        }
+      }
+    }
+  }
+}

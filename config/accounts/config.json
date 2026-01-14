@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "_comment": "Main system configuration for the accounts system. This is the primary configuration file that controls all aspects of the accounts system behavior.",
+  "_version": "1.0.0",
+  "system": {
+    "version": "1.0.0",
+    "name": "Kaiju Guardians Accounts System",
+    "environment": "development"
+  },
+  "paths": {
+    "data_directory": "data/accounts",
+    "config_directory": "config/accounts",
+    "schema_directory": "config/accounts/schemas",
+    "backup_directory": "data/accounts/backups",
+    "log_directory": "logs/accounts"
+  },
+  "username_constraints": {
+    "min_length": 3,
+    "max_length": 32,
+    "allowed_pattern": "^[a-zA-Z0-9_-]+$",
+    "reserved_usernames": [
+      "admin",
+      "system",
+      "guest",
+      "anonymous",
+      "root",
+      "test"
+    ],
+    "case_sensitive": false
+  },
+  "pin_settings": {
+    "min_length": 4,
+    "max_length": 8,
+    "max_attempts": 3,
+    "lockout_duration_seconds": 300,
+    "require_for_sensitive_actions": true,
+    "hash_algorithm": "sha256",
+    "salt_length_bytes": 32
+  },
+  "session_settings": {
+    "timeout_seconds": 3600,
+    "max_concurrent_sessions": 1,
+    "track_playtime": true,
+    "auto_end_on_exit": true,
+    "extend_on_activity": true,
+    "activity_extension_seconds": 300
+  },
+  "cache_settings": {
+    "permission_cache_ttl_seconds": 300,
+    "feature_flag_cache_ttl_seconds": 60,
+    "user_cache_ttl_seconds": 120,
+    "enable_caching": true,
+    "max_cache_entries": 1000
+  },
+  "backup_settings": {
+    "enabled": true,
+    "max_backups": 5,
+    "auto_backup_on_save": true,
+    "backup_rotation": true,
+    "compress_backups": false
+  },
+  "audit_settings": {
+    "enabled": true,
+    "log_all_events": true,
+    "max_entries": 10000,
+    "retention_days": 90,
+    "rotate_logs": true,
+    "include_details": true,
+    "track_old_values": true
+  },
+  "features": {
+    "enable_achievements": true,
+    "enable_sessions": true,
+    "enable_audit_logging": true,
+    "enable_feature_flags": true,
+    "enable_roles": true,
+    "enable_developer_console": true,
+    "enable_admin_panel": true,
+    "enable_guest_mode": true,
+    "enable_sandbox_mode": true
+  },
+  "developer_settings": {
+    "console_key": "F12",
+    "console_requires_permission": true,
+    "sandbox_first_default": true,
+    "confirmation_for_destructive": true,
+    "developer_accounts": [],
+    "enable_debug_overlays": true,
+    "overlay_key": "F11"
+  },
+  "admin_settings": {
+    "require_admin_role": true,
+    "admin_role_id": "admin",
+    "developer_role_id": "developer",
+    "player_role_id": "player",
+    "protect_system_roles": true,
+    "allow_role_creation": true,
+    "max_custom_roles": 10
+  },
+  "ui_settings": {
+    "show_login_on_startup": true,
+    "require_login_for_menu": true,
+    "auto_login_single_user": false,
+    "show_role_based_menus": true,
+    "show_developer_badge": true,
+    "show_admin_badge": true,
+    "show_last_login": true,
+    "max_accounts_displayed": 10
+  },
+  "guest_settings": {
+    "enabled": true,
+    "auto_generate_username": true,
+    "username_prefix": "Guest_",
+    "can_earn_achievements": false,
+    "can_save_progress": false,
+    "session_only": true
+  },
+  "save_integration": {
+    "enabled": true,
+    "global_slots": 3,
+    "ownership_tracking": true,
+    "orphan_handling": "claim",
+    "mapping_file": "user_saves.json"
+  },
+  "validation": {
+    "schema_validation_enabled": true,
+    "strict_mode": false,
+    "validate_on_load": true,
+    "validate_on_save": true
+  },
+  "default_data_files": {
+    "roles": "default_roles.json",
+    "achievements": "default_achievements.json",
+    "feature_flags": "default_feature_flags.json"
+  }
+}
