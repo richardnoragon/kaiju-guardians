@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import json
+import os
+import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -18,16 +21,60 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def resolve_specify_feature(repo_path: Path | None = None) -> str:
+    """Determine the feature directory to validate for checklist generation."""
+    repo = repo_path or repo_root()
+
+    env_feature = os.getenv("SPECIFY_FEATURE", "").strip()
+    if env_feature:
+        return env_feature
+
+    git_result = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "--abbrev-ref", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    branch = git_result.stdout.strip()
+    if branch and re.match(r"^\d{3}-", branch):
+        return branch
+
+    specs_dir = repo / "specs"
+    candidates = []
+    if specs_dir.is_dir():
+        for child in sorted(specs_dir.iterdir(), key=lambda p: p.name):
+            if child.is_dir() and re.match(r"^\d{3}-", child.name):
+                candidates.append(child.name)
+    if candidates:
+        return candidates[-1]
+    return "002-ux-beta-readiness"
+
+
 def check_prerequisites() -> dict[str, Any]:
     """Invoke SpecKit prerequisite script and return JSON payload."""
+    root = repo_root()
+    feature_dir_name = resolve_specify_feature(root)
+    feature_dir = root / "specs" / feature_dir_name
+
+    # GitHub Actions and CI can run from main/default branch; ensure the SpecKit tooling
+    # resolves the intended feature directory instead of enforcing a feature branch name.
+    if shutil.which("pwsh") is None:
+        docs: list[str] = []
+        for relative_name in ("research.md", "data-model.md", "quickstart.md", "tasks.md"):
+            if (feature_dir / relative_name).exists():
+                docs.append(relative_name)
+        return {"FEATURE_DIR": str(feature_dir), "AVAILABLE_DOCS": docs}
+
     script = (
-        repo_root()
+        root
         / "KaijuGuardians"
         / ".specify"
         / "scripts"
         / "powershell"
         / "check-prerequisites.ps1"
     )
+    env = os.environ.copy()
+    env["SPECIFY_FEATURE"] = feature_dir_name
     cmd = [
         "pwsh",
         "-NoProfile",
@@ -37,7 +84,7 @@ def check_prerequisites() -> dict[str, Any]:
         "-IncludeTasks",
         "-RequireTasks",
     ]
-    result = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    result = subprocess.run(cmd, check=True, capture_output=True, text=True, env=env)
     payload = result.stdout.strip()
     if not payload:
         raise RuntimeError("check-prerequisites.ps1 returned no JSON output")

@@ -11,6 +11,8 @@ on:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    env:
+      SPECIFY_FEATURE: "002-ux-beta-readiness"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
