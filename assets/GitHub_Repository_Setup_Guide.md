@@ -467,7 +467,7 @@ New-Item -Name "requirements.txt" -ItemType File
 **requirements.txt Template**:
 ```
 # Core Dependencies
-pygame>=2.5.0
+pygame-ce>=2.5.0
 numpy>=1.21.0
 pillow>=9.0.0
 
