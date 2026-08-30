@@ -55,7 +55,7 @@ jobs:
           PYTHONPATH: src
           PYTEST_ADDOPTS: -ra
         run: |
-          python -m pytest -m "${{ matrix.suite }}" --maxfail=1 --disable-warnings
+          python -m pytest "tests/${{ matrix.suite }}" -m "${{ matrix.suite }}" --maxfail=1 --disable-warnings
 
       - name: Capture settings menu performance profile
         if: ${{ matrix.suite == 'performance' }}
