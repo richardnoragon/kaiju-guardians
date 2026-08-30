@@ -9,6 +9,14 @@
 
 ---
 
+## 2025-10-31 UX Beta Readiness Update
+
+- Phase 8A documentation and telemetry trackers are live: `docs/beta/known_issues.md` captures active workarounds (e.g., layered accessibility combinations emitting `combination_layered` events) and `docs/beta/onboarding_guide.md` guides testers through standardized validation flows.
+- `reports/ux/qa_matrix_results.json` recorded an all-green run at 18:07Z with refreshed durations (visual, accessibility, performance, feedback suites). Matching `qa_matrix_suite` entries were appended to `reports/ux/telemetry/test_run_events.log` between 18:06Z and 18:07Z for traceability.
+- Accessibility conflict resolver now retains high-contrast settings while logging cautionary telemetry; testers must review associated screenshots when `combination_layered` appears in the event log.
+- Feedback pipeline validation (`feedback_submission_sync_succeeded`) and performance spot checks (`test_ui_rendering_performance__performance__v1.py`) are folded into the onboarding checklist to keep nightly QA sweeps actionable.
+- Remaining polish efforts focus on portal-facing documentation (beta known issues, onboarding) and roadmap alignment for the post-beta backlog captured later in this file.
+
 ## 🛠️ October 5, 2025 System Check
 
 ### ✅ Runtime & Configuration

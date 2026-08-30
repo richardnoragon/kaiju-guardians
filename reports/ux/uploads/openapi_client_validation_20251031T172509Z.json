@@ -1,0 +1,42 @@
+{
+  "generated_at": "2025-10-31T17:25:09.947336+00:00",
+  "spec_path": "specs\\002-ux-beta-readiness\\contracts\\openapi.yaml",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "openapi_version",
+      "status": "passed",
+      "details": "OpenAPI 3.1.0"
+    },
+    {
+      "name": "info_section",
+      "status": "passed",
+      "details": "Kaiju Guardians UX Beta Readiness APIs v0.1.0"
+    },
+    {
+      "name": "servers",
+      "status": "passed",
+      "details": "2 server entries"
+    },
+    {
+      "name": "paths",
+      "status": "passed",
+      "details": "4 path objects validated"
+    },
+    {
+      "name": "components",
+      "status": "passed",
+      "details": "8 schemas validated"
+    },
+    {
+      "name": "request_bodies",
+      "status": "passed",
+      "details": "All request bodies define content"
+    }
+  ],
+  "status": "passed"
+}

@@ -12,6 +12,7 @@ import asyncio
 import inspect
 import json
 import logging
+import warnings
 from typing import Any, Dict, Optional, Set
 
 import websockets
@@ -22,6 +23,17 @@ from ..interfaces.i_event_dispatcher import IEventDispatcher
 from ..interfaces.i_schema_mapper import ISchemaMapper
 
 logger = logging.getLogger(__name__)
+
+warnings.filterwarnings(
+    "ignore",
+    category=DeprecationWarning,
+    message="websockets.server.WebSocketServerProtocol is deprecated",
+)
+warnings.filterwarnings(
+    "ignore",
+    category=DeprecationWarning,
+    message="websockets.legacy is deprecated",
+)
 
 
 class WebSocketEventBridge:

@@ -8,6 +8,7 @@ import inspect
 import logging
 import threading
 import time
+from pathlib import Path
 from types import ModuleType
 from typing import (
     Any,
@@ -30,6 +31,17 @@ except ImportError:  # pragma: no cover - defensive
     ForwardRef = None  # type: ignore[assignment]
 
 from kaiju_guardians.core.artifacts import ArtifactHelper
+from kaiju_guardians.rendering.accessibility.profile_service import (
+    AccessibilityProfileService,
+)
+from kaiju_guardians.save_system.settings_manager import (
+    SettingsEvent,
+    SettingsManager,
+)
+from kaiju_guardians.telemetry.ux.collector import UXTelemetryCollector
+from kaiju_guardians.telemetry.ux.exporter import TelemetryExporter
+from kaiju_guardians.telemetry.ux.models import UXSessionMetric
+from kaiju_guardians.telemetry.ux.session_tracker import SessionTracker
 
 from .builders.registration_builder import (
     RegistrationBuilder,
@@ -597,3 +609,79 @@ class MasterContainer(IContainer):
                 ArtifactHelper,
                 lifetime=Lifetime.SINGLETON,
             )
+        self._register_settings_and_telemetry_services()
+
+    def _register_settings_and_telemetry_services(self) -> None:
+        telemetry_dir = Path("reports") / "ux" / "telemetry"
+
+        if not self.is_registered(TelemetryExporter):
+            self.register_singleton(
+                TelemetryExporter,
+                lambda: TelemetryExporter(telemetry_dir),
+            )
+
+        if not self.is_registered(SessionTracker):
+            self.register_singleton(
+                SessionTracker,
+                lambda: SessionTracker(event_hook=self._log_session_event),
+            )
+
+        if not self.is_registered(UXTelemetryCollector):
+            self.register_singleton(
+                UXTelemetryCollector,
+                self._build_ux_telemetry_collector,
+            )
+
+        if not self.is_registered(SettingsManager):
+            self.register_singleton(
+                SettingsManager,
+                self._build_settings_manager,
+            )
+
+        if not self.is_registered(AccessibilityProfileService):
+            self.register_singleton(
+                AccessibilityProfileService,
+                self._build_accessibility_profile_service,
+            )
+
+    def _build_ux_telemetry_collector(self) -> UXTelemetryCollector:
+        tracker = self.resolve(SessionTracker)
+        exporter = self.resolve(TelemetryExporter)
+        return UXTelemetryCollector(tracker, exporter)
+
+    def _build_settings_manager(self) -> SettingsManager:
+        manager = SettingsManager()
+        manager.add_change_listener(self._log_settings_event)
+        return manager
+
+    def _build_accessibility_profile_service(
+        self,
+    ) -> AccessibilityProfileService:
+        manager = self.resolve(SettingsManager)
+        return AccessibilityProfileService(manager)
+
+    def _log_session_event(
+        self,
+        event_name: str,
+        metric: UXSessionMetric,
+    ) -> None:
+        details = {
+            "session_id": str(metric.session_id),
+            "tester_id": str(metric.tester_id),
+            "event": event_name,
+            "duration_seconds": metric.duration_seconds,
+            "menu_clicks": metric.menu_navigation_clicks,
+        }
+        logger.info("UX session event: %s", details)
+
+    def _log_settings_event(self, event: SettingsEvent) -> None:
+        summary: Dict[str, Any] = {}
+        for key, value in event.details.items():
+            if key == "profile" and isinstance(value, dict):
+                summary["profile_keys"] = sorted(value.keys())
+            else:
+                summary[key] = str(value)
+
+        summary.setdefault("timestamp", event.timestamp.isoformat())
+        summary.setdefault("name", event.name)
+        logger.info("SettingsManager event: %s", summary)

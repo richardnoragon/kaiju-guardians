@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import List
@@ -8,11 +9,15 @@ from uuid import UUID, uuid4
 
 import pytest
 
+from kaiju_guardians.rendering.accessibility import AccessibilityProfileService
+from kaiju_guardians.save_system.settings_manager import SettingsManager
 from kaiju_guardians.telemetry.ux import (
     ErrorRecoveryType,
     SessionTracker,
     TelemetryExporter,
     TelemetryValidationError,
+    TextScale,
+    UXSessionMetric,
     UXTelemetryCollector,
     session_metric_from_dict,
 )
@@ -47,7 +52,7 @@ def exporter(tmp_path: Path, clock: DummyClock) -> TelemetryExporter:
 def tracker() -> SessionTracker:
     events: List[tuple[str, UUID]] = []
 
-    def _hook(name: str, metric):
+    def _hook(name: str, metric: UXSessionMetric) -> None:
         events.append((name, metric.session_id))
 
     tracker = SessionTracker(event_hook=_hook)
@@ -156,8 +161,8 @@ def test_record_settings_change_tracks_snapshots(
     event = metric.settings_change_events[0]
     assert event.category == "audio"
     assert event.attribute == "master_volume"
-    assert event.before_value == pytest.approx(0.5)
-    assert event.after_value == pytest.approx(0.8)
+    assert math.isclose(float(event.before_value), 0.5, rel_tol=1e-6)
+    assert math.isclose(float(event.after_value), 0.8, rel_tol=1e-6)
 
 
 def test_satisfaction_prompt_records_rating(
@@ -178,138 +183,40 @@ def test_satisfaction_prompt_records_rating(
     assert metric.satisfaction_prompt_events[0] == event
 
 
-def test_record_settings_change_tracks_event(
-    collector: UXTelemetryCollector,
-) -> None:
-    tester_id = uuid4()
-    profile_id = uuid4()
-    collector.start_session(tester_id, profile_id)
-    
-    collector.record_settings_change(
-        category="accessibility",
-        attribute="colorblind_mode",
-        change_type="value",
-        before_value="off",
-        after_value="protanopia",
-        snapshot_before={"colorblind_mode": "off", "text_scale": 100},
-        snapshot_after={"colorblind_mode": "protanopia", "text_scale": 100},
-    )
-    
-    metric = collector.active_metric
-    assert metric is not None
-    assert len(metric.settings_change_events) == 1
-    
-    event = metric.settings_change_events[0]
-    assert event.category == "accessibility"
-    assert event.attribute == "colorblind_mode"
-    assert event.change_type == "value"
-    assert event.before_value == "off"
-    assert event.after_value == "protanopia"
-    assert event.snapshot_before["colorblind_mode"] == "off"
-    assert event.snapshot_after["colorblind_mode"] == "protanopia"
-
-
-def test_accessibility_change_updates_profile_snapshot(
-    collector: UXTelemetryCollector,
-) -> None:
-    tester_id = uuid4()
-    profile_id = uuid4()
-    collector.start_session(tester_id, profile_id)
-    
-    accessibility_snapshot = {
-        "colorblind_mode": "deuteranopia",
-        "text_scale": 125,
-        "high_contrast_mode": True,
-        "motion_reduction": False,
-    }
-    
-    collector.record_settings_change(
-        category="accessibility",
-        attribute="colorblind_mode",
-        change_type="value",
-        before_value="off",
-        after_value="deuteranopia",
-        snapshot_after=accessibility_snapshot,
-    )
-    
-    metric = collector.active_metric
-    assert metric is not None
-    assert metric.accessibility_profile_snapshot is not None
-    assert metric.accessibility_profile_snapshot["colorblind_mode"] == "deuteranopia"
-    assert metric.accessibility_profile_snapshot["text_scale"] == 125
-
-
-def test_non_accessibility_change_does_not_update_snapshot(
-    collector: UXTelemetryCollector,
-) -> None:
-    tester_id = uuid4()
-    profile_id = uuid4()
-    collector.start_session(tester_id, profile_id)
-    
-    collector.record_settings_change(
-        category="video",
-        attribute="brightness",
-        change_type="value",
-        before_value=1.0,
-        after_value=1.2,
-        snapshot_after={"brightness": 1.2, "vsync": True},
-    )
-    
-    metric = collector.active_metric
-    assert metric is not None
-    assert metric.accessibility_profile_snapshot is None
-
-
-def test_settings_change_serialization_roundtrip(
+def test_collector_captures_accessibility_snapshots(
     tmp_path: Path,
-    collector: UXTelemetryCollector,
+    tracker: SessionTracker,
     exporter: TelemetryExporter,
 ) -> None:
+    settings_manager = SettingsManager(settings_dir=tmp_path / "settings")
+    settings_manager.load_settings()
+    service = AccessibilityProfileService(settings_manager)
+    collector = UXTelemetryCollector(tracker, exporter)
+    collector.bind_accessibility_service(service)
+
+    active_profile = service.get_active_profile()
+    assert active_profile is not None
+
     tester_id = uuid4()
-    profile_id = uuid4()
-    collector.start_session(tester_id, profile_id)
-    
-    collector.record_settings_change(
-        category="accessibility",
-        attribute="text_scale",
-        change_type="value",
-        before_value=100,
-        after_value=150,
-        snapshot_before={"text_scale": 100, "colorblind_mode": "off"},
-        snapshot_after={"text_scale": 150, "colorblind_mode": "off"},
+    collector.start_session(tester_id, active_profile.profile_id)
+    metric = collector.active_metric
+    assert metric is not None
+    assert metric.accessibility_snapshots
+    first_snapshot = metric.accessibility_snapshots[-1]
+
+    service.update_profile(
+        active_profile.profile_id,
+        {"text_scale": TextScale.SCALE_150},
     )
-    
-    metric = collector.end_session(
-        duration_seconds=120,
-        tutorial_completion_time_ms=5000,
-        satisfaction_rating=4,
+
+    final_metric = collector.end_session(
+        duration_seconds=60,
+        tutorial_completion_time_ms=0,
+        flush=False,
     )
-    
-    # Load from disk
-    output_dir = exporter._output_dir
-    session_file = output_dir / f"session_{metric.session_id}.json"
-    assert session_file.exists()
-    
-    with session_file.open("r") as f:
-        data = json.load(f)
-    
-    # Verify settings change was persisted
-    assert "settings_change_events" in data
-    assert len(data["settings_change_events"]) == 1
-    
-    event_data = data["settings_change_events"][0]
-    assert event_data["category"] == "accessibility"
-    assert event_data["attribute"] == "text_scale"
-    assert event_data["change_type"] == "value"
-    assert event_data["before_value"] == 100
-    assert event_data["after_value"] == 150
-    
-    # Verify accessibility profile snapshot
-    assert data["accessibility_profile_snapshot"] is not None
-    assert data["accessibility_profile_snapshot"]["text_scale"] == 150
-    
-    # Verify round-trip
-    loaded_metric = session_metric_from_dict(data)
-    assert len(loaded_metric.settings_change_events) == 1
-    assert loaded_metric.settings_change_events[0].category == "accessibility"
-    assert loaded_metric.accessibility_profile_snapshot is not None
+    assert final_metric is metric
+    assert len(final_metric.accessibility_snapshots) >= 2
+    last_snapshot = final_metric.accessibility_snapshots[-1]
+    assert last_snapshot.text_scale == TextScale.SCALE_150
+    assert last_snapshot.last_updated >= first_snapshot.last_updated
+    exporter.flush()

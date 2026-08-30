@@ -1,0 +1,29 @@
+{
+  "generated_at": "20251031T101315Z",
+  "preset": "settings_menu",
+  "callable": null,
+  "frames": 240,
+  "warmup_frames": 60,
+  "delta_time": 0.016666666666666666,
+  "frame_budget_ms": 16.67,
+  "resolutions": {
+    "1280x720": {
+      "error": "Failed to import pygame: No module named 'pygame'"
+    },
+    "1920x1080": {
+      "error": "Failed to import pygame: No module named 'pygame'"
+    },
+    "2560x1440": {
+      "error": "Failed to import pygame: No module named 'pygame'"
+    },
+    "3840x2160": {
+      "error": "Failed to import pygame: No module named 'pygame'"
+    },
+    "3440x1440": {
+      "error": "Failed to import pygame: No module named 'pygame'"
+    },
+    "5120x1440": {
+      "error": "Failed to import pygame: No module named 'pygame'"
+    }
+  }
+}

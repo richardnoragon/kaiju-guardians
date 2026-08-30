@@ -33,6 +33,7 @@ class ConsentSnapshot:
     requires_guardian_consent: bool
     updated_at: datetime
     is_active: bool
+    consent_payload: Dict[str, Any]
 
 
 class ConsentStateRegistry:
@@ -44,6 +45,7 @@ class ConsentStateRegistry:
     def update(self, record: BetaTesterRecord) -> ConsentSnapshot:
         """Record the latest consent state for a tester."""
 
+        consent_payload = record.build_consent_payload()
         snapshot = ConsentSnapshot(
             tester_id=record.tester_id,
             enrollment_status=record.enrollment_status,
@@ -52,6 +54,7 @@ class ConsentStateRegistry:
             requires_guardian_consent=record.requires_guardian_consent(),
             updated_at=datetime.now(tz=timezone.utc),
             is_active=self._is_active(record),
+            consent_payload=consent_payload,
         )
         self._snapshots[record.tester_id] = snapshot
         return snapshot
@@ -87,6 +90,12 @@ class ConsentStateRegistry:
         snapshot = self.get_snapshot(tester_id)
         return snapshot.is_active
 
+    def get_consent_payload(self, tester_id: UUID) -> Dict[str, Any]:
+        """Return a copy of the stored consent payload for the tester."""
+
+        snapshot = self.get_snapshot(tester_id)
+        return dict(snapshot.consent_payload)
+
     @staticmethod
     def _is_active(record: BetaTesterRecord) -> bool:
         if record.enrollment_status != EnrollmentStatus.ACTIVE:
@@ -99,14 +108,8 @@ class ConsentStateRegistry:
 
 
 def _build_consent_payload(snapshot: ConsentSnapshot) -> Dict[str, Any]:
-    payload: Dict[str, Any] = {
-        "enrollment_status": snapshot.enrollment_status.value,
-        "guardian_status": snapshot.guardian_status.value,
-        "requires_guardian_consent": snapshot.requires_guardian_consent,
-        "updated_at": snapshot.updated_at.isoformat(),
-    }
-    if snapshot.consent_artifact_path:
-        payload["consent_artifact_path"] = snapshot.consent_artifact_path
+    payload = dict(snapshot.consent_payload)
+    payload.setdefault("updated_at", snapshot.updated_at.isoformat())
     return payload
 
 
@@ -115,7 +118,7 @@ class ConsentAwareTelemetry:
 
     def __init__(
         self,
-        collector: UXMetricsCollector,
+        collector: Any,
         registry: ConsentStateRegistry,
     ) -> None:
         self._collector = collector
@@ -127,17 +130,40 @@ class ConsentAwareTelemetry:
         *,
         session_id: Optional[str] = None,
         metadata: Optional[Dict[str, Any]] = None,
-    ) -> str:
+        accessibility_profile_id: Optional[UUID] = None,
+        system_snapshot: Optional[Dict[str, Any]] = None,
+    ) -> Any:
         """Begin a telemetry session once consent is confirmed."""
 
         snapshot = self._registry.require_active(tester_id)
-        prepared_metadata = dict(metadata or {})
-        prepared_metadata["tester_id"] = str(snapshot.tester_id)
-        prepared_metadata["consent"] = _build_consent_payload(snapshot)
-        return self._collector.start_session(
-            session_id=session_id,
-            metadata=prepared_metadata,
-        )
+        consent_payload = _build_consent_payload(snapshot)
+
+        start_method = getattr(self._collector, "start_session")
+        try:
+            return start_method(
+                tester_id,
+                accessibility_profile_id,
+                system_snapshot=system_snapshot,
+                consent_status=consent_payload,
+            )
+        except TypeError:
+            prepared_metadata = dict(metadata or {})
+            prepared_metadata["tester_id"] = str(snapshot.tester_id)
+            prepared_metadata["consent"] = consent_payload
+            return start_method(
+                session_id=session_id,
+                metadata=prepared_metadata,
+            )
+
+    def update_consent_status(
+        self,
+        tester_id: UUID,
+    ) -> None:
+        snapshot = self._registry.require_active(tester_id)
+        consent_payload = _build_consent_payload(snapshot)
+        updater = getattr(self._collector, "update_consent_status", None)
+        if updater is not None:
+            updater(consent_payload)
 
     def __getattr__(self, item: str) -> Any:
         return getattr(self._collector, item)

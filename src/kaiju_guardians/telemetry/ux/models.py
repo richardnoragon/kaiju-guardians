@@ -3,8 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum, IntEnum
-from typing import Any, Dict, Iterable, Optional
+from typing import Any, Dict, Iterable, Optional, TypeVar
 from uuid import UUID
+
+# ruff: noqa: E501
 
 
 class TelemetryValidationError(ValueError):
@@ -78,29 +80,69 @@ class ErrorRecoveryEvent:
 
 
 @dataclass
+class MenuTransitionEvent:
+    target: str
+    source_view: str
+    result_view: str
+    duration_ms: int
+    handled: bool
+    triggered_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        payload = {
+            "target": self.target,
+            "source_view": self.source_view,
+            "result_view": self.result_view,
+            "duration_ms": self.duration_ms,
+            "handled": self.handled,
+            "triggered_at": _datetime_to_iso(self.triggered_at),
+        }
+        if self.metadata:
+            payload["metadata"] = self.metadata
+        return payload
+
+
+@dataclass
 class SettingsChangeEvent:
-    """Records a settings change with before/after state."""
-    
     category: str
     attribute: str
-    change_type: str  # "value", "reset", "error"
-    occurred_at: datetime
+    change_type: str
     before_value: Any
     after_value: Any
-    snapshot_before: Dict[str, Any] = field(default_factory=dict)
-    snapshot_after: Dict[str, Any] = field(default_factory=dict)
+    snapshot_before: Dict[str, Any]
+    snapshot_after: Dict[str, Any]
+    changed_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "category": self.category,
             "attribute": self.attribute,
             "change_type": self.change_type,
-            "occurred_at": _datetime_to_iso(self.occurred_at),
             "before_value": self.before_value,
             "after_value": self.after_value,
             "snapshot_before": self.snapshot_before,
             "snapshot_after": self.snapshot_after,
+            "changed_at": _datetime_to_iso(self.changed_at),
         }
+
+
+@dataclass
+class SatisfactionPromptEvent:
+    prompt_id: str
+    triggered_at: datetime
+    responded: bool
+    response_value: Optional[int] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        payload = {
+            "prompt_id": self.prompt_id,
+            "triggered_at": _datetime_to_iso(self.triggered_at),
+            "responded": self.responded,
+        }
+        if self.response_value is not None:
+            payload["response_value"] = self.response_value
+        return payload
 
 
 @dataclass
@@ -110,12 +152,19 @@ class UXSessionMetric:
     accessibility_profile_id: UUID
     start_timestamp: datetime
     system_snapshot: Dict[str, Any] = field(default_factory=dict)
+    consent_status: Optional[Dict[str, Any]] = None
+    accessibility_snapshots: list[AccessibilityProfileSnapshot] = field(
+        default_factory=list
+    )
     duration_seconds: int = 0
     tutorial_completion_time_ms: int = 0
     menu_navigation_clicks: int = 0
     error_recovery_events: list[ErrorRecoveryEvent] = field(default_factory=list)
+    menu_transitions: list[MenuTransitionEvent] = field(default_factory=list)
     settings_change_events: list[SettingsChangeEvent] = field(default_factory=list)
-    accessibility_profile_snapshot: Optional[Dict[str, Any]] = None
+    satisfaction_prompt_events: list[SatisfactionPromptEvent] = field(
+        default_factory=list
+    )
     satisfaction_rating: Optional[int] = None
     export_path: str = ""
 
@@ -138,9 +187,12 @@ def _parse_datetime(raw: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
-def _decode_enum(enum_cls: type[Enum], value: Any, field_name: str) -> Enum:
+EnumType = TypeVar("EnumType", bound=Enum)
+
+
+def _decode_enum(enum_cls: type[EnumType], value: Any, field_name: str) -> EnumType:
     try:
-        return enum_cls(value)  # type: ignore[call-arg]
+        return enum_cls(value)
     except ValueError as error:
         raise TelemetryValidationError(
             f"Invalid value '{value}' for {field_name}."
@@ -152,8 +204,55 @@ def _ensure_non_negative(value: int, field_name: str) -> None:
         raise TelemetryValidationError(f"{field_name} must be non-negative.")
 
 
+def _validate_consent_status(
+    payload: Optional[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    if payload is None:
+        return None
+    if not isinstance(payload, dict):
+        raise TelemetryValidationError("consent_status must be a mapping.")
+    required = {
+        "enrollment_status",
+        "guardian_status",
+        "requires_guardian_consent",
+        "updated_at",
+    }
+    missing = required - payload.keys()
+    if missing:
+        joined = ", ".join(sorted(missing))
+        raise TelemetryValidationError(
+            f"consent_status missing required fields: {joined}."
+        )
+    return dict(payload)
+
+
 def validate_error_recovery_event(event: ErrorRecoveryEvent) -> None:
     _ensure_non_negative(event.recovery_duration_ms, "recovery_duration_ms")
+
+
+def validate_menu_transition_event(event: MenuTransitionEvent) -> None:
+    if not event.target:
+        raise TelemetryValidationError("Menu transition target is required.")
+    if not event.source_view:
+        raise TelemetryValidationError("Menu transition source_view is required.")
+    if not event.result_view:
+        raise TelemetryValidationError("Menu transition result_view is required.")
+    _ensure_non_negative(event.duration_ms, "duration_ms")
+
+
+def validate_settings_change_event(event: SettingsChangeEvent) -> None:
+    if not event.category:
+        raise TelemetryValidationError("Settings change category is required.")
+    if not event.attribute:
+        raise TelemetryValidationError("Settings change attribute is required.")
+    if not event.change_type:
+        raise TelemetryValidationError("Settings change_type is required.")
+
+
+def validate_satisfaction_prompt_event(event: SatisfactionPromptEvent) -> None:
+    if not event.prompt_id:
+        raise TelemetryValidationError("prompt_id is required for satisfaction prompt.")
+    _validate_satisfaction_rating(event.response_value)
 
 
 def _validate_satisfaction_rating(value: Optional[int]) -> None:
@@ -168,7 +267,10 @@ def validate_session_metric(metric: UXSessionMetric) -> None:
     _ensure_non_negative(
         metric.tutorial_completion_time_ms, "tutorial_completion_time_ms"
     )
-    _ensure_non_negative(metric.menu_navigation_clicks, "menu_navigation_clicks")
+    _ensure_non_negative(
+        metric.menu_navigation_clicks,
+        "menu_navigation_clicks",
+    )
     tutorial_duration_ceiling = metric.duration_seconds * 1000
     if (
         metric.tutorial_completion_time_ms
@@ -179,7 +281,14 @@ def validate_session_metric(metric: UXSessionMetric) -> None:
         )
     for event in metric.error_recovery_events:
         validate_error_recovery_event(event)
+    for transition in metric.menu_transitions:
+        validate_menu_transition_event(transition)
+    for change in metric.settings_change_events:
+        validate_settings_change_event(change)
+    for prompt in metric.satisfaction_prompt_events:
+        validate_satisfaction_prompt_event(prompt)
     _validate_satisfaction_rating(metric.satisfaction_rating)
+    metric.consent_status = _validate_consent_status(metric.consent_status)
 
 
 def accessibility_profile_to_dict(
@@ -207,7 +316,11 @@ def accessibility_profile_from_dict(
             colorblind_mode=_decode_enum(
                 ColorblindMode, payload["colorblind_mode"], "colorblind_mode"
             ),
-            text_scale=_decode_enum(TextScale, payload["text_scale"], "text_scale"),
+            text_scale=_decode_enum(
+                TextScale,
+                payload["text_scale"],
+                "text_scale",
+            ),
             high_contrast_enabled=bool(payload.get("high_contrast_enabled", False)),
             motion_reduction_level=_decode_enum(
                 MotionReductionLevel,
@@ -226,7 +339,7 @@ def accessibility_profile_from_dict(
 
 def session_metric_to_dict(metric: UXSessionMetric) -> Dict[str, Any]:
     validate_session_metric(metric)
-    return {
+    payload = {
         "session_id": str(metric.session_id),
         "tester_id": str(metric.tester_id),
         "accessibility_profile_id": str(metric.accessibility_profile_id),
@@ -237,14 +350,24 @@ def session_metric_to_dict(metric: UXSessionMetric) -> Dict[str, Any]:
         "error_recovery_events": [
             event.to_dict() for event in metric.error_recovery_events
         ],
+        "menu_transitions": [event.to_dict() for event in metric.menu_transitions],
         "settings_change_events": [
             event.to_dict() for event in metric.settings_change_events
         ],
-        "accessibility_profile_snapshot": metric.accessibility_profile_snapshot,
+        "satisfaction_prompt_events": [
+            event.to_dict() for event in metric.satisfaction_prompt_events
+        ],
+        "accessibility_snapshots": [
+            accessibility_profile_to_dict(snapshot)
+            for snapshot in metric.accessibility_snapshots
+        ],
         "satisfaction_rating": metric.satisfaction_rating,
         "export_path": metric.export_path,
         "system_snapshot": metric.system_snapshot,
     }
+    if metric.consent_status is not None:
+        payload["consent_status"] = dict(metric.consent_status)
+    return payload
 
 
 def session_metric_from_dict(payload: Dict[str, Any]) -> UXSessionMetric:
@@ -271,22 +394,55 @@ def session_metric_from_dict(payload: Dict[str, Any]) -> UXSessionMetric:
                 )
                 for item in payload.get("error_recovery_events", [])
             ],
+            menu_transitions=[
+                MenuTransitionEvent(
+                    target=str(item["target"]),
+                    source_view=str(item["source_view"]),
+                    result_view=str(item["result_view"]),
+                    duration_ms=int(item.get("duration_ms", 0)),
+                    handled=bool(item.get("handled", False)),
+                    triggered_at=_parse_datetime(item["triggered_at"]),
+                    metadata=dict(item.get("metadata", {})),
+                )
+                for item in payload.get("menu_transitions", [])
+            ],
             settings_change_events=[
                 SettingsChangeEvent(
                     category=str(item["category"]),
                     attribute=str(item["attribute"]),
-                    change_type=str(item["change_type"]),
-                    occurred_at=_parse_datetime(item["occurred_at"]),
-                    before_value=item["before_value"],
-                    after_value=item["after_value"],
+                    change_type=str(item.get("change_type", "value")),
+                    before_value=item.get("before_value"),
+                    after_value=item.get("after_value"),
                     snapshot_before=dict(item.get("snapshot_before", {})),
                     snapshot_after=dict(item.get("snapshot_after", {})),
+                    changed_at=_parse_datetime(item["changed_at"]),
                 )
                 for item in payload.get("settings_change_events", [])
             ],
-            accessibility_profile_snapshot=payload.get("accessibility_profile_snapshot"),
+            satisfaction_prompt_events=[
+                SatisfactionPromptEvent(
+                    prompt_id=str(item["prompt_id"]),
+                    triggered_at=_parse_datetime(item["triggered_at"]),
+                    responded=bool(item.get("responded", False)),
+                    response_value=(
+                        int(item["response_value"])
+                        if item.get("response_value") is not None
+                        else None
+                    ),
+                )
+                for item in payload.get("satisfaction_prompt_events", [])
+            ],
             satisfaction_rating=payload.get("satisfaction_rating"),
             export_path=str(payload.get("export_path", "")),
+            accessibility_snapshots=[
+                accessibility_profile_from_dict(item)
+                for item in payload.get("accessibility_snapshots", [])
+            ],
+            consent_status=(
+                dict(payload["consent_status"])
+                if payload.get("consent_status") is not None
+                else None
+            ),
         )
     except KeyError as error:
         raise TelemetryValidationError(f"Missing field: {error.args[0]}") from error

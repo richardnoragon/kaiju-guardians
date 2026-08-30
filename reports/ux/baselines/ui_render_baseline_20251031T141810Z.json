@@ -1,0 +1,464 @@
+{
+  "profile": "ux_rendering_baseline",
+  "build": "local",
+  "captured_at": "2025-10-31T14:18:10.370973+00:00",
+  "runs": 1,
+  "frames": 30,
+  "warmup_frames": 5,
+  "delta_time": 0.016666666666666666,
+  "budget_ms": 16.67,
+  "fps_cap": 0,
+  "clear_color": [
+    10,
+    12,
+    28
+  ],
+  "presets": {
+    "settings_menu": {
+      "1280x720": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 4.746736668069691,
+            "max_frame_ms": 8.663200002047233,
+            "p95_frame_ms": 7.001679999666516,
+            "over_budget_pct": 0.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 4.746736668069691,
+            "min": 4.746736668069691,
+            "max": 4.746736668069691
+          },
+          "max_frame_ms": {
+            "mean": 8.663200002047233,
+            "min": 8.663200002047233,
+            "max": 8.663200002047233
+          },
+          "p95_frame_ms": {
+            "mean": 7.001679999666516,
+            "min": 7.001679999666516,
+            "max": 7.001679999666516
+          },
+          "over_budget_pct": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:00.145888+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:00.347810+00:00",
+            "preset": "settings_menu",
+            "resolution": "1280x720",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          }
+        ]
+      },
+      "1920x1080": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 13.295010000486704,
+            "max_frame_ms": 27.425100008258596,
+            "p95_frame_ms": 25.21329500159481,
+            "over_budget_pct": 16.666666666666664,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 13.295010000486704,
+            "min": 13.295010000486704,
+            "max": 13.295010000486704
+          },
+          "max_frame_ms": {
+            "mean": 27.425100008258596,
+            "min": 27.425100008258596,
+            "max": 27.425100008258596
+          },
+          "p95_frame_ms": {
+            "mean": 25.21329500159481,
+            "min": 25.21329500159481,
+            "max": 25.21329500159481
+          },
+          "over_budget_pct": {
+            "mean": 16.666666666666664,
+            "min": 16.666666666666664,
+            "max": 16.666666666666664
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:01.391890+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:01.897886+00:00",
+            "preset": "settings_menu",
+            "resolution": "1920x1080",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          }
+        ]
+      },
+      "2560x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 17.188616666438367,
+            "max_frame_ms": 25.175200004014187,
+            "p95_frame_ms": 20.596380002825754,
+            "over_budget_pct": 53.333333333333336,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 17.188616666438367,
+            "min": 17.188616666438367,
+            "max": 17.188616666438367
+          },
+          "max_frame_ms": {
+            "mean": 25.175200004014187,
+            "min": 25.175200004014187,
+            "max": 25.175200004014187
+          },
+          "p95_frame_ms": {
+            "mean": 20.596380002825754,
+            "min": 20.596380002825754,
+            "max": 20.596380002825754
+          },
+          "over_budget_pct": {
+            "mean": 53.333333333333336,
+            "min": 53.333333333333336,
+            "max": 53.333333333333336
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:03.067885+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:03.710465+00:00",
+            "preset": "settings_menu",
+            "resolution": "2560x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          }
+        ]
+      },
+      "3840x2160": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 30.482563331800822,
+            "max_frame_ms": 39.24299999198411,
+            "p95_frame_ms": 38.826674999290844,
+            "over_budget_pct": 100.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 30.482563331800822,
+            "min": 30.482563331800822,
+            "max": 30.482563331800822
+          },
+          "max_frame_ms": {
+            "mean": 39.24299999198411,
+            "min": 39.24299999198411,
+            "max": 39.24299999198411
+          },
+          "p95_frame_ms": {
+            "mean": 38.826674999290844,
+            "min": 38.826674999290844,
+            "max": 38.826674999290844
+          },
+          "over_budget_pct": {
+            "mean": 100.0,
+            "min": 100.0,
+            "max": 100.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:05.047740+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:06.196710+00:00",
+            "preset": "settings_menu",
+            "resolution": "3840x2160",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          }
+        ]
+      },
+      "3440x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 15.138130000074549,
+            "max_frame_ms": 19.955199997639284,
+            "p95_frame_ms": 19.252374997449806,
+            "over_budget_pct": 23.333333333333332,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 15.138130000074549,
+            "min": 15.138130000074549,
+            "max": 15.138130000074549
+          },
+          "max_frame_ms": {
+            "mean": 19.955199997639284,
+            "min": 19.955199997639284,
+            "max": 19.955199997639284
+          },
+          "p95_frame_ms": {
+            "mean": 19.252374997449806,
+            "min": 19.252374997449806,
+            "max": 19.252374997449806
+          },
+          "over_budget_pct": {
+            "mean": 23.333333333333332,
+            "min": 23.333333333333332,
+            "max": 23.333333333333332
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:07.370951+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:07.966036+00:00",
+            "preset": "settings_menu",
+            "resolution": "3440x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          }
+        ]
+      },
+      "5120x1440": {
+        "runs": [
+          {
+            "run_index": 0,
+            "avg_frame_ms": 28.169779999977134,
+            "max_frame_ms": 47.5560999911977,
+            "p95_frame_ms": 39.524385000549955,
+            "over_budget_pct": 100.0,
+            "recent_events": [
+              {
+                "name": "settings_menu_initialized",
+                "active_tab": "video",
+                "categories": [
+                  "video",
+                  "audio",
+                  "accessibility",
+                  "controls",
+                  "gameplay"
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "avg_frame_ms": {
+            "mean": 28.169779999977134,
+            "min": 28.169779999977134,
+            "max": 28.169779999977134
+          },
+          "max_frame_ms": {
+            "mean": 47.5560999911977,
+            "min": 47.5560999911977,
+            "max": 47.5560999911977
+          },
+          "p95_frame_ms": {
+            "mean": 39.524385000549955,
+            "min": 39.524385000549955,
+            "max": 39.524385000549955
+          },
+          "over_budget_pct": {
+            "mean": 100.0,
+            "min": 100.0,
+            "max": 100.0
+          }
+        },
+        "events": [
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:09.190533+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "settings_menu_initialized",
+            "active_tab": "video",
+            "categories": [
+              "video",
+              "audio",
+              "accessibility",
+              "controls",
+              "gameplay"
+            ]
+          },
+          {
+            "event": "ui_profile_settings_event",
+            "timestamp": "2025-10-31T14:18:10.213926+00:00",
+            "preset": "settings_menu",
+            "resolution": "5120x1440",
+            "run_index": 0,
+            "name": "settings_menu_teardown_start",
+            "active_tab": "video",
+            "event_count": 1
+          }
+        ]
+      }
+    }
+  }
+}

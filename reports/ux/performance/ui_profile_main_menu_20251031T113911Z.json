@@ -1,0 +1,167 @@
+{
+  "generated_at": "20251031T113911Z",
+  "preset": "main_menu",
+  "callable": null,
+  "frames": 240,
+  "warmup_frames": 60,
+  "delta_time": 0.016666666666666666,
+  "frame_budget_ms": 16.67,
+  "resolutions": {
+    "1280x720": {
+      "frame_count": 240,
+      "avg_frame_ms": 2.288581250589535,
+      "min_frame_ms": 1.1700000031851232,
+      "max_frame_ms": 11.847900008433498,
+      "p50_frame_ms": 1.8323999975109473,
+      "p95_frame_ms": 4.426569997303886,
+      "p99_frame_ms": 8.073672003374655,
+      "avg_fps": 436.95193244391106,
+      "over_budget_frames": 0,
+      "over_budget_pct": 0.0,
+      "sample_frame_times_ms": [
+        1.4157,
+        1.3472,
+        2.6463,
+        1.5737,
+        1.5841
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761910728.6975448,
+          "view": "root"
+        }
+      ]
+    },
+    "1920x1080": {
+      "frame_count": 240,
+      "avg_frame_ms": 6.027882083314277,
+      "min_frame_ms": 2.545400013332255,
+      "max_frame_ms": 22.44539999810513,
+      "p50_frame_ms": 4.887600000074599,
+      "p95_frame_ms": 13.793039992015101,
+      "p99_frame_ms": 19.478681995096842,
+      "avg_fps": 165.8957468275782,
+      "over_budget_frames": 8,
+      "over_budget_pct": 3.3333333333333335,
+      "sample_frame_times_ms": [
+        4.5273,
+        3.6802,
+        6.024,
+        6.1061,
+        3.5979
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761910730.0834403,
+          "view": "root"
+        }
+      ]
+    },
+    "2560x1440": {
+      "frame_count": 240,
+      "avg_frame_ms": 7.814475417702245,
+      "min_frame_ms": 3.9877999952295795,
+      "max_frame_ms": 17.11970000178553,
+      "p50_frame_ms": 7.336549999308772,
+      "p95_frame_ms": 12.835340002493465,
+      "p99_frame_ms": 14.695766002550947,
+      "avg_fps": 127.9676429379617,
+      "over_budget_frames": 1,
+      "over_budget_pct": 0.4166666666666667,
+      "sample_frame_times_ms": [
+        4.9701,
+        6.1151,
+        9.503,
+        6.2015,
+        13.4669
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761910732.8352182,
+          "view": "root"
+        }
+      ]
+    },
+    "3840x2160": {
+      "frame_count": 240,
+      "avg_frame_ms": 13.077667916635013,
+      "min_frame_ms": 8.334099999046884,
+      "max_frame_ms": 25.161800003843382,
+      "p50_frame_ms": 12.837950001994614,
+      "p95_frame_ms": 17.256170001928695,
+      "p99_frame_ms": 21.213085997151204,
+      "avg_fps": 76.4662328463,
+      "over_budget_frames": 16,
+      "over_budget_pct": 6.666666666666667,
+      "sample_frame_times_ms": [
+        15.3726,
+        11.5815,
+        13.3177,
+        13.9594,
+        9.9436
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761910736.4185874,
+          "view": "root"
+        }
+      ]
+    },
+    "3440x1440": {
+      "frame_count": 240,
+      "avg_frame_ms": 11.549506666960951,
+      "min_frame_ms": 5.863899990799837,
+      "max_frame_ms": 34.374700000626035,
+      "p50_frame_ms": 10.66125000215834,
+      "p95_frame_ms": 19.567619998269947,
+      "p99_frame_ms": 32.68030799328696,
+      "avg_fps": 86.58378481746288,
+      "over_budget_frames": 22,
+      "over_budget_pct": 9.166666666666666,
+      "sample_frame_times_ms": [
+        8.2158,
+        7.8807,
+        7.6682,
+        9.865,
+        9.2842
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761910741.8142362,
+          "view": "root"
+        }
+      ]
+    },
+    "5120x1440": {
+      "frame_count": 240,
+      "avg_frame_ms": 13.01523083311622,
+      "min_frame_ms": 7.739000007859431,
+      "max_frame_ms": 30.582400009734556,
+      "p50_frame_ms": 12.583349998749327,
+      "p95_frame_ms": 18.2882349974534,
+      "p99_frame_ms": 22.44691200699888,
+      "avg_fps": 76.8330591152928,
+      "over_budget_frames": 27,
+      "over_budget_pct": 11.25,
+      "sample_frame_times_ms": [
+        9.4094,
+        13.5489,
+        11.8276,
+        13.1194,
+        11.9704
+      ],
+      "recent_events": [
+        {
+          "name": "menu_initialized",
+          "timestamp": 1761910746.4684298,
+          "view": "root"
+        }
+      ]
+    }
+  }
+}

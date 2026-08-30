@@ -38,6 +38,26 @@
 | `satisfaction_prompt_recorded` | `SessionTracker` | Logs when satisfaction prompts fire and whether a response was collected, updating `satisfaction_rating` when provided.                   |
 | `overlay_toggled`              | `DebugOverlay`   | Documents debug HUD visibility changes so QA can correlate FPS/input latency captures with telemetry exports.                             |
 
+## Main Menu Wiring Overview
+
+The beta navigation stack wires menu actions to the telemetry and settings services in a predictable sequence:
+
+```text
+MainMenu.button_pressed
+  -> GameModeRuntime.launch_* (story / arcade / tutorial / settings)
+   -> SettingsManager.load_settings()  # primes runtime snapshot
+   -> UXTelemetryCollector.start_session() if needed
+   -> SessionTracker.menu_transition_recorded
+  -> (settings only) SettingsMenu.show() -> SettingsManager.save_settings() + SessionTracker.settings_change_recorded
+   -> (tutorial) TutorialSequence.run() -> record_tutorial_completion()
+```
+
+Key wiring notes:
+
+- The runtime caches the active `SettingsMenu` instance so `MainMenu` can surface it via `get_settings_menu()`, ensuring the same telemetry collector observes both navigation and settings deltas.
+- Integration tests (`tests/integration/ux/test_menu_navigation__integration__v1.py` and `test_settings_persistence__integration__v1.py`) attach the shared `record_test_event` logger to the menu callbacks. This writes step-by-step breadcrumbs to `reports/ux/telemetry/test_run_events.log`, allowing designers to cross-reference UI events with exported telemetry metrics.
+- Settings persistence flows (`SettingsMenu` → `SettingsManager.save_settings`) immediately update the active profile and emit `settings_change_recorded`, which the exporter serialises alongside the session snapshot for troubleshooting.
+
 ## Data Integrity and Recovery
 
 - Every write to `SettingsManager` produces a checksum and a rotated backup. If corruption is detected on load, the manager attempts to restore from the newest viable backup before escalating.

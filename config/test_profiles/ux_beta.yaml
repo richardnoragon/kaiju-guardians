@@ -3,7 +3,7 @@
 profile:
   id: ux_beta
   version: 1
-  generated_at: "2025-10-26T11:05:01Z" # placeholder replaced at runtime
+  generated_at: "2025-10-31T18:28:36Z" # placeholder replaced at runtime
   seed_user:
     display_name: Example Tester
     locale: en-US

@@ -51,6 +51,8 @@ class Panel(UIComponentBase, IUIContainer):
         self._theme = theme
         self._background_color = background_color
         self._children: List[IUIComponent] = []
+        self._panel_surface: Optional[pygame.Surface] = None
+        self._panel_surface_dirty = True
 
     @property
     def children(self) -> List[IUIComponent]:
@@ -91,8 +93,6 @@ class Panel(UIComponentBase, IUIContainer):
 
     def render(self, surface: pygame.Surface) -> None:
         """Render panel and children"""
-        bounds = self.bounds
-
         # Get colors
         if self._background_color:
             bg_color = self._background_color
@@ -108,17 +108,12 @@ class Panel(UIComponentBase, IUIContainer):
         )
         border_radius = self._theme.get_border_radius("panel") if self._theme else 3
 
-        # Draw panel background
-        pygame.draw.rect(surface, bg_color, bounds, border_radius=border_radius)
-
-        # Draw border
-        pygame.draw.rect(
-            surface,
+        panel_surface = self._ensure_panel_surface(
+            bg_color,
             border_color,
-            bounds,
-            width=1,
-            border_radius=border_radius,
+            border_radius,
         )
+        surface.blit(panel_surface, self._position)
 
         # Render children
         for child in self._children:
@@ -134,3 +129,45 @@ class Panel(UIComponentBase, IUIContainer):
 
         # Handle panel events
         return super().handle_event(event)
+
+    def mark_dirty(self) -> None:
+        """Request a redraw of the cached panel surface."""
+        self._panel_surface_dirty = True
+
+    def _ensure_panel_surface(
+        self,
+        bg_color: pygame.Color,
+        border_color: pygame.Color,
+        border_radius: int,
+    ) -> pygame.Surface:
+        size = self.size
+        needs_resize = (
+            self._panel_surface is None
+            or self._panel_surface.get_width() != size[0]
+            or self._panel_surface.get_height() != size[1]
+        )
+        if needs_resize:
+            base_surface = pygame.Surface(size, pygame.SRCALPHA)
+            self._panel_surface = base_surface.convert_alpha()
+            self._panel_surface_dirty = True
+
+        assert self._panel_surface is not None
+
+        if self._panel_surface_dirty:
+            self._panel_surface.fill((0, 0, 0, 0))
+            local_rect = pygame.Rect(0, 0, size[0], size[1])
+            pygame.draw.rect(
+                self._panel_surface,
+                bg_color,
+                local_rect,
+                border_radius=border_radius,
+            )
+            pygame.draw.rect(
+                self._panel_surface,
+                border_color,
+                local_rect,
+                width=1,
+                border_radius=border_radius,
+            )
+            self._panel_surface_dirty = False
+        return self._panel_surface
