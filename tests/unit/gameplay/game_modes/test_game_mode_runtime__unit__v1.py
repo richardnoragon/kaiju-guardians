@@ -12,6 +12,7 @@ import pytest
 
 try:
     from kaiju_guardians.gameplay.game_modes.runtime import GameModeRuntime
+    from kaiju_guardians.gameplay.tutorial import TutorialOutcome
 except ModuleNotFoundError:
     container_pkg = "kaiju_guardians.core.state.container"
     sys.modules.setdefault(container_pkg, types.ModuleType(container_pkg))
@@ -20,6 +21,7 @@ except ModuleNotFoundError:
     stub.GameStateContainer = object  # type: ignore[attr-defined]
     sys.modules[module_name] = stub
     from kaiju_guardians.gameplay.game_modes.runtime import GameModeRuntime
+    from kaiju_guardians.gameplay.tutorial import TutorialOutcome
 
 from kaiju_guardians.save_system.settings_manager import SettingsManager
 from kaiju_guardians.telemetry.ux.collector import UXTelemetryCollector
@@ -127,3 +129,26 @@ def test_launch_tutorial_records_failure_runtime_events(
 
     metric = runtime.telemetry.active_metric
     assert metric is None
+
+
+def test_launch_tutorial_clamps_zero_duration_for_telemetry(
+    runtime: GameModeRuntime,
+    telemetry: UXTelemetryCollector,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class ZeroDurationSequence:
+        def run(self, loader: Any) -> TutorialOutcome:
+            assert loader() is True
+            return TutorialOutcome(completed=True, duration_ms=0)
+
+    monkeypatch.setattr(runtime, "_get_tutorial_sequence", lambda: ZeroDurationSequence())
+
+    assert runtime.launch_tutorial() is True
+
+    outcome = runtime.get_tutorial_outcome()
+    assert outcome is not None
+    assert outcome.duration_ms == 0
+
+    metric = telemetry.active_metric
+    assert metric is not None
+    assert metric.tutorial_completion_time_ms == 1

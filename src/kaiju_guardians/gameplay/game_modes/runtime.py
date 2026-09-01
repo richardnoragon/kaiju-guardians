@@ -156,7 +156,9 @@ class GameModeRuntime:
 
         if outcome.completed:
             try:
-                self.telemetry.record_tutorial_completion(outcome.duration_ms)
+                self.telemetry.record_tutorial_completion(
+                    max(1, outcome.duration_ms)
+                )
             except TelemetryValidationError as exc:
                 logger.warning("Tutorial telemetry update failed: %s", exc)
             logger.info("Tutorial completed in %.2f ms", outcome.duration_ms)
