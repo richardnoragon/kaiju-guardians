@@ -114,7 +114,7 @@ class TutorialSequence:
                 session_id=str(metric.session_id),
             )
 
-        duration_ms = int((time.perf_counter() - started_at) * 1000)
+        duration_ms = max(1, int((time.perf_counter() - started_at) * 1000))
         outcome = TutorialOutcome(completed=True, duration_ms=duration_ms)
         self._last_outcome = outcome
         self._record_event(
