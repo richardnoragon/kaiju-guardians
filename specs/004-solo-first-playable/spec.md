@@ -1,6 +1,11 @@
 # Local Cooperative First Playable
 
 The first playable starts with one local player defending a Temple Clearing.
+Before play, a splash screen explains the mission, win/loss conditions, controls,
+and each character's speed and pulse style. Players choose one to three slots
+and assign unique characters by mouse or keyboard; Enter or the Start button
+begins the encounter. Restart preserves the selected party, and M returns to
+character selection.
 Godzilla, Kong, and Suko can join or leave during play; the last active guardian
 cannot leave. Each has independent movement, pulse range, cooldown, and health.
 The team shares three crystals, three shadows, and one beacon. Any living
@@ -27,6 +32,8 @@ first playable. There is one encounter instance per local session; it runs on
 the main Pygame thread and contains no background tasks.
 
 Acceptance: launch `python -m kaiju_guardians`, join Kong and Suko with 2 and 3,
+choose a different character for player one on the splash screen, confirm the
+chosen movement and pulse rules in play, return with M, and restart with R;
 collect crystals and pulse shadows with separate players, reach the beacon, and
 see victory; leave a player with the number key, restart with R, let all active
 guardians take five hits and see defeat, then quit with Escape. Solo play must

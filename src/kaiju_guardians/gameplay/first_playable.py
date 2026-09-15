@@ -4,18 +4,23 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from math import hypot
-from typing import Any
+from typing import Any, Mapping
+
+from kaiju_guardians.gameplay.first_playable_content import (
+    COLORS,
+    HEIGHT,
+    PULSE_RADII,
+    ROLES,
+    SPEEDS,
+    STARTS,
+    WIDTH,
+)
+from kaiju_guardians.gameplay.splash_screen import Lobby, draw_splash
 
 try:
     from kaiju_guardians.utils.pygame_compat import pygame
 except ImportError:  # Rules and tests also run without a display dependency.
     pygame = None
-
-WIDTH, HEIGHT = 960, 540
-ROLES = ("Godzilla", "Kong", "Suko")
-STARTS = ((120.0, 270.0), (120.0, 320.0), (120.0, 220.0))
-SPEEDS = (220, 245, 270)
-PULSE_RADII = (105, 88, 76)
 
 
 @dataclass
@@ -61,6 +66,19 @@ class Encounter:
     )
     status: str = "playing"
 
+    @classmethod
+    def with_party(cls, roles: list[str], player_count: int) -> Encounter:
+        """Build a repeatable encounter with lobby-selected characters."""
+        if sorted(roles) != sorted(ROLES):
+            raise ValueError("Each character must be assigned once")
+        if not 1 <= player_count <= 3:
+            raise ValueError("Player count must be from one to three")
+        game = cls()
+        for index, player in enumerate(game.players):
+            player.role = roles[index]
+            player.active = index < player_count
+        return game
+
     def toggle_player(self, index: int) -> bool:
         """Allow drop-in/out while retaining at least one local guardian."""
         if self.status != "playing" or not 0 <= index < len(self.players):
@@ -74,7 +92,7 @@ class Encounter:
         return True
 
     def update(
-        self, dt: float, inputs: dict[int, tuple[float, float, bool]]
+        self, dt: float, inputs: Mapping[int, tuple[float, float, bool]]
     ) -> None:
         if self.status != "playing":
             return
@@ -83,7 +101,7 @@ class Encounter:
             if not player.alive:
                 continue
             controls = inputs.get(index, (0, 0, False))
-            self._update_player(index, player, dt, controls)
+            self._update_player(player, dt, controls)
         living = [player for player in self.players if player.alive]
         for enemy in self.enemies:
             if enemy.alive and living:
@@ -104,7 +122,6 @@ class Encounter:
 
     def _update_player(
         self,
-        index: int,
         player: Player,
         dt: float,
         controls: tuple[float, float, bool],
@@ -114,8 +131,9 @@ class Encounter:
         player.damage_cooldown = max(0.0, player.damage_cooldown - dt)
         horizontal, vertical, attack = controls
         length = hypot(horizontal, vertical)
+        role_index = ROLES.index(player.role)
         if length:
-            speed = SPEEDS[index] * dt / length
+            speed = SPEEDS[role_index] * dt / length
             player.x = min(910, max(50, player.x + horizontal * speed))
             player.y = min(485, max(95, player.y + vertical * speed))
         if attack and player.attack_cooldown == 0:
@@ -123,7 +141,7 @@ class Encounter:
             player.attack_flash = 0.22
             for enemy in self.enemies:
                 distance = hypot(enemy.x - player.x, enemy.y - player.y)
-                if enemy.alive and distance < PULSE_RADII[index]:
+                if enemy.alive and distance < PULSE_RADII[role_index]:
                     enemy.alive = False
         self.crystals = [
             crystal for crystal in self.crystals
@@ -146,7 +164,7 @@ class Encounter:
 
 
 def run(resolution: tuple[int, int] = (960, 540)) -> int:
-    """Open local co-op; one player is active until others join."""
+    """Open the character lobby and then the local cooperative encounter."""
     if pygame is None:
         raise RuntimeError("Pygame CE is required to launch the game")
     pygame.init()
@@ -156,7 +174,9 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
     clock = pygame.time.Clock()
     title = pygame.font.Font(None, 48)
     body = pygame.font.Font(None, 28)
+    lobby = Lobby()
     encounter = Encounter()
+    phase = "splash"
     running = True
     while running:
         dt = clock.tick(60) / 1000.0
@@ -165,25 +185,27 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
                 event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
             ):
                 running = False
-            elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-                encounter = Encounter()
-            elif event.type == pygame.KEYDOWN and event.key in (
-                pygame.K_1, pygame.K_2, pygame.K_3
-            ):
-                encounter.toggle_player(event.key - pygame.K_1)
-        keys = pygame.key.get_pressed()
-        encounter.update(dt, {
-            0: (int(keys[pygame.K_d]) - int(keys[pygame.K_a]),
-                int(keys[pygame.K_s]) - int(keys[pygame.K_w]),
-                bool(keys[pygame.K_SPACE])),
-            1: (int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT]),
-                int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP]),
-                bool(keys[pygame.K_RCTRL])),
-            2: (int(keys[pygame.K_l]) - int(keys[pygame.K_j]),
-                int(keys[pygame.K_k]) - int(keys[pygame.K_i]),
-                bool(keys[pygame.K_RETURN])),
-        })
-        _draw(canvas, encounter, pygame, title, body)
+            elif phase == "splash":
+                if _handle_splash_event(lobby, event, screen):
+                    encounter = Encounter.with_party(
+                        lobby.roles, lobby.player_count
+                    )
+                    phase = "playing"
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r:
+                    encounter = Encounter.with_party(
+                        lobby.roles, lobby.player_count
+                    )
+                elif event.key == pygame.K_m:
+                    phase = "splash"
+                elif event.key in (pygame.K_1, pygame.K_2, pygame.K_3):
+                    encounter.toggle_player(event.key - pygame.K_1)
+        if phase == "splash":
+            draw_splash(canvas, lobby, pygame, title, body)
+        else:
+            keys = pygame.key.get_pressed()
+            encounter.update(dt, _read_controls(keys))
+            _draw(canvas, encounter, pygame, title, body)
         size = screen.get_size()
         scale = min(size[0] / WIDTH, size[1] / HEIGHT)
         image = pygame.transform.smoothscale(
@@ -194,6 +216,61 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
         pygame.display.flip()
     pygame.quit()
     return 0
+
+
+def _handle_splash_event(lobby: Lobby, event: Any, screen: Any) -> bool:
+    """Apply splash input and return True when Start is chosen."""
+    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        point = _canvas_point(screen, event.pos)
+        return bool(point and lobby.click(*point))
+    if event.type != pygame.KEYDOWN:
+        return False
+    if event.key == pygame.K_RETURN:
+        return True
+    if event.key in (pygame.K_1, pygame.K_2, pygame.K_3):
+        lobby.set_player_count(event.key - pygame.K_1 + 1)
+    elif event.key == pygame.K_LEFT:
+        lobby.cycle_role(-1)
+    elif event.key == pygame.K_RIGHT:
+        lobby.cycle_role(1)
+    elif event.key == pygame.K_TAB:
+        next_slot = (lobby.selected_slot + 1) % lobby.player_count
+        lobby.select_slot(next_slot)
+    return False
+
+
+def _read_controls(keys: Any) -> dict[int, tuple[int, int, bool]]:
+    return {
+        0: (
+            int(keys[pygame.K_d]) - int(keys[pygame.K_a]),
+            int(keys[pygame.K_s]) - int(keys[pygame.K_w]),
+            bool(keys[pygame.K_SPACE]),
+        ),
+        1: (
+            int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT]),
+            int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP]),
+            bool(keys[pygame.K_RCTRL]),
+        ),
+        2: (
+            int(keys[pygame.K_l]) - int(keys[pygame.K_j]),
+            int(keys[pygame.K_k]) - int(keys[pygame.K_i]),
+            bool(keys[pygame.K_RETURN]),
+        ),
+    }
+
+
+def _canvas_point(
+    screen: Any, position: tuple[int, int]
+) -> tuple[int, int] | None:
+    width, height = screen.get_size()
+    scale = min(width / WIDTH, height / HEIGHT)
+    left = (width - WIDTH * scale) / 2
+    top = (height - HEIGHT * scale) / 2
+    x = int((position[0] - left) / scale)
+    y = int((position[1] - top) / scale)
+    if 0 <= x < WIDTH and 0 <= y < HEIGHT:
+        return x, y
+    return None
 
 
 def _draw(
@@ -261,10 +338,10 @@ def _draw_enemies(surface: Any, game: Encounter, pg: Any) -> None:
 def _draw_players(
     surface: Any, game: Encounter, pg: Any, body: Any
 ) -> None:
-    colors = ((125, 219, 169), (247, 190, 101), (126, 197, 248))
     for index, player in enumerate(game.players):
         if player.active:
-            _draw_player(surface, player, index, colors[index], pg)
+            role_index = ROLES.index(player.role)
+            _draw_player(surface, player, role_index, COLORS[role_index], pg)
             center = (int(player.x), int(player.y) - 6)
             label = body.render(str(index + 1), True, (8, 31, 40))
             surface.blit(label, label.get_rect(center=center))
@@ -327,7 +404,7 @@ def _draw_end_screen(
         else "The shadows overwhelmed you."
     )
     lines = ((title, message, 220), (body, subtitle, 275),
-             (body, "R replay   ESC quit", 315))
+             (body, "R replay   M menu   ESC quit", 315))
     for font, line, y in lines:
         image = font.render(line, True, (162, 244, 205))
         surface.blit(image, image.get_rect(center=(WIDTH // 2, y)))

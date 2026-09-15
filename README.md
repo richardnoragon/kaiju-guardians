@@ -51,14 +51,19 @@ A family-friendly cooperative action-adventure game featuring heroic kaiju prote
    python -m kaiju_guardians
    ```
 
-The default launch is a local cooperative first playable for one to three players
-in the Temple Clearing. Player 1 (Godzilla) starts alone with WASD and Space.
-Press 2 to join or leave as Kong (arrow keys and Right Ctrl), or 3 as Suko
-(IJKL and Enter). Keys 1, 2, and 3 toggle each player; one guardian always stays
-active. Together, collect three crystals, clear three shadows with short-range
+The default launch opens a splash screen for the local cooperative first playable.
+It explains the objectives, controls, and each character's strengths. Choose one
+to three players and assign Godzilla, Kong, and Suko to the active player slots
+with the mouse. With the keyboard, use 1–3 to set the player count, Tab to select
+a slot, Left/Right to change its character, and Enter to start. Each character is
+assigned once. Player 1 uses WASD and Space; player 2 uses arrow keys and Right
+Ctrl; player 3 uses IJKL and Enter. During play, keys 1–3 toggle players in or
+out; one guardian always stays active. Together, collect three crystals, clear
+three shadows with short-range
 pulses, and enter the beacon on the right. Each guardian has separate health;
 the encounter ends in defeat when all active guardians are knocked out. R
-restarts and Escape quits. Victory and defeat can both be replayed. The
+restarts the chosen team, M returns to the splash screen, and Escape quits.
+Victory and defeat can both be replayed. The
 encounter uses original graphics drawn by Pygame and scales to the window size.
 Use `--resolution 1280x720` to choose a window size. The previous framework is
 available with `--legacy --windowed` for development.
