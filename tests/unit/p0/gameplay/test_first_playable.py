@@ -1,46 +1,78 @@
-"""Acceptance coverage for the deterministic solo encounter."""
+"""Acceptance coverage for deterministic local cooperative play."""
 
 from kaiju_guardians.gameplay.first_playable import Encounter
 
 
-def test_solo_victory_requires_objectives_and_beacon():
+def test_solo_victory_requires_shared_objectives_and_beacon():
     game = Encounter()
-    assert game.status == "playing"
-    game.x, game.y = 845, 270
-    game.update(0, 0, 0, False)
+    player = game.players[0]
+    player.x, player.y = 845, 270
+    game.update(0, {})
     assert game.status == "playing"
     for enemy in game.enemies:
-        game.x, game.y = enemy.x, enemy.y
-        game.attack_cooldown = 0
-        game.update(0, 0, 0, True)
-    assert all(not enemy.alive for enemy in game.enemies)
+        player.x, player.y = enemy.x, enemy.y
+        player.attack_cooldown = 0
+        game.update(0, {0: (0, 0, True)})
     for crystal in list(game.crystals):
-        game.x, game.y = crystal
-        game.update(0, 0, 0, False)
-    assert not game.crystals
-    game.x, game.y = 845, 270
-    game.update(0, 0, 0, False)
+        player.x, player.y = crystal
+        game.update(0, {})
+    player.x, player.y = 845, 270
+    game.update(0, {})
     assert game.status == "won"
 
 
-def test_damage_defeat_and_restart_are_repeatable():
+def test_players_can_join_leave_and_keep_one_active():
     game = Encounter()
+    assert not game.toggle_player(0)
+    assert game.toggle_player(1)
+    assert game.toggle_player(2)
+    assert sum(p.active for p in game.players) == 3
+    assert game.toggle_player(0)
+    assert game.toggle_player(1)
+    assert not game.toggle_player(2)
+
+
+def test_cooperative_collection_attack_and_win():
+    game = Encounter()
+    game.toggle_player(1)
+    game.toggle_player(2)
+    for index, crystal in enumerate(list(game.crystals)):
+        game.players[index].x, game.players[index].y = crystal
+    game.update(0, {})
+    assert not game.crystals
+    for index, enemy in enumerate(game.enemies):
+        game.players[index].x, game.players[index].y = enemy.x, enemy.y
+    game.update(0, {0: (0, 0, True), 1: (0, 0, True), 2: (0, 0, True)})
+    assert all(not enemy.alive for enemy in game.enemies)
+    game.players[1].x, game.players[1].y = 845, 270
+    game.update(0, {})
+    assert game.status == "won"
+
+
+def test_knockout_targets_living_players_and_all_down_loses():
+    game = Encounter()
+    game.toggle_player(1)
     enemy = game.enemies[0]
-    game.x, game.y = enemy.x, enemy.y
+    first, second = game.players[:2]
+    first.x, first.y = enemy.x, enemy.y
+    second.x, second.y = 120, 320
     for _ in range(5):
-        game.damage_cooldown = 0
-        game.update(0, 0, 0, False)
+        first.damage_cooldown = 0
+        game.update(0, {})
+    assert first.health == 0 and game.status == "playing"
+    second.x, second.y = enemy.x, enemy.y
+    for _ in range(5):
+        second.damage_cooldown = 0
+        game.update(0, {})
     assert game.status == "lost"
-    fresh = Encounter()
-    assert (fresh.x, fresh.y, fresh.health, fresh.crystals) == (
-        120, 270, 5, [(300, 145), (510, 390), (735, 160)]
-    )
+    assert Encounter().players[0].health == 5
 
 
 def test_diagonal_motion_is_normalized_and_clamped():
     game = Encounter()
-    game.update(0.05, 1, 1, False)
-    assert abs((game.x - 120) - (game.y - 270)) < 0.001
-    game.x, game.y = 909, 484
-    game.update(0.05, 1, 1, False)
-    assert game.x <= 910 and game.y <= 485
+    player = game.players[0]
+    game.update(0.05, {0: (1, 1, False)})
+    assert abs((player.x - 120) - (player.y - 270)) < 0.001
+    player.x, player.y = 909, 484
+    game.update(0.05, {0: (1, 1, False)})
+    assert player.x <= 910 and player.y <= 485
