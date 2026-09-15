@@ -51,6 +51,14 @@ A family-friendly cooperative action-adventure game featuring heroic kaiju prote
    python -m kaiju_guardians
    ```
 
+The default launch is a single-player first playable in the Temple Clearing. Move
+with WASD or the arrow keys, use Space for a short-range pulse, collect three
+crystals, clear three shadows, and enter the beacon on the right. You can restart
+with R and quit with Escape. A victory and a defeat can both be replayed. The
+encounter uses original graphics drawn by Pygame and scales to the window size.
+Use `--resolution 1280x720` to choose a window size. The previous framework is
+available with `--legacy --windowed` for development.
+
 ### Development Setup
 
 For development work, install with development dependencies:
