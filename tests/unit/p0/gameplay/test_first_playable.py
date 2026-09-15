@@ -1,6 +1,55 @@
 """Acceptance coverage for deterministic local cooperative play."""
 
-from kaiju_guardians.gameplay.first_playable import Encounter
+from types import SimpleNamespace
+
+from kaiju_guardians.gameplay.first_playable import Encounter, _draw
+
+
+class DummySurface:
+    def fill(self, *_args, **_kwargs):
+        pass
+
+    def blit(self, *_args, **_kwargs):
+        pass
+
+
+class DummyFont:
+    def __init__(self):
+        self.rendered = []
+
+    def render(self, text, *_args, **_kwargs):
+        self.rendered.append(text)
+        return DummyImage(text)
+
+
+class DummyImage:
+    def __init__(self, text):
+        self.text = text
+
+    def get_rect(self, **_kwargs):
+        return SimpleNamespace()
+
+
+class DummyDraw:
+    @staticmethod
+    def line(*_args, **_kwargs):
+        pass
+
+    @staticmethod
+    def rect(*_args, **_kwargs):
+        pass
+
+    @staticmethod
+    def circle(*_args, **_kwargs):
+        pass
+
+    @staticmethod
+    def polygon(*_args, **_kwargs):
+        pass
+
+    @staticmethod
+    def ellipse(*_args, **_kwargs):
+        pass
 
 
 def test_solo_victory_requires_shared_objectives_and_beacon():
@@ -66,6 +115,31 @@ def test_knockout_targets_living_players_and_all_down_loses():
         game.update(0, {})
     assert game.status == "lost"
     assert Encounter().players[0].health == 5
+
+
+def test_inactive_zero_health_player_cannot_rejoin():
+    game = Encounter()
+    game.toggle_player(1)
+    player = game.players[1]
+    player.health = 0
+    player.active = False
+
+    assert not game.toggle_player(1)
+    assert player.health == 0
+    assert not player.active
+
+
+def test_shadow_counter_reports_cleared_progress():
+    game = Encounter()
+    game.crystals.pop()
+    game.enemies[0].alive = False
+    body = DummyFont()
+    title = DummyFont()
+    pg = SimpleNamespace(draw=DummyDraw(), SRCALPHA=1)
+
+    _draw(DummySurface(), game, pg, title, body)
+
+    assert "CRYSTALS 1/3    SHADOWS 1/3" in body.rendered
 
 
 def test_diagonal_motion_is_normalized_and_clamped():

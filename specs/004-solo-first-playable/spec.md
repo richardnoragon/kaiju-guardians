@@ -5,7 +5,9 @@ Godzilla, Kong, and Suko can join or leave during play; the last active guardian
 cannot leave. Each has independent movement, pulse range, cooldown, and health.
 The team shares three crystals, three shadows, and one beacon. Any living
 guardian may complete the beacon objective. Five hits knock out a guardian;
-defeat occurs only when no active guardian remains alive. Victory and defeat
+defeat occurs only when no active guardian remains alive. A knocked-out
+guardian cannot rejoin until the encounter restarts. The HUD counts crystals
+collected and shadows cleared. Victory and defeat
 offer a repeatable restart. The layout is fixed and requires no account or
 network session.
 
