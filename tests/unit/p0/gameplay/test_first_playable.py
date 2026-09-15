@@ -175,3 +175,63 @@ def test_arrow_keys_move_solo_player_and_switch_to_player_two(monkeypatch):
     coop.update(0.05, playable._read_controls(keys, True))
     assert coop.players[0].x == 120
     assert coop.players[1].x > 120
+
+
+def test_beacon_is_visible_and_opens_playable_second_level():
+    game = Encounter()
+    body = DummyFont()
+    title = DummyFont()
+    pg = SimpleNamespace(
+        draw=DummyDraw(), SRCALPHA=1,
+        Surface=lambda *_args: DummySurface(),
+    )
+    _draw(DummySurface(), game, pg, title, body)
+    assert "BEACON LOCKED" in body.rendered
+    assert game.advance() is None
+
+    game.crystals.clear()
+    for enemy in game.enemies:
+        enemy.alive = False
+    ready_text = DummyFont()
+    _draw(DummySurface(), game, pg, title, ready_text)
+    assert "BEACON READY" in ready_text.rendered
+    game.players[0].x, game.players[0].y = game.beacon
+    game.update(0, {})
+    assert game.status == "won"
+    victory_text = DummyFont()
+    _draw(DummySurface(), game, pg, title, victory_text)
+    assert "N or ENTER: next level   R: replay   M: menu" in (
+        victory_text.rendered
+    )
+
+    caverns = game.advance()
+    assert caverns is not None
+    assert caverns.level == 2
+    assert caverns.status == "playing"
+    assert caverns.beacon != game.beacon
+    assert len(caverns.crystals) == 3
+    assert len(caverns.enemies) == 3
+    caverns.crystals.clear()
+    for enemy in caverns.enemies:
+        enemy.alive = False
+    caverns.players[0].x, caverns.players[0].y = caverns.beacon
+    caverns.update(0, {})
+    assert caverns.status == "won"
+    assert caverns.advance() is None
+
+
+def test_advancing_keeps_the_current_cooperative_party():
+    game = Encounter.with_party(["Suko", "Kong", "Godzilla"], 2)
+    game.toggle_player(0)
+    game.crystals.clear()
+    for enemy in game.enemies:
+        enemy.alive = False
+    game.players[1].x, game.players[1].y = game.beacon
+    game.update(0, {})
+    next_game = game.advance()
+    assert next_game is not None
+    active = [player.active for player in next_game.players]
+    assert active == [False, True, False]
+    assert [player.role for player in next_game.players] == [
+        "Suko", "Kong", "Godzilla"
+    ]

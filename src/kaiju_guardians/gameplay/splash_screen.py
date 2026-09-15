@@ -98,7 +98,7 @@ def draw_splash(
           (128, 205, 194), (40, 70))
     _text(surface, body, "Collect 3 crystals. Defeat 3 shadows with",
           (228, 242, 234), (40, 101))
-    _text(surface, body, "your pulse. Enter the beacon to win.",
+    _text(surface, body, "your pulse. Step into the exit beacon.",
           (228, 242, 234), (40, 126))
     _text(surface, body, "PLAYERS", (220, 238, 228), (526, 75))
     _draw_counts(surface, lobby, pg, body)
@@ -106,7 +106,7 @@ def draw_splash(
     _draw_cards(surface, lobby, pg, title, body)
     _text(surface, body, "5 hits knock out a guardian. Team loses when",
           (215, 231, 224), (40, 427))
-    _text(surface, body, "all players fall. R restarts; ESC quits.",
+    _text(surface, body, "all players fall. N opens level 2 after victory.",
           (215, 231, 224), (40, 453))
     _text(surface, body, "Click or use 1-3, TAB, LEFT/RIGHT; ENTER starts.",
           (128, 205, 194), (40, 489))

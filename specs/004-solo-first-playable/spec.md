@@ -9,11 +9,17 @@ character selection.
 Godzilla, Kong, and Suko can join or leave during play; the last active guardian
 cannot leave. Each has independent movement, pulse range, cooldown, and health.
 The team shares three crystals, three shadows, and one beacon. Any living
-guardian may complete the beacon objective. Five hits knock out a guardian;
+guardian may complete the beacon objective. The exit beacon is labeled while
+locked and ready, remains visible in both states, and lights up once the shared
+objectives are complete. Level one completion opens the victory screen; N or
+Enter advances to a playable Crystal Caverns level with its own layout,
+objectives, and beacon. Level two completion ends this first playable. The
+current team and character assignments carry into level two with fresh health.
+Five hits knock out a guardian;
 defeat occurs only when no active guardian remains alive. A knocked-out
 guardian cannot rejoin until the encounter restarts. The HUD counts crystals
 collected and shadows cleared. Victory and defeat
-offer a repeatable restart. The layout is fixed and requires no account or
+offer a repeatable restart of the current level. The layouts are fixed and require no account or
 network session.
 
 The graphics are drawn with Pygame primitives at a 960×540 logical size and
@@ -35,8 +41,10 @@ the main Pygame thread and contains no background tasks.
 Acceptance: launch `python -m kaiju_guardians`, join Kong and Suko with 2 and 3,
 choose a different character for player one on the splash screen, confirm the
 chosen movement and pulse rules in play, return with M, and restart with R;
-collect crystals and pulse shadows with separate players, reach the beacon, and
-see victory; leave a player with the number key, restart with R, let all active
+collect crystals and pulse shadows with separate players, step into the clearly
+labeled ready beacon, press N to enter Crystal Caverns, complete its beacon,
+and see the final victory; leave a player with the number key, restart with R,
+let all active
 guardians take five hits and see defeat, then quit with Escape. Solo play must
 remain possible. Unit tests under `tests/unit/p0/gameplay/` cover
 the deterministic rules. Manual frame capture on the target hardware is needed

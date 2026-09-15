@@ -9,6 +9,7 @@ from typing import Any, Mapping
 from kaiju_guardians.gameplay.first_playable_content import (
     COLORS,
     HEIGHT,
+    LEVELS,
     PULSE_RADII,
     ROLES,
     SPEEDS,
@@ -57,27 +58,48 @@ class Encounter:
         ]
     )
     crystals: list[tuple[float, float]] = field(
-        default_factory=lambda: [(300, 145), (510, 390), (735, 160)]
+        default_factory=lambda: list(LEVELS[0].crystals)
     )
     enemies: list[Enemy] = field(
-        default_factory=lambda: [
-            Enemy(390, 255), Enemy(680, 330), Enemy(790, 260)
-        ]
+        default_factory=lambda: [Enemy(x, y) for x, y in LEVELS[0].enemies]
     )
     status: str = "playing"
+    level: int = 1
+
+    @property
+    def beacon(self) -> tuple[float, float]:
+        return LEVELS[self.level - 1].beacon
 
     @classmethod
-    def with_party(cls, roles: list[str], player_count: int) -> Encounter:
+    def with_party(
+        cls, roles: list[str], player_count: int, level: int = 1
+    ) -> Encounter:
         """Build a repeatable encounter with lobby-selected characters."""
         if sorted(roles) != sorted(ROLES):
             raise ValueError("Each character must be assigned once")
         if not 1 <= player_count <= 3:
             raise ValueError("Player count must be from one to three")
+        if not 1 <= level <= len(LEVELS):
+            raise ValueError("Unknown level")
         game = cls()
+        layout = LEVELS[level - 1]
+        game.level = level
+        game.crystals = list(layout.crystals)
+        game.enemies = [Enemy(x, y) for x, y in layout.enemies]
         for index, player in enumerate(game.players):
             player.role = roles[index]
             player.active = index < player_count
         return game
+
+    def advance(self) -> Encounter | None:
+        """Open the next fixed level after activating this one's beacon."""
+        if self.status != "won" or self.level == len(LEVELS):
+            return None
+        roles = [player.role for player in self.players]
+        next_game = self.with_party(roles, 1, self.level + 1)
+        for old, new in zip(self.players, next_game.players):
+            new.active = old.active
+        return next_game
 
     def toggle_player(self, index: int) -> bool:
         """Allow drop-in/out while retaining at least one local guardian."""
@@ -114,7 +136,10 @@ class Encounter:
             not self.crystals
             and cleared
             and any(
-                player.alive and hypot(player.x - 845, player.y - 270) < 55
+                player.alive and hypot(
+                    player.x - self.beacon[0],
+                    player.y - self.beacon[1],
+                ) < 55
                 for player in self.players
             )
         ):
@@ -194,8 +219,12 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
                     encounter = Encounter.with_party(
-                        lobby.roles, lobby.player_count
+                        lobby.roles, lobby.player_count, encounter.level
                     )
+                elif event.key in (pygame.K_n, pygame.K_RETURN):
+                    next_encounter = encounter.advance()
+                    if next_encounter is not None:
+                        encounter = next_encounter
                 elif event.key == pygame.K_m:
                     phase = "splash"
                 elif event.key in (pygame.K_1, pygame.K_2, pygame.K_3):
@@ -287,8 +316,8 @@ def _draw(
     surface: Any, game: Encounter, pg: Any, title: Any, body: Any
 ) -> None:
     """Draw original graphics using small, independent scene layers."""
-    _draw_background(surface, pg)
-    _draw_beacon(surface, game, pg)
+    _draw_background(surface, game, pg)
+    _draw_beacon(surface, game, pg, body)
     _draw_crystals(surface, game, pg)
     _draw_enemies(surface, game, pg)
     _draw_players(surface, game, pg, body)
@@ -297,8 +326,9 @@ def _draw(
         _draw_end_screen(surface, game, pg, title, body)
 
 
-def _draw_background(surface: Any, pg: Any) -> None:
-    surface.fill((20, 47, 61))
+def _draw_background(surface: Any, game: Encounter, pg: Any) -> None:
+    layout = LEVELS[game.level - 1]
+    surface.fill(layout.background)
     for column in range(0, WIDTH, 48):
         pg.draw.line(surface, (24, 59, 68),
                      (column, 75), (column + 90, HEIGHT), 2)
@@ -310,18 +340,34 @@ def _draw_background(surface: Any, pg: Any) -> None:
                          (610, 450, 38)):
         pg.draw.circle(surface, (39, 92, 88), (x, y), radius)
         pg.draw.circle(surface, (62, 142, 125), (x, y), radius, 3)
+    if game.level == 2:
+        for x in (210, 570, 760):
+            points = ((x - 30, 495), (x, 415), (x + 32, 495))
+            pg.draw.polygon(surface, (54, 84, 125), points)
+            pg.draw.line(surface, layout.accent,
+                         (x, 415), (x + 12, 475), 3)
 
 
-def _draw_beacon(surface: Any, game: Encounter, pg: Any) -> None:
+def _draw_beacon(
+    surface: Any, game: Encounter, pg: Any, body: Any
+) -> None:
     ready = not game.crystals and all(
         not enemy.alive for enemy in game.enemies
     )
-    ring = (103, 227, 184) if ready else (84, 113, 126)
-    gem = (138, 246, 203) if ready else (87, 126, 137)
-    pg.draw.circle(surface, (34, 60, 71), (845, 270), 47)
-    pg.draw.circle(surface, ring, (845, 270), 40, 5)
+    x, y = (int(value) for value in game.beacon)
+    accent = LEVELS[game.level - 1].accent
+    ring = accent if ready else (126, 150, 163)
+    gem = (230, 255, 239) if ready else (148, 178, 193)
+    pg.draw.circle(surface, (20, 42, 56), (x, y), 62)
+    pg.draw.circle(surface, ring, (x, y), 58, 6)
+    pg.draw.circle(surface, ring, (x, y), 44, 3)
     pg.draw.polygon(surface, gem,
-                    ((845, 239), (865, 270), (845, 301), (825, 270)))
+                    ((x, y - 38), (x + 26, y),
+                     (x, y + 38), (x - 26, y)))
+    label = "BEACON READY" if ready else "BEACON LOCKED"
+    _put_text(surface, body, label, (229, 247, 235), (x - 86, y - 91))
+    hint = "STEP INSIDE" if ready else "CLEAR OBJECTIVES"
+    _put_text(surface, body, hint, (208, 233, 222), (x - 86, y + 69))
 
 
 def _draw_crystals(surface: Any, game: Encounter, pg: Any) -> None:
@@ -376,7 +422,9 @@ def _draw_player(
 
 
 def _draw_hud(surface: Any, game: Encounter, body: Any) -> None:
-    _put_text(surface, body, "KAIJU GUARDIANS  /  TEMPLE CLEARING",
+    zone = LEVELS[game.level - 1].name
+    heading = f"KAIJU GUARDIANS  /  LEVEL {game.level}: {zone}"
+    _put_text(surface, body, heading,
               (203, 248, 224), (24, 18))
     cleared = sum(not enemy.alive for enemy in game.enemies)
     progress = f"CRYSTALS {3 - len(game.crystals)}/3    SHADOWS {cleared}/3"
@@ -408,13 +456,20 @@ def _draw_end_screen(
     overlay = pg.Surface((WIDTH, HEIGHT), pg.SRCALPHA)
     overlay.fill((7, 23, 34, 205))
     surface.blit(overlay, (0, 0))
-    message = "TEMPLE SAVED!" if game.status == "won" else "GUARDIANS DOWN"
-    subtitle = (
-        "You restored the beacon." if game.status == "won"
-        else "The shadows overwhelmed you."
-    )
+    if game.status == "won" and game.level == 1:
+        message = "TEMPLE SAVED!"
+        subtitle = "Beacon restored. Crystal Caverns await."
+        action = "N or ENTER: next level   R: replay   M: menu"
+    elif game.status == "won":
+        message = "CAVERNS SAVED!"
+        subtitle = "Both beacons restored. Earth is safe."
+        action = "R replay   M menu   ESC quit"
+    else:
+        message = "GUARDIANS DOWN"
+        subtitle = "The shadows overwhelmed you."
+        action = "R replay   M menu   ESC quit"
     lines = ((title, message, 220), (body, subtitle, 275),
-             (body, "R replay   M menu   ESC quit", 315))
+             (body, action, 315))
     for font, line, y in lines:
         image = font.render(line, True, (162, 244, 205))
         surface.blit(image, image.get_rect(center=(WIDTH // 2, y)))
