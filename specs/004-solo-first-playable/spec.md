@@ -1,5 +1,15 @@
 # Local Cooperative First Playable
 
+The first playable requires a local username before normal play. A profile
+screen creates a named account or continues a saved checkpoint. Usernames are
+3–24 safe characters with a letter first; the `developer` name is reserved.
+Each account has one versioned JSON file under the user data directory, with
+an environment override for test isolation. A victory screen offers a clickable
+Save button and S shortcut after each level. The checkpoint records the next
+level, character assignments, active slots, and final completion. Continue
+restores that team at the level start with fresh health. In-progress movement,
+damage, and objectives are deliberately outside these completed-level saves.
+
 The first playable starts with one local player defending a Temple Clearing.
 Before play, a splash screen explains the mission, win/loss conditions, controls,
 and each character's speed and pulse style. Players choose one to three slots
@@ -19,8 +29,16 @@ Five hits knock out a guardian;
 defeat occurs only when no active guardian remains alive. A knocked-out
 guardian cannot rejoin until the encounter restarts. The HUD counts crystals
 collected and shadows cleared. Victory and defeat
-offer a repeatable restart of the current level. The layouts are fixed and require no account or
-network session.
+offer a repeatable restart of the current level. The layouts are fixed and
+require no network session.
+
+The local `developer` profile is enabled only when
+`KAIJU_GUARDIANS_DEV_MODE=1`. Its GUI level picker can open either level without
+playing preceding levels. It is a local testing shortcut, not a password based
+administrator identity, and it does not write player checkpoints. This profile
+store is isolated from the existing numbered-slot SaveManager because the first
+playable requires username ownership. File operations occur on the main thread
+only at profile choice or explicit Save; no networking or background tasks run.
 
 The graphics are drawn with Pygame primitives at a 960×540 logical size and
 scale to the window. HUD text and the end screens state objectives and controls.
@@ -38,7 +56,11 @@ events through the core dispatcher. Online synchronization is outside this local
 first playable. There is one encounter instance per local session; it runs on
 the main Pygame thread and contains no background tasks.
 
-Acceptance: launch `python -m kaiju_guardians`, join Kong and Suko with 2 and 3,
+Acceptance: create a username, launch the campaign, save after level one, exit,
+reopen with the same username and Continue, and verify Crystal Caverns and the
+saved team. Save after level two and verify the completion record. Enable local
+dev mode and enter level two directly without playing level one. Join Kong and
+Suko with 2 and 3,
 choose a different character for player one on the splash screen, confirm the
 chosen movement and pulse rules in play, return with M, and restart with R;
 collect crystals and pulse shadows with separate players, step into the clearly

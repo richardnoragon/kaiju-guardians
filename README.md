@@ -51,7 +51,17 @@ A family-friendly cooperative action-adventure game featuring heroic kaiju prote
    python -m kaiju_guardians
    ```
 
-The default launch opens a splash screen for the local cooperative first playable.
+The default launch first asks for a **username** (3–24 letters, numbers, `_`, or
+`-`). Choose **Create / New Game** to open character selection. After clearing
+each level, press **S** or click **Save Progress** on the victory screen. Enter
+the same username next time and choose **Continue Save** (or press F5) to resume
+at the saved level with the saved team. Saving after level one resumes in Crystal
+Caverns; saving after level two records completion and allows replay of level two.
+Profiles are stored under `~/.local/share/kaiju-guardians/profiles/` on Linux
+(or under `XDG_DATA_HOME` when set). Set `KAIJU_GUARDIANS_SAVE_DIR` to use a
+different profile directory.
+
+After creating a username, the splash screen opens for the local cooperative first playable.
 It explains the objectives, controls, and each character's strengths. Choose one
 to three players and assign Godzilla, Kong, and Suko to the active player slots
 with the mouse. With the keyboard, use 1–3 to set the player count, Tab to select
@@ -71,6 +81,16 @@ Victory and defeat can both be replayed. The
 encounter uses original graphics drawn by Pygame and scales to the window size.
 Use `--resolution 1280x720` to choose a window size. The previous framework is
 available with `--legacy --windowed` for development.
+
+For local level testing, enable the built-in **developer** profile before launch:
+
+```bash
+KAIJU_GUARDIANS_DEV_MODE=1 python -m kaiju_guardians
+```
+
+The profile screen then shows a level picker. Select level 1 or 2 and click
+**Start Dev Level**, or use Left/Right and F10. The reserved username `developer`
+is available only in this explicit local dev mode and does not write player saves.
 
 ### Development Setup
 

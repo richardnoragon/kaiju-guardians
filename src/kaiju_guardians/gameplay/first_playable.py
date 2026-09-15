@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from math import hypot
+from os import environ
 from typing import Any, Mapping
 
 from kaiju_guardians.gameplay.first_playable_content import (
@@ -17,11 +18,24 @@ from kaiju_guardians.gameplay.first_playable_content import (
     WIDTH,
 )
 from kaiju_guardians.gameplay.splash_screen import Lobby, draw_splash
+from kaiju_guardians.gameplay.profile_screen import (
+    ProfileScreen,
+    draw_profile,
+)
+from kaiju_guardians.gameplay.profile_store import (
+    DEV_ENV,
+    DEV_USERNAME,
+    ProfileStore,
+    Progress,
+)
 
 try:
     from kaiju_guardians.utils.pygame_compat import pygame
 except ImportError:  # Rules and tests also run without a display dependency.
     pygame = None
+
+SAVE_BUTTON_RECT = (330, 365, 300, 55)
+NEXT_BUTTON_RECT = (660, 365, 230, 55)
 
 
 @dataclass
@@ -188,8 +202,119 @@ class Encounter:
             target.damage_cooldown = 1.0
 
 
+@dataclass
+class ProfileLaunch:
+    username: str
+    developer: bool
+    lobby: Lobby
+    encounter: Encounter
+    phase: str
+    notice: str = ""
+
+
+@dataclass
+class FirstPlayableSession:
+    """Own the profile, lobby, encounter, and their GUI transitions."""
+
+    store: ProfileStore
+    profile: ProfileScreen
+    lobby: Lobby = field(default_factory=Lobby)
+    encounter: Encounter = field(default_factory=Encounter)
+    username: str = ""
+    developer: bool = False
+    notice: str = ""
+    phase: str = "profile"
+    running: bool = True
+
+    def handle_event(self, event: Any, screen: Any) -> None:
+        if event.type == pygame.QUIT or (
+            event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
+        ):
+            self.running = False
+        elif self.phase == "profile":
+            self._profile_event(event, screen)
+        elif self.phase == "splash":
+            self._splash_event(event, screen)
+        else:
+            self._game_event(event, screen)
+
+    def _profile_event(self, event: Any, screen: Any) -> None:
+        action = _handle_profile_event(self.profile, event, screen)
+        if action is None:
+            return
+        try:
+            opened = _open_profile(self.store, self.profile, action)
+        except (OSError, ValueError) as exc:
+            self.profile.error = str(exc)
+            return
+        self.username = opened.username
+        self.developer = opened.developer
+        self.lobby = opened.lobby
+        self.encounter = opened.encounter
+        self.phase = opened.phase
+        self.notice = opened.notice
+
+    def _splash_event(self, event: Any, screen: Any) -> None:
+        if _handle_splash_event(self.lobby, event, screen):
+            self.encounter = Encounter.with_party(
+                self.lobby.roles, self.lobby.player_count
+            )
+            self.phase = "playing"
+
+    def _game_event(self, event: Any, screen: Any) -> None:
+        if event.type == pygame.KEYDOWN:
+            self._game_key(event.key)
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            point = _canvas_point(screen, event.pos)
+            if point and self.encounter.status == "won":
+                self.encounter, self.notice = _handle_won_click(
+                    self.store, self.username, self.encounter,
+                    self.developer, point, notice=self.notice
+                )
+
+    def _game_key(self, key: int) -> None:
+        if key == pygame.K_r:
+            self.encounter = Encounter.with_party(
+                self.lobby.roles, self.lobby.player_count,
+                self.encounter.level
+            )
+            self.notice = ""
+        elif key == pygame.K_s and self.encounter.status == "won":
+            self.notice = _save_checkpoint(
+                self.store, self.username, self.encounter,
+                self.developer
+            )
+        elif key in (pygame.K_n, pygame.K_RETURN):
+            next_game = self.encounter.advance()
+            if next_game is not None:
+                self.encounter = next_game
+                self.notice = ""
+        elif key == pygame.K_m:
+            self.phase = "profile" if self.developer else "splash"
+        elif key in (pygame.K_1, pygame.K_2, pygame.K_3):
+            self.encounter.toggle_player(key - pygame.K_1)
+
+    def draw(
+        self, canvas: Any, pg: Any,
+        title: Any, body: Any, dt: float
+    ) -> None:
+        if self.phase == "profile":
+            draw_profile(canvas, self.profile, pg, title, body)
+        elif self.phase == "splash":
+            draw_splash(canvas, self.lobby, pg, title, body)
+        else:
+            keys = pg.key.get_pressed()
+            player_two_active = self.encounter.players[1].active
+            controls = _read_controls(keys, player_two_active)
+            self.encounter.update(dt, controls)
+            _draw(
+                canvas, self.encounter, pg, title, body,
+                notice=self.notice, can_save=not self.developer
+            )
+
+
 def run(resolution: tuple[int, int] = (960, 540)) -> int:
-    """Open the character lobby and then the local cooperative encounter."""
+    """Open profiles, character selection, and the local encounter."""
     if pygame is None:
         raise RuntimeError("Pygame CE is required to launch the game")
     pygame.init()
@@ -199,43 +324,16 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
     clock = pygame.time.Clock()
     title = pygame.font.Font(None, 48)
     body = pygame.font.Font(None, 28)
-    lobby = Lobby()
-    encounter = Encounter()
-    phase = "splash"
-    running = True
-    while running:
+    session = FirstPlayableSession(
+        ProfileStore(),
+        ProfileScreen(developer_enabled=environ.get(DEV_ENV) == "1"),
+    )
+    pygame.key.start_text_input()
+    while session.running:
         dt = clock.tick(60) / 1000.0
         for event in pygame.event.get():
-            if event.type == pygame.QUIT or (
-                event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
-            ):
-                running = False
-            elif phase == "splash":
-                if _handle_splash_event(lobby, event, screen):
-                    encounter = Encounter.with_party(
-                        lobby.roles, lobby.player_count
-                    )
-                    phase = "playing"
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_r:
-                    encounter = Encounter.with_party(
-                        lobby.roles, lobby.player_count, encounter.level
-                    )
-                elif event.key in (pygame.K_n, pygame.K_RETURN):
-                    next_encounter = encounter.advance()
-                    if next_encounter is not None:
-                        encounter = next_encounter
-                elif event.key == pygame.K_m:
-                    phase = "splash"
-                elif event.key in (pygame.K_1, pygame.K_2, pygame.K_3):
-                    encounter.toggle_player(event.key - pygame.K_1)
-        if phase == "splash":
-            draw_splash(canvas, lobby, pygame, title, body)
-        else:
-            keys = pygame.key.get_pressed()
-            player_two_active = encounter.players[1].active
-            encounter.update(dt, _read_controls(keys, player_two_active))
-            _draw(canvas, encounter, pygame, title, body)
+            session.handle_event(event, screen)
+        session.draw(canvas, pygame, title, body, dt)
         size = screen.get_size()
         scale = min(size[0] / WIDTH, size[1] / HEIGHT)
         image = pygame.transform.smoothscale(
@@ -246,6 +344,117 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
         pygame.display.flip()
     pygame.quit()
     return 0
+
+
+def _open_profile(
+    store: ProfileStore, model: ProfileScreen, action: str
+) -> ProfileLaunch:
+    if action == "new":
+        store.create(model.username)
+        return ProfileLaunch(
+            model.username, False, Lobby(), Encounter(), "splash"
+        )
+    if action == "continue":
+        progress = store.load(model.username)
+        lobby, game = _restore_progress(progress)
+        return ProfileLaunch(
+            model.username, False, lobby, game,
+            "playing", "Saved checkpoint loaded"
+        )
+    if action == "developer" and model.developer_enabled:
+        game = Encounter.with_party(
+            list(ROLES), 1, model.developer_level
+        )
+        return ProfileLaunch(
+            DEV_USERNAME, True, Lobby(), game,
+            "playing", "Developer level access"
+        )
+    raise ValueError("Unknown profile action")
+
+
+def _handle_profile_event(
+    model: ProfileScreen, event: Any, screen: Any
+) -> str | None:
+    if event.type == pygame.TEXTINPUT:
+        model.add_text(event.text)
+        return None
+    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        point = _canvas_point(screen, event.pos)
+        return model.click(*point) if point else None
+    if event.type != pygame.KEYDOWN:
+        return None
+    if event.key == pygame.K_BACKSPACE:
+        model.backspace()
+    elif event.key == pygame.K_RETURN:
+        return "new"
+    elif event.key == pygame.K_F5:
+        return "continue"
+    elif event.key == pygame.K_F10 and model.developer_enabled:
+        return "developer"
+    elif event.key in (pygame.K_LEFT, pygame.K_RIGHT):
+        direction = 1 if event.key == pygame.K_RIGHT else -1
+        model.developer_level += direction
+        model.developer_level = max(
+            1, min(len(LEVELS), model.developer_level)
+        )
+    return None
+
+
+def _restore_progress(progress: Progress) -> tuple[Lobby, Encounter]:
+    progress.validate()
+    lobby = Lobby()
+    lobby.roles = list(progress.roles)
+    last_slot = max(
+        index + 1 for index, active in enumerate(progress.active) if active
+    )
+    lobby.set_player_count(last_slot)
+    game = Encounter.with_party(lobby.roles, last_slot, progress.level)
+    for player, active in zip(game.players, progress.active):
+        player.active = active
+    return lobby, game
+
+
+def _save_checkpoint(
+    store: ProfileStore, username: str,
+    game: Encounter, developer: bool
+) -> str:
+    if developer:
+        return "Developer sessions do not save"
+    players = game.players
+    roles = (players[0].role, players[1].role, players[2].role)
+    active = (players[0].active, players[1].active, players[2].active)
+    next_level = min(game.level + 1, len(LEVELS))
+    progress = Progress(
+        next_level, roles, active,
+        completed=game.level == len(LEVELS)
+    )
+    try:
+        store.save(username, progress)
+    except (OSError, ValueError) as exc:
+        return f"Save failed: {exc}"
+    if progress.completed:
+        return f"Saved for {username}: campaign complete"
+    return f"Saved for {username}: continue at level {next_level}"
+
+
+def _handle_won_click(
+    store: ProfileStore, username: str, game: Encounter,
+    developer: bool, point: tuple[int, int], *, notice: str
+) -> tuple[Encounter, str]:
+    if not developer and _rect_contains(SAVE_BUTTON_RECT, point):
+        return game, _save_checkpoint(store, username, game, developer)
+    if _rect_contains(NEXT_BUTTON_RECT, point):
+        next_game = game.advance()
+        if next_game is not None:
+            return next_game, ""
+    return game, notice
+
+
+def _rect_contains(
+    rect: tuple[int, int, int, int], point: tuple[int, int]
+) -> bool:
+    x, y, width, height = rect
+    return x <= point[0] < x + width and y <= point[1] < y + height
 
 
 def _handle_splash_event(lobby: Lobby, event: Any, screen: Any) -> bool:
@@ -313,7 +522,8 @@ def _canvas_point(
 
 
 def _draw(
-    surface: Any, game: Encounter, pg: Any, title: Any, body: Any
+    surface: Any, game: Encounter, pg: Any, title: Any, body: Any,
+    *, notice: str = "", can_save: bool = True
 ) -> None:
     """Draw original graphics using small, independent scene layers."""
     _draw_background(surface, game, pg)
@@ -323,7 +533,10 @@ def _draw(
     _draw_players(surface, game, pg, body)
     _draw_hud(surface, game, body)
     if game.status != "playing":
-        _draw_end_screen(surface, game, pg, title, body)
+        _draw_end_screen(
+            surface, game, pg, title, body,
+            notice=notice, can_save=can_save
+        )
 
 
 def _draw_background(surface: Any, game: Encounter, pg: Any) -> None:
@@ -451,7 +664,8 @@ def _put_text(
 
 def _draw_end_screen(
     surface: Any, game: Encounter, pg: Any,
-    title: Any, body: Any
+    title: Any, body: Any,
+    *, notice: str = "", can_save: bool = True
 ) -> None:
     overlay = pg.Surface((WIDTH, HEIGHT), pg.SRCALPHA)
     overlay.fill((7, 23, 34, 205))
@@ -473,3 +687,17 @@ def _draw_end_screen(
     for font, line, y in lines:
         image = font.render(line, True, (162, 244, 205))
         surface.blit(image, image.get_rect(center=(WIDTH // 2, y)))
+    if game.status == "won":
+        if can_save:
+            pg.draw.rect(surface, (101, 215, 167), SAVE_BUTTON_RECT,
+                         border_radius=10)
+            _put_text(surface, body, "S / CLICK: SAVE PROGRESS",
+                      (9, 40, 47), (356, 382))
+        if game.level < len(LEVELS):
+            pg.draw.rect(surface, (116, 184, 235), NEXT_BUTTON_RECT,
+                         border_radius=10)
+            _put_text(surface, body, "NEXT LEVEL  >",
+                      (9, 40, 47), (682, 382))
+    if notice:
+        image = body.render(notice, True, (228, 246, 220))
+        surface.blit(image, image.get_rect(center=(WIDTH // 2, 455)))
