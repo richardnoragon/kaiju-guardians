@@ -108,7 +108,8 @@ def test_knockout_targets_living_players_and_all_down_loses():
     for _ in range(5):
         first.damage_cooldown = 0
         game.update(0, {})
-    assert first.health == 0 and game.status == "playing"
+    assert first.health == 0
+    assert game.status == "playing"
     second.x, second.y = enemy.x, enemy.y
     for _ in range(5):
         second.damage_cooldown = 0
@@ -149,4 +150,5 @@ def test_diagonal_motion_is_normalized_and_clamped():
     assert abs((player.x - 120) - (player.y - 270)) < 0.001
     player.x, player.y = 909, 484
     game.update(0.05, {0: (1, 1, False)})
-    assert player.x <= 910 and player.y <= 485
+    assert player.x <= 910
+    assert player.y <= 485

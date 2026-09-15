@@ -92,12 +92,15 @@ class Encounter:
             self.status = "lost"
             return
         cleared = all(not enemy.alive for enemy in self.enemies)
-        if not self.crystals and cleared:
-            if any(
+        if (
+            not self.crystals
+            and cleared
+            and any(
                 player.alive and hypot(player.x - 845, player.y - 270) < 55
                 for player in self.players
-            ):
-                self.status = "won"
+            )
+        ):
+            self.status = "won"
 
     def _update_player(
         self,
