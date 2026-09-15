@@ -56,7 +56,8 @@ It explains the objectives, controls, and each character's strengths. Choose one
 to three players and assign Godzilla, Kong, and Suko to the active player slots
 with the mouse. With the keyboard, use 1–3 to set the player count, Tab to select
 a slot, Left/Right to change its character, and Enter to start. Each character is
-assigned once. Player 1 uses WASD and Space; player 2 uses arrow keys and Right
+assigned once. Player 1 uses WASD and Space, or arrow keys when playing alone;
+player 2 uses arrow keys and Right
 Ctrl; player 3 uses IJKL and Enter. During play, keys 1–3 toggle players in or
 out; one guardian always stays active. Together, collect three crystals, clear
 three shadows with short-range

@@ -19,7 +19,8 @@ network session.
 The graphics are drawn with Pygame primitives at a 960×540 logical size and
 scale to the window. HUD text and the end screens state objectives and controls.
 The color cues have shape cues: diamond crystals, round shadows, and a diamond
-beacon. Controls are WASD/Space, arrows/Right Ctrl, and IJKL/Enter; number
+beacon. Controls are WASD/Space (with arrow keys as a solo alternative),
+arrows/Right Ctrl, and IJKL/Enter; number
 keys 1–3 toggle membership. Frame pacing is capped at
 60 FPS and movement uses elapsed time with a bounded step.
 

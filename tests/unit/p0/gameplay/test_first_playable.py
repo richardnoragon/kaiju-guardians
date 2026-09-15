@@ -1,7 +1,9 @@
 """Acceptance coverage for deterministic local cooperative play."""
 
+from collections import defaultdict
 from types import SimpleNamespace
 
+import kaiju_guardians.gameplay.first_playable as playable
 from kaiju_guardians.gameplay.first_playable import Encounter, _draw
 
 
@@ -152,3 +154,24 @@ def test_diagonal_motion_is_normalized_and_clamped():
     game.update(0.05, {0: (1, 1, False)})
     assert player.x <= 910
     assert player.y <= 485
+
+
+def test_arrow_keys_move_solo_player_and_switch_to_player_two(monkeypatch):
+    names = (
+        "K_RIGHT", "K_LEFT", "K_DOWN", "K_UP", "K_d", "K_a",
+        "K_s", "K_w", "K_SPACE", "K_RCTRL", "K_l", "K_j",
+        "K_k", "K_i", "K_RETURN",
+    )
+    key_codes = {name: index for index, name in enumerate(names)}
+    monkeypatch.setattr(playable, "pygame", SimpleNamespace(**key_codes))
+    keys = defaultdict(int, {key_codes["K_RIGHT"]: 1})
+
+    solo = Encounter()
+    solo.update(0.05, playable._read_controls(keys, False))
+    assert solo.players[0].x > 120
+
+    coop = Encounter()
+    coop.toggle_player(1)
+    coop.update(0.05, playable._read_controls(keys, True))
+    assert coop.players[0].x == 120
+    assert coop.players[1].x > 120

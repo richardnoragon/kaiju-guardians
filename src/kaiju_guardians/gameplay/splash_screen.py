@@ -17,7 +17,7 @@ ROLE_INFO = (
     ("SUKO", "Fastest guardian", "Focused pulse"),
 )
 CONTROLS = (
-    "P1  WASD + SPACE",
+    "P1  WASD/ARROWS + SPACE",
     "P2  ARROWS + RIGHT CTRL",
     "P3  IJKL + ENTER",
 )
@@ -143,6 +143,7 @@ def _draw_slots(surface: Any, lobby: Lobby, pg: Any, body: Any) -> None:
 def _draw_cards(
     surface: Any, lobby: Lobby, pg: Any, title: Any, body: Any
 ) -> None:
+    small = pg.font.Font(None, 22)
     for index, rect in enumerate(CARD_RECTS):
         role = ROLES[index]
         chosen = lobby.roles[lobby.selected_slot] == role
@@ -159,7 +160,7 @@ def _draw_cards(
               (x + 20, y + 84))
         _text(surface, body, ability, (225, 241, 232),
               (x + 20, y + 112))
-        _text(surface, body, CONTROLS[lobby.selected_slot],
+        _text(surface, small, CONTROLS[lobby.selected_slot],
               (140, 202, 194), (x + 20, y + 148))
 
 

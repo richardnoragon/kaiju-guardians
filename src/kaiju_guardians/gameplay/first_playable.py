@@ -52,7 +52,7 @@ class Encounter:
 
     players: list[Player] = field(
         default_factory=lambda: [
-            Player(role, *position, active=index == 0)
+            Player(role, position[0], position[1], active=index == 0)
             for index, (role, position) in enumerate(zip(ROLES, STARTS))
         ]
     )
@@ -204,7 +204,8 @@ def run(resolution: tuple[int, int] = (960, 540)) -> int:
             draw_splash(canvas, lobby, pygame, title, body)
         else:
             keys = pygame.key.get_pressed()
-            encounter.update(dt, _read_controls(keys))
+            player_two_active = encounter.players[1].active
+            encounter.update(dt, _read_controls(keys, player_two_active))
             _draw(canvas, encounter, pygame, title, body)
         size = screen.get_size()
         scale = min(size[0] / WIDTH, size[1] / HEIGHT)
@@ -239,16 +240,25 @@ def _handle_splash_event(lobby: Lobby, event: Any, screen: Any) -> bool:
     return False
 
 
-def _read_controls(keys: Any) -> dict[int, tuple[int, int, bool]]:
+def _read_controls(
+    keys: Any, player_two_active: bool
+) -> dict[int, tuple[int, int, bool]]:
+    arrows_x = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+    arrows_y = int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP])
+    first_x = int(keys[pygame.K_d]) - int(keys[pygame.K_a])
+    first_y = int(keys[pygame.K_s]) - int(keys[pygame.K_w])
+    if not player_two_active:
+        first_x += arrows_x
+        first_y += arrows_y
     return {
         0: (
-            int(keys[pygame.K_d]) - int(keys[pygame.K_a]),
-            int(keys[pygame.K_s]) - int(keys[pygame.K_w]),
+            first_x,
+            first_y,
             bool(keys[pygame.K_SPACE]),
         ),
         1: (
-            int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT]),
-            int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP]),
+            arrows_x if player_two_active else 0,
+            arrows_y if player_two_active else 0,
             bool(keys[pygame.K_RCTRL]),
         ),
         2: (
@@ -378,7 +388,7 @@ def _draw_hud(surface: Any, game: Encounter, body: Any) -> None:
     )
     _put_text(surface, body, status, (218, 235, 224), (390, 48))
     controls = (
-        "1/2/3 join or leave   P1 WASD+SPACE   "
+        "1/2/3 join/leave   P1 WASD/ARROWS(solo)+SPACE   "
         "P2 ARROWS+RCTRL   P3 IJKL+ENTER"
     )
     _put_text(surface, body, controls, (207, 231, 221), (35, 510))
