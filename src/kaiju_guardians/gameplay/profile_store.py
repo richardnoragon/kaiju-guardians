@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from kaiju_guardians.gameplay.first_playable_content import LEVELS, ROLES
@@ -27,9 +27,7 @@ def default_profile_dir() -> Path:
 
 def validate_username(username: str) -> str:
     if not USERNAME_PATTERN.fullmatch(username):
-        raise ValueError(
-            "Use 3-24 letters, numbers, _ or -; start with a letter"
-        )
+        raise ValueError("Use 3-24 letters, numbers, _ or -; start with a letter")
     if username.lower() == DEV_USERNAME:
         raise ValueError("The developer name is reserved")
     return username.lower()
@@ -43,20 +41,40 @@ class Progress:
     roles: tuple[str, str, str]
     active: tuple[bool, bool, bool]
     completed: bool = False
+    upgrades: dict = field(default_factory=dict)
+    rewards: tuple[str, ...] = ()
+    unlocked_level: int = field(default=0, compare=False)
+
+    @property
+    def highest_unlocked(self) -> int:
+        return self.unlocked_level or self.level
 
     def validate(self) -> None:
         if not isinstance(self.level, int) or isinstance(self.level, bool):
-            raise ValueError("Saved level is invalid")
+            raise TypeError("Saved level is invalid")
         if not 1 <= self.level <= len(LEVELS):
             raise ValueError("Saved level is unavailable")
+        if not isinstance(self.unlocked_level, int) or isinstance(
+            self.unlocked_level, bool
+        ):
+            raise TypeError("Saved unlocked level is invalid")
+        if not self.level <= self.highest_unlocked <= len(LEVELS):
+            raise ValueError("Saved unlocked level is unavailable")
         if sorted(self.roles) != sorted(ROLES):
             raise ValueError("Saved characters are invalid")
         if len(self.active) != 3 or not any(self.active):
             raise ValueError("Saved party is invalid")
         if any(not isinstance(value, bool) for value in self.active):
             raise ValueError("Saved party flags are invalid")
+        from kaiju_guardians.gameplay.upgrade_trees import Upgrades
+
+        Upgrades.from_dict(self.upgrades, len(LEVELS))
+        if not isinstance(self.rewards, tuple) or any(
+            not isinstance(r, str) for r in self.rewards
+        ):
+            raise ValueError("Saved rewards are invalid")
         if not isinstance(self.completed, bool):
-            raise ValueError("Saved completion flag is invalid")
+            raise TypeError("Saved completion flag is invalid")
 
 
 class ProfileStore:
@@ -77,6 +95,17 @@ class ProfileStore:
         self.directory.mkdir(parents=True, exist_ok=True)
         self._write(path, {"version": 1, "username": username, "save": None})
 
+    def training_completed(self, username: str) -> bool:
+        """Old profiles default to needing the new introductory practice."""
+        return self._read(self._path(username)).get("training_completed") is True
+
+    def complete_training(self, username: str) -> None:
+        """Persist onboarding without changing an existing level checkpoint."""
+        path = self._path(username)
+        data = self._read(path)
+        data["training_completed"] = True
+        self._write(path, data)
+
     def has_progress(self, username: str) -> bool:
         path = self._path(username)
         if not path.exists():
@@ -92,10 +121,13 @@ class ProfileStore:
             raise FileNotFoundError("This username has no saved level yet")
         try:
             progress = Progress(
-                level=save["level"],
+                level=_saved_level(save),
                 roles=tuple(save["roles"]),
                 active=tuple(save["active"]),
                 completed=save["completed"],
+                upgrades=save.get("upgrades", {}),
+                rewards=tuple(save.get("rewards", [])),
+                unlocked_level=save.get("unlocked_level", _saved_level(save)),
             )
             progress.validate()
         except (KeyError, TypeError, ValueError) as exc:
@@ -113,6 +145,10 @@ class ProfileStore:
             "roles": list(progress.roles),
             "active": list(progress.active),
             "completed": progress.completed,
+            "campaign": "seven-zones-v1",
+            "upgrades": progress.upgrades,
+            "rewards": list(progress.rewards),
+            "unlocked_level": progress.highest_unlocked,
         }
         self._write(path, data)
 
@@ -133,3 +169,15 @@ class ProfileStore:
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(data, indent=2), encoding="utf-8")
         os.replace(temporary, path)
+
+
+def _saved_level(save: dict) -> int:
+    level = save["level"]
+    if type(level) is not int:
+        raise TypeError("Saved level must be an integer")
+    campaign = save.get("campaign")
+    if campaign == "seven-zones-v1":
+        return level
+    if campaign is not None:
+        raise ValueError("Unknown saved campaign")
+    return {1: 1, 2: 3, 3: 2, 4: 4, 5: 7}[level]

@@ -18,6 +18,9 @@ from kaiju_guardians.gameplay.profile_store import (
 
 
 def _finish(game):
+    game.objective.complete = True
+    if game.sovereign:
+        game.sovereign.victorious = True
     game.crystals.clear()
     for enemy in game.enemies:
         enemy.alive = False
@@ -46,11 +49,15 @@ def test_named_profile_saves_and_continues_after_each_level(tmp_path):
         False, True, False
     ]
     _finish(restored)
-    assert "campaign complete" in _save_checkpoint(
+    assert "continue at level 3" in _save_checkpoint(
         store, "Alice", restored, False
     )
+    assert not store.load("Alice").completed
+    final = Encounter.with_party(lobby.roles, 1, level=7)
+    _finish(final)
+    assert "campaign complete" in _save_checkpoint(store, "Alice", final, False)
     assert store.load("Alice").completed
-    assert _restore_progress(store.load("Alice"))[1].level == 2
+    assert _restore_progress(store.load("Alice"))[1].level == 7
 
 
 def test_profiles_are_separate_and_reserve_developer_name(tmp_path):

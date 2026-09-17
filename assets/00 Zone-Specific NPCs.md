@@ -94,3 +94,8 @@
 - **Interaction**: Challenges the player with moral dilemmas and puzzle reflections
 - **Quirks**: Mimics the player’s voice and movement perfectly
 
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

@@ -19,6 +19,9 @@ class DummyFont:
     def __init__(self):
         self.rendered = []
 
+    def size(self, text):
+        return (len(text)*10, 24)
+
     def render(self, text, *_args, **_kwargs):
         self.rendered.append(text)
         return DummyImage(text)
@@ -69,6 +72,8 @@ def test_solo_victory_requires_shared_objectives_and_beacon():
         game.update(0, {})
     player.x, player.y = 845, 270
     game.update(0, {})
+    game.objective.complete = True
+    game.update(0, {})
     assert game.status == "won"
 
 
@@ -96,6 +101,8 @@ def test_cooperative_collection_attack_and_win():
     game.update(0, {0: (0, 0, True), 1: (0, 0, True), 2: (0, 0, True)})
     assert all(not enemy.alive for enemy in game.enemies)
     game.players[1].x, game.players[1].y = 845, 270
+    game.update(0, {})
+    game.objective.complete = True
     game.update(0, {})
     assert game.status == "won"
 
@@ -142,7 +149,7 @@ def test_shadow_counter_reports_cleared_progress():
 
     _draw(DummySurface(), game, pg, title, body)
 
-    assert "CRYSTALS 1/3    SHADOWS 1/3" in body.rendered
+    assert "CRYSTALS 1/3    FOES 1/3" in body.rendered
 
 
 def test_diagonal_motion_is_normalized_and_clamped():
@@ -192,15 +199,18 @@ def test_beacon_is_visible_and_opens_playable_second_level():
     game.crystals.clear()
     for enemy in game.enemies:
         enemy.alive = False
+    game.objective.complete = True
     ready_text = DummyFont()
     _draw(DummySurface(), game, pg, title, ready_text)
     assert "BEACON READY" in ready_text.rendered
     game.players[0].x, game.players[0].y = game.beacon
     game.update(0, {})
+    game.objective.complete = True
+    game.update(0, {})
     assert game.status == "won"
     victory_text = DummyFont()
     _draw(DummySurface(), game, pg, title, victory_text)
-    assert "N or ENTER: next level   R: replay   M: menu" in (
+    assert "N / ENTER: next   U: upgrades   R: replay   M: menu" in (
         victory_text.rendered
     )
 
@@ -210,14 +220,16 @@ def test_beacon_is_visible_and_opens_playable_second_level():
     assert caverns.status == "playing"
     assert caverns.beacon != game.beacon
     assert len(caverns.crystals) == 3
-    assert len(caverns.enemies) == 3
+    assert len(caverns.enemies) == 4
+    assert caverns.enemies[-1].name == "Crystal Sentinel"
+    caverns.objective.complete = True
     caverns.crystals.clear()
     for enemy in caverns.enemies:
         enemy.alive = False
     caverns.players[0].x, caverns.players[0].y = caverns.beacon
     caverns.update(0, {})
     assert caverns.status == "won"
-    assert caverns.advance() is None
+    assert caverns.advance().level == 3
 
 
 def test_advancing_keeps_the_current_cooperative_party():
@@ -227,6 +239,8 @@ def test_advancing_keeps_the_current_cooperative_party():
     for enemy in game.enemies:
         enemy.alive = False
     game.players[1].x, game.players[1].y = game.beacon
+    game.update(0, {})
+    game.objective.complete = True
     game.update(0, {})
     next_game = game.advance()
     assert next_game is not None

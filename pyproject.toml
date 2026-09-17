@@ -59,6 +59,7 @@ kaiju-guardians = "kaiju_guardians.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
+"kaiju_guardians.gameplay" = ["narration/*.wav", "narration/*.md", "sprites/*.png", "sprites/*.md", "sprites/*.json", "sounds/*.wav", "sounds/*.json", "sounds/*.md"]
 "*" = ["*.png", "*.jpg", "*.wav", "*.ogg", "*.mp3", "*.ttf", "*.json"]
 
 # Black configuration

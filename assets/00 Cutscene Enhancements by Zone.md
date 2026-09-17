@@ -146,3 +146,32 @@ Absolutely, Richard. Let’s elevate these cutscenes into full cinematic experie
 ---
 
 Would you like to create **alternate cutscenes for a darker ending**, or maybe write **character-specific reactions** for co-op players during these moments?
+
+---
+
+## Playable enhancement implementation
+
+The default five-zone campaign now presents stylized procedural 2D cinematics:
+
+- Verdant: ruins, moss, moving vines, and a flower close-up.
+- Ashen: lava flows, crater framing, and a phoenix silhouette.
+- Echoing: luminous ruins, a fade-in, ripples, and reflected ancient figures.
+- Clockwork: rotating gears, a tower-wide shot, and guardian silhouettes.
+- Rift: stars, constellations, and an optional rotating camera.
+- Sovereign: a contracting light-filled rift, floating guardians, and constellations.
+
+Each scene has three camera compositions and a quiet synthesized instrumental
+cue. These are game-rendered interpretations of the direction above, not
+prerendered films or recordings of a live orchestra. Reduced motion disables
+continuous camera movement and animation; subtitles stay stationary throughout.
+
+The voice direction is retained alongside the script as production metadata.
+The shipped narration uses a generic eSpeak NG voice with scene-specific pace
+and pitch, without imitating the referenced actors. All 25 line recordings are
+bundled in `src/kaiju_guardians/gameplay/narration/`; no speech service or network
+connection is required at runtime. Replacements can keep the same filenames.
+
+Playback starts each recording with its subtitle and stops the previous clip
+on advance, skip, mute, or quit. Audio-device failure leaves the complete text
+and controls available. See `scripts/generate_cutscene_narration.py` to regenerate
+the voice assets and the narration folder's README for source details.

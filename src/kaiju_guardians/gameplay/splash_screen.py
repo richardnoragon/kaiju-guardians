@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from kaiju_guardians.gameplay.guardian_sprites import draw_guardian
+
 from kaiju_guardians.gameplay.first_playable_content import (
     COLORS,
     ROLES,
@@ -12,21 +14,19 @@ from kaiju_guardians.gameplay.first_playable_content import (
 )
 
 ROLE_INFO = (
-    ("GODZILLA", "Steady guardian", "Wide energy pulse"),
-    ("KONG", "Quick guardian", "Balanced pulse"),
-    ("SUKO", "Fastest guardian", "Focused pulse"),
+    ("GODZILLA", "The Abyssal Warden", "Atomic Breath / radiation"),
+    ("KONG", "The Primal Sentinel", "Thunder Slam / earth"),
+    ("SUKO", "Young Titan tunnel runner", "Heat Dash / crystal traps"),
 )
 CONTROLS = (
     "P1  WASD/ARROWS + SPACE",
     "P2  ARROWS + RIGHT CTRL",
     "P3  IJKL + ENTER",
 )
-CARD_RECTS = ((38, 216, 280, 185),
-              (340, 216, 280, 185), (642, 216, 280, 185))
-SLOT_RECTS = ((40, 154, 284, 48),
-              (338, 154, 284, 48), (636, 154, 284, 48))
-COUNT_RECTS = ((528, 102, 54, 38),
-               (592, 102, 54, 38), (656, 102, 54, 38))
+CARD_RECTS = ((38, 216, 280, 185), (340, 216, 280, 185), (642, 216, 280, 185))
+SLOT_RECTS = ((40, 154, 284, 48), (338, 154, 284, 48), (636, 154, 284, 48))
+COUNT_RECTS = ((528, 102, 54, 38), (592, 102, 54, 38), (656, 102, 54, 38))
+PRACTICE_RECT = (420, 458, 260, 58)
 START_RECT = (708, 458, 214, 58)
 
 
@@ -55,7 +55,8 @@ class Lobby:
         other = self.roles.index(role)
         selected = self.selected_slot
         self.roles[selected], self.roles[other] = (
-            self.roles[other], self.roles[selected]
+            self.roles[other],
+            self.roles[selected],
         )
 
     def cycle_role(self, direction: int) -> None:
@@ -87,31 +88,58 @@ def _contains(rect: tuple[int, int, int, int], x: int, y: int) -> bool:
 
 
 def draw_splash(
-    surface: Any, lobby: Lobby, pg: Any, title: Any, body: Any
+    surface: Any,
+    lobby: Lobby,
+    pg: Any,
+    title: Any,
+    body: Any,
+    *,
+    training_completed: bool = False,
 ) -> None:
     """Draw gameplay instructions and character choices before play."""
     surface.fill((15, 35, 48))
     for x in range(0, WIDTH, 48):
         pg.draw.line(surface, (22, 53, 62), (x, 0), (x + 90, 540), 2)
     _text(surface, title, "KAIJU GUARDIANS", (188, 246, 212), (38, 26))
-    _text(surface, body, "TEMPLE CLEARING  /  LOCAL CO-OP",
-          (128, 205, 194), (40, 70))
-    _text(surface, body, "Collect 3 crystals. Defeat 3 shadows with",
-          (228, 242, 234), (40, 101))
-    _text(surface, body, "your pulse. Step into the exit beacon.",
-          (228, 242, 234), (40, 126))
+    _text(surface, body, "TRAINING NEXUS  /  LOCAL CO-OP", (128, 205, 194), (40, 70))
+    _text(
+        surface,
+        body,
+        "Practice moving, pulses, and teamwork before",
+        (228, 242, 234),
+        (40, 101),
+    )
+    _text(
+        surface,
+        body,
+        "level 1. No damage or timer in training.",
+        (228, 242, 234),
+        (40, 126),
+    )
     _text(surface, body, "PLAYERS", (220, 238, 228), (526, 75))
     _draw_counts(surface, lobby, pg, body)
     _draw_slots(surface, lobby, pg, body)
     _draw_cards(surface, lobby, pg, title, body)
-    _text(surface, body, "5 hits knock out a guardian. Team loses when",
-          (215, 231, 224), (40, 427))
-    _text(surface, body, "all players fall. N opens level 2 after victory.",
-          (215, 231, 224), (40, 453))
-    _text(surface, body, "Click or use 1-3, TAB, LEFT/RIGHT; ENTER starts.",
-          (128, 205, 194), (40, 489))
+    hint = (
+        "Training complete. Start level 1 or replay practice."
+        if training_completed
+        else "Complete practice once to unlock level 1. No timer."
+    )
+    _text(surface, body, hint, (215, 231, 224), (40, 420))
+    _text(
+        surface,
+        body,
+        "1-3 / TAB slot / arrows choose / B lore",
+        (128, 205, 194),
+        (40, 444),
+    )
+    _text(surface, body, "ENTER: start   T: practice   C: campaign map", (128, 205, 194), (40, 487))
+    pg.draw.rect(surface, (116, 184, 235), PRACTICE_RECT, border_radius=12)
+    practice_label = "T: REPLAY PRACTICE" if training_completed else "T: PRACTICE"
+    _text(surface, body, practice_label, (10, 44, 48), (440, 475))
     pg.draw.rect(surface, (101, 215, 167), START_RECT, border_radius=12)
-    _text(surface, body, "START GAME  >", (10, 44, 48), (735, 475))
+    label = "START GAME  >" if training_completed else "PRACTICE  >"
+    _text(surface, body, label, (10, 44, 48), (735, 475))
 
 
 def _draw_counts(surface: Any, lobby: Lobby, pg: Any, body: Any) -> None:
@@ -120,8 +148,7 @@ def _draw_counts(surface: Any, lobby: Lobby, pg: Any, body: Any) -> None:
         color = (101, 215, 167) if selected else (43, 85, 94)
         pg.draw.rect(surface, color, rect, border_radius=8)
         text_color = (10, 44, 48) if selected else (222, 242, 231)
-        _text(surface, body, str(index + 1), text_color,
-              (rect[0] + 20, rect[1] + 8))
+        _text(surface, body, str(index + 1), text_color, (rect[0] + 20, rect[1] + 8))
 
 
 def _draw_slots(surface: Any, lobby: Lobby, pg: Any, body: Any) -> None:
@@ -131,41 +158,50 @@ def _draw_slots(surface: Any, lobby: Lobby, pg: Any, body: Any) -> None:
         color = (64, 130, 126) if selected else (34, 70, 80)
         pg.draw.rect(surface, color, rect, border_radius=8)
         if selected:
-            pg.draw.rect(surface, (176, 240, 196), rect, 2,
-                         border_radius=8)
+            pg.draw.rect(surface, (176, 240, 196), rect, 2, border_radius=8)
         label = f"P{index + 1}: {lobby.roles[index]}"
         if not active:
             label = f"P{index + 1}: not joined"
-        _text(surface, body, label, (226, 244, 233),
-              (rect[0] + 13, rect[1] + 12))
+        _text(surface, body, label, (226, 244, 233), (rect[0] + 13, rect[1] + 12))
 
 
 def _draw_cards(
-    surface: Any, lobby: Lobby, pg: Any, title: Any, body: Any
+    surface: Any,
+    lobby: Lobby,
+    pg: Any,
+    title: Any,
+    body: Any,
+    *,
+    training_completed: bool = False,
 ) -> None:
     small = pg.font.Font(None, 22)
     for index, rect in enumerate(CARD_RECTS):
         role = ROLES[index]
         chosen = lobby.roles[lobby.selected_slot] == role
         pg.draw.rect(surface, (30, 67, 76), rect, border_radius=13)
-        pg.draw.rect(surface, COLORS[index], rect, 3 if chosen else 1,
-                     border_radius=13)
+        pg.draw.rect(surface, COLORS[index], rect, 3 if chosen else 1, border_radius=13)
         x, y = rect[:2]
-        pg.draw.circle(surface, COLORS[index], (x + 44, y + 47), 25)
-        _text(surface, title, str(index + 1), (12, 44, 52),
-              (x + 34, y + 29))
+        if not draw_guardian(surface, pg, role, (x + 44, y + 43), size=70):
+            pg.draw.circle(surface, COLORS[index], (x + 44, y + 47), 25)
+            _text(surface, title, str(index + 1), (12, 44, 52), (x + 34, y + 29))
         name, style, ability = ROLE_INFO[index]
         _text(surface, body, name, COLORS[index], (x + 82, y + 23))
-        _text(surface, body, style, (225, 241, 232),
-              (x + 20, y + 84))
-        _text(surface, body, ability, (225, 241, 232),
-              (x + 20, y + 112))
-        _text(surface, small, CONTROLS[lobby.selected_slot],
-              (140, 202, 194), (x + 20, y + 148))
+        _text(surface, body, style, (225, 241, 232), (x + 20, y + 84))
+        _text(surface, body, ability, (225, 241, 232), (x + 20, y + 112))
+        _text(
+            surface,
+            small,
+            CONTROLS[lobby.selected_slot],
+            (140, 202, 194),
+            (x + 20, y + 148),
+        )
 
 
 def _text(
-    surface: Any, font: Any, text: str,
-    color: tuple[int, int, int], position: tuple[int, int]
+    surface: Any,
+    font: Any,
+    text: str,
+    color: tuple[int, int, int],
+    position: tuple[int, int],
 ) -> None:
     surface.blit(font.render(text, True, color), position)

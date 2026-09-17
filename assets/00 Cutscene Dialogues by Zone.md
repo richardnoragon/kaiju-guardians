@@ -85,3 +85,34 @@ Absolutely, Richard. Let’s give each mission and zone a cinematic cutscene mom
 ---
 
 Would you like to add **voice actor notes**, **music cues**, or **camera direction** to these cutscenes next? Or maybe write alternate versions for a darker ending?
+
+---
+
+## Playable integration
+
+The default game now uses these five zones in order: Verdant Abyss, Ashen Spire,
+Echoing Deep, Clockwork Bastion, and Sky Rift. The introductory Training Nexus
+still comes first and is required once per profile.
+
+All six passages above appear verbatim as subtitles, with bundled generic
+synthesized spoken narration. Their gameplay triggers are:
+
+- Verdant Abyss: entering level 1.
+- Ashen Spire: the final pulse hit defeats the Flamebound Titan.
+- Echoing Deep: pulse the numbered resonance stones in order 1, 2, 3.
+- Clockwork Bastion: collect the three power crystals, then pulse the central gear.
+- Sky Rift: entering level 5.
+- The Rift Sovereign Falls: the final pulse hit defeats the Rift Sovereign.
+
+Cutscenes pause combat and movement. **F** or a click advances the spoken
+subtitle; **F6** skips the scene; **V** mutes/unmutes its audio; **H** toggles
+reduced motion. Dialogue never disappears on a timer. Completing or skipping a
+scene resumes the same encounter. Entry scenes play once per encounter, including
+replays; boss and puzzle scenes fire once after their corresponding objective.
+
+Use the beacon after completing each zone's objectives to reach the next zone.
+Only the fifth zone completes the expanded campaign. Existing numbered save
+checkpoints retain their level number; the former second arena is now Ashen Spire.
+
+Implementation: `src/kaiju_guardians/gameplay/cutscene_content.py`, `cutscenes.py`,
+`zone_objectives.py`, and the `first_playable.py` session.

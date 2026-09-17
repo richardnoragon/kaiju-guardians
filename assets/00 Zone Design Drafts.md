@@ -160,3 +160,8 @@ A celestial rift floating above the world, filled with cosmic anomalies.
 - Rift Sentinels (teleporting constructs)
 - The Rift Sovereign (final boss)
 
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

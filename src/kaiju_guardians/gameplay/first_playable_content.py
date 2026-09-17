@@ -20,21 +20,26 @@ class LevelLayout:
     accent: tuple[int, int, int]
 
 
-LEVELS = (
+# Stable order is also used by save migration and developer level selection.
+from kaiju_guardians.gameplay.campaign_content import ZONES
+
+_PALETTES = (
+    ((20, 47, 40), (103, 227, 184)),
+    ((12, 35, 58), (112, 220, 243)),
+    ((48, 25, 29), (248, 148, 86)),
+    ((25, 30, 48), (103, 202, 237)),
+    ((52, 29, 22), (249, 180, 94)),
+    ((36, 34, 55), (237, 192, 115)),
+    ((25, 19, 53), (187, 158, 251)),
+)
+LEVELS = tuple(
     LevelLayout(
-        "TEMPLE CLEARING",
-        ((300, 145), (510, 390), (735, 160)),
-        ((390, 255), (680, 330), (710, 260)),
-        (845, 270),
-        (20, 47, 61),
-        (103, 227, 184),
-    ),
-    LevelLayout(
-        "CRYSTAL CAVERNS",
-        ((265, 365), (480, 145), (715, 325)),
-        ((385, 300), (605, 230), (740, 410)),
-        (845, 375),
-        (23, 34, 69),
-        (129, 190, 246),
-    ),
+        zone.name.upper(),
+        ((300, 145), (510, 425), (735, 160)),
+        ((390, 275), (680, 330), (710, 260)),
+        (845, 270 if index % 2 == 0 else 355),
+        bg,
+        accent,
+    )
+    for index, (zone, (bg, accent)) in enumerate(zip(ZONES, _PALETTES))
 )

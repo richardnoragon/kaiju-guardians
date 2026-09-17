@@ -1,0 +1,170 @@
+[
+  {
+    "zone": "Crystal Caverns",
+    "name": "Luma the Echokeeper",
+    "lines": [
+      "In echoes deep, the truth shall ring— Align the crystals, let knowledge sing.",
+      "You seek the past? Then listen well. These walls remember what time won’t tell."
+    ],
+    "details": [
+      "Role: Lore guide and puzzle mentor",
+      "Backstory: A spectral archivist bound to the caverns, preserving ancient knowledge through sound",
+      "Interaction: Teaches the player how to use echo chambers and crystal resonance",
+      "Quirks: Speaks in rhyming couplets; glows brighter when near hidden lore"
+    ]
+  },
+  {
+    "zone": "Crystal Caverns",
+    "name": "Tharn the Gemsmith",
+    "lines": [
+      "You bring me shards, I give you shine. Fair trade, if you don’t mind the dust.",
+      "Blink found something. Probably a gem. Or a snack. Hard to tell with that mole."
+    ],
+    "details": [
+      "Role: Crafting and upgrades",
+      "Backstory: A reclusive dwarf who refines crystal shards into gear enhancements",
+      "Interaction: Offers upgrades in exchange for rare crystal fragments",
+      "Quirks: Has a pet mole named “Blink” that sniffs out hidden gems"
+    ]
+  },
+  {
+    "zone": "Suko’s Tunnel Run",
+    "name": "Suko the Survivor",
+    "lines": [
+      "You’ve got ten seconds before this tunnel turns into a sauna. Move!",
+      "I’ve seen this place collapse twice. Third time’s the charm, right?"
+    ],
+    "details": [
+      "Role: Escape guide and tunnel map provider",
+      "Backstory: A former miner who knows every inch of the volcanic tunnels",
+      "Interaction: Provides timed challenges and escape routes",
+      "Quirks: Constantly checks his wristwatch and mutters “not again…”"
+    ]
+  },
+  {
+    "zone": "Suko’s Tunnel Run",
+    "name": "Dr. Vex",
+    "lines": [
+      "Ah, the lava’s mood today? Volatile. Just how I like it.",
+      "Careful with that heat suit. It’s experimental. Might keep you cool… or cook you faster."
+    ],
+    "details": [
+      "Role: Hazard researcher and gear supplier",
+      "Backstory: Obsessed with volcanic anomalies, lives in a heat-shielded lab",
+      "Interaction: Sells heat-resistant gear and hazard prediction tools",
+      "Quirks: Talks to lava samples as if they’re old friends"
+    ]
+  },
+  {
+    "zone": "Coastal City",
+    "name": "Nyra the Hacker",
+    "lines": [
+      "Signal’s weak. Good. That means they’re blind. Let’s move.",
+      "I used to be code. Now I’m chaos. Funny how freedom feels like static."
+    ],
+    "details": [
+      "Role: Tech puzzle assistant and stealth trainer",
+      "Backstory: A rogue AI in humanoid form, fighting against drone control systems",
+      "Interaction: Helps the player bypass security systems and teaches stealth mechanics",
+      "Quirks: Flickers between digital and physical form when stressed"
+    ]
+  },
+  {
+    "zone": "Coastal City",
+    "name": "Captain Rell",
+    "lines": [
+      "We lost Sector 7 last night. Drones swarmed like hornets. We’ll take it back.",
+      "You want to help? Grab a jammer and follow me. No speeches, just action."
+    ],
+    "details": [
+      "Role: Resistance leader and quest giver",
+      "Backstory: Former city guard turned rebel commander",
+      "Interaction: Assigns missions to reclaim parts of the city",
+      "Quirks: Keeps a journal of drone patterns and urban legends"
+    ]
+  },
+  {
+    "zone": "Volcanic Ridge",
+    "name": "Elder Pyra",
+    "lines": [
+      "Fire is not fury—it is memory. Burn wisely.",
+      "Three beacons, three truths. Light them, and the mountain shall speak."
+    ],
+    "details": [
+      "Role: Elemental lorekeeper and trial master",
+      "Backstory: Guardian of the ridge’s elemental conduits",
+      "Interaction: Guides the player through beacon trials and elemental puzzles",
+      "Quirks: Speaks in riddles and controls fire with hand gestures"
+    ]
+  },
+  {
+    "zone": "Volcanic Ridge",
+    "name": "Korr the Climber",
+    "lines": [
+      "You call that a jump? I’ve seen squirrels do better.",
+      "Shortcut? Sure. If you don’t mind dangling over lava for a few seconds."
+    ],
+    "details": [
+      "Role: Movement mentor and shortcut revealer",
+      "Backstory: A thrill-seeker who maps dangerous paths for sport",
+      "Interaction: Teaches advanced climbing and reveals hidden routes",
+      "Quirks: Laughs every time he falls and survives"
+    ]
+  },
+  {
+    "zone": "Titan Arena",
+    "name": "Arkon the Trialmaster",
+    "lines": [
+      "Step forth, challenger. The Titans await your courage.",
+      "Balance the flame, echo the wind, ground your soul. Only then shall you pass."
+    ],
+    "details": [
+      "Role: Overseer of elemental trials",
+      "Backstory: A construct forged by the Titans to test worthy challengers",
+      "Interaction: Introduces trial mechanics and rewards",
+      "Quirks: Speaks in booming, poetic phrases; floats above the ground"
+    ]
+  },
+  {
+    "zone": "Titan Arena",
+    "name": "Lyra of the Echo Flame",
+    "lines": [
+      "The arena listens. Speak with action, not words.",
+      "I’ll fight beside you—but only if your heart burns brighter than your blade."
+    ],
+    "details": [
+      "Role: Co-op companion and lore bearer",
+      "Backstory: A mystic who channels Titan energy and aids in combat puzzles",
+      "Interaction: Temporarily joins the player in trial chambers",
+      "Quirks: Her hair changes color based on elemental alignment"
+    ]
+  },
+  {
+    "zone": "Sky Rift",
+    "name": "The Riftwalker",
+    "lines": [
+      "Time fractures here. I’ve seen your end… and your beginning.",
+      "Stars whisper secrets. Most are lies. Some are warnings."
+    ],
+    "details": [
+      "Role: Final guide and cosmic historian",
+      "Backstory: A traveler from beyond the stars, trapped in the rift’s time loop",
+      "Interaction: Offers insight into the final boss and cosmic anomalies",
+      "Quirks: Speaks in fragments of future events; wears a cloak made of starlight"
+    ]
+  },
+  {
+    "zone": "Sky Rift",
+    "name": "Echo of You",
+    "lines": [
+      "I am you. Every choice, every silence. Let’s see what you’ve become.",
+      "You cannot defeat me. You must understand me."
+    ],
+    "details": [
+      "Role: Mirror NPC and final test",
+      "Backstory: A manifestation of the player’s choices and actions throughout the game",
+      "Interaction: Challenges the player with moral dilemmas and puzzle reflections",
+      "Quirks: Mimics the player’s voice and movement perfectly"
+    ]
+  }
+]

@@ -100,3 +100,9 @@ Absolutely, Richard. Let’s bring the **Rift Sovereign** to life with a full su
 ---
 
 Would you like to script the **voice lines** and **cutscene dialogue** next? Or maybe design the **player abilities and combos** used during the final strike?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

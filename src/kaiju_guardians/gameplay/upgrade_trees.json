@@ -1,0 +1,197 @@
+{
+  "Godzilla": [
+    {
+      "name": "Titan Physiology",
+      "nodes": [
+        {
+          "name": "Hardened Scales",
+          "description": "+10% physical resistance"
+        },
+        {
+          "name": "Abyssal Endurance",
+          "description": "+20% health pool"
+        },
+        {
+          "name": "Seismic Stride",
+          "description": "Can traverse unstable terrain without penalty"
+        },
+        {
+          "name": "Titanic Regeneration",
+          "description": "Slowly regenerates health in water zones"
+        }
+      ]
+    },
+    {
+      "name": "Radiation Mastery",
+      "nodes": [
+        {
+          "name": "Charged Pulse",
+          "description": "Radiation aura deals passive damage"
+        },
+        {
+          "name": "Atomic Overload",
+          "description": "Atomic Breath cooldown reduced"
+        },
+        {
+          "name": "Core Disruption",
+          "description": "Enemies near Godzilla suffer debuffs"
+        },
+        {
+          "name": "Void Breaker",
+          "description": "Fractures reality, stunning Rift-based enemies and revealing hidden paths"
+        }
+      ]
+    },
+    {
+      "name": "Planetary Guardian",
+      "nodes": [
+        {
+          "name": "Roar of Judgment",
+          "description": "Roar now interrupts enemy abilities"
+        },
+        {
+          "name": "Pressure Sync",
+          "description": "Gains buffs when near tectonic anomalies"
+        },
+        {
+          "name": "Beacon Bond",
+          "description": "Can activate elemental beacons remotely"
+        },
+        {
+          "name": "Cosmic Anchor",
+          "description": "Temporarily nullifies gravity-based attacks"
+        }
+      ]
+    }
+  ],
+  "Kong": [
+    {
+      "name": "Primal Strength",
+      "nodes": [
+        {
+          "name": "Bonebreaker Fists",
+          "description": "+15% melee damage"
+        },
+        {
+          "name": "Titan Grip",
+          "description": "Can hold larger enemies longer"
+        },
+        {
+          "name": "Leap Mastery",
+          "description": "Increased jump range and impact"
+        },
+        {
+          "name": "Earthshaker Combo",
+          "description": "Unleashes a multi-hit slam that stuns and knocks back"
+        }
+      ]
+    },
+    {
+      "name": "Thunder Channeling",
+      "nodes": [
+        {
+          "name": "Static Charge",
+          "description": "Melee attacks build lightning energy"
+        },
+        {
+          "name": "Stormhide",
+          "description": "Absorbs lightning and converts it into health"
+        },
+        {
+          "name": "Beacon Surge",
+          "description": "Gains elemental buffs near active beacons"
+        },
+        {
+          "name": "Echo Surge",
+          "description": "Releases stored elemental energy in a shockwave"
+        }
+      ]
+    },
+    {
+      "name": "Trial Mastery",
+      "nodes": [
+        {
+          "name": "Trial Memory",
+          "description": "Can detect hidden trial glyphs"
+        },
+        {
+          "name": "Arena Awareness",
+          "description": "Highlights weak points in minibosses"
+        },
+        {
+          "name": "Combat Echo",
+          "description": "Temporarily mimics enemy attack patterns"
+        },
+        {
+          "name": "Titan’s Will",
+          "description": "Grants immunity to crowd control for 10 seconds"
+        }
+      ]
+    }
+  ],
+  "Suko": [
+    {
+      "name": "Kinetic Reflexes",
+      "nodes": [
+        {
+          "name": "Dash Efficiency",
+          "description": "Reduces dash cooldown"
+        },
+        {
+          "name": "Wall Run Boost",
+          "description": "Can chain wall runs into jumps"
+        },
+        {
+          "name": "Tunnel Vision",
+          "description": "Highlights escape paths and hazards"
+        },
+        {
+          "name": "Phantom Dash",
+          "description": "Temporarily phase through enemies and traps"
+        }
+      ]
+    },
+    {
+      "name": "Crystal Manipulation",
+      "nodes": [
+        {
+          "name": "Trap Amplifier",
+          "description": "Crystal traps deal more damage"
+        },
+        {
+          "name": "Ember Suit",
+          "description": "Reduces heat damage and boosts trap cooldown"
+        },
+        {
+          "name": "Crystal Bloom",
+          "description": "Deploys AoE crystal field on dodge"
+        },
+        {
+          "name": "Volcanic Bloom",
+          "description": "Erupts crystal shards that confuse and damage enemies"
+        }
+      ]
+    },
+    {
+      "name": "Survival Instinct",
+      "nodes": [
+        {
+          "name": "Time Slip",
+          "description": "Brief slow-motion during evasive moves"
+        },
+        {
+          "name": "Hazard Prediction",
+          "description": "Highlights unstable terrain"
+        },
+        {
+          "name": "Escape Artist",
+          "description": "Can break free from grabs or stuns"
+        },
+        {
+          "name": "Tunnel Mastery",
+          "description": "Unlocks hidden shortcuts and alternate routes"
+        }
+      ]
+    }
+  ]
+}

@@ -64,3 +64,8 @@
 - Reveals the origin of the Sky Rift and the true nature of Echo of You  
 - Sets up post-game trials and alternate reality challenges
 
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

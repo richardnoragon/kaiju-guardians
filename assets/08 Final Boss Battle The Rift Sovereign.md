@@ -74,3 +74,9 @@ Absolutely, Richard. Let’s make the **final boss battle** in the Sky Rift unfo
 ---
 
 Would you like a **visual sketch** of the boss arena next? Or should we dive into designing the **Sovereign’s attack patterns and animations**?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

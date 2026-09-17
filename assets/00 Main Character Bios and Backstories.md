@@ -43,13 +43,13 @@ When the elemental beacons began to fail, Kong took up the mantle of Sentinel, p
 ## 🔥 Suko – The Tunnel Runner
 
 ### 🧠 Bio
-- **Species**: Human (Enhanced)
-- **Age**: 27
+- **Species**: Young Titan Ape
+- **Age**: Young
 - **Elemental Affinity**: Heat & Kinetic Energy
 - **Role**: Survivor, Scout, and Catalyst of Change
 
 ### 📜 Backstory
-Born in the collapsing tunnels of the volcanic zone, Suko grew up dodging lava flows and navigating unstable terrain. After surviving a catastrophic eruption that wiped out his mining colony, he became a legend among tunnel runners—those who map and traverse the ever-shifting volcanic systems.
+Born in the collapsing tunnels of the volcanic zone, Suko grew up dodging lava flows and navigating unstable terrain. After surviving a catastrophic eruption that wiped out his tunnel colony, he became a legend among tunnel runners—those who map and traverse the ever-shifting volcanic systems.
 
 Suko’s body was altered by exposure to rare volcanic crystals, granting him enhanced reflexes and heat resistance. He now serves as a scout and escape guide, helping others survive the tunnels while uncovering secrets buried deep within the molten earth.
 
@@ -60,3 +60,17 @@ Though reckless at times, Suko is driven by a desire to prove that survival isn�
 - Hyper-aware of his surroundings, always planning escape routes
 - Has a rebellious streak and distrusts authority
 
+
+---
+
+## Default-game integration
+
+The character lobby now identifies Godzilla as the Abyssal Warden, Kong as the
+Primal Sentinel, and Suko as a young Titan tunnel runner. **B** opens their full
+biographies and backstories in the Guardian Journal during selection, training,
+or gameplay. The journal also links their fighting styles, progression, and
+relationships through adjacent sections.
+
+Suko remains a **young Titan ape**, as selected for this game's canon. His
+crystal-enhanced tunnel-survivor history and personality are retained; the
+former enhanced-human species and adult age have been replaced accordingly.

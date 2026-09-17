@@ -22,6 +22,9 @@ A family-friendly cooperative action-adventure game featuring heroic kaiju prote
 
 ## 🚀 Quick Start
 
+For a concise player and developer launch guide, see
+[Play and develop Kaiju Guardians](docs/PLAY_AND_DEVELOP.md).
+
 ### Prerequisites
 
 - Python 3.10 or higher
