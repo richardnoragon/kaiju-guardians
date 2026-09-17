@@ -72,3 +72,31 @@ Absolutely, Richard! A **storyboard with integrated training sequences** is a br
 ---
 
 Would you like me to sketch out one of these missions in more detail—like a visual layout or cutscene dialogue? Or maybe we build a **level map** next?
+
+---
+
+## Playable adaptation: Training Nexus before Level One
+
+The first playable now introduces this storyboard through a safe Training Nexus
+before Verdant Abyss. It teaches the starting controls and abilities; the
+later mission powers remain part of the future campaign design.
+
+| Practice | Storyboard connection | Player action |
+|---|---|---|
+| Glyph trail | Echoes Beneath the Earth | Move onto three glowing crystals |
+| Pulse targets | Storm of Scales | Approach stationary targets and pulse them |
+| Team beacon | Titan Trials / Guardians United | Gather every active guardian in the beacon |
+
+Training is required once per named profile. Completion is saved automatically,
+separately from campaign checkpoints. Afterward, Start Game enters level one;
+**T / Replay Practice** in the character lobby revisits the exercises. **F**
+acknowledges each completed exercise. **R** restarts practice, **M** returns to
+the lobby, and **F6** leaves a replay after training has already been completed.
+There is no timer or damage. One to three players use the same movement and pulse
+controls as the missions, including drop-in/out with **1 / 2 / 3**.
+
+Older profiles without training completion do the exercises before continuing
+their saved level; their campaign checkpoint is preserved. Developer level
+access remains available for testing. Climbing, boulder throwing, Cryo Slam,
+Echo Roar, Plasma Pulse, buffs, and cosmetic rewards are not unlocked by this
+introductory practice.

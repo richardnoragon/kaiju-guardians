@@ -64,3 +64,8 @@
 - **Tier 3**: Escape Artist – Can break free from grabs or stuns
 - **Ultimate**: Tunnel Mastery – Unlocks hidden shortcuts and alternate routes
 
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

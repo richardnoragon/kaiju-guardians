@@ -47,3 +47,9 @@ Let’s blaze into the fiery depths of **Suko’s Tunnel Run**—a high-speed, h
 ---
 
 Would you like a visual sketch of **Suko’s Tunnel Run** next? Or shall we move on to designing the **Coastal City** zone?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

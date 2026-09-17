@@ -64,3 +64,17 @@
 - **Tunnel Crawlers**: Creatures responsible for his colony’s destruction.
 - **Signal Phantoms**: Tech ghosts that haunt his escape routes.
 
+
+---
+
+## Default-game integration
+
+The **B: Guardian Journal** is accessible from character selection, training,
+and gameplay. Its relationships section includes every alliance, rivalry, and
+history above, with scrolling and section navigation. Combat fusion messages
+reinforce the rival-allies, distant-protector, and mentor/scout relationships
+through Titan Resonance, Core Overload, and Trial Spark.
+
+The named supporting allies remain lore characters in this implementation.
+The combat system uses these relationships for the documented guardian fusions;
+it does not require a separate dialogue or reputation grind to activate them.

@@ -20,6 +20,9 @@ def parse_arguments():
     parser.add_argument("--debug", action="store_true", help="Enable debug mode")
     parser.add_argument("--windowed", action="store_true", help="Run in windowed mode")
     parser.add_argument(
+        "--legacy", action="store_true", help="Launch the previous game framework"
+    )
+    parser.add_argument(
         "--resolution", default="1280x720", help="Screen resolution (default: 1280x720)"
     )
 
@@ -45,6 +48,8 @@ def main():
     # Parse resolution
     try:
         width, height = map(int, args.resolution.split("x"))
+        if width < 320 or height < 240:
+            raise ValueError("Resolution is too small")
         resolution = (width, height)
     except ValueError:
         print(f"[ERROR] Invalid resolution format: {args.resolution}")
@@ -55,6 +60,11 @@ def main():
     print(f"[*] Windowed: {args.windowed}")
 
     try:
+        if not args.legacy:
+            from kaiju_guardians.gameplay.first_playable import run
+
+            return run(resolution)
+
         from kaiju_guardians.core.gameloop.game_application import GameApplication
 
         print("[*] Initializing game systems...")

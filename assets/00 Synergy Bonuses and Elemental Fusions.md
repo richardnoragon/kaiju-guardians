@@ -63,3 +63,26 @@
   - Unlocks a hidden trial chamber in Titan Arena  
   - Grants temporary access to “Echo of You” combat simulation
 
+
+---
+
+## Default-game integration
+
+All seven combinations above now trigger from actual ability use. Titan Resonance
+uses its specified 10-second window; the other combinations use 5 seconds.
+Each ingredient must be used again before the same combination can reactivate.
+Paused journals and cutscenes do not consume the timing window.
+
+Titan Resonance's Rift damage bonus lasts 30 seconds. Trial Spark's electrified
+traps and melee lightning last 20 seconds. Core Overload lasts 10 seconds;
+Stormfire Pulse, Core Tempest, and Molten Singularity last 8 seconds. Titan
+Trinity grants 25% resistance for 30 seconds, reveals a lore glyph and beacon
+trail, and shifts the crystal field.
+
+After Trinity, a golden gate appears at the lower left of zones four and five
+for 30 seconds. Approach it and press **F** to enter the hidden Titan Arena
+**Echo of You** simulation. The optional encounter ends on victory, defeat, or
+after 30 seconds; **F9** returns early. Returning restores the original campaign
+encounter without changing the saved checkpoint. Solo players can use **Tab**
+to combine different guardians' abilities; local co-op players use their own
+ability keys. **B** opens the combo reference in the journal.

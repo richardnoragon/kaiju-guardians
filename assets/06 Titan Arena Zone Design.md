@@ -47,3 +47,9 @@ Absolutely! The **Titan Arena** is the penultimate proving ground—a sacred bat
 ---
 
 Would you like a visual sketch of **Titan Arena** next? Or shall we move on to designing the final zone: **Sky Rift**?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

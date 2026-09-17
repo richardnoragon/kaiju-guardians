@@ -47,3 +47,9 @@ Let’s delve into the shimmering depths of the **Crystal Caverns**—a dazzling
 ---
 
 Would you like a visual sketch of the Crystal Caverns next? Or shall we move on to designing the **Suko’s Tunnel Run** zone?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

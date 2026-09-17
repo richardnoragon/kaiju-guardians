@@ -1,0 +1,254 @@
+{
+  "enemies_1": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Stone Scarab",
+      "Titan Warden",
+      "Echo Bat",
+      "Guardian of the Glyph"
+    ],
+    "theme": "Temple of Titans, earth elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Stone Scarab; 2: Titan Warden; 3: Echo Bat; 4: Guardian of the Glyph.  Design: Temple of Titans, earth elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "enemies_2": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Shardling",
+      "Cave Wyrm",
+      "Mirror Wraith",
+      "Crystal Sentinel"
+    ],
+    "theme": "Crystal Caverns, pressure elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Shardling; 2: Cave Wyrm; 3: Mirror Wraith; 4: Crystal Sentinel.  Design: Crystal Caverns, pressure elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "enemies_3": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Magma Crawler",
+      "Tunnel Drake",
+      "Ash Wraith",
+      "Flamebound Titan"
+    ],
+    "theme": "Suko\u2019s Tunnel Run, heat elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Magma Crawler; 2: Tunnel Drake; 3: Ash Wraith; 4: Flamebound Titan.  Design: Suko\u2019s Tunnel Run, heat elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "enemies_4": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Urban Drone",
+      "Flood Fiend",
+      "Signal Wraith",
+      "Titan Enforcer"
+    ],
+    "theme": "Coastal City, tech elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Urban Drone; 2: Flood Fiend; 3: Signal Wraith; 4: Titan Enforcer.  Design: Coastal City, tech elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "enemies_5": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Lava Sprite",
+      "Ash Stalker",
+      "Molten Titan",
+      "Ridge Tyrant"
+    ],
+    "theme": "Volcanic Ridge, heat elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Lava Sprite; 2: Ash Stalker; 3: Molten Titan; 4: Ridge Tyrant.  Design: Volcanic Ridge, heat elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "enemies_6": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Arena Phantom",
+      "Rune Sentinel",
+      "Skyborn Wyrm",
+      "Titan Echo"
+    ],
+    "theme": "Titan Arena, thunder elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Arena Phantom; 2: Rune Sentinel; 3: Skyborn Wyrm; 4: Titan Echo.  Design: Titan Arena, thunder elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "enemies_7": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Void Wisp",
+      "Rift Sentinel",
+      "Chrono Shade",
+      "Rift Sovereign"
+    ],
+    "theme": "Sky Rift, rift elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Void Wisp; 2: Rift Sentinel; 3: Chrono Shade; 4: Rift Sovereign.  Design: Sky Rift, rift elemental creatures; each creature distinctly embodies its name. Boss in final row is larger and more elaborate."
+  },
+  "rift_minions": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Graviton Leech",
+      "Orbital Mine",
+      "Time Wraith",
+      "Photon Serpent"
+    ],
+    "theme": "Cosmic enemies: purple armored leech, floating spiked gravity mine, spectral clockwork wraith, luminous golden winged serpent.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Graviton Leech; 2: Orbital Mine; 3: Time Wraith; 4: Photon Serpent.  Design: Cosmic enemies: purple armored leech, floating spiked gravity mine, spectral clockwork wraith, luminous golden winged serpent."
+  },
+  "rift_elites": {
+    "animated": true,
+    "kind": "enemy",
+    "items": [
+      "Mirror Sentinel",
+      "Void Echo",
+      "Rift Beast",
+      "Training Target"
+    ],
+    "theme": "Silver mirrored armored golem; spectral purple kaiju echo; horned black violet rift monster; friendly wooden training dummy with crystal target chest.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Mirror Sentinel; 2: Void Echo; 3: Rift Beast; 4: Training Target.  Design: Silver mirrored armored golem; spectral purple kaiju echo; horned black violet rift monster; friendly wooden training dummy with crystal target chest."
+  },
+  "npcs_1": {
+    "animated": true,
+    "kind": "npc",
+    "items": [
+      "Luma the Echokeeper",
+      "Tharn the Gemsmith",
+      "Suko the Survivor",
+      "Dr. Vex"
+    ],
+    "theme": "Luma the Echokeeper: Backstory: A spectral archivist bound to the caverns, preserving ancient knowledge through sound. Tharn the Gemsmith: Backstory: A reclusive dwarf who refines crystal shards into gear enhancements. Suko the Survivor: Backstory: A former miner who knows every inch of the volcanic tunnels. Dr. Vex: Backstory: Obsessed with volcanic anomalies, lives in a heat-shielded lab.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Luma the Echokeeper; 2: Tharn the Gemsmith; 3: Suko the Survivor; 4: Dr. Vex.  Design: Luma the Echokeeper: Backstory: A spectral archivist bound to the caverns, preserving ancient knowledge through sound. Tharn the Gemsmith: Backstory: A reclusive dwarf who refines crystal shards into gear enhancements. Suko the Survivor: Backstory: A former miner who knows every inch of the volcanic tunnels. Dr. Vex: Backstory: Obsessed with volcanic anomalies, lives in a heat-shielded lab."
+  },
+  "npcs_2": {
+    "animated": true,
+    "kind": "npc",
+    "items": [
+      "Nyra the Hacker",
+      "Captain Rell",
+      "Elder Pyra",
+      "Korr the Climber"
+    ],
+    "theme": "Nyra the Hacker: Backstory: A rogue AI in humanoid form, fighting against drone control systems. Captain Rell: Backstory: Former city guard turned rebel commander. Elder Pyra: Backstory: Guardian of the ridge\u2019s elemental conduits. Korr the Climber: Backstory: A thrill-seeker who maps dangerous paths for sport.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Nyra the Hacker; 2: Captain Rell; 3: Elder Pyra; 4: Korr the Climber.  Design: Nyra the Hacker: Backstory: A rogue AI in humanoid form, fighting against drone control systems. Captain Rell: Backstory: Former city guard turned rebel commander. Elder Pyra: Backstory: Guardian of the ridge\u2019s elemental conduits. Korr the Climber: Backstory: A thrill-seeker who maps dangerous paths for sport."
+  },
+  "npcs_3": {
+    "animated": true,
+    "kind": "npc",
+    "items": [
+      "Arkon the Trialmaster",
+      "Lyra of the Echo Flame",
+      "The Riftwalker",
+      "Echo of You"
+    ],
+    "theme": "Arkon the Trialmaster: Backstory: A construct forged by the Titans to test worthy challengers. Lyra of the Echo Flame: Backstory: A mystic who channels Titan energy and aids in combat puzzles. The Riftwalker: Backstory: A traveler from beyond the stars, trapped in the rift\u2019s time loop. Echo of You: Backstory: A manifestation of the player\u2019s choices and actions throughout the game.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show a seamless idle/movement animation with small pose changes, same scale, facing right, whole body. Rows from top to bottom: 1: Arkon the Trialmaster; 2: Lyra of the Echo Flame; 3: The Riftwalker; 4: Echo of You.  Design: Arkon the Trialmaster: Backstory: A construct forged by the Titans to test worthy challengers. Lyra of the Echo Flame: Backstory: A mystic who channels Titan energy and aids in combat puzzles. The Riftwalker: Backstory: A traveler from beyond the stars, trapped in the rift\u2019s time loop. Echo of You: Backstory: A manifestation of the player\u2019s choices and actions throughout the game."
+  },
+  "objects": {
+    "animated": false,
+    "kind": "object",
+    "items": [
+      "Crystal",
+      "Beacon Locked",
+      "Beacon Ready",
+      "Puzzle Glyph",
+      "Puzzle Statue",
+      "Puzzle Drum",
+      "Puzzle Mirror",
+      "Puzzle Platform",
+      "Puzzle Checkpoint",
+      "Puzzle Valve",
+      "Puzzle Circuit",
+      "Puzzle Pump",
+      "Puzzle Tower",
+      "Puzzle Conduit",
+      "Puzzle Pillar",
+      "Puzzle Sigil"
+    ],
+    "theme": "Small magical interactive objects: teal collectible crystal, dim crystal portal, lit mint crystal portal, engraved glyph stone, titan statue, ritual drum, silver prism mirror, round floating pad, pennant checkpoint, brass steam valve, circuit panel, water pump, jammer tower, magma conduit, elemental pillar, cosmic sigil disk.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each cell is ONE DIFFERENT static asset. Read LEFT TO RIGHT, TOP TO BOTTOM: 1: Crystal; 2: Beacon Locked; 3: Beacon Ready; 4: Puzzle Glyph; 5: Puzzle Statue; 6: Puzzle Drum; 7: Puzzle Mirror; 8: Puzzle Platform; 9: Puzzle Checkpoint; 10: Puzzle Valve; 11: Puzzle Circuit; 12: Puzzle Pump; 13: Puzzle Tower; 14: Puzzle Conduit; 15: Puzzle Pillar; 16: Puzzle Sigil.  Design: Small magical interactive objects: teal collectible crystal, dim crystal portal, lit mint crystal portal, engraved glyph stone, titan statue, ritual drum, silver prism mirror, round floating pad, pennant checkpoint, brass steam valve, circuit panel, water pump, jammer tower, magma conduit, elemental pillar, cosmic sigil disk."
+  },
+  "treasures": {
+    "animated": false,
+    "kind": "object",
+    "items": [
+      "Ritual Shrine",
+      "Echo Crystal Shrine",
+      "Cooling Crystal Shrine",
+      "Emergency Terminal",
+      "Ember Heart Shrine",
+      "Titan Spark Altar",
+      "Star Fragment Altar",
+      "Titan Relic",
+      "Echo Shard",
+      "Tunnel Ember Shard",
+      "City Echo Relic",
+      "Volcanic Sigil",
+      "Arena Sigil",
+      "Rift Echo",
+      "Trial Portal",
+      "Void Lens"
+    ],
+    "theme": "First seven are distinct healing altars in zone order: moss temple, blue crystal cave, cooling steam, emergency computer, ember heart, gold thunder spark, star crystal. Next seven are distinct handheld relics matching the same zone order. Last two are golden trial portal and violet cosmic lens.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each cell is ONE DIFFERENT static asset. Read LEFT TO RIGHT, TOP TO BOTTOM: 1: Ritual Shrine; 2: Echo Crystal Shrine; 3: Cooling Crystal Shrine; 4: Emergency Terminal; 5: Ember Heart Shrine; 6: Titan Spark Altar; 7: Star Fragment Altar; 8: Titan Relic; 9: Echo Shard; 10: Tunnel Ember Shard; 11: City Echo Relic; 12: Volcanic Sigil; 13: Arena Sigil; 14: Rift Echo; 15: Trial Portal; 16: Void Lens.  Design: First seven are distinct healing altars in zone order: moss temple, blue crystal cave, cooling steam, emergency computer, ember heart, gold thunder spark, star crystal. Next seven are distinct handheld relics matching the same zone order. Last two are golden trial portal and violet cosmic lens."
+  },
+  "scenery": {
+    "animated": false,
+    "kind": "object",
+    "items": [
+      "Temple Pillar",
+      "Temple Vine",
+      "Cavern Crystal",
+      "Cavern Rock",
+      "Tunnel Vent",
+      "Tunnel Ridge",
+      "City Tower",
+      "City Barrier",
+      "Volcanic Rock",
+      "Lava Pool",
+      "Arena Pillar",
+      "Arena Gong",
+      "Rift Gate",
+      "Rift Island",
+      "Boulder",
+      "Star Fragment"
+    ],
+    "theme": "Modular environment props, readable three-quarter overhead view, isolated assets rather than scenes, mossy stone temple, cyan cave, orange volcanic tunnel, teal futuristic coastal city, red volcano, gold ceremonial arena, purple floating cosmic ruins.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each cell is ONE DIFFERENT static asset. Read LEFT TO RIGHT, TOP TO BOTTOM: 1: Temple Pillar; 2: Temple Vine; 3: Cavern Crystal; 4: Cavern Rock; 5: Tunnel Vent; 6: Tunnel Ridge; 7: City Tower; 8: City Barrier; 9: Volcanic Rock; 10: Lava Pool; 11: Arena Pillar; 12: Arena Gong; 13: Rift Gate; 14: Rift Island; 15: Boulder; 16: Star Fragment.  Design: Modular environment props, readable three-quarter overhead view, isolated assets rather than scenes, mossy stone temple, cyan cave, orange volcanic tunnel, teal futuristic coastal city, red volcano, gold ceremonial arena, purple floating cosmic ruins."
+  },
+  "effects_1": {
+    "animated": true,
+    "kind": "effect",
+    "items": [
+      "roar",
+      "thunder",
+      "echo",
+      "dash"
+    ],
+    "theme": "Transparent magic effects seen from above: roar, thunder, echo, dash. cyan roar sound rings; gold thunder sparks; golden echo ripple; orange dash trail; orange crystal trap; electrified crystal trap; violet void burst; gold surge shockwave; volcanic crystal bloom; cyan storm tempest; purple gravity vortex; horizontal cyan atomic beam.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show consecutive animation phases of the same magical effect, small changes, consistent centered footprint, transparent centers for rings. Rows from top to bottom: 1: roar; 2: thunder; 3: echo; 4: dash.  Design: Transparent magic effects seen from above: roar, thunder, echo, dash. cyan roar sound rings; gold thunder sparks; golden echo ripple; orange dash trail; orange crystal trap; electrified crystal trap; violet void burst; gold surge shockwave; volcanic crystal bloom; cyan storm tempest; purple gravity vortex; horizontal cyan atomic beam."
+  },
+  "effects_2": {
+    "animated": true,
+    "kind": "effect",
+    "items": [
+      "trap",
+      "electric_trap",
+      "void",
+      "surge"
+    ],
+    "theme": "Transparent magic effects seen from above: trap, electric_trap, void, surge. cyan roar sound rings; gold thunder sparks; golden echo ripple; orange dash trail; orange crystal trap; electrified crystal trap; violet void burst; gold surge shockwave; volcanic crystal bloom; cyan storm tempest; purple gravity vortex; horizontal cyan atomic beam.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show consecutive animation phases of the same magical effect, small changes, consistent centered footprint, transparent centers for rings. Rows from top to bottom: 1: trap; 2: electric_trap; 3: void; 4: surge.  Design only these FOUR rows: orange crystal trap ring; same crystal ring with golden electric arcs; purple void burst; golden shockwave. Exactly sixteen sprites, four rows, four columns."
+  },
+  "effects_3": {
+    "animated": true,
+    "kind": "effect",
+    "items": [
+      "bloom",
+      "tempest",
+      "gravity",
+      "atomic"
+    ],
+    "theme": "Transparent magic effects seen from above: bloom, tempest, gravity, atomic. cyan roar sound rings; gold thunder sparks; golden echo ripple; orange dash trail; orange crystal trap; electrified crystal trap; violet void burst; gold surge shockwave; volcanic crystal bloom; cyan storm tempest; purple gravity vortex; horizontal cyan atomic beam.",
+    "prompt": "Use case: stylized-concept. Production sprite atlas for a family-friendly kaiju action game. Square image with genuinely transparent alpha background. EXACTLY 4 rows and 4 columns of equal cells. All sixteen cells fully separated by generous transparent gutters: every asset fits inside central 76 percent of its own cell. No part crosses a cell boundary. No text, labels, numbers, grid lines, scenery backgrounds or ground shadows. Polished hand-painted cartoon art with bold dark contours and restrained shading matching heroic blue Godzilla, brown Kong and ginger Suko sprites.  Each ROW contains FOUR animation frames of ONE subject. Four columns show consecutive animation phases of the same magical effect, small changes, consistent centered footprint, transparent centers for rings. Rows from top to bottom: 1: bloom; 2: tempest; 3: gravity; 4: atomic.  Design only these FOUR rows: orange volcanic crystal eruption; cyan storm vortex; violet gravity vortex; horizontal cyan atomic beam pointing right. Exactly sixteen sprites, four rows, four columns."
+  }
+}

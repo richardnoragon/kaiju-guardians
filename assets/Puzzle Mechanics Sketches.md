@@ -98,3 +98,16 @@ Absolutely, Richard! Let’s sketch out each puzzle mechanic so you can visualiz
 ---
 
 Would you like visual diagrams for these puzzles next? Or maybe code pseudocode to start prototyping them in Python or Godot?
+
+## Playable integration
+
+These sketches are implemented in the default seven-zone playable. Gravity
+uses directional fields and weighted locks; Time uses past/future views and
+rate crystals; Light uses locked, rotating optics and shadow blocks; Void uses
+an eight-second lens, platform marking, and Echo interference; Celestial
+Harmony uses four aligned sigils followed by a timed four-pad rhythm.
+
+Solo players toggle temporal perspectives with F. Co-op players receive
+separate past/future labels. A mistake resets the current puzzle step, produces
+a small nonlethal hazard pulse, and preserves completed boss phases. See
+[gameplay integration and controls](../docs/gameplay-design-integration.md).

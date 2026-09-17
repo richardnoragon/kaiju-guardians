@@ -47,3 +47,9 @@ Let’s turn up the heat in the **Volcanic Ridge** zone—an intense, endgame-ti
 ---
 
 Would you like a visual sketch of **Volcanic Ridge** next? Or shall we move on to designing the **Titan Arena** zone?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

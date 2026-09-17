@@ -96,3 +96,8 @@
 
 > "You cannot defeat me. You must understand me."
 
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

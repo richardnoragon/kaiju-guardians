@@ -55,3 +55,38 @@
 - **Resistance Boost**: Crystal Core—grants immunity to pressure traps and boosts trap damage
 - **New Ability**: *Volcanic Bloom*—erupts a field of crystal shards that confuse and damage enemies, scaling with movement speed
 
+
+---
+
+## Default-game integration
+
+All twelve named abilities now have playable effects. The familiar pulse remains
+available for training and puzzle interactions. Move to aim directional abilities.
+
+| Campaign stage | Unlocks |
+|---|---|
+| Verdant Abyss | Atomic Breath, Thunder Slam, Heat Dash |
+| Ashen Spire | Tectonic Roar, Titan Grapple, Crystal Trap; armor upgrades |
+| Echoing Deep | Radiation Pulse, Trial Echo, Tunnel Instinct; resistance upgrades |
+| Clockwork Bastion | Void Breaker, Echo Surge, Volcanic Bloom; Phantom Dash evolution |
+| Sky Rift | Full toolkit retained for the final battle |
+
+Unlocks follow the saved campaign level, so Continue restores the correct tier.
+Armor reduces matching elemental damage; resistance upgrades apply their named
+immunities and conversion effects. Radiation Pulse also operates as a passive
+aura after unlocking. Ultimates require 100 energy, recharge over time and on
+hits, and retain their cooldown/energy when switching guardians.
+
+**Ability keys, in the order shown above for each character:**
+
+- Player 1: **Q / E / Z / X**.
+- Player 2: **Delete / End / Page Down / Home**.
+- Player 3: **Comma / Period / Slash / Right Shift**.
+- **Tab** cycles solo guardians while preserving individual health and cooldowns.
+- **B** opens the journal with full ability descriptions and current unlocks.
+
+Traversal uses the top-down arenas: Kong climbs marked ridges and leaps with a
+boulder throw when no grapple target is nearby; Suko accelerates along arena
+edges and dashes through hazards. Phantom Dash is the zone-four evolution of
+Heat Dash, activated with the same first ability key. Training remains safe and
+allows starter-ability practice.

@@ -47,3 +47,9 @@ Richard, I love your energy—and you’re absolutely right, we’re cooking wit
 ---
 
 Would you like a visual sketch of **Sky Rift** next? Or shall we start designing the **final boss battle** in detail?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

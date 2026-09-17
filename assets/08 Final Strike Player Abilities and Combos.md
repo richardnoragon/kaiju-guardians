@@ -59,3 +59,9 @@ Let’s make this final strike *epic*, Richard—cinematic, strategic, and emoti
 ---
 
 Would you like to write the **cutscene dialogue** that follows this final strike? Or maybe design a **New Game+ mode** where players keep their Celestial Forms?
+
+## Playable integration
+
+This design is integrated into the default seven-zone playable campaign.
+See [gameplay integration and controls](../docs/gameplay-design-integration.md)
+for the implemented mechanics, chosen progression, and top-down adaptations.

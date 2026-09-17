@@ -55,3 +55,15 @@ The map is divided into **3 major regions**, each representing an act of the sto
 ---
 
 Would you like a **visual sketch** of this map layout next? Or maybe we design the **Temple of Titans** zone in detail with puzzles and enemy types?
+
+---
+
+## Playable integration
+
+Implemented in the Pygame campaign as the Earth’s Protectors Map. It provides
+the approved seven-zone spiral route, saved sequential unlocks, mission and
+boss previews, a Training Nexus, Kaiju Tracker, zone replay, and Kaiju Camp.
+Camp supports character assignment for the next map mission, achievements and
+relics, plus Suko’s Pebble Dash mini-game. See
+[`docs/gameplay-design-integration.md`](../docs/gameplay-design-integration.md)
+for controls and gameplay behavior.
