@@ -1,0 +1,263 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 456 items
+
+tests/unit/p0/beta/test_beta_enrollment_service__unit__v1.py ........... [  2%]
+.                                                                        [  2%]
+tests/unit/p0/character_system/test_character_system_character_controller__unit__v1.py . [  2%]
+...................                                                      [  7%]
+tests/unit/p0/character_system/test_character_system_kong_implementation__unit__v1.py . [  7%]
+....                                                                     [  8%]
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py .......... [ 10%]
+..FF......F.FFF.........                                                 [ 15%]
+tests/unit/p0/core/events/test_core_events_event_dispatcher__unit__v1.py . [ 15%]
+..............................                                           [ 22%]
+tests/unit/p0/core/events/test_core_events_event_queue__unit__v1.py .... [ 23%]
+......................                                                   [ 28%]
+tests/unit/p0/core/gameloop/test_core_gameloop_game_loop__unit__v1.py .. [ 28%]
+.......................                                                  [ 33%]
+tests/unit/p0/core/gameloop/test_core_gameloop_input_handler__unit__v1.py . [ 33%]
+...................                                                      [ 37%]
+tests/unit/p0/core/gameloop/test_core_gameloop_performance_monitor__unit__v1.py . [ 38%]
+..............                                                           [ 41%]
+tests/unit/p0/core/test_core_artifacts__unit__v1.py ....                 [ 42%]
+tests/unit/p0/core/test_core_configuration_provider__unit__v1.py ....... [ 43%]
+...........................                                              [ 49%]
+tests/unit/p0/core/test_core_service_registry__unit__v1.py ............. [ 52%]
+....................                                                     [ 56%]
+tests/unit/p0/core/test_core_telemetry_ux_metrics_collector__unit__v1.py . [ 57%]
+..                                                                       [ 57%]
+tests/unit/p0/gameplay/test_campaign_expansion.py ...................... [ 62%]
+.................                                                        [ 66%]
+tests/unit/p0/gameplay/test_combat_audio.py ......                       [ 67%]
+tests/unit/p0/gameplay/test_cutscenes.py .......                         [ 68%]
+tests/unit/p0/gameplay/test_first_playable.py ..........                 [ 71%]
+tests/unit/p0/gameplay/test_guardian_combat.py ......................... [ 76%]
+.........                                                                [ 78%]
+tests/unit/p0/gameplay/test_guardian_sprites.py ....                     [ 79%]
+tests/unit/p0/gameplay/test_level_map.py ......                          [ 80%]
+tests/unit/p0/gameplay/test_profile_store.py ..................          [ 84%]
+tests/unit/p0/gameplay/test_splash_screen.py ....                        [ 85%]
+tests/unit/p0/gameplay/test_training_nexus.py ............               [ 88%]
+tests/unit/p0/gameplay/test_window_scaling.py ......                     [ 89%]
+tests/unit/p0/gameplay/test_world_sprites.py ....                        [ 90%]
+tests/unit/p0/save_system/test_save_system_save_manager__unit__v1.py ... [ 91%]
+..............                                                           [ 94%]
+tests/unit/p0/save_system/test_save_system_save_models__unit__v1.py .... [ 94%]
+...................                                                      [ 99%]
+tests/unit/p0/save_system/test_save_system_settings_manager__unit__v1.py . [ 99%]
+...                                                                      [100%]
+
+=================================== FAILURES ===================================
+_______________________ TestTurnManager.test_add_action ________________________
+
+self = <tests.unit.p0.combat.test_combat_combat_complete__unit__v1.TestTurnManager object at 0x7911d5da3820>
+turn_manager = <kaiju_guardians.combat.implementations.turn_manager.TurnManager object at 0x7911d53e1a90>
+mock_participant = <Mock id='133117497599584'>
+
+    def test_add_action(self, turn_manager, mock_participant):
+        """Test adding actions to current turn."""
+        turn_manager.initialize_combat([mock_participant])
+
+        action = CombatAction(
+            action_id="action_1",
+            actor_id=mock_participant.combat_id,
+            action_type=ActionType.ATTACK,
+            target_ids=["target_1"],
+        )
+
+>       assert turn_manager.add_action(action)
+E       AssertionError: assert False
+E        +  where False = add_action(CombatAction(action_id='action_1', actor_id='test_char_1', action_type=<ActionType.ATTACK: 'attack'>, target_ids=['target_1'], ability_name=None, parameters={}, priority=0, energy_cost=0.0))
+E        +    where add_action = <kaiju_guardians.combat.implementations.turn_manager.TurnManager object at 0x7911d53e1a90>.add_action
+
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py:372: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    kaiju_guardians.combat.implementations.turn_manager:turn_manager.py:76 Need at least 2 participants for combat
+WARNING  kaiju_guardians.combat.implementations.turn_manager:turn_manager.py:149 No active turn to add action to
+____________________ TestTurnManager.test_turn_advancement _____________________
+
+self = <tests.unit.p0.combat.test_combat_combat_complete__unit__v1.TestTurnManager object at 0x7911d5da3950>
+turn_manager = <kaiju_guardians.combat.implementations.turn_manager.TurnManager object at 0x7911d5307ce0>
+mock_participant = <Mock id='133117497602272'>
+
+    def test_turn_advancement(self, turn_manager, mock_participant):
+        """Test advancing to next turn."""
+        participants = [mock_participant, mock_participant]
+        participants[1].combat_id = "test_char_2"
+
+        turn_manager.initialize_combat(participants)
+
+        first_turn = turn_manager.get_current_turn()
+        first_active = first_turn.active_character_id
+
+        turn_manager.advance_turn()
+
+        second_turn = turn_manager.get_current_turn()
+        second_active = second_turn.active_character_id
+
+        # Should advance to next character
+>       assert first_active != second_active
+E       AssertionError: assert 'test_char_2' != 'test_char_2'
+
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py:393: AssertionError
+______________________ TestEnemies.test_enemy_ai_decision ______________________
+
+self = <tests.unit.p0.combat.test_combat_combat_complete__unit__v1.TestEnemies object at 0x7911d5d82be0>
+
+    def test_enemy_ai_decision(self):
+        """Test enemy AI decision making."""
+        beast = CrystalBeast(level=1)
+
+        combat_state = {
+            "participants": {
+                "player_1": {"health": 100, "is_alive": True},
+                "player_2": {"health": 50, "is_alive": True},
+            }
+        }
+
+>       action = beast.decide_action(combat_state)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py:479:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/kaiju_guardians/combat/enemies/enemy_base.py:331: in decide_action
+    return self._decide_defensive_action(valid_targets, combat_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kaiju_guardians/combat/enemies/crystal_beast.py:136: in _decide_defensive_action
+    return self._create_ability_action([self._enemy_id], "shield")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <CrystalBeast 'Crystal Beast Lv.1' Level 1 HP: 135.0/135.0>
+targets = ['crystal_beast_a907a70d'], ability_name = 'shield'
+
+    def _create_ability_action(
+        self, targets: List[str], ability_name: str
+    ) -> CombatAction:
+        """Create ability action."""
+        import random
+
+        return CombatAction(
+            action_id=str(uuid.uuid4()),
+            actor_id=self._enemy_id,
+>           action_type=ActionType.ABILITY,
+                        ^^^^^^^^^^
+            target_ids=[random.choice(targets)] if targets else [self._enemy_id],
+            ability_name=ability_name,
+        )
+E       NameError: name 'ActionType' is not defined
+
+src/kaiju_guardians/combat/enemies/enemy_base.py:467: NameError
+________________ TestCombatSystemIntegration.test_submit_action ________________
+
+self = <tests.unit.p0.combat.test_combat_combat_complete__unit__v1.TestCombatSystemIntegration object at 0x7911d5c0e210>
+combat_system = <kaiju_guardians.combat.implementations.combat_system.CombatSystem object at 0x7911d2d99810>
+mock_participant = <Mock id='133117458378304'>
+
+    def test_submit_action(self, combat_system, mock_participant):
+        """Test submitting combat actions."""
+        participants = [mock_participant]
+>       combat_id = combat_system.start_combat(participants)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py:508:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <kaiju_guardians.combat.implementations.combat_system.CombatSystem object at 0x7911d2d99810>
+participants = [<Mock id='133117458378304'>]
+
+    def start_combat(self, participants: List[ICombatParticipant]) -> str:
+        """
+        Start new combat encounter.
+
+        Args:
+            participants: List of combat participants
+
+        Returns:
+            Combat ID for the new encounter
+        """
+        if len(participants) < 2:
+>           raise ValueError("Need at least 2 participants for combat")
+E           ValueError: Need at least 2 participants for combat
+
+src/kaiju_guardians/combat/implementations/combat_system.py:86: ValueError
+____________ TestCombatSystemIntegration.test_combat_info_retrieval ____________
+
+self = <tests.unit.p0.combat.test_combat_combat_complete__unit__v1.TestCombatSystemIntegration object at 0x7911d5da3ce0>
+combat_system = <kaiju_guardians.combat.implementations.combat_system.CombatSystem object at 0x7911d2d99bd0>
+mock_participant = <Mock id='133117452304800'>
+
+    def test_combat_info_retrieval(self, combat_system, mock_participant):
+        """Test retrieving combat information."""
+        participants = [mock_participant]
+>       combat_id = combat_system.start_combat(participants)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py:524:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <kaiju_guardians.combat.implementations.combat_system.CombatSystem object at 0x7911d2d99bd0>
+participants = [<Mock id='133117452304800'>]
+
+    def start_combat(self, participants: List[ICombatParticipant]) -> str:
+        """
+        Start new combat encounter.
+
+        Args:
+            participants: List of combat participants
+
+        Returns:
+            Combat ID for the new encounter
+        """
+        if len(participants) < 2:
+>           raise ValueError("Need at least 2 participants for combat")
+E           ValueError: Need at least 2 participants for combat
+
+src/kaiju_guardians/combat/implementations/combat_system.py:86: ValueError
+_________________ TestCombatSystemIntegration.test_end_combat __________________
+
+self = <tests.unit.p0.combat.test_combat_combat_complete__unit__v1.TestCombatSystemIntegration object at 0x7911d5da3e10>
+combat_system = <kaiju_guardians.combat.implementations.combat_system.CombatSystem object at 0x7911aab1d0f0>
+mock_participant = <Mock id='133117452307152'>
+
+    def test_end_combat(self, combat_system, mock_participant):
+        """Test ending combat."""
+        participants = [mock_participant]
+>       combat_id = combat_system.start_combat(participants)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py:536:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <kaiju_guardians.combat.implementations.combat_system.CombatSystem object at 0x7911aab1d0f0>
+participants = [<Mock id='133117452307152'>]
+
+    def start_combat(self, participants: List[ICombatParticipant]) -> str:
+        """
+        Start new combat encounter.
+
+        Args:
+            participants: List of combat participants
+
+        Returns:
+            Combat ID for the new encounter
+        """
+        if len(participants) < 2:
+>           raise ValueError("Need at least 2 participants for combat")
+E           ValueError: Need at least 2 participants for combat
+
+src/kaiju_guardians/combat/implementations/combat_system.py:86: ValueError
+=========================== short test summary info ============================
+FAILED tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py::TestTurnManager::test_add_action
+FAILED tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py::TestTurnManager::test_turn_advancement
+FAILED tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py::TestEnemies::test_enemy_ai_decision
+FAILED tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py::TestCombatSystemIntegration::test_submit_action
+FAILED tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py::TestCombatSystemIntegration::test_combat_info_retrieval
+FAILED tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py::TestCombatSystemIntegration::test_end_combat
+======================== 6 failed, 450 passed in 3.20s =========================

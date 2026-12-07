@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Reconstruct a feature's .spec-context.json from on-disk artifacts + git.
 
-This fallback complements the hook-driven write-context.py
+The derive-from-files fallback that complements the hook-driven write-context.py
 in this same directory. When a spec-kit lifecycle hook never fired (so no
-.spec-context.json exists or it lags the artifacts), this script infers the
+.spec-context.json exists or it lags the real artifacts), this script infers the
 feature's step/status purely from which files are present (spec.md / plan.md /
 tasks.md and the task-marker checkbox state) and writes the same canonical
 .spec-context.json shape that write-context.py emits.
@@ -14,30 +14,32 @@ more-advanced spec backward (no-backward-clobber).
 Stdlib only. Safe to run anywhere `python3` is available.
 """
 
-# Preserve the installed command name used by workflow hooks.
-# pylint: disable=invalid-name
-
 from __future__ import annotations
 
 import argparse
+import importlib
 import sys
 from pathlib import Path
 
-# Resolve sibling modules when invoked directly as a command.
+# The sibling module's filename has a hyphen, so it can't be a normal import.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import spec_context as context  # noqa: E402
-import task_sync as tasks  # noqa: E402
+wc = importlib.import_module("write-context")
+ts = importlib.import_module("task_sync")
+spec_context = importlib.import_module("spec_context")
 
 
 def _infer(feature_dir: Path) -> tuple[str, str] | None:
-    """Infer (step, status), or None when no artifacts exist."""
+    """Map artifact presence to (step, status); None when nothing is present."""
     tasks_md = feature_dir / "tasks.md"
     plan_md = feature_dir / "plan.md"
-    spec_md = feature_dir / "spec.md"
+    spec_md = spec_context.feature_spec_path(feature_dir)
 
     if tasks_md.is_file():
-        all_ids, done_ids = tasks.parse_task_markers(tasks_md)
-        if tasks.tasks_at_100((all_ids, done_ids)):
+        all_ids, done_ids = wc.parse_task_markers(tasks_md)
+        # Distinct-id + set-coverage, matching write-context.py sync_tasks, so a
+        # duplicated marker id can't make derive and task-sync disagree on "done".
+        distinct_all = set(all_ids)
+        if distinct_all and set(done_ids) >= distinct_all:
             return "implement", "implemented"
         return "tasks", "ready-to-implement"
     if plan_md.is_file():
@@ -47,46 +49,9 @@ def _infer(feature_dir: Path) -> tuple[str, str] | None:
     return None
 
 
-def _derive_task_log(feature_dir, ctx, log, by):
-    all_ids, done_ids = tasks.parse_task_markers(feature_dir / "tasks.md")
-    distinct_all = list(dict.fromkeys(all_ids))
-    distinct_done = list(dict.fromkeys(done_ids))
-    already = context.journaled_tasks(log)
-    # Match sync_tasks: substep is null and task carries the id.
-    # Derived and captured specs both have one finish event per task.
-    for tid in distinct_done:
-        if tid in already:
-            continue
-        log.append(
-            {
-                "step": "implement",
-                "substep": None,
-                "task": tid,
-                "kind": "complete",
-                "by": by,
-                "at": context.now_iso(),
-            }
-        )
-    pending = [tid for tid in distinct_all if tid not in distinct_done]
-    last_done = distinct_done[-1] if distinct_done else None
-    ctx["currentTask"] = pending[0] if pending else last_done
-    # Close the implement step itself once every marker is checked off.
-    all_done = tasks.tasks_at_100((all_ids, done_ids))
-    if all_done and not context.has_complete(log, "implement", None):
-        log.append(
-            {
-                "step": "implement",
-                "substep": None,
-                "kind": "complete",
-                "by": by,
-                "at": context.now_iso(),
-            }
-        )
-
-
 def derive(feature_dir: Path, by: str = "derive") -> Path | None:
     target = feature_dir / ".spec-context.json"
-    ctx = context.read_ctx(target)
+    ctx = wc.read_ctx(target)
 
     inferred = _infer(feature_dir)
     if inferred is None:
@@ -98,41 +63,72 @@ def derive(feature_dir: Path, by: str = "derive") -> Path | None:
         return None
     step, status = inferred
 
-    if ctx and context.is_more_advanced(ctx, step):
+    if ctx and wc._is_more_advanced(ctx, step):
         print(
-            f"[companion] {target} already at "
-            f"currentStep={ctx.get('currentStep')} / "
+            f"[companion] {target} already at currentStep={ctx.get('currentStep')} / "
             f"status={ctx.get('status')}; not regressing.",
             file=sys.stderr,
         )
         return None
 
-    now = context.now_iso()
-    branch = context.git_branch(context.repo_root_for(feature_dir)) or "main"
+    now = wc._now_iso()
+    branch = wc._git_branch(wc._repo_root_for(feature_dir)) or "main"
 
-    log = context.canonical_log(ctx)
-    context.fill_required(ctx, feature_dir, branch)
+    log = wc.canonical_log(ctx)
+    wc.fill_required(ctx, feature_dir, branch)
 
     ctx["currentStep"] = step
     ctx["status"] = status
 
-    if not context.has_step_start(log, step, None):
-        log.append(
-            {
-                "step": step,
-                "substep": None,
-                "kind": "start",
-                "by": by,
-                "at": now,
-            }
-        )
+    # A step is started once — same guard as write-context.update_context, so
+    # deriving twice at the same step cannot duplicate the history entry.
+    if not wc._has_step_start(log, step, None):
+        log.append({
+            "step": step,
+            "substep": None,
+            "kind": "start",
+            "by": by,
+            "at": now,
+        })
 
     if step == "implement":
-        _derive_task_log(feature_dir, ctx, log, by)
+        all_ids, done_ids = wc.parse_task_markers(feature_dir / "tasks.md")
+        distinct_all = list(dict.fromkeys(all_ids))
+        distinct_done = list(dict.fromkeys(done_ids))
+        already = wc._journaled_tasks(log)
+        # Finish-only per-task entries (substep null, task carries the id) — matching
+        # write-context.py sync_tasks so a derived spec and a hook-captured one have
+        # the same shape. No paired start/complete: one finish event per task.
+        for tid in distinct_done:
+            if tid in already:
+                continue
+            log.append({
+                "step": "implement",
+                "substep": None,
+                "task": tid,
+                "kind": "complete",
+                "by": by,
+                "at": wc._now_iso(),
+            })
+        pending = [tid for tid in distinct_all if tid not in distinct_done]
+        # Same rule as the sync path: with none pending, the current task is the one
+        # most recently finished, not the last in tasks.md order.
+        ctx["currentTask"] = (pending[0] if pending
+                              else (ts._last_finished(log, distinct_done) if distinct_done else None))
+        # Close the implement step itself once every marker is checked off.
+        all_done = bool(distinct_all) and set(distinct_done) >= set(distinct_all)
+        if all_done and not wc._has_complete(log, "implement", None):
+            log.append({
+                "step": "implement",
+                "substep": None,
+                "kind": "complete",
+                "by": by,
+                "at": wc._now_iso(),
+            })
 
-    context.commit_log(ctx, log)
+    wc.commit_log(ctx, log)
 
-    context.atomic_write(target, ctx)
+    wc.atomic_write(target, ctx)
     print(
         f"[companion] Derived {target} from files "
         f"(currentStep={step}, status={status}, by={by}).",
@@ -141,40 +137,33 @@ def derive(feature_dir: Path, by: str = "derive") -> Path | None:
     return target
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(
-        description=(
-            "Reconstruct a feature's .spec-context.json "
-            "from on-disk artifacts."
-        )
+        description="Reconstruct a feature's .spec-context.json from on-disk artifacts."
     )
     parser.add_argument("--feature-dir", default=None)
     parser.add_argument("--by", default="derive")
     args = parser.parse_args()
 
-    root = context.repo_root()
-    feature_dir = context.resolve_feature_dir(root, args.feature_dir)
+    root = wc._repo_root()
+    feature_dir = wc.resolve_feature_dir(root, args.feature_dir)
     if feature_dir is None or not feature_dir.is_dir():
         print(
             "[companion] Could not resolve the active feature directory "
-            "(checked --feature-dir, SPECIFY_FEATURE_DIRECTORY, "
-            "SPECIFY_FEATURE, "
+            "(checked --feature-dir, SPECIFY_FEATURE_DIRECTORY, SPECIFY_FEATURE, "
             ".specify/feature.json, git branch prefix). Skipping derive.",
             file=sys.stderr,
         )
-        return  # best-effort: never fail the host command
+        return 0  # best-effort: never fail the host command
 
     try:
         derive(feature_dir, args.by)
-    # This command must not fail the host workflow on a capture defect.
-    # pylint: disable-next=broad-exception-caught
-    except Exception as exc:  # noqa: BLE001
-        print(
-            f"[companion] Warning: skipped .spec-context.json derive: {exc}",
-            file=sys.stderr,
-        )
-        return
+    except Exception as exc:  # noqa: BLE001 - best-effort, swallow + report
+        print(f"[companion] Warning: skipped .spec-context.json derive: {exc}", file=sys.stderr)
+        return 0
+
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

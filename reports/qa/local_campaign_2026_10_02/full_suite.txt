@@ -1,0 +1,168 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+testpaths: tests
+plugins: benchmark-5.3.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 3042 items / 8 errors
+
+==================================== ERRORS ====================================
+_ ERROR collecting tests/integration/beta/test_consent_pipeline__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/beta/test_consent_pipeline__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/beta/test_consent_pipeline__integration__v1.py:10: in <module>
+    from kaiju_guardians.beta import (
+src/kaiju_guardians/beta/__init__.py:52: in <module>
+    from .portal_client import PortalClient
+src/kaiju_guardians/beta/portal_client.py:7: in <module>
+    import aiohttp
+E   ModuleNotFoundError: No module named 'aiohttp'
+_ ERROR collecting tests/integration/beta/test_portal_integration__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/beta/test_portal_integration__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/beta/test_portal_integration__integration__v1.py:11: in <module>
+    from kaiju_guardians.beta import (
+src/kaiju_guardians/beta/__init__.py:52: in <module>
+    from .portal_client import PortalClient
+src/kaiju_guardians/beta/portal_client.py:7: in <module>
+    import aiohttp
+E   ModuleNotFoundError: No module named 'aiohttp'
+_ ERROR collecting tests/integration/contracts/test_ux_api_contracts__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/contracts/test_ux_api_contracts__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/contracts/test_ux_api_contracts__integration__v1.py:7: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_ ERROR collecting tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:22: in <module>
+    from kaiju_guardians.core.events.bridge.websocket_bridge import (
+src/kaiju_guardians/core/events/bridge/websocket_bridge.py:18: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+_ ERROR collecting tests/integration/p0/core/events/test_core_events_integration__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/events/test_core_events_integration__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py:18: in <module>
+    from kaiju_guardians.core.dependency_injection.master_container import (
+src/kaiju_guardians/core/dependency_injection/__init__.py:39: in <module>
+    from .game_systems import (
+src/kaiju_guardians/core/dependency_injection/game_systems/__init__.py:12: in <module>
+    from .game_system_container import (
+src/kaiju_guardians/core/dependency_injection/game_systems/game_system_container.py:15: in <module>
+    from ..master_container import MasterContainer
+src/kaiju_guardians/core/dependency_injection/master_container.py:34: in <module>
+    from kaiju_guardians.rendering.accessibility.profile_service import (
+src/kaiju_guardians/rendering/accessibility/__init__.py:3: in <module>
+    from .colorblind_shaders import (
+src/kaiju_guardians/rendering/accessibility/colorblind_shaders.py:20: in <module>
+    from kaiju_guardians.telemetry.ux.models import ColorblindMode
+src/kaiju_guardians/telemetry/ux/__init__.py:3: in <module>
+    from .batch_upload import (
+src/kaiju_guardians/telemetry/ux/batch_upload.py:13: in <module>
+    import aiohttp
+E   ModuleNotFoundError: No module named 'aiohttp'
+_ ERROR collecting tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:26: in <module>
+    from kaiju_guardians.core.dependency_injection.compat.container_mode import (
+src/kaiju_guardians/core/dependency_injection/__init__.py:39: in <module>
+    from .game_systems import (
+src/kaiju_guardians/core/dependency_injection/game_systems/__init__.py:12: in <module>
+    from .game_system_container import (
+src/kaiju_guardians/core/dependency_injection/game_systems/game_system_container.py:15: in <module>
+    from ..master_container import MasterContainer
+src/kaiju_guardians/core/dependency_injection/master_container.py:34: in <module>
+    from kaiju_guardians.rendering.accessibility.profile_service import (
+src/kaiju_guardians/rendering/accessibility/__init__.py:3: in <module>
+    from .colorblind_shaders import (
+src/kaiju_guardians/rendering/accessibility/colorblind_shaders.py:20: in <module>
+    from kaiju_guardians.telemetry.ux.models import ColorblindMode
+src/kaiju_guardians/telemetry/ux/__init__.py:3: in <module>
+    from .batch_upload import (
+src/kaiju_guardians/telemetry/ux/batch_upload.py:13: in <module>
+    import aiohttp
+E   ModuleNotFoundError: No module named 'aiohttp'
+_ ERROR collecting tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py:26: in <module>
+    from kaiju_guardians.core.dependency_injection.compat.legacy_service_registry_adapter import (
+src/kaiju_guardians/core/dependency_injection/__init__.py:39: in <module>
+    from .game_systems import (
+src/kaiju_guardians/core/dependency_injection/game_systems/__init__.py:12: in <module>
+    from .game_system_container import (
+src/kaiju_guardians/core/dependency_injection/game_systems/game_system_container.py:15: in <module>
+    from ..master_container import MasterContainer
+src/kaiju_guardians/core/dependency_injection/master_container.py:34: in <module>
+    from kaiju_guardians.rendering.accessibility.profile_service import (
+src/kaiju_guardians/rendering/accessibility/__init__.py:3: in <module>
+    from .colorblind_shaders import (
+src/kaiju_guardians/rendering/accessibility/colorblind_shaders.py:20: in <module>
+    from kaiju_guardians.telemetry.ux.models import ColorblindMode
+src/kaiju_guardians/telemetry/ux/__init__.py:3: in <module>
+    from .batch_upload import (
+src/kaiju_guardians/telemetry/ux/batch_upload.py:13: in <module>
+    import aiohttp
+E   ModuleNotFoundError: No module named 'aiohttp'
+_ ERROR collecting tests/integration/ux/test_accessibility_runtime_toggles__integration__v1.py _
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/ux/test_accessibility_runtime_toggles__integration__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/ux/test_accessibility_runtime_toggles__integration__v1.py:11: in <module>
+    from kaiju_guardians.rendering.accessibility.colorblind_shaders import ColorblindMode
+src/kaiju_guardians/rendering/accessibility/__init__.py:3: in <module>
+    from .colorblind_shaders import (
+src/kaiju_guardians/rendering/accessibility/colorblind_shaders.py:20: in <module>
+    from kaiju_guardians.telemetry.ux.models import ColorblindMode
+src/kaiju_guardians/telemetry/ux/__init__.py:3: in <module>
+    from .batch_upload import (
+src/kaiju_guardians/telemetry/ux/batch_upload.py:13: in <module>
+    import aiohttp
+E   ModuleNotFoundError: No module named 'aiohttp'
+=========================== short test summary info ============================
+ERROR tests/integration/beta/test_consent_pipeline__integration__v1.py
+ERROR tests/integration/beta/test_portal_integration__integration__v1.py
+ERROR tests/integration/contracts/test_ux_api_contracts__integration__v1.py
+ERROR tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py
+ERROR tests/integration/p0/core/events/test_core_events_integration__integration__v1.py
+ERROR tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py
+ERROR tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py
+ERROR tests/integration/ux/test_accessibility_runtime_toggles__integration__v1.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 8 errors in 4.30s ===============================

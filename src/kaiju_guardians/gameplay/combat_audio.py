@@ -69,9 +69,13 @@ class CombatAudio:
                 if cue.startswith("hurt:") and band != "healthy":
                     cue += "|" + band
                 if cue not in self.cache:
-                    self.cache[cue] = pg.mixer.Sound(
-                        str(SOUND_DIR / self.manifest[cue])
-                    )
+                    filename = self.manifest.get(cue)
+                    if filename is None:
+                        continue
+                    try:
+                        self.cache[cue] = pg.mixer.Sound(str(SOUND_DIR / filename))
+                    except (OSError, pg.error):
+                        continue
                 if event.priority >= 4:
                     pool = self.channels[9:12]
                 elif event.priority == 3:

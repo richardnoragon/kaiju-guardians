@@ -1,3 +1,5 @@
+Current playable reference: [zone 1 map](maps/01-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Awesome! Let’s dive into the **Temple of Titans** zone and flesh out its layout, puzzles, and enemies. This zone is your players’ first real test, so it should feel mysterious, slightly challenging, and rewarding. Here's a full breakdown:
 
 ---

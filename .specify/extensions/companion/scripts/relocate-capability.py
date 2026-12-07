@@ -2,7 +2,7 @@
 """Migrate a Living-Specs capability between centralized and colocated storage (#460).
 
 Until now the only way to move a capability was by hand: `git mv` the spec, remember
-its `.arch.md` / `.coverage.md` siblings, then hand-edit the capability registry.
+its `.rules.md` / `.coverage.md` siblings, then hand-edit the capability registry.
 Miss either half and the shipped resolver raises
 `capability "x" is colocated but has no resolvable spec path` — which fails the WHOLE
 living-specs config, not just that capability. This helper does both halves as one
@@ -41,7 +41,7 @@ import companion_config as cc  # noqa: E402
 
 CONFIG_REL = cc.LIVING_SPECS_REL
 LEGACY_CONFIG_REL = cc.LEGACY_CONFIG_REL
-SPEC_SUFFIX = ".spec.md"
+SPEC_SUFFIX = cc.SPEC_SUFFIX
 
 
 def _load_sibling(module_name: str, filename: str):
@@ -61,10 +61,6 @@ class RelocateError(Exception):
     """A capability-level failure: reported, and under --all skipped rather than fatal."""
 
 
-class RolledBackError(OSError):
-    """A write/move failure after rollback has already run."""
-
-
 # --------------------------------------------------------------------------- #
 # git detection (mirrors drift.py's `_git` / `_is_git_repo`)
 # --------------------------------------------------------------------------- #
@@ -74,7 +70,7 @@ def _git(root: str, args: list[str]) -> tuple[int, str]:
             ["git", "-C", root, *args], capture_output=True, text=True, check=False
         )
         return out.returncode, out.stdout
-    except OSError:
+    except (OSError, FileNotFoundError):
         return 1, ""
 
 
@@ -107,7 +103,7 @@ def _display_name(spec: str) -> str:
     a capability can silently rename it in the UI."""
     base = os.path.basename(_posix(spec))
     stem = base
-    for suffix in (SPEC_SUFFIX, ".arch.md", ".coverage.md", ".md"):
+    for suffix in (SPEC_SUFFIX, ".rules.md", ".arch.md", ".coverage.md", ".md"):
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)]
             break
@@ -171,16 +167,96 @@ def _target_spec(root: str, cap: dict, to: str, spec_override: str | None) -> st
     if spec_override:
         return _posix(spec_override)
     if to == "central":
-        return _default_spec(cap["name"])
-    return f"{_area_root(root, cap)}/{cap['name']}{SPEC_SUFFIX}"
+        # `capabilities/<capability>/<name>.spec.md`, the shape adoption writes
+        # and `living-move`'s own doc promises. `_default_spec` still answers the
+        # legacy `capabilities/<name>/<name>.spec.md` so a registry written before the
+        # rename keeps resolving; moving a capability is not the place to keep it.
+        return f"{cc.DEFAULT_CAPABILITY_ROOT}/{cap['name']}/{cap['name']}{SPEC_SUFFIX}"
+    area = _area_root(root, cap)
+    why = _needs_central(root, cap, area)
+    if why:
+        # Colocated would put this spec in a folder full of other capabilities'
+        # code. Adoption already sends such a capability central; moving it
+        # must not undo that.
+        print(f"[relocate] {cap['name']} stays central: {why}", file=sys.stderr)
+        return f"{cc.DEFAULT_CAPABILITY_ROOT}/{cap['name']}/{cap['name']}{SPEC_SUFFIX}"
+    return f"{area}/{cap['name']}{SPEC_SUFFIX}"
+
+
+def _needs_central(root: str, cap: dict, area: str) -> str | None:
+    """Why a colocated home would be wrong for this capability, or None.
+
+    Two shapes have no folder of their own: globs over several sibling
+    directories (the common parent belongs to all of them), and a glob over a
+    whole area that other capabilities live inside (the layer capability)."""
+    dirs = set()
+    for pat in cap.get("match") or []:
+        lit = _posix(rsp._literal_prefix(pat))
+        if lit and os.path.isfile(os.path.join(root, lit)):
+            lit = _posix(os.path.dirname(lit))
+        if lit:
+            dirs.add(lit)
+    if len(dirs) > 1:
+        return f"its globs cover {len(dirs)} sibling directories, so {area}/ is nobody's folder"
+    try:
+        others, _ = cc.resolve_living_specs(root)
+    except Exception:  # noqa: BLE001 — best-effort; a bad registry is reported elsewhere
+        return None
+    for other in others.get("capabilities") or []:
+        if other.get("name") == cap.get("name"):
+            continue
+        try:
+            inner = _area_root(root, other)
+        except RelocateError:
+            continue
+        if inner != area and inner.startswith(area + "/"):
+            return f"{other['name']} lives inside {area}/, which makes this the layer's capability"
+    return None
 
 
 # --------------------------------------------------------------------------- #
 # Planning
 # --------------------------------------------------------------------------- #
+def plan_capability(root: str, cap: dict, to: str, spec_override: str | None) -> dict:
+    """Validate one relocation and return its plan. Raises RelocateError on anything
+    that would leave config and disk disagreeing. Performs no writes."""
+    name = cap["name"]
+    location = rsp._location(cap)
+    try:
+        current = _posix(rsp._resolve_spec(cap))
+    except ValueError as exc:
+        # A colocated capability with an empty `spec:` already breaks the resolver.
+        # Relocating it to central is exactly the repair, so allow that direction.
+        if to != "central":
+            raise RelocateError(str(exc)) from exc
+        current = ""
 
+    target = _target_spec(root, cap, to, spec_override)
+    for value in (target,):
+        if '"' in value or "\n" in value or "\r" in value:
+            raise RelocateError(f"unsupported character (quote/newline) in path: {value!r}")
 
-def _plan_moves(root, name, current, target):
+    already = (
+        (to == "central" and location == "centralized")
+        # Already colocated and no explicit destination asked for: leave it where the
+        # user put it rather than second-guessing their filename.
+        or (to == "colocated" and location == "colocated"
+            and (spec_override is None or current == target))
+    )
+    if already:
+        return {
+            "name": name, "action": "already-" + to, "from": location,
+            "to": location, "spec": current or target, "moves": [],
+            "displayName": _display_name(current or target), "renamed": False,
+        }
+
+    if current == target:
+        return {
+            "name": name, "action": "already-" + to, "from": location,
+            "to": location, "spec": target, "moves": [],
+            "displayName": _display_name(target), "renamed": False,
+        }
+
     # Every tier that exists moves with the hot spec, under the target's naming.
     src_tiers = rsp.tier_paths(current, None) if current else {}
     dst_tiers = rsp.tier_paths(target, None)
@@ -204,49 +280,6 @@ def _plan_moves(root, name, current, target):
             )
         moves.append({"from": src, "to": dst})
 
-    return moves
-
-
-def plan_capability(root: str, cap: dict, to: str, spec_override: str | None) -> dict:
-    """Validate one relocation and return its plan. Raises RelocateError on anything
-    that would leave config and disk disagreeing. Performs no writes."""
-    name = cap["name"]
-    location = rsp._location(cap)
-    try:
-        current = _posix(rsp._resolve_spec(cap))
-    except ValueError as exc:
-        # A colocated capability with an empty `spec:` already breaks the resolver.
-        # Relocating it to central is exactly the repair, so allow that direction.
-        if to != "central":
-            raise RelocateError(str(exc)) from exc
-        current = ""
-
-    target = _target_spec(root, cap, to, spec_override)
-    if any(char in target for char in ('"', "\n", "\r")):
-        raise RelocateError(f"unsupported character (quote/newline) in path: {target!r}")
-
-    already = (
-        (to == "central" and location == "centralized")
-        # Already colocated and no explicit destination asked for: leave it where the
-        # user put it rather than second-guessing their filename.
-        or (to == "colocated" and location == "colocated"
-            and (spec_override is None or current == target))
-    )
-    if already:
-        return {
-            "name": name, "action": "already-" + to, "from": location,
-            "to": location, "spec": current or target, "moves": [],
-            "displayName": _display_name(current or target), "renamed": False,
-        }
-
-    if current == target:
-        return {
-            "name": name, "action": "already-" + to, "from": location,
-            "to": location, "spec": target, "moves": [],
-            "displayName": _display_name(target), "renamed": False,
-        }
-
-    moves = _plan_moves(root, name, current, target)
     spec_on_disk = bool(current) and os.path.isfile(os.path.join(root, current))
     old_display = _display_name(current) if current else name
     new_display = _display_name(target)
@@ -282,10 +315,17 @@ def _move(root: str, src: str, dst: str, use_git: bool) -> None:
 
 def _apply_moves(root: str, plans: list[dict], use_git: bool,
                  done: list[tuple[str, str]]) -> None:
+    """Callers pass their own list so a move that raises part-way through still
+    leaves them the set to roll back — a return value would never arrive."""
     for plan in plans:
         for mv in plan["moves"]:
-            _move(root, mv["from"], mv["to"], use_git)
+            # Recorded before the attempt, not after: `_move` creates the
+            # destination directories before it renames, so a rename that then
+            # fails leaves those directories behind. Rollback is best-effort per
+            # entry, so an entry whose move never landed costs one failed rename
+            # and buys the directory pruning that restores the tree.
             done.append((mv["from"], mv["to"]))
+            _move(root, mv["from"], mv["to"], use_git)
 
 
 def _rollback(root: str, done: list[tuple[str, str]], use_git: bool) -> None:
@@ -314,59 +354,13 @@ def _prune_empty_dirs(root: str, rel_dir: str) -> None:
 
 
 def _write_config(config_path: str, original: str | None, enabled: bool,
-                  capabilities: list[dict], exempt=None) -> None:
+                  capabilities: list[dict], exempt=None, rules=None) -> None:
     """Re-emit the registry through the shared renderer and splice it back, writing via
     a temp file + os.replace so a partial file never lands."""
-    rendered = cc.render_registry(enabled, capabilities, exempt)
+    rendered = cc.render_registry(enabled, capabilities, exempt, rules)
     if original is not None:
         rendered = cc.splice_registry(original, rendered)
-    parent = os.path.dirname(config_path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    tmp = config_path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        fh.write(rendered)
-    os.replace(tmp, config_path)
-
-
-def _plan_targets(root, caps, to, name, spec, every):
-    if every:
-        targets = list(caps)
-    else:
-        match = next((c for c in caps if c["name"] == name), None)
-        if match is None:
-            known = ", ".join(sorted(c["name"] for c in caps)) or "(none)"
-            raise ValueError(f"unknown capability '{name}' — registered: {known}")
-        targets = [match]
-
-    # --- validate everything before touching a single file -------------------
-    plans, skipped = [], []
-    for cap in targets:
-        try:
-            plans.append(plan_capability(root, cap, to, None if every else spec))
-        except RelocateError as exc:
-            if not every:
-                raise ValueError(str(exc)) from exc
-            skipped.append({"name": cap["name"], "reason": str(exc)})
-
-    return plans, skipped
-
-
-def _write_relocated_registry(living, moving, config_path, original):
-    capabilities = regcap._normalize_existing(living)
-    by_name = {p["name"]: p for p in moving}
-    for entry in capabilities:
-        plan = by_name.get(entry["name"])
-        if plan is None:
-            continue
-        if plan["spec"] == _default_spec(entry["name"]):
-            # Terse-by-default: the resolver fills the centralized path itself,
-            # exactly as register-capability emits it.
-            entry.pop("spec", None)
-        else:
-            entry["spec"] = plan["spec"]
-    _write_config(config_path, original, living["enabled"], capabilities,
-                  living.get("exempt"))
+    cc.atomic_write_text(config_path, rendered)
 
 
 def relocate(root: str, to: str, name: str | None = None, spec: str | None = None,
@@ -390,7 +384,25 @@ def relocate(root: str, to: str, name: str | None = None, spec: str | None = Non
     if not caps:
         raise ValueError("no capabilities registered — nothing to relocate")
 
-    plans, skipped = _plan_targets(root, caps, to, name, spec, every)
+    if every:
+        targets = list(caps)
+    else:
+        match = next((c for c in caps if c["name"] == name), None)
+        if match is None:
+            known = ", ".join(sorted(c["name"] for c in caps)) or "(none)"
+            raise ValueError(f"unknown capability '{name}' — registered: {known}")
+        targets = [match]
+
+    # --- validate everything before touching a single file -------------------
+    plans, skipped = [], []
+    for cap in targets:
+        try:
+            plans.append(plan_capability(root, cap, to, None if every else spec))
+        except RelocateError as exc:
+            if not every:
+                raise ValueError(str(exc)) from exc
+            skipped.append({"name": cap["name"], "reason": str(exc)})
+
     moving = [p for p in plans if p["action"] == "relocate"]
     result = {
         "to": to, "configPath": CONFIG_REL,
@@ -414,20 +426,54 @@ def relocate(root: str, to: str, name: str | None = None, spec: str | None = Non
     done: list[tuple[str, str]] = []
     try:
         _apply_moves(root, moving, use_git, done)
-        _write_relocated_registry(living, moving, config_path, original)
+        capabilities = regcap._normalize_existing(living)
+        by_name = {p["name"]: p for p in moving}
+        for entry in capabilities:
+            plan = by_name.get(entry["name"])
+            if plan is None:
+                continue
+            if plan["spec"] == _default_spec(entry["name"]):
+                # Terse-by-default: the resolver fills the centralized path itself,
+                # exactly as register-capability emits it.
+                entry.pop("spec", None)
+            else:
+                entry["spec"] = plan["spec"]
+        _write_config(config_path, original, living["enabled"], capabilities,
+                      living.get("exempt"), living.get("rules"))
         if cc.should_drop_legacy(meta) and regcap._drop_legacy_block(legacy_path):
             result["migratedFrom"] = LEGACY_CONFIG_REL
-    except Exception as exc:
+    except BaseException:
+        # BaseException, not Exception: Ctrl-C during a multi-file relocation is
+        # exactly when a user reaches for it, and unwinding past this handler
+        # would leave half the specs moved with the registry naming the old paths.
         _rollback(root, done, use_git)
         try:
             if original is None:
-                os.remove(config_path)
+                # Absent before the run. If the write never landed there is
+                # nothing to remove, and that is the ordinary case — not a
+                # failed restore worth warning about.
+                if os.path.exists(config_path):
+                    os.remove(config_path)
             else:
-                with open(config_path, "w", encoding="utf-8") as fh:
-                    fh.write(original)
-        except OSError:
-            pass
-        raise RolledBackError(str(exc)) from exc
+                cc.atomic_write_text(config_path, original)
+        except BaseException as exc:
+            # Warn only when the registry on disk actually differs from what it
+            # was before the run. A restore that failed because the write never
+            # landed in the first place leaves everything consistent, and saying
+            # otherwise sends the user hunting a problem that is not there.
+            try:
+                if os.path.exists(config_path):
+                    with open(config_path, encoding="utf-8") as fh:
+                        current = fh.read()
+                else:
+                    current = None
+            except OSError:
+                current = None
+            if current != original:
+                print(f"[companion] Rollback could not restore {config_path}: {exc}. "
+                      f"The files were restored; the registry may still name the new paths.",
+                      file=sys.stderr)
+        raise
     for plan in moving:
         _prune_empty_dirs(root, os.path.dirname(plan["specFrom"]))
     return result
@@ -500,11 +546,8 @@ def main(argv=None) -> int:
     except ValueError as exc:
         sys.stderr.write(f"relocate-capability: {exc}\n")
         return 2
-    except RolledBackError as exc:
-        sys.stderr.write(f"relocate-capability: rolled back — {exc}\n")
-        return 2
     except OSError as exc:
-        sys.stderr.write(f"relocate-capability: {exc}\n")
+        sys.stderr.write(f"relocate-capability: rolled back — {exc}\n")
         return 2
 
     if args.json:

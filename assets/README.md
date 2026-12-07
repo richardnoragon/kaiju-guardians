@@ -1,3 +1,16 @@
+## Current maps — 2026-10-03
+
+[Current campaign map](maps/00-current-campaign.svg) and seven zone maps in
+[`maps/`](maps/) reflect the playable campaign. They show implementation status,
+example campaign progress, and stable P1 (cyan), P2 (amber), P3 (violet) markers.
+The original PNG illustrations are historical design concepts. These SVG maps
+are the current implementation references. Regenerate them with
+`PYTHONPATH=src .venv/bin/python scripts/art_map_status.py`.
+Live progress and positions come from the active session in the in-game map.
+See [Roadmap](../ROADMAP.md) for validation and release status.
+
+---
+
 # 🎮 Kaiju Guardians: Earth's Protectors
 
 > **A family-friendly cooperative action-adventure game featuring iconic kaiju characters**

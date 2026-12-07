@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 19 items / 18 deselected / 1 selected
+
+tests/unit/p0/gameplay/test_profile_store.py F                           [100%]
+
+=================================== FAILURES ===================================
+__________ test_completed_legacy_campaign_restores_final_zone_credit ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-125/test_completed_legacy_campaign0')
+
+    def test_completed_legacy_campaign_restores_final_zone_credit(tmp_path):
+        import json
+
+        path = tmp_path / "alice.json"
+        path.write_text(json.dumps({"version": 1, "username": "Alice", "save": {
+            "level": 5, "roles": ["Godzilla", "Kong", "Suko"],
+            "active": [True, False, False], "completed": True,
+        }}))
+        saved = ProfileStore(tmp_path).load("Alice")
+        assert saved.completed
+        _, game = _restore_progress(saved)
+        assert game.level == 7
+>       assert game.upgrades.cleared == set(range(1, 8))
+E       assert {1, 2, 3, 4, 5, 6} == {1, 2, 3, 4, 5, 6, ...}
+E
+E         Extra items in the right set:
+E         7
+E         Use -v to get more diff
+
+tests/unit/p0/gameplay/test_profile_store.py:213: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/p0/gameplay/test_profile_store.py::test_completed_legacy_campaign_restores_final_zone_credit
+======================= 1 failed, 18 deselected in 0.13s =======================

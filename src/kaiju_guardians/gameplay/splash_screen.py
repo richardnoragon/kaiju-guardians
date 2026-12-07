@@ -133,7 +133,8 @@ def draw_splash(
         (128, 205, 194),
         (40, 444),
     )
-    _text(surface, body, "ENTER: start   T: practice   C: campaign map", (128, 205, 194), (40, 487))
+    _text(surface, body, "ENTER: start / T: practice", (128, 205, 194), (40, 475))
+    _text(surface, body, "C: campaign map", (128, 205, 194), (40, 501))
     pg.draw.rect(surface, (116, 184, 235), PRACTICE_RECT, border_radius=12)
     practice_label = "T: REPLAY PRACTICE" if training_completed else "T: PRACTICE"
     _text(surface, body, practice_label, (10, 44, 48), (440, 475))

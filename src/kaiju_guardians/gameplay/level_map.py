@@ -8,17 +8,18 @@ from typing import Any
 
 from kaiju_guardians.gameplay.campaign_content import ZONES
 from kaiju_guardians.gameplay.first_playable_content import COLORS, ROLES
+from kaiju_guardians.gameplay.player_markers import draw_player_marker
 from kaiju_guardians.gameplay.guardian_sprites import draw_guardian
 from kaiju_guardians.gameplay.world_sprites import ZONE_DECOR, draw_asset
 
 MAP_NODES = (
-    (365, 370),  # Temple
-    (285, 305),  # Caverns
-    (400, 220),  # Tunnel
-    (555, 285),  # City
-    (655, 215),  # Ridge
-    (710, 130),  # Arena
-    (490, 55),   # Rift
+    (440, 375),  # Temple
+    (315, 280),  # Caverns
+    (420, 195),  # Tunnel
+    (605, 270),  # City
+    (800, 375),  # Ridge
+    (840, 210),  # Arena
+    (660, 160),  # Rift
 )
 CAMP_RECT = (48, 412, 190, 70)
 NEXUS_RECT = (48, 322, 190, 70)
@@ -34,9 +35,9 @@ MISSIONS = (
     "Guardians United",
 )
 REGIONS = (
-    ("HOLLOW EARTH", (40, 62, 69), (240, 188, 260, 240)),
-    ("SURFACE WORLD", (42, 67, 86), (468, 170, 310, 195)),
-    ("SKY RIFT", (47, 38, 79), (355, 24, 295, 115)),
+    ("HOLLOW EARTH", (40, 62, 69), (260, 175, 260, 280)),
+    ("SURFACE WORLD", (42, 67, 86), (540, 180, 390, 290)),
+    ("SKY RIFT", (47, 38, 79), (565, 110, 190, 115)),
 )
 
 
@@ -94,19 +95,20 @@ class CampaignMap:
         rewards: set[str],
         roles: list[str],
         active: list[bool],
+        current_level: int = 1,
     ) -> None:
         if self.camp:
             self._draw_camp(surface, pg, title, body, rewards, roles, active)
             return
-        self._draw_map(surface, pg, title, body, unlocked, cleared, rewards, roles, active)
+        self._draw_map(surface, pg, title, body, unlocked, cleared, rewards, roles, active, current_level)
 
     def _draw_map(
-        self, surface, pg, title, body, unlocked, cleared, rewards, roles, active
+        self, surface, pg, title, body, unlocked, cleared, rewards, roles, active, current_level
     ):
         surface.fill((13, 30, 45))
         for label, color, rect in REGIONS:
             pg.draw.ellipse(surface, color, rect)
-            surface.blit(body.render(label, True, (204, 233, 223)), (rect[0] + 16, rect[1] + 12))
+
         for index, (start, end) in enumerate(pairwise(MAP_NODES)):
             color = (112, 216, 180) if index + 1 < unlocked else (67, 91, 112)
             pg.draw.line(surface, color, start, end, 4)
@@ -128,7 +130,15 @@ class CampaignMap:
             surface.blit(body.render(marker, True, (14, 39, 48)), (x - 7, y - 11))
             zone = ZONES[index]
             surface.blit(body.render(zone.name, True, (225, 242, 233)), (x - 55, y + 43))
-            surface.blit(body.render(MISSIONS[index], True, (156, 204, 202)), (x - 66, y + 66))
+            state = "Cleared" if done else "Available" if available else "Locked"
+            surface.blit(body.render(state, True, color), (x - 35, y + 65))
+        current_level = min(len(ZONES), max(1, current_level))
+        x, y = MAP_NODES[current_level - 1]
+        for slot, enabled in enumerate(active):
+            if enabled:
+                draw_player_marker(surface, pg, body, slot, (x + (slot - 1) * 42, y))
+        surface.blit(body.render(f"Party location: {ZONES[current_level - 1].name}",
+                                 True, (219, 237, 226)), (28, 142))
         self._draw_side_buttons(surface, pg, body)
         zone = ZONES[self.selected]
         detail = f"{zone.name}: {MISSIONS[self.selected]} / Boss: {zone.boss}"
@@ -145,20 +155,22 @@ class CampaignMap:
         )
         surface.blit(body.render(f"KAIJU TRACKER  {tracker or 'Choose a guardian'}", True, (139, 210, 202)), (28, 92))
         icons = [
-            ("GREEN available", (98, 224, 171)),
-            ("BLUE training", (109, 178, 239)),
-            ("YELLOW upgrades", (237, 209, 111)),
-            ("RED boss", (232, 123, 118)),
+            ("Available", (98, 224, 171)),
+            ("Cleared", (237, 209, 111)),
+            ("Locked", (130, 145, 165)),
+            ("Selected: white ring", (235, 247, 229)),
         ]
         for index, (label, color) in enumerate(icons):
-            x = 490 + index * 112
-            surface.blit(body.render(label, True, color), (x, 68))
+            surface.blit(body.render(label, True, color), (28, 183 + index * 25))
+        for index, text in enumerate(("BUILD: 7 zones playable", "Local party: 1-3 players",
+                                      "Next: playtest / release review")):
+            surface.blit(body.render(text, True, (177, 206, 219)), (610, 20 + index * 24))
         if rewards:
             surface.blit(body.render(f"{len(rewards)} relics / titles tracked", True, (237, 209, 111)), (28, 117))
 
     def _draw_side_buttons(self, surface, pg, body):
         pg.draw.rect(surface, (77, 132, 178), NEXUS_RECT, border_radius=12)
-        surface.blit(body.render("T: TRAINING NEXUS", True, (12, 37, 50)), (61, 345))
+        surface.blit(body.render("T: TRAINING", True, (12, 37, 50)), (61, 345))
         pg.draw.rect(surface, (109, 176, 129), CAMP_RECT, border_radius=12)
         surface.blit(body.render("C: KAIJU CAMP", True, (12, 37, 50)), (76, 435))
 

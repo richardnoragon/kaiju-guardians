@@ -45,12 +45,10 @@ WINDOW_PAD = timedelta(minutes=5)
 CHURN_THRESHOLD = 3
 
 
+
 def project_key(root) -> str:
     """The directory name Claude derives from a project path."""
-    key = str(root).replace("\\", "/").replace("/", "-")
-    if len(key) >= 2 and key[1] == ":" and key[0].isalpha():
-        key = key[0] + "-" + key[2:]
-    return key
+    return str(root).replace("/", "-")
 
 
 def find_transcripts(root, override=None) -> list:
@@ -112,23 +110,6 @@ def _text(entry: dict) -> str:
                      if isinstance(c, dict) and c.get("type") == "text")
 
 
-def _analyze_tool_calls(e, files, seen_commands):
-    tool_calls, retries = 0, 0
-    for block in _blocks(e, "tool_use"):
-        tool_calls += 1
-        params = block.get("input") or {}
-        path = params.get("file_path") or params.get("notebook_path")
-        if path:
-            files[str(path)] = files.get(str(path), 0) + 1
-        cmd = params.get("command")
-        if isinstance(cmd, str):
-            key = cmd.strip()[:120]
-            seen_commands[key] = seen_commands.get(key, 0) + 1
-            if seen_commands[key] > 1:
-                retries += 1
-    return tool_calls, retries
-
-
 def analyze(entries: list) -> dict:
     """Causes and waste, from the shapes the transcript actually carries."""
     tool_calls, failures, retries = 0, 0, 0
@@ -141,9 +122,18 @@ def analyze(entries: list) -> dict:
         if e.get("type") == "assistant":
             assistant_turns += 1
             narration_chars += len(_text(e))
-            calls, repeated = _analyze_tool_calls(e, files, seen_commands)
-            tool_calls += calls
-            retries += repeated
+            for block in _blocks(e, "tool_use"):
+                tool_calls += 1
+                params = block.get("input") or {}
+                path = params.get("file_path") or params.get("notebook_path")
+                if path:
+                    files[str(path)] = files.get(str(path), 0) + 1
+                cmd = params.get("command")
+                if isinstance(cmd, str):
+                    key = cmd.strip()[:120]
+                    seen_commands[key] = seen_commands.get(key, 0) + 1
+                    if seen_commands[key] > 1:
+                        retries += 1
         elif e.get("type") == "user":
             for block in _blocks(e, "tool_result"):
                 # `is_error` is the only reliable signal. Scanning the result text
@@ -194,7 +184,37 @@ def _stalled_steps(ctx: dict, now=None) -> list:
     return [step for step, _at in doctor_checks._dangling_steps(ctx, now)]
 
 
-def _chat_findings(stats, stalled, entries, contradictions, unparseable):
+def check_chat(root, feature_dir: Path, ctx: dict, report=None, override=None) -> tuple:
+    """Read the run's transcript and explain causes and waste, or say why not."""
+    transcripts = find_transcripts(root, override or os.environ.get("SPECKIT_DOCTOR_TRANSCRIPT"))
+    if not transcripts:
+        result = {"available": False,
+                  "reason": "no session transcript for this project — the provider that ran it "
+                            "keeps none, or it has been cleared"}
+        if report is not None:
+            report.chat = result
+        return CheckStatus("chat", "skipped", result["reason"]), []
+
+    start, end = run_window(ctx, WINDOW_PAD)
+    entries, unparseable, source = [], 0, None
+    for path in transcripts:
+        found, bad = _entries(path, start, end)
+        if found:
+            entries, unparseable, source = found, bad, path
+            break
+
+    if not entries:
+        result = {"available": False,
+                  "reason": "a transcript exists but none of it falls inside this run's recorded "
+                            "time window"}
+        if report is not None:
+            report.chat = result
+        return CheckStatus("chat", "skipped", result["reason"]), []
+
+    stats = analyze(entries)
+    contradictions = _contradictions(ctx, report) if report is not None else []
+    stalled = _stalled_steps(ctx)
+
     findings = []
     if stats["failures"]:
         findings.append(Finding(
@@ -240,41 +260,6 @@ def _chat_findings(stats, stalled, entries, contradictions, unparseable):
         + (f"; {unparseable} transcript line(s) could not be read" if unparseable else ""),
         stats,
     ))
-    return findings
-
-
-def check_chat(root, ctx: dict, report=None, override=None) -> tuple:
-    """Read the run's transcript and explain causes and waste, or say why not."""
-    transcripts = find_transcripts(root, override or os.environ.get("SPECKIT_DOCTOR_TRANSCRIPT"))
-    if not transcripts:
-        result = {"available": False,
-                  "reason": "no session transcript for this project — the provider that ran it "
-                            "keeps none, or it has been cleared"}
-        if report is not None:
-            report.chat = result
-        return CheckStatus("chat", "skipped", result["reason"]), []
-
-    start, end = run_window(ctx, WINDOW_PAD)
-    entries, unparseable, source = [], 0, None
-    for path in transcripts:
-        found, bad = _entries(path, start, end)
-        if found:
-            entries, unparseable, source = found, bad, path
-            break
-
-    if not entries:
-        result = {"available": False,
-                  "reason": "a transcript exists but none of it falls inside this run's recorded "
-                            "time window"}
-        if report is not None:
-            report.chat = result
-        return CheckStatus("chat", "skipped", result["reason"]), []
-
-    stats = analyze(entries)
-    contradictions = _contradictions(ctx, report) if report is not None else []
-    stalled = _stalled_steps(ctx)
-
-    findings = _chat_findings(stats, stalled, entries, contradictions, unparseable)
 
     result = {"available": True, "transcript": str(source), **stats,
               "contradictions": contradictions, "stalled_steps": stalled}

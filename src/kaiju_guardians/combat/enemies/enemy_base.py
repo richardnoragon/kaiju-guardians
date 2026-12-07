@@ -15,6 +15,7 @@ from enum import Enum
 from typing import Any, Dict, List, Optional
 
 from ..interfaces.i_combat_system import (
+    ActionType,
     CombatAction,
     DamageResult,
     DamageType,

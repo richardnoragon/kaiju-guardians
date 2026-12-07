@@ -67,3 +67,34 @@ Save** on a later launch.
 The default entry point is `src/kaiju_guardians/main.py`, which launches the
 current Pygame playable. `--legacy --windowed` runs the older framework for
 maintenance work.
+
+### Optional: Spec Kit Companion
+
+From the project root, activate the environment and install the CLI before
+installing or updating Companion:
+
+```sh
+source .venv/bin/activate
+python -m pip install uv
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git --force
+export PATH="$(uv tool dir --bin):$PATH"
+specify extension add companion --from https://github.com/alfredoperez/speckit-companion/releases/download/companion-latest/companion.zip --force
+specify extension list
+```
+
+Run commands directly: wrapping an installation command in `echo` only prints
+it. Shell commands need plain URLs, not Markdown links such as `[URL](URL)`.
+The `export` applies to the current terminal; `uv tool update-shell` can configure
+the tool directory for future terminals.
+
+See the upstream [Spec Kit](https://github.com/github/spec-kit) and
+[Companion](https://github.com/alfredoperez/speckit-companion) documentation.
+
+### Virtual environment points to an old project location
+
+Virtual environments contain absolute paths. After moving a checkout, an old
+path in an activation error or a `bad interpreter` error means the environment
+needs rebuilding. In a fresh terminal at the new project root, rename `.venv`
+to an unused backup name, then repeat the environment creation and dependency
+installation steps above. Reinstall optional tools installed inside `.venv` too.
+In VS Code, select the new `.venv/bin/python` interpreter and open a new terminal.

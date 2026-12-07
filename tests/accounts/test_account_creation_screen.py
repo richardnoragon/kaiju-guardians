@@ -100,8 +100,7 @@ def mock_account_service():
     service.create_account = AsyncMock(
         return_value=AccountCreationResult(
             user=created_user,
-            session_id=str(uuid.uuid4()),
-            login_token="test_token",
+            is_new=True,
         )
     )
     service.set_pin = AsyncMock()

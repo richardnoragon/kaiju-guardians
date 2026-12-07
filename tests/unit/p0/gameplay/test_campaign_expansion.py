@@ -104,7 +104,10 @@ def solve_cosmic(game):
         game.damage_enemy(boss, 100)
     assert game.sovereign.final
     assert boss.alive
-    for slot in range(4):
+    for player in game.players:
+        if player.alive:
+            assert game.sovereign.form(game, player, 0)
+    for slot in range(1, 4):
         assert game.sovereign.form(game, game.players[0], slot)
     assert game.sovereign.qte
 
@@ -556,3 +559,62 @@ def test_celestial_harmony_alignment_and_rhythm_timeout():
     for index in range(4):
         pulse(game, NODES[index])
     assert game.objective.complete
+
+
+@pytest.mark.parametrize("players", [1, 2, 3])
+def test_training_campaign_checkpoints_and_replay(tmp_path, players):
+    """Deterministic rules journey; positioning and damage are accelerated."""
+    from test_training_nexus import finish_lessons
+
+    store = ProfileStore(tmp_path)
+    store.create("Journey")
+    session = FirstPlayableSession(store, ProfileScreen(), username="Journey", phase="splash")
+    session.lobby.set_player_count(players)
+    session.start_training()
+    finish_lessons(session.training)
+    session.finish_training()
+    assert store.training_completed("Journey")
+    game = session.encounter
+    for level in range(1, 8):
+        assert game.level == level
+        assert sum(p.active for p in game.players) == players
+        finish_zone(game)
+        if level == 1:
+            assert game.upgrades.buy("Godzilla", 0)
+        expected_rewards = game.rewards.copy()
+        assert "Saved for Journey" in _save_checkpoint(store, "Journey", game, False)
+        # Reopen from disk, rather than continuing an in-memory store.
+        saved = ProfileStore(tmp_path).load("Journey")
+        assert saved.completed == (level == 7)
+        _, game = _restore_progress(saved)
+        assert game.rewards == expected_rewards
+        assert game.upgrades.ranks["Godzilla"][0] == 1
+        assert game.upgrades.cleared == set(range(1, level + 1))
+        assert game.unlocked_level == min(level + 1, 7)
+    points = game.upgrades.points("Godzilla")
+    finish_zone(game)
+    assert game.upgrades.points("Godzilla") == points
+    assert game.advance() is None
+
+
+def test_saving_replayed_early_zone_keeps_campaign_completion(tmp_path):
+    store = ProfileStore(tmp_path)
+    store.create("Replay")
+    game = Encounter.with_party(list(ROLES), 1, 7)
+    finish_zone(game)
+    _save_checkpoint(store, "Replay", game, False)
+    saved = store.load("Replay")
+    assert saved.completed
+    session = FirstPlayableSession(store, ProfileScreen(), username="Replay", phase="playing")
+    session.lobby, session.encounter = _restore_progress(saved)
+    # Recreate the same unlocked early-zone replay state as map travel.
+    replay = Encounter.with_party(list(ROLES), 1, 1)
+    replay.upgrades = session.encounter.upgrades
+    replay.rewards = session.encounter.rewards.copy()
+    replay.unlocked_level = session.encounter.unlocked_level
+    finish_zone(replay)
+    _save_checkpoint(store, "Replay", replay, False)
+    restored = store.load("Replay")
+    assert restored.completed
+    assert restored.highest_unlocked == 7
+    assert restored.rewards == saved.rewards

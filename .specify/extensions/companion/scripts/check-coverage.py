@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report requirement→test coverage for a Companion living spec (LS·8).
 
-A capability's hot spec (centralized `capabilities/<name>/spec.md`, or a
+A capability's hot spec (centralized `capabilities/<name>/<name>.spec.md`, or a
 colocated `<base>.spec.md`) lists requirements; its reserved coverage-tier
 sibling (the `*.coverage.md` next to that spec) maps each requirement to the
 test(s) that exercise it. This checker reads both, reuses the LS·1 resolver for the tier
@@ -59,10 +59,10 @@ rsp = _load_resolver()
 # A requirement id: FR / NFR optionally hyphenated, then digits. Anchored to the
 # start of a list bullet or heading so prose mentions of "FR-001" don't register
 # as a new requirement.
-REQ_LINE = re.compile(r"^\s*(?:[-*+]|#{1,6})\s*\**(?P<id>N?FR-?\d+)\b", re.I)
-REQ_ANY = re.compile(r"\b(?P<id>N?FR-?\d+)\b", re.I)
+REQ_LINE = re.compile(r"^\s*(?:[-*+]|#{1,6})\s*\**(?P<id>(?:N?FR)-?\d+)\b", re.I)
+REQ_ANY = re.compile(r"\b(?P<id>(?:N?FR)-?\d+)\b", re.I)
 # Any markdown ATX heading, with its level.
-HEADING = re.compile(r"^(?P<hashes>#{1,6})\s+(?P<text>.+)$")
+HEADING = re.compile(r"^(?P<hashes>#{1,6})\s+(?P<text>.+?)\s*$")
 # The optional `Requirement:` label the fold's delta blocks may carry.
 REQ_LABEL = re.compile(r"^\**\s*requirements?:\s*", re.I)
 # A canonical id, post-normalization (`FR-1`) — tells an id apart from a name.
@@ -111,24 +111,6 @@ def _key(rid: str) -> str:
     return _norm_name(rid) if is_named(rid) else rid
 
 
-class _Requirements:
-    def __init__(self):
-        self.out = []
-        self.seen = set()
-        self.pending = None
-        self.is_section = False
-
-    def add(self, key, value):
-        if key and key not in self.seen:
-            self.seen.add(key)
-            self.out.append(value)
-
-    def flush(self):
-        if self.pending and not self.is_section:
-            self.add(_norm_name(self.pending), self.pending)
-        self.pending, self.is_section = None, False
-
-
 def spec_requirements(text: str) -> list[str]:
     """Ordered, de-duped requirements from a spec.
 
@@ -143,46 +125,40 @@ def spec_requirements(text: str) -> list[str]:
     heading too would double-count. A `#### Scenario:` (or any level >= 4
     heading) is never a requirement — it is part of a requirement's body.
     """
-    requirements = _Requirements()
+    out, seen = [], set()
+    pending: str | None = None   # an undecided `###` candidate
+    is_section = False
+
+    def flush() -> None:
+        nonlocal pending, is_section
+        if pending and not is_section:
+            key = _norm_name(pending)
+            if key and key not in seen:
+                seen.add(key)
+                out.append(pending)
+        pending, is_section = None, False
+
     for line in text.splitlines():
         hm = HEADING.match(line)
         level = len(hm.group("hashes")) if hm else 0
         # Any heading at `###` or above closes the previous candidate's body.
-        closes_section = hm is not None and level <= 3
-        if closes_section:
-            requirements.flush()
+        if hm and level <= 3:
+            flush()
         rm = REQ_LINE.match(line)
         if rm:
             rid = _norm_id(rm.group("id"))
-            requirements.add(rid, rid)
+            if rid not in seen:
+                seen.add(rid)
+                out.append(rid)
             # An id-bearing line inside a `###` body (a bullet, or a `####`
             # sub-heading) demotes that heading to a section grouping.
-            if requirements.pending is not None and not closes_section:
-                requirements.is_section = True
+            if pending is not None and not (hm and level <= 3):
+                is_section = True
             continue
         if hm and level == 3:
-            requirements.pending = _clean_name(hm.group("text"))
-    requirements.flush()
-    return requirements.out
-
-
-def _wanted_names(names):
-    wanted = []
-    for n in names or []:
-        if is_named(n):
-            k = _norm_name(n)
-            if k:
-                wanted.append((k, re.compile(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])")))
-
-    return wanted
-
-
-def _merge_tests(out, keys, tests):
-    for rid in keys:
-        bucket = out.setdefault(rid, [])
-        for t in tests:
-            if t not in bucket:
-                bucket.append(t)
+            pending = _clean_name(hm.group("text"))
+    flush()
+    return out
 
 
 def coverage_map(text: str, names: list[str] | None = None) -> dict[str, list[str]]:
@@ -195,7 +171,13 @@ def coverage_map(text: str, names: list[str] | None = None) -> dict[str, list[st
     `- Users can add a todo → src/todos.test.tsx`. The `Requirement:` label and
     markdown emphasis are tolerated on either side.
     """
-    wanted = _wanted_names(names)
+    wanted = []
+    for n in names or []:
+        if is_named(n):
+            k = _norm_name(n)
+            if k:
+                wanted.append((k, re.compile(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])")))
+
     out: dict[str, list[str]] = {}
     for line in text.splitlines():
         tests = TEST_TOKEN.findall(line)
@@ -210,23 +192,12 @@ def coverage_map(text: str, names: list[str] | None = None) -> dict[str, list[st
             keys.update(k for k, pat in wanted if pat.search(hay))
         if not keys:
             continue
-        _merge_tests(out, keys, tests)
+        for rid in keys:
+            bucket = out.setdefault(rid, [])
+            for t in tests:
+                if t not in bucket:
+                    bucket.append(t)
     return out
-
-
-def _read_text_tolerant(path: str) -> str | None:
-    """Best-effort UTF-8 read: recover with replacement, else skip."""
-    try:
-        with open(path, encoding="utf-8") as fh:
-            return fh.read()
-    except UnicodeDecodeError:
-        try:
-            with open(path, encoding="utf-8", errors="replace") as fh:
-                return fh.read()
-        except (UnicodeDecodeError, OSError):
-            return None
-    except OSError:
-        return None
 
 
 def check_capability(name: str, spec_path: str, root: str, tiers: dict) -> dict:
@@ -236,15 +207,14 @@ def check_capability(name: str, spec_path: str, root: str, tiers: dict) -> dict:
 
     spec_abs = os.path.join(root, spec_path)
     reqs = []
-    spec_text = _read_text_tolerant(spec_abs) if os.path.isfile(spec_abs) else None
-    if spec_text is not None:
-        reqs = spec_requirements(spec_text)
+    if os.path.isfile(spec_abs):
+        with open(spec_abs, encoding="utf-8") as fh:
+            reqs = spec_requirements(fh.read())
 
     cmap: dict[str, list[str]] = {}
-    cov_abs = os.path.join(root, cov_path) if has_coverage and cov_path else None
-    cov_text = _read_text_tolerant(cov_abs) if cov_abs and os.path.isfile(cov_abs) else None
-    if cov_text is not None:
-        cmap = coverage_map(cov_text, reqs)
+    if has_coverage and cov_path:
+        with open(os.path.join(root, cov_path), encoding="utf-8") as fh:
+            cmap = coverage_map(fh.read(), reqs)
 
     requirements = []
     for rid in reqs:

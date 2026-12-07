@@ -1,0 +1,339 @@
+....................................FF.................................. [ 48%]
+.......................................FFFF..........................FFF [ 96%]
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_training_campaign_checkpoints_and_replay[2] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-114/test_training_campaign_checkpo1')
+players = 2
+
+    @pytest.mark.parametrize("players", [1, 2, 3])
+    def test_training_campaign_checkpoints_and_replay(tmp_path, players):
+        """Deterministic rules journey; positioning and damage are accelerated."""
+        from test_training_nexus import finish_lessons
+
+        store = ProfileStore(tmp_path)
+        store.create("Journey")
+        session = FirstPlayableSession(store, ProfileScreen(), username="Journey", phase="splash")
+        session.lobby.set_player_count(players)
+        session.start_training()
+        finish_lessons(session.training)
+        session.finish_training()
+        assert store.training_completed("Journey")
+        game = session.encounter
+        for level in range(1, 8):
+            assert game.level == level
+            assert sum(p.active for p in game.players) == players
+>           finish_zone(game)
+
+tests/unit/p0/gameplay/test_campaign_expansion.py:578:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/unit/p0/gameplay/test_campaign_expansion.py:115: in finish_zone
+    solve_cosmic(game)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+game = Encounter(players=[Player(role='Godzilla', x=720, y=400, health=4.3, active=True, attack_cooldown=0.55, attack_flash=0...3, health_ratio=1.0), SoundEvent(cue='eliminated:Mirror Sentinel', x=600.0, priority=3, health_ratio=1.0)], maxlen=64))
+
+    def solve_cosmic(game):
+        boss = next(e for e in game.enemies if e.boss)
+        game.update(0, {})
+        for phase in range(4):
+            assert game.sovereign.phase == phase
+            if phase == 0:
+                for index, direction in enumerate((1, 2, 3, 0)):
+                    for _ in range(direction):
+                        pulse(game, COSMIC_NODES[index])
+                    game.players[0].x, game.players[0].y = COSMIC_NODES[index]
+                    assert game.sovereign.interact(game, game.players[0])
+                game.players[0].x, game.players[0].y = (480, 280)
+                assert game.sovereign.interact(game, game.players[0])
+                order = ()
+            elif phase == 1:
+                order = (1, 3, 0, 2)
+            elif phase == 2:
+                for index in (1, 3):
+                    game.players[0].x, game.players[0].y = COSMIC_NODES[index]
+                    assert game.sovereign.interact(game, game.players[0])
+                order = (0, 1, 1, 2, 2, 2)
+            else:
+                for enemy in game.enemies:
+                    if enemy.name in ("Void Echo", "Rift Beast"):
+                        enemy.alive = False
+                assert game.sovereign.interact(game, game.players[0])
+                order = (0, 2, 3)
+            for i in order:
+                pulse(game, COSMIC_NODES[i])
+            if phase == 2:
+                game.players[0].x, game.players[0].y = (480, 280)
+                assert game.sovereign.interact(game, game.players[0])
+            assert game.sovereign.exposed > 0
+            game.damage_enemy(boss, 100)
+        assert game.sovereign.final
+        assert boss.alive
+        for slot in range(4):
+            assert game.sovereign.form(game, game.players[0], slot)
+>       assert game.sovereign.qte
+E       AssertionError: assert False
+E        +  where False = Sovereign(phase=3, progress=[], rotations=[0, 0, 0, 0], exposed=14, started=True, attack_clock=3, attack_index=0, tact...w_blocks=set(), lens_until={'Godzilla': 10.549999999999999}, void_marked={0, 2, 3}, echo_reset_left=5, mistake_flash=0).qte
+E        +    where Sovereign(phase=3, progress=[], rotations=[0, 0, 0, 0], exposed=14, started=True, attack_clock=3, attack_index=0, tact...w_blocks=set(), lens_until={'Godzilla': 10.549999999999999}, void_marked={0, 2, 3}, echo_reset_left=5, mistake_flash=0) = Encounter(players=[Player(role='Godzilla', x=720, y=400, health=4.3, active=True, attack_cooldown=0.55, attack_flash=0...3, health_ratio=1.0), SoundEvent(cue='eliminated:Mirror Sentinel', x=600.0, priority=3, health_ratio=1.0)], maxlen=64)).sovereign
+
+tests/unit/p0/gameplay/test_campaign_expansion.py:109: AssertionError
+_______________ test_training_campaign_checkpoints_and_replay[3] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-114/test_training_campaign_checkpo2')
+players = 3
+
+    @pytest.mark.parametrize("players", [1, 2, 3])
+    def test_training_campaign_checkpoints_and_replay(tmp_path, players):
+        """Deterministic rules journey; positioning and damage are accelerated."""
+        from test_training_nexus import finish_lessons
+
+        store = ProfileStore(tmp_path)
+        store.create("Journey")
+        session = FirstPlayableSession(store, ProfileScreen(), username="Journey", phase="splash")
+        session.lobby.set_player_count(players)
+        session.start_training()
+        finish_lessons(session.training)
+        session.finish_training()
+        assert store.training_completed("Journey")
+        game = session.encounter
+        for level in range(1, 8):
+            assert game.level == level
+            assert sum(p.active for p in game.players) == players
+>           finish_zone(game)
+
+tests/unit/p0/gameplay/test_campaign_expansion.py:578:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/unit/p0/gameplay/test_campaign_expansion.py:115: in finish_zone
+    solve_cosmic(game)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+game = Encounter(players=[Player(role='Godzilla', x=720, y=400, health=4.3, active=True, attack_cooldown=0.55, attack_flash=0...3, health_ratio=1.0), SoundEvent(cue='eliminated:Mirror Sentinel', x=600.0, priority=3, health_ratio=1.0)], maxlen=64))
+
+    def solve_cosmic(game):
+        boss = next(e for e in game.enemies if e.boss)
+        game.update(0, {})
+        for phase in range(4):
+            assert game.sovereign.phase == phase
+            if phase == 0:
+                for index, direction in enumerate((1, 2, 3, 0)):
+                    for _ in range(direction):
+                        pulse(game, COSMIC_NODES[index])
+                    game.players[0].x, game.players[0].y = COSMIC_NODES[index]
+                    assert game.sovereign.interact(game, game.players[0])
+                game.players[0].x, game.players[0].y = (480, 280)
+                assert game.sovereign.interact(game, game.players[0])
+                order = ()
+            elif phase == 1:
+                order = (1, 3, 0, 2)
+            elif phase == 2:
+                for index in (1, 3):
+                    game.players[0].x, game.players[0].y = COSMIC_NODES[index]
+                    assert game.sovereign.interact(game, game.players[0])
+                order = (0, 1, 1, 2, 2, 2)
+            else:
+                for enemy in game.enemies:
+                    if enemy.name in ("Void Echo", "Rift Beast"):
+                        enemy.alive = False
+                assert game.sovereign.interact(game, game.players[0])
+                order = (0, 2, 3)
+            for i in order:
+                pulse(game, COSMIC_NODES[i])
+            if phase == 2:
+                game.players[0].x, game.players[0].y = (480, 280)
+                assert game.sovereign.interact(game, game.players[0])
+            assert game.sovereign.exposed > 0
+            game.damage_enemy(boss, 100)
+        assert game.sovereign.final
+        assert boss.alive
+        for slot in range(4):
+            assert game.sovereign.form(game, game.players[0], slot)
+>       assert game.sovereign.qte
+E       AssertionError: assert False
+E        +  where False = Sovereign(phase=3, progress=[], rotations=[0, 0, 0, 0], exposed=14, started=True, attack_clock=3, attack_index=0, tact...w_blocks=set(), lens_until={'Godzilla': 10.549999999999999}, void_marked={0, 2, 3}, echo_reset_left=5, mistake_flash=0).qte
+E        +    where Sovereign(phase=3, progress=[], rotations=[0, 0, 0, 0], exposed=14, started=True, attack_clock=3, attack_index=0, tact...w_blocks=set(), lens_until={'Godzilla': 10.549999999999999}, void_marked={0, 2, 3}, echo_reset_left=5, mistake_flash=0) = Encounter(players=[Player(role='Godzilla', x=720, y=400, health=4.3, active=True, attack_cooldown=0.55, attack_flash=0...3, health_ratio=1.0), SoundEvent(cue='eliminated:Mirror Sentinel', x=600.0, priority=3, health_ratio=1.0)], maxlen=64)).sovereign
+
+tests/unit/p0/gameplay/test_campaign_expansion.py:109: AssertionError
+_____ test_malformed_reward_container_rejected_without_write[Titan Relic] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-114/test_malformed_reward_containe0')
+rewards = 'Titan Relic'
+
+    @pytest.mark.parametrize("rewards", ["Titan Relic", {"Titan Relic": True}])
+    def test_malformed_reward_container_rejected_without_write(tmp_path, rewards):
+        import json
+
+        store = ProfileStore(tmp_path)
+        store.create("Alice")
+        store.save("Alice", Progress(2, ("Godzilla", "Kong", "Suko"), (True, False, False)))
+        path = tmp_path / "alice.json"
+        data = json.loads(path.read_text())
+        data["save"]["rewards"] = rewards
+        path.write_text(json.dumps(data))
+        original = path.read_bytes()
+>       with pytest.raises(ValueError, match="Saved progress is invalid"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/unit/p0/gameplay/test_profile_store.py:148: Failed
+_______ test_malformed_reward_container_rejected_without_write[rewards1] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-114/test_malformed_reward_containe1')
+rewards = {'Titan Relic': True}
+
+    @pytest.mark.parametrize("rewards", ["Titan Relic", {"Titan Relic": True}])
+    def test_malformed_reward_container_rejected_without_write(tmp_path, rewards):
+        import json
+
+        store = ProfileStore(tmp_path)
+        store.create("Alice")
+        store.save("Alice", Progress(2, ("Godzilla", "Kong", "Suko"), (True, False, False)))
+        path = tmp_path / "alice.json"
+        data = json.loads(path.read_text())
+        data["save"]["rewards"] = rewards
+        path.write_text(json.dumps(data))
+        original = path.read_bytes()
+>       with pytest.raises(ValueError, match="Saved progress is invalid"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/unit/p0/gameplay/test_profile_store.py:148: Failed
+________________ test_invalid_profile_version_is_rejected[True] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-114/test_invalid_profile_version_i0')
+version = True
+
+    @pytest.mark.parametrize("version", [True, 1.0, "1", 2])
+    def test_invalid_profile_version_is_rejected(tmp_path, version):
+        import json
+
+        path = tmp_path / "alice.json"
+        path.write_text(json.dumps({"version": version, "username": "Alice", "save": None}))
+        with pytest.raises(ValueError, match="format is unsupported"):
+>           ProfileStore(tmp_path).load("Alice")
+
+tests/unit/p0/gameplay/test_profile_store.py:160:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <kaiju_guardians.gameplay.profile_store.ProfileStore object at 0x7a1823ba7430>
+username = 'Alice'
+
+    def load(self, username: str) -> Progress:
+        path = self._path(username)
+        if not path.exists():
+            raise FileNotFoundError("No account with that username")
+        save = self._read(path)["save"]
+        if save is None:
+>           raise FileNotFoundError("This username has no saved level yet")
+E           FileNotFoundError: This username has no saved level yet
+
+src/kaiju_guardians/gameplay/profile_store.py:121: FileNotFoundError
+________________ test_invalid_profile_version_is_rejected[1.0] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-114/test_invalid_profile_version_i1')
+version = 1.0
+
+    @pytest.mark.parametrize("version", [True, 1.0, "1", 2])
+    def test_invalid_profile_version_is_rejected(tmp_path, version):
+        import json
+
+        path = tmp_path / "alice.json"
+        path.write_text(json.dumps({"version": version, "username": "Alice", "save": None}))
+        with pytest.raises(ValueError, match="format is unsupported"):
+>           ProfileStore(tmp_path).load("Alice")
+
+tests/unit/p0/gameplay/test_profile_store.py:160:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <kaiju_guardians.gameplay.profile_store.ProfileStore object at 0x7a1823ba7b10>
+username = 'Alice'
+
+    def load(self, username: str) -> Progress:
+        path = self._path(username)
+        if not path.exists():
+            raise FileNotFoundError("No account with that username")
+        save = self._read(path)["save"]
+        if save is None:
+>           raise FileNotFoundError("This username has no saved level yet")
+E           FileNotFoundError: This username has no saved level yet
+
+src/kaiju_guardians/gameplay/profile_store.py:121: FileNotFoundError
+_____________________ test_letterbox_pointer_edges[size2] ______________________
+
+size = (1280, 720)
+
+    @pytest.mark.parametrize("size", [(320, 240), (960, 540), (1280, 720), (1920, 1080), (1001, 701), (701, 1001)])
+    def test_letterbox_pointer_edges(size):
+        screen = pygame.Surface(size)
+        scale = min(size[0] / 960, size[1] / 540)
+        image = pygame.Rect(0, 0, max(1, int(960 * scale)), max(1, int(540 * scale)))
+        image.center = screen.get_rect().center
+        assert _canvas_point(screen, image.topleft) == (0, 0)
+>       assert _canvas_point(screen, (image.left - 1, image.top)) is None
+E       assert (0, 0) is None
+E        +  where (0, 0) = _canvas_point(<Surface(1280x720x32)>, (-1, 0))
+
+tests/unit/p0/gameplay/test_window_scaling.py:16: AssertionError
+_____________________ test_letterbox_pointer_edges[size3] ______________________
+
+size = (1920, 1080)
+
+    @pytest.mark.parametrize("size", [(320, 240), (960, 540), (1280, 720), (1920, 1080), (1001, 701), (701, 1001)])
+    def test_letterbox_pointer_edges(size):
+        screen = pygame.Surface(size)
+        scale = min(size[0] / 960, size[1] / 540)
+        image = pygame.Rect(0, 0, max(1, int(960 * scale)), max(1, int(540 * scale)))
+        image.center = screen.get_rect().center
+        assert _canvas_point(screen, image.topleft) == (0, 0)
+>       assert _canvas_point(screen, (image.left - 1, image.top)) is None
+E       assert (0, 0) is None
+E        +  where (0, 0) = _canvas_point(<Surface(1920x1080x32)>, (-1, 0))
+
+tests/unit/p0/gameplay/test_window_scaling.py:16: AssertionError
+_____________________ test_letterbox_pointer_edges[size4] ______________________
+
+size = (1001, 701)
+
+    @pytest.mark.parametrize("size", [(320, 240), (960, 540), (1280, 720), (1920, 1080), (1001, 701), (701, 1001)])
+    def test_letterbox_pointer_edges(size):
+        screen = pygame.Surface(size)
+        scale = min(size[0] / 960, size[1] / 540)
+        image = pygame.Rect(0, 0, max(1, int(960 * scale)), max(1, int(540 * scale)))
+        image.center = screen.get_rect().center
+        assert _canvas_point(screen, image.topleft) == (0, 0)
+>       assert _canvas_point(screen, (image.left - 1, image.top)) is None
+E       assert (0, 0) is None
+E        +  where (0, 0) = _canvas_point(<Surface(1001x701x32)>, (-1, 69))
+
+tests/unit/p0/gameplay/test_window_scaling.py:16: AssertionError
+_____________________ test_letterbox_pointer_edges[size5] ______________________
+
+size = (701, 1001)
+
+    @pytest.mark.parametrize("size", [(320, 240), (960, 540), (1280, 720), (1920, 1080), (1001, 701), (701, 1001)])
+    def test_letterbox_pointer_edges(size):
+        screen = pygame.Surface(size)
+        scale = min(size[0] / 960, size[1] / 540)
+        image = pygame.Rect(0, 0, max(1, int(960 * scale)), max(1, int(540 * scale)))
+        image.center = screen.get_rect().center
+        assert _canvas_point(screen, image.topleft) == (0, 0)
+        assert _canvas_point(screen, (image.left - 1, image.top)) is None
+        assert _canvas_point(screen, (image.left, image.top - 1)) is None
+        assert _canvas_point(screen, (image.right, image.top)) is None
+>       assert _canvas_point(screen, (image.left, image.bottom)) is None
+E       assert (0, 539) is None
+E        +  where (0, 539) = _canvas_point(<Surface(701x1001x32)>, (0, 697))
+
+tests/unit/p0/gameplay/test_window_scaling.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/p0/gameplay/test_campaign_expansion.py::test_training_campaign_checkpoints_and_replay[2]
+FAILED tests/unit/p0/gameplay/test_campaign_expansion.py::test_training_campaign_checkpoints_and_replay[3]
+FAILED tests/unit/p0/gameplay/test_profile_store.py::test_malformed_reward_container_rejected_without_write[Titan Relic]
+FAILED tests/unit/p0/gameplay/test_profile_store.py::test_malformed_reward_container_rejected_without_write[rewards1]
+FAILED tests/unit/p0/gameplay/test_profile_store.py::test_invalid_profile_version_is_rejected[True]
+FAILED tests/unit/p0/gameplay/test_profile_store.py::test_invalid_profile_version_is_rejected[1.0]
+FAILED tests/unit/p0/gameplay/test_window_scaling.py::test_letterbox_pointer_edges[size2]
+FAILED tests/unit/p0/gameplay/test_window_scaling.py::test_letterbox_pointer_edges[size3]
+FAILED tests/unit/p0/gameplay/test_window_scaling.py::test_letterbox_pointer_edges[size4]
+FAILED tests/unit/p0/gameplay/test_window_scaling.py::test_letterbox_pointer_edges[size5]
+10 failed, 139 passed in 1.22s

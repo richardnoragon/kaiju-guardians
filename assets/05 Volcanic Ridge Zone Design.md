@@ -1,3 +1,5 @@
+Current playable reference: [zone 5 map](maps/05-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Let’s turn up the heat in the **Volcanic Ridge** zone—an intense, endgame-tier environment where the terrain itself is a threat. This zone is all about survival, precision, and mastering elemental mechanics. It’s the crucible where players prove they’re ready for the final ascent.
 
 ---

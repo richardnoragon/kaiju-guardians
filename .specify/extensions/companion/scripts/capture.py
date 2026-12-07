@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
+import re
 from pathlib import Path
 
 from spec_context import (
@@ -23,8 +24,6 @@ from spec_context import (
     read_ctx,
 )
 
-CONTEXT_FILENAME = ".spec-context.json"
-
 def _coerce_value(raw: str):
     """Coerce a `--set key=value` string into bool/int/None where it reads as one, else the string."""
     low = raw.lower()
@@ -35,7 +34,12 @@ def _coerce_value(raw: str):
     try:
         return int(raw)
     except ValueError:
-        return raw
+        pass
+    # A decimal point is required, so "1e5", "nan" and "inf" stay strings and
+    # json.dumps never has to emit a value JSON cannot express.
+    if re.fullmatch(r"-?\d+\.\d+", raw):
+        return float(raw)
+    return raw
 
 
 PROTECTED_SET_KEYS = frozenset({"history", "transitions", "status", "currentStep"})
@@ -46,9 +50,9 @@ def set_fields(feature_dir: Path, pairs: list[str]) -> Path | None:
     lifecycle log (history, status, currentStep) untouched. Used by auto to record
     `unattended=true` without disturbing it. Lifecycle keys are refused so `--set`
     can never bypass the `--mark-complete` / hook-driven status writers."""
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     for pair in pairs:
         if "=" not in pair:
@@ -76,9 +80,9 @@ def set_living_specs_loaded(feature_dir: Path, names: list[str]) -> Path | None:
     cleaned = [n.strip() for n in names if n and n.strip()]
     if not cleaned:
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     block = ctx.get("livingSpecs")
     if not isinstance(block, dict):
@@ -96,6 +100,83 @@ def set_living_specs_loaded(feature_dir: Path, names: list[str]) -> Path | None:
     return target
 
 
+def set_living_specs_loaded_requirements(feature_dir: Path, per_cap: dict) -> Path | None:
+    """Record which REQUIREMENTS a run read, per capability.
+
+    A sibling of `livingSpecs.loaded`, never a change to it: that list is a plain
+    list of names several readers already consume — including the completion
+    accounting that requires every loaded capability to end with a delta or a
+    recorded skip — so widening its element type would break each of them for a
+    feature none of them care about.
+
+    Written only for a capability read by requirement. A capability read whole
+    gets no entry, because naming all of its requirements would say nothing.
+    Merges per capability, de-duping while preserving order, so a re-run is a
+    no-op."""
+    # An empty list is meaningful: the capability was consulted and its markers
+    # all missed, which is a different fact from being read whole (no entry).
+    cleaned = {
+        str(cap).strip(): [str(h) for h in heads if str(h).strip()]
+        for cap, heads in (per_cap or {}).items()
+        if str(cap).strip() and heads is not None
+    }
+    if not cleaned:
+        return None
+    target = feature_dir / ".spec-context.json"
+    branch = _git_branch(_repo_root_for(feature_dir)) or "main"
+    ctx = read_ctx(target)
+    fill_required(ctx, feature_dir, branch)
+    block = ctx.get("livingSpecs")
+    if not isinstance(block, dict):
+        block = {}
+    prior = block.get("loadedRequirements")
+    merged = dict(prior) if isinstance(prior, dict) else {}
+    for cap, heads in cleaned.items():
+        seen: list = []
+        for h in list(merged.get(cap) or []) + heads:
+            if h not in seen:
+                seen.append(h)
+        merged[cap] = seen
+    block["loadedRequirements"] = merged
+    ctx["livingSpecs"] = block
+    atomic_write(target, ctx)
+    return target
+
+
+def set_living_specs_rules(feature_dir: Path, rules: dict) -> Path | None:
+    """Record the authored guidance a run was given, per step.
+
+    A sibling of `livingSpecs.loaded` for the same reason as
+    `loadedRequirements`: a reader asking "what was this run told?" should get
+    the guidance beside the capabilities, and neither list changes shape for the
+    other. A project with no rules writes nothing, so absence stays absence."""
+    cleaned = {
+        str(step).strip(): [str(line) for line in lines if str(line).strip()]
+        for step, lines in (rules or {}).items()
+        if str(step).strip() and lines
+    }
+    if not cleaned:
+        return None
+    target = feature_dir / ".spec-context.json"
+    branch = _git_branch(_repo_root_for(feature_dir)) or "main"
+    ctx = read_ctx(target)
+    fill_required(ctx, feature_dir, branch)
+    block = ctx.get("livingSpecs")
+    if not isinstance(block, dict):
+        block = {}
+    prior = block.get("rules")
+    merged = dict(prior) if isinstance(prior, dict) else {}
+    for step, lines in cleaned.items():
+        # The prior side was read off disk: coerce it, or a hand-corrupted
+        # non-string entry raises inside a writer that must never fail a run.
+        kept = [str(line) for line in (merged.get(step) or [])]
+        merged[step] = list(dict.fromkeys(kept + lines))
+    block["rules"] = merged
+    ctx["livingSpecs"] = block
+    atomic_write(target, ctx)
+    return target
+
+
 def set_living_specs_synced(feature_dir: Path, names: list[str]) -> Path | None:
     """Record the capability names whose living specs were folded into on completion.
 
@@ -107,9 +188,9 @@ def set_living_specs_synced(feature_dir: Path, names: list[str]) -> Path | None:
     cleaned = [n.strip() for n in names if n and n.strip()]
     if not cleaned:
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     block = ctx.get("livingSpecs")
     if not isinstance(block, dict):
@@ -148,9 +229,9 @@ def set_living_specs_skipped(feature_dir: Path, entries: list[dict]) -> Path | N
         cleaned.append({"name": name, "reason": reason})
     if not cleaned:
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     block = ctx.get("livingSpecs")
     if not isinstance(block, dict):
@@ -195,6 +276,59 @@ def _coerce_entry(raw: str, identity_key: str) -> dict | None:
     return {identity_key: text}
 
 
+def run_verification(what: str, command: str, timeout: int = 900) -> dict:
+    """Run a command and record what actually happened, rather than what anyone says did.
+
+    This is the whole difference between a receipt and a claim. Everything in `verified[]`
+    until now was a sentence an agent typed, including the command, which was a string it
+    wrote rather than evidence anything ran. The Overview then drew a checkmark beside it.
+
+    The outcome is the exit code, because that is the part nobody can talk their way past.
+    Output is kept only as a tail: enough to recognise what happened, never enough to make
+    the context file a log.
+    """
+    import subprocess
+    import time
+
+    started = time.monotonic()
+    try:
+        proc = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=timeout)
+        code, out = proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+    except subprocess.TimeoutExpired:
+        code, out = 124, f"timed out after {timeout}s"
+    except Exception as err:  # noqa: BLE001
+        code, out = 127, f"could not run: {err}"
+    took = round(time.monotonic() - started, 1)
+
+    tail = [ln for ln in out.strip().splitlines() if ln.strip()][-3:]
+    entry = {
+        "what": what,
+        "command": command,
+        "source": "derived",
+        "exitCode": code,
+        "durationSeconds": took,
+        "result": " · ".join(tail) if tail else ("no output" if code == 0 else f"exit {code}"),
+    }
+    # A non-zero exit is the finding, not a failure to record. Recording it is the point:
+    # a run that could not prove its work should say so where the reader looks.
+    if code != 0:
+        entry["warnings"] = [f"exited {code}"]
+    return entry
+
+
+def append_verification_runs(feature_dir: Path, specs: list[str]) -> tuple[Path | None, list[str]]:
+    """Run each `WHAT::COMMAND` and append what actually happened. Returns the target and any skips."""
+    entries, skipped = [], []
+    for spec in specs:
+        what, sep, command = spec.partition("::")
+        if not sep or not command.strip():
+            skipped.append(spec)
+            continue
+        entries.append(json.dumps(run_verification(what.strip(), command.strip())))
+    target = append_capture_entries(feature_dir, "verified", "what", entries) if entries else None
+    return target, skipped
+
+
 def _entry_identity(item, identity_key: str) -> str | None:
     """The de-dup key for a stored entry: dicts key on identity_key, bare strings on themselves."""
     if isinstance(item, dict):
@@ -216,9 +350,9 @@ def append_capture_entries(
     entries = [e for e in (_coerce_entry(r, identity_key) for r in raws) if e]
     if not entries:
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     prior = ctx.get(field)
     merged: list = []
@@ -240,9 +374,9 @@ def append_string_list(feature_dir: Path, field: str, values: list[str]) -> Path
     cleaned = [v.strip() for v in values if v and v.strip()]
     if not cleaned:
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     prior = ctx.get(field)
     merged: list = []
@@ -252,6 +386,16 @@ def append_string_list(feature_dir: Path, field: str, values: list[str]) -> Path
     ctx[field] = merged
     atomic_write(target, ctx)
     return target
+
+
+def _as_name_list(value) -> list | None:
+    """A list as given, a comma-separated string split, anything else dropped."""
+    if isinstance(value, str):
+        value = value.split(",")
+    if not isinstance(value, list):
+        return None
+    names = [str(v).strip() for v in value if str(v).strip()]
+    return names or None
 
 
 def upsert_coverage(
@@ -264,24 +408,29 @@ def upsert_coverage(
     req = req.strip()
     if not req:
         return None
+    # `--batch` hands these through verbatim, so a comma string arrives where the
+    # flag path already split one. Stored as text, every reader of the field sees
+    # no tests at all.
+    tasks = _as_name_list(tasks)
+    tests = _as_name_list(tests)
     title = title.strip() if title else None
-    if tasks is None and tests is None and title is None:
+    if not tasks and not tests and not title:
         # Nothing to record — writing {} would fake a coverage entry.
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     coverage = ctx.get("coverage")
     if not isinstance(coverage, dict):
         coverage = {}
     existing = coverage.get(req)
     entry: dict = dict(existing) if isinstance(existing, dict) else {}
-    if title is not None:
+    if title:
         entry["title"] = title
-    if tasks is not None:
+    if tasks:
         entry["tasks"] = tasks
-    if tests is not None:
+    if tests:
         entry["tests"] = tests
     coverage[req] = entry
     ctx["coverage"] = coverage
@@ -301,9 +450,9 @@ def upsert_step_summary(feature_dir: Path, step: str, raw: str) -> Path | None:
     entry = _coerce_entry(raw, "summary")
     if entry is None:
         return None
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     summaries = ctx.get("step_summaries")
     if not isinstance(summaries, dict):
@@ -337,9 +486,9 @@ def _parsed_classification(raw: str) -> dict:
 def set_classification(feature_dir: Path, raw: str) -> Path:
     """Store the size classification's inputs + verdict as one object."""
     obj = _parsed_classification(raw)
-    target = feature_dir / CONTEXT_FILENAME
+    target = feature_dir / ".spec-context.json"
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
-    ctx = read_ctx(target, lock=True)
+    ctx = read_ctx(target)
     fill_required(ctx, feature_dir, branch)
     ctx["classification"] = obj
     atomic_write(target, ctx)
@@ -356,21 +505,7 @@ def set_classification(feature_dir: Path, raw: str) -> Path:
 # --------------------------------------------------------------------------- #
 
 BATCH_KEYS = ("verified", "decisions", "concerns", "expectations", "context",
-              "coverage", "step_summary", "last_action")
-
-
-def _validate_coverage_item(item):
-    if not isinstance(item, dict):
-        raise ValueError("--batch 'coverage' entries must be objects")
-    req = item.get("req")
-    if not isinstance(req, str) or not req.strip():
-        raise ValueError("--batch 'coverage' entries need a non-empty string 'req'")
-    if "title" in item and not isinstance(item["title"], str):
-        raise ValueError("--batch 'coverage' entry 'title' must be a string")
-    if "tasks" in item and not isinstance(item["tasks"], list):
-        raise ValueError("--batch 'coverage' entry 'tasks' must be a list")
-    if "tests" in item and not isinstance(item["tests"], list):
-        raise ValueError("--batch 'coverage' entry 'tests' must be a list")
+              "coverage", "step_summary", "last_action", "set")
 
 
 def _parsed_batch(raw: str) -> dict:
@@ -390,8 +525,22 @@ def _parsed_batch(raw: str) -> dict:
     for key in ("verified", "decisions", "concerns", "expectations", "context", "coverage"):
         if key in doc and not isinstance(doc[key], list):
             raise ValueError(f"--batch '{key}' must be a list")
+    if "set" in doc and doc["set"] is not None:
+        if not isinstance(doc["set"], dict):
+            raise ValueError("--batch 'set' must be a map of field to value")
+        bad = sorted(set(doc["set"]) & PROTECTED_SET_KEYS)
+        if bad:
+            raise ValueError(
+                f"--batch 'set' cannot write lifecycle key(s): {', '.join(bad)} — "
+                f"they are managed by the capture/mark-complete writers.")
+        for key, val in doc["set"].items():
+            if isinstance(val, (dict, list)):
+                raise ValueError(
+                    f"--batch 'set.{key}' must be a string, number or boolean "
+                    f"(a nested value has nowhere to go in a flat field)")
     for item in doc.get("coverage") or []:
-        _validate_coverage_item(item)
+        if not isinstance(item, dict) or not item.get("req"):
+            raise ValueError("--batch 'coverage' entries need a 'req' key")
     if "step_summary" in doc and not isinstance(doc["step_summary"], dict):
         raise ValueError("--batch 'step_summary' must be an object")
     return doc
@@ -442,4 +591,12 @@ def apply_batch(feature_dir: Path, raw: str, step: str) -> tuple:
              "step summary")
     if doc.get("last_action"):
         note(set_fields(feature_dir, [f"last_action={doc['last_action']}"]), "last_action")
+    # `set` carries the plain fields a wrap-up would otherwise spend one call
+    # each on — intent, approach, workflow, size, unattended. They are ordinary
+    # `--set` pairs; batching them changes nothing about what lands, only how
+    # many times the file is opened to land it.
+    pairs = doc.get("set")
+    if isinstance(pairs, dict) and pairs:
+        note(set_fields(feature_dir, [f"{k}={v}" for k, v in pairs.items()]),
+             f"{len(pairs)} field(s)")
     return target, landed

@@ -1,0 +1,36 @@
+Collecting virtualenv
+  Downloading virtualenv-21.14.5-py3-none-any.whl.metadata (4.1 kB)
+Collecting black
+  Downloading black-26.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (95 kB)
+Collecting distlib<1,>=0.3.7 (from virtualenv)
+  Downloading distlib-0.4.3-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting filelock<5,>=3.24.2 (from virtualenv)
+  Downloading filelock-4.0.9-py3-none-any.whl.metadata (2.0 kB)
+Requirement already satisfied: packaging>=23.1 in ./.venv/lib/python3.14/site-packages (from virtualenv) (26.3)
+Collecting platformdirs<5,>=3.9.1 (from virtualenv)
+  Downloading platformdirs-4.12.2-py3-none-any.whl.metadata (5.5 kB)
+Collecting python-discovery>=1.6 (from virtualenv)
+  Downloading python_discovery-1.6.1-py3-none-any.whl.metadata (5.1 kB)
+Collecting click>=8.0.0 (from black)
+  Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting mypy-extensions>=0.4.3 (from black)
+  Using cached mypy_extensions-1.1.0-py3-none-any.whl.metadata (1.1 kB)
+Collecting pathspec>=1.0.0 (from black)
+  Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting pytokens~=0.4.0 (from black)
+  Downloading pytokens-0.4.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Downloading virtualenv-21.14.5-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 14.5 MB/s  0:00:00
+Downloading distlib-0.4.3-py2.py3-none-any.whl (470 kB)
+Downloading filelock-4.0.9-py3-none-any.whl (110 kB)
+Downloading platformdirs-4.12.2-py3-none-any.whl (32 kB)
+Downloading black-26.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 21.4 MB/s  0:00:00
+Downloading pytokens-0.4.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (268 kB)
+Downloading click-8.5.0-py3-none-any.whl (125 kB)
+Using cached mypy_extensions-1.1.0-py3-none-any.whl (5.0 kB)
+Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+Downloading python_discovery-1.6.1-py3-none-any.whl (38 kB)
+Installing collected packages: distlib, pytokens, platformdirs, pathspec, mypy-extensions, filelock, click, python-discovery, black, virtualenv
+
+Successfully installed black-26.5.1 click-8.5.0 distlib-0.4.3 filelock-4.0.9 mypy-extensions-1.1.0 pathspec-1.1.1 platformdirs-4.12.2 python-discovery-1.6.1 pytokens-0.4.1 virtualenv-21.14.5

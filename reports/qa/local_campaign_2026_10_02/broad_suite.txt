@@ -1,0 +1,226 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+testpaths: tests
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 4336 items
+
+tests/accounts/test_account_creation_screen.py E.EEEEEE.............E
+
+==================================== ERRORS ====================================
+_ ERROR at setup of TestAccountCreationScreenInitialization.test_init_default_values _
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+_ ERROR at setup of TestAccountCreationScreenInitialization.test_init_records_initialization_event _
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+_______ ERROR at setup of TestAccountCreationScreenVisibility.test_show ________
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+_______ ERROR at setup of TestAccountCreationScreenVisibility.test_hide ________
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+_ ERROR at setup of TestAccountCreationScreenVisibility.test_visibility_setter _
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+_ ERROR at setup of TestAccountCreationScreenVisibility.test_show_records_event _
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+_ ERROR at setup of TestAccountCreationScreenVisibility.test_show_resets_form __
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+____ ERROR at setup of TestUsernameValidation.test_validate_empty_username _____
+
+    @pytest.fixture
+    def mock_account_service():
+        """Create a mock account service."""
+        service = AsyncMock()
+        user_id = str(uuid.uuid4())
+        created_user = User(
+            id=user_id,
+            username="test_user",
+            is_active=True,
+            is_guest=False,
+            is_developer=False,
+        )
+        service.create_account = AsyncMock(
+>           return_value=AccountCreationResult(
+                user=created_user,
+                session_id=str(uuid.uuid4()),
+                login_token="test_token",
+            )
+        )
+E       TypeError: AccountCreationResult.__init__() got an unexpected keyword argument 'session_id'
+
+tests/accounts/test_account_creation_screen.py:101: TypeError
+=============================== warnings summary ===============================
+src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenInitialization::test_init_default_values
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenInitialization::test_init_records_initialization_event
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenVisibility::test_show
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenVisibility::test_hide
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenVisibility::test_visibility_setter
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenVisibility::test_show_records_event
+ERROR tests/accounts/test_account_creation_screen.py::TestAccountCreationScreenVisibility::test_show_resets_form
+ERROR tests/accounts/test_account_creation_screen.py::TestUsernameValidation::test_validate_empty_username
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+=================== 14 passed, 2 warnings, 8 errors in 2.00s ===================

@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 117 items
+
+tests/scripts/maintenance/test_convert_tasks__unit__v1.py ....           [  3%]
+tests/scripts/maintenance/test_task_records__unit__v1.py F.              [  5%]
+tests/scripts/ux/test_update_ux_checklist__unit__v1.py .                 [  5%]
+tests/accounts/test_account_creation_screen.py ......................... [ 27%]
+...................................................                      [ 70%]
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py .......... [ 79%]
+........................                                                 [100%]
+
+=================================== FAILURES ===================================
+_______________ test_parse_markdown_tasks_extracts_rich_metadata _______________
+
+    def test_parse_markdown_tasks_extracts_rich_metadata() -> None:
+        records = parse_markdown_tasks(SAMPLE_MARKDOWN)
+
+        assert len(records) == 3
+
+        first, second, third = records
+
+        assert first.id == "T001"
+        assert first.phase == "Phase 1: Setup"
+        assert first.story == "SHARED"
+        assert first.status == "completed"
+        assert not first.parallel
+        assert "documentation" in first.deliverables
+        assert "pytest" in first.validation
+        assert "tests-ready" in first.prerequisites
+        assert "cli-script" in first.automation_hooks
+        assert first.estimate_hours == 1.0
+        assert first.risk == "high"
+        assert first.dependencies == []
+
+        assert second.id == "T002"
+        assert second.story == "US1"
+        assert second.status == "pending"
+        assert second.parallel is True
+        assert "automation-pipeline" in second.automation_hooks
+        assert "ci-workflow" in second.automation_hooks
+        assert second.estimate_hours == 4.0
+        assert second.risk == "medium"
+        assert second.dependencies == ["T001"]
+
+        assert third.id == "T003"
+        assert third.story == "US1"
+        assert third.parallel is False
+>       assert "docs-templates" in third.prerequisites
+E       AssertionError: assert 'docs-templates' in []
+E        +  where [] = TaskRecord(id='T003', story='US1', description='Update docs after T002 to capture checklist automation.', phase='Phase...ion=['verification'], risk='medium', estimate_hours=2.0, automation_hooks=['automation-pipeline', 'checklist-refresh']).prerequisites
+
+tests/scripts/maintenance/test_task_records__unit__v1.py:46: AssertionError
+=========================== short test summary info ============================
+FAILED tests/scripts/maintenance/test_task_records__unit__v1.py::test_parse_markdown_tasks_extracts_rich_metadata
+======================== 1 failed, 116 passed in 2.05s =========================

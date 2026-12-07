@@ -131,3 +131,83 @@ def test_clicking_victory_buttons_saves_and_advances(tmp_path):
     )
     assert next_game.level == 2
     assert notice == ""
+
+
+@pytest.mark.parametrize("rewards", ["Titan Relic", {"Titan Relic": True}])
+def test_malformed_reward_container_rejected_without_write(tmp_path, rewards):
+    import json
+
+    store = ProfileStore(tmp_path)
+    store.create("Alice")
+    store.save("Alice", Progress(2, ("Godzilla", "Kong", "Suko"), (True, False, False)))
+    path = tmp_path / "alice.json"
+    data = json.loads(path.read_text())
+    data["save"]["rewards"] = rewards
+    path.write_text(json.dumps(data))
+    original = path.read_bytes()
+    with pytest.raises(ValueError, match="Saved progress is invalid"):
+        store.load("Alice")
+    assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("version", [True, 1.0, "1", 2])
+def test_invalid_profile_version_is_rejected(tmp_path, version):
+    import json
+
+    path = tmp_path / "alice.json"
+    path.write_text(json.dumps({"version": version, "username": "Alice", "save": None}))
+    with pytest.raises(ValueError, match="format is unsupported"):
+        ProfileStore(tmp_path).load("Alice")
+
+
+def test_interrupted_replace_preserves_checkpoint_and_allows_retry(tmp_path, monkeypatch):
+    import kaiju_guardians.gameplay.profile_store as profiles
+
+    store = ProfileStore(tmp_path)
+    store.create("Alice")
+    first = Progress(2, ("Godzilla", "Kong", "Suko"), (True, False, False))
+    store.save("Alice", first)
+    before = (tmp_path / "alice.json").read_bytes()
+    following = Progress(3, first.roles, first.active)
+    with monkeypatch.context() as patch:
+        def fail(*args):
+            raise OSError("simulated interrupted replacement")
+        patch.setattr(profiles.os, "replace", fail)
+        with pytest.raises(OSError):
+            store.save("Alice", following)
+    assert (tmp_path / "alice.json").read_bytes() == before
+    assert store.load("Alice") == first
+    store.save("Alice", following)
+    assert store.load("Alice") == following
+
+
+@pytest.mark.parametrize("old_level,new_level", [(1, 1), (2, 3), (3, 2), (4, 4), (5, 7)])
+def test_legacy_checkpoint_translation(tmp_path, old_level, new_level):
+    import json
+
+    path = tmp_path / "alice.json"
+    path.write_text(json.dumps({"version": 1, "username": "Alice", "save": {
+        "level": old_level, "roles": ["Godzilla", "Kong", "Suko"],
+        "active": [True, False, False], "completed": False,
+    }}))
+    store = ProfileStore(tmp_path)
+    saved = store.load("Alice")
+    assert saved.level == new_level
+    assert saved.highest_unlocked == new_level
+    store.save("Alice", saved)
+    assert store.load("Alice") == saved
+
+
+def test_completed_legacy_campaign_restores_final_zone_credit(tmp_path):
+    import json
+
+    path = tmp_path / "alice.json"
+    path.write_text(json.dumps({"version": 1, "username": "Alice", "save": {
+        "level": 5, "roles": ["Godzilla", "Kong", "Suko"],
+        "active": [True, False, False], "completed": True,
+    }}))
+    saved = ProfileStore(tmp_path).load("Alice")
+    assert saved.completed
+    _, game = _restore_progress(saved)
+    assert game.level == 7
+    assert game.upgrades.cleared == set(range(1, 8))

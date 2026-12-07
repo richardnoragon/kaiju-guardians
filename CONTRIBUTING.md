@@ -1,223 +1,38 @@
-# Contributing to Kaiju Guardians: Earth's Protectors
+# Contributing
 
-Thank you for your interest in contributing to **Kaiju Guardians: Earth's Protectors**! This guide will help you get started with contributing to our project.
+Richard Noragon maintains this project. Questions and contributions go through [GitHub](https://github.com/richardnoragon/kaiju-guardians).
 
-## 🤝 How to Contribute
+## Setup
 
-### Reporting Issues
+Create and activate a Python 3.10+ virtual environment as described in [README](README.md), then install:
 
-Before creating an issue, please check existing issues to avoid duplicates.
-
-**Bug Reports should include:**
-- Clear, descriptive title
-- Steps to reproduce the bug
-- Expected vs actual behavior
-- Environment details (OS, Python version, etc.)
-- Screenshots or error logs if applicable
-
-**Feature Requests should include:**
-- Clear description of the proposed feature
-- Use case and motivation
-- Possible implementation approach
-- Consideration of alternatives
-
-### Development Setup
-
-1. **Fork the repository** on GitHub
-2. **Clone your fork** locally:
-   ```bash
-   git clone https://github.com/yourusername/RsKGEP.git
-   cd RsKGEP
-   ```
-3. **Create a virtual environment**:
-   ```bash
-   python -m venv venv
-   # Windows
-   venv\Scripts\activate
-   # macOS/Linux
-   source venv/bin/activate
-   ```
-4. **Install dependencies**:
-   ```bash
-   pip install -r requirements-dev.txt
-   ```
-5. **Install pre-commit hooks**:
-   ```bash
-   pre-commit install
-   ```
-
-### Making Changes
-
-1. **Create a feature branch**:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-2. **Make your changes** following our coding standards
-3. **Write tests** for new functionality
-4. **Run tests** to ensure everything works:
-   ```bash
-   pytest
-   ```
-5. **Run code quality checks**:
-   ```bash
-   black src/ tests/
-   pylint src/
-   mypy src/
-   ```
-
-### Submitting Changes
-
-1. **Commit your changes** with descriptive messages:
-   ```bash
-   git commit -m "feat: add new combat ability system"
-   ```
-2. **Push to your fork**:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-3. **Create a Pull Request** on GitHub
-
-## 📋 Coding Standards
-
-### Python Style Guide
-
-- Follow **PEP 8** style guide
-- Use **Black** for code formatting
-- Use **type hints** for all function parameters and return values
-- Write **comprehensive docstrings** for all public functions and classes
-
-### Commit Message Convention
-
-We use conventional commit messages:
-
-```
-type(scope): description
-
-[optional body]
-
-[optional footer]
+```sh
+python -m pip install -e ".[dev]"
+python -m pip install -r requirements-dev.txt
+pre-commit install
 ```
 
-**Types:**
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes
-- `refactor`: Code refactoring
-- `test`: Adding or updating tests
-- `chore`: Maintenance tasks
+The requirements file supplies additional test plugins. See [Testing](TESTING.md).
 
-**Examples:**
-- `feat(combat): add elemental damage system`
-- `fix(ui): resolve button alignment issue`
-- `docs(readme): update installation instructions`
+## Branch and review workflow
 
-### Testing Guidelines
+1. Branch from current `main` with a descriptive name such as `feature/campaign-map` or `fix/profile-load`.
+2. Keep changes focused and preserve unrelated work.
+3. Add meaningful behavior and regression tests. For documentation, check content and links.
+4. Update relevant documentation and the unreleased changelog.
+5. Run relevant checks and manually exercise changed player flows.
+6. Open a pull request describing the problem, resulting behavior, validation, and limitations.
 
-- Write unit tests for all new functions and classes
-- Maintain test coverage above 90%
-- Include integration tests for major features
-- Test edge cases and error conditions
+Request maintainer review before merging. Branch-protection settings have not been verified. Use conventional commits such as `fix(profiles): preserve unlocks`; common types are `feat`, `fix`, `docs`, `style`, `refactor`, `test`, and `chore`.
 
-### Documentation
+## Standards
 
-- Update README.md for new features or setup changes
-- Add docstrings to all public APIs
-- Include examples in docstrings when helpful
-- Update design documents for significant changes
+Use Black and isort with the repository's 88-character configuration, typed signatures, and useful public API docstrings. Pylint and mypy are configured in `pyproject.toml`. Run `make format-check` and `make lint` as appropriate and identify existing failures separately.
 
-## 🏷️ Issue and PR Labels
+Keep gameplay logic testable without a display. Follow established asset conventions and document authorship and licensing of new assets. Check keyboard access, objective readability, shape cues, sound, and performance for player-facing changes.
 
-**Priority:**
-- `priority-high`: Critical issues or important features
-- `priority-medium`: Standard priority
-- `priority-low`: Nice to have improvements
+## Pull request evidence
 
-**Type:**
-- `bug`: Something isn't working
-- `enhancement`: New feature or improvement
-- `documentation`: Documentation improvements
-- `question`: Further information is requested
+Include commands and results, screenshots when useful, save compatibility implications, and manual results for affected flows. No repository-wide coverage threshold is asserted here. Do not claim tests ran unless they did.
 
-**Status:**
-- `good-first-issue`: Good for newcomers
-- `help-wanted`: Extra attention needed
-- `in-progress`: Currently being worked on
-- `ready-for-review`: Ready for code review
-
-## 🎮 Game Development Guidelines
-
-### Asset Creation
-
-- **Images**: Use PNG format with transparency where needed
-- **Audio**: Prefer OGG format for compatibility
-- **Sprites**: Follow consistent pixel art style
-- **Animations**: 60 FPS for smooth gameplay
-
-### Performance Considerations
-
-- Target 60 FPS on modest hardware
-- Optimize asset loading and memory usage
-- Profile performance-critical code
-- Use efficient algorithms for collision detection
-
-### Accessibility
-
-- Support keyboard and gamepad input
-- Include colorblind-friendly palettes
-- Provide adjustable difficulty settings
-- Consider screen reader compatibility
-
-## 🧪 Testing Strategy
-
-### Manual Testing
-
-- Test on different screen resolutions
-- Verify gameplay balance and difficulty
-- Check for visual and audio glitches
-- Validate save/load functionality
-
-### Automated Testing
-
-- Unit tests for game logic
-- Integration tests for systems
-- Performance benchmarks
-- Regression tests for bug fixes
-
-## 📞 Getting Help
-
-- **GitHub Discussions**: For questions and community chat
-- **Issues**: For bug reports and feature requests
-- **Email**: [contact email if available]
-- **Discord**: [server link if available]
-
-## 🏆 Recognition
-
-Contributors will be recognized in:
-- README.md contributors section
-- In-game credits
-- Release notes for significant contributions
-- Project documentation
-
-## 📄 Code of Conduct
-
-We are committed to providing a welcoming and inclusive experience for everyone. Please:
-
-- Be respectful and considerate
-- Use inclusive language
-- Accept constructive criticism gracefully
-- Focus on what's best for the community
-- Show empathy towards other community members
-
-## 🎯 Development Roadmap
-
-Current development priorities:
-
-1. **Core Engine**: Basic game loop and rendering
-2. **Character System**: Player abilities and progression
-3. **Zone Implementation**: Starting with Temple of Titans
-4. **Puzzle Mechanics**: Core puzzle framework
-5. **Multiplayer**: Co-op gameplay implementation
-6. **Polish**: UI/UX improvements and optimization
-
-Thank you for contributing to Kaiju Guardians: Earth's Protectors! Together, we're building something amazing! 🦖🦍🔥
+Report ordinary bugs with reproduction steps, commit, OS, and Python version. Remove personal information from logs. Follow [Security](SECURITY.md) and [Code of conduct](CODE_OF_CONDUCT.md). Priorities are in [Roadmap](ROADMAP.md).

@@ -9,6 +9,7 @@ Date: 2025-10-04
 """
 
 import time
+from copy import deepcopy
 from typing import List
 from unittest.mock import MagicMock, Mock
 
@@ -327,7 +328,7 @@ class TestTurnManager:
 
     def test_combat_initialization(self, turn_manager, mock_participant):
         """Test combat initialization."""
-        participants = [mock_participant, mock_participant]
+        participants = [mock_participant, deepcopy(mock_participant)]
         participants[1].combat_id = "test_char_2"
 
         assert turn_manager.initialize_combat(participants)
@@ -360,7 +361,10 @@ class TestTurnManager:
 
     def test_add_action(self, turn_manager, mock_participant):
         """Test adding actions to current turn."""
-        turn_manager.initialize_combat([mock_participant])
+        opponent = deepcopy(mock_participant)
+        opponent.combat_id = "target_1"
+        opponent.stats.speed = 1
+        assert turn_manager.initialize_combat([mock_participant, opponent])
 
         action = CombatAction(
             action_id="action_1",
@@ -376,7 +380,7 @@ class TestTurnManager:
 
     def test_turn_advancement(self, turn_manager, mock_participant):
         """Test advancing to next turn."""
-        participants = [mock_participant, mock_participant]
+        participants = [mock_participant, deepcopy(mock_participant)]
         participants[1].combat_id = "test_char_2"
 
         turn_manager.initialize_combat(participants)
@@ -494,7 +498,7 @@ class TestCombatSystemIntegration:
 
     def test_start_combat(self, combat_system, mock_participant):
         """Test starting a combat encounter."""
-        participants = [mock_participant, mock_participant]
+        participants = [mock_participant, deepcopy(mock_participant)]
         participants[1].combat_id = "test_char_2"
 
         combat_id = combat_system.start_combat(participants)
@@ -504,7 +508,10 @@ class TestCombatSystemIntegration:
 
     def test_submit_action(self, combat_system, mock_participant):
         """Test submitting combat actions."""
-        participants = [mock_participant]
+        opponent = deepcopy(mock_participant)
+        opponent.combat_id = "enemy_1"
+        opponent.stats.speed = 1
+        participants = [mock_participant, opponent]
         combat_id = combat_system.start_combat(participants)
 
         action = CombatAction(
@@ -520,7 +527,10 @@ class TestCombatSystemIntegration:
 
     def test_combat_info_retrieval(self, combat_system, mock_participant):
         """Test retrieving combat information."""
-        participants = [mock_participant]
+        opponent = deepcopy(mock_participant)
+        opponent.combat_id = "enemy_1"
+        opponent.stats.speed = 1
+        participants = [mock_participant, opponent]
         combat_id = combat_system.start_combat(participants)
 
         info = combat_system.get_combat_info(combat_id)
@@ -532,7 +542,10 @@ class TestCombatSystemIntegration:
 
     def test_end_combat(self, combat_system, mock_participant):
         """Test ending combat."""
-        participants = [mock_participant]
+        opponent = deepcopy(mock_participant)
+        opponent.combat_id = "enemy_1"
+        opponent.stats.speed = 1
+        participants = [mock_participant, opponent]
         combat_id = combat_system.start_combat(participants)
 
         results = combat_system.end_combat(combat_id)
@@ -624,7 +637,10 @@ class TestEdgeCases:
 
     def test_empty_action_list(self, turn_manager, mock_participant):
         """Test handling empty action lists."""
-        turn_manager.initialize_combat([mock_participant])
+        opponent = deepcopy(mock_participant)
+        opponent.combat_id = "target_1"
+        opponent.stats.speed = 1
+        assert turn_manager.initialize_combat([mock_participant, opponent])
 
         # Execute with no actions
         actions = turn_manager.execute_turn()

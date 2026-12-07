@@ -120,6 +120,10 @@ class ProfileStore:
         if save is None:
             raise FileNotFoundError("This username has no saved level yet")
         try:
+            if not isinstance(save, dict) or not isinstance(
+                save.get("rewards", []), list
+            ):
+                raise ValueError("Saved checkpoint fields are invalid")
             progress = Progress(
                 level=_saved_level(save),
                 roles=tuple(save["roles"]),
@@ -158,7 +162,11 @@ class ProfileStore:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError("Profile file cannot be read") from exc
-        if not isinstance(data, dict) or data.get("version") != 1:
+        if (
+            not isinstance(data, dict)
+            or type(data.get("version")) is not int
+            or data["version"] != 1
+        ):
             raise ValueError("Profile format is unsupported")
         if "save" not in data or "username" not in data:
             raise ValueError("Profile file is incomplete")

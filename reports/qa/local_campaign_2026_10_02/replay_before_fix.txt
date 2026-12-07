@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 39 items / 38 deselected / 1 selected
+
+tests/unit/p0/gameplay/test_campaign_expansion.py F                      [100%]
+
+=================================== FAILURES ===================================
+__________ test_saving_replayed_early_zone_keeps_campaign_completion ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-117/test_saving_replayed_early_zon0')
+
+    def test_saving_replayed_early_zone_keeps_campaign_completion(tmp_path):
+        store = ProfileStore(tmp_path)
+        store.create("Replay")
+        game = Encounter.with_party(list(ROLES), 1, 7)
+        finish_zone(game)
+        _save_checkpoint(store, "Replay", game, False)
+        saved = store.load("Replay")
+        assert saved.completed
+        session = FirstPlayableSession(store, ProfileScreen(), username="Replay", phase="playing")
+        session.lobby, session.encounter = _restore_progress(saved)
+        session.campaign_map.selected = 1
+        # Recreate the same unlocked early-zone replay state as map travel.
+        replay = Encounter.with_party(list(ROLES), 1, 1)
+        replay.upgrades = session.encounter.upgrades
+        replay.rewards = session.encounter.rewards.copy()
+        replay.unlocked_level = session.encounter.unlocked_level
+        finish_zone(replay)
+        _save_checkpoint(store, "Replay", replay, False)
+        restored = store.load("Replay")
+>       assert restored.completed
+E       AssertionError: assert False
+E        +  where False = Progress(level=7, roles=('Godzilla', 'Kong', 'Suko'), active=(True, False, False), completed=False, upgrades={'cleared...]}}, rewards=('Core Heart', 'Cosmic Armor', 'Riftwalker’s Mantle', 'Starborn Weapon', 'Titan Crown'), unlocked_level=7).completed
+
+tests/unit/p0/gameplay/test_campaign_expansion.py:619: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/p0/gameplay/test_campaign_expansion.py::test_saving_replayed_early_zone_keeps_campaign_completion
+======================= 1 failed, 38 deselected in 0.18s =======================
