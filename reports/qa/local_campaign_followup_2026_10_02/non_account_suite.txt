@@ -1,0 +1,1298 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+testpaths: tests
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1547 items
+
+tests/integration/beta/test_consent_pipeline__integration__v1.py ..      [  0%]
+tests/integration/beta/test_portal_integration__integration__v1.py .     [  0%]
+tests/integration/contracts/test_ux_api_contracts__integration__v1.py .. [  0%]
+.                                                                        [  0%]
+tests/integration/p0/combat/test_combat_combat_system__integration__v1.py . [  0%]
+................                                                         [  1%]
+tests/integration/p0/combat/test_combat_combat_workflows__integration__v1.py . [  1%]
+.                                                                        [  1%]
+tests/integration/p0/core/events/test_core_events_event_system_integration__integration__v1.py . [  1%]
+......                                                                   [  2%]
+tests/integration/p0/core/events/test_core_events_handler_doubles__integration__v1.py . [  2%]
+.                                                                        [  2%]
+tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py . [  2%]
+....F                                                                    [  2%]
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py . [  2%]
+..........................                                               [  4%]
+tests/integration/p0/core/events/test_event_handler_doubles__integration__v1.py . [  4%]
+.                                                                        [  4%]
+tests/integration/p0/core/events/test_event_handler_validation_contract__integration__v1.py . [  4%]
+                                                                         [  4%]
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py F [  4%]
+FF.FFFF                                                                  [  5%]
+tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py . [  5%]
+....F...                                                                 [  5%]
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py E [  5%]
+EEEEE
+
+==================================== ERRORS ====================================
+__ ERROR at setup of TestMultiplayerIntegration.test_create_and_host_session ___
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c010a510>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+>           profile, _ = validator.validate(config)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c010ba10>
+payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+session_id = None, source_fixture = None
+
+    def validate(
+        self,
+        payload: Dict[str, Any],
+        *,
+        session_id: Optional[UUID] = None,
+        source_fixture: Optional[str] = None,
+    ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
+        """Validate payload and return a normalized profile plus payload."""
+    
+        normalized = self._normalize_payload(payload)
+        errors = sorted(
+            self._validator.iter_errors(normalized),
+            key=lambda err: err.path,
+        )
+    
+        if errors:
+            formatted = [self._format_error(error) for error in errors]
+            LOGGER.debug("Multiplayer config validation failed: %s", formatted)
+>           raise MultiplayerConfigValidationError(
+                "Multiplayer configuration payload failed validation",
+                errors=formatted,
+            )
+E           kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidationError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/validators/config_validator.py:74: MultiplayerConfigValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integration__integration__v1.TestMultiplayerIntegration object at 0x7962c7679450>
+
+    @pytest.fixture
+    async def host_manager(self):
+        """Create a host multiplayer manager."""
+        manager = MultiplayerManager()
+        config = MultiplayerConfig.lan_optimized()
+        config_dict = config.to_dict()
+        config_dict["host"] = "127.0.0.1"
+        config_dict["port"] = 8000
+    
+>       await manager.initialize("HostPlayer", config_dict)
+
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
+    profile = self._normalize_profile(config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c010a510>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+            profile, _ = validator.validate(config)
+            return profile
+        except MultiplayerConfigValidationError as exc:  # pragma: no cover
+>           raise NetworkError(str(exc)) from exc
+E           kaiju_guardians.multiplayer.interfaces.NetworkError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:322: NetworkError
+_____ ERROR at setup of TestMultiplayerIntegration.test_lobby_ready_status _____
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962947e1810>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+>           profile, _ = validator.validate(config)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962947e20d0>
+payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+session_id = None, source_fixture = None
+
+    def validate(
+        self,
+        payload: Dict[str, Any],
+        *,
+        session_id: Optional[UUID] = None,
+        source_fixture: Optional[str] = None,
+    ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
+        """Validate payload and return a normalized profile plus payload."""
+    
+        normalized = self._normalize_payload(payload)
+        errors = sorted(
+            self._validator.iter_errors(normalized),
+            key=lambda err: err.path,
+        )
+    
+        if errors:
+            formatted = [self._format_error(error) for error in errors]
+            LOGGER.debug("Multiplayer config validation failed: %s", formatted)
+>           raise MultiplayerConfigValidationError(
+                "Multiplayer configuration payload failed validation",
+                errors=formatted,
+            )
+E           kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidationError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/validators/config_validator.py:74: MultiplayerConfigValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integration__integration__v1.TestMultiplayerIntegration object at 0x7962c7678b90>
+
+    @pytest.fixture
+    async def host_manager(self):
+        """Create a host multiplayer manager."""
+        manager = MultiplayerManager()
+        config = MultiplayerConfig.lan_optimized()
+        config_dict = config.to_dict()
+        config_dict["host"] = "127.0.0.1"
+        config_dict["port"] = 8000
+    
+>       await manager.initialize("HostPlayer", config_dict)
+
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
+    profile = self._normalize_profile(config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962947e1810>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+            profile, _ = validator.validate(config)
+            return profile
+        except MultiplayerConfigValidationError as exc:  # pragma: no cover
+>           raise NetworkError(str(exc)) from exc
+E           kaiju_guardians.multiplayer.interfaces.NetworkError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:322: NetworkError
+____ ERROR at setup of TestMultiplayerIntegration.test_character_selection _____
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962947e2850>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+>           profile, _ = validator.validate(config)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962947e3110>
+payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+session_id = None, source_fixture = None
+
+    def validate(
+        self,
+        payload: Dict[str, Any],
+        *,
+        session_id: Optional[UUID] = None,
+        source_fixture: Optional[str] = None,
+    ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
+        """Validate payload and return a normalized profile plus payload."""
+    
+        normalized = self._normalize_payload(payload)
+        errors = sorted(
+            self._validator.iter_errors(normalized),
+            key=lambda err: err.path,
+        )
+    
+        if errors:
+            formatted = [self._format_error(error) for error in errors]
+            LOGGER.debug("Multiplayer config validation failed: %s", formatted)
+>           raise MultiplayerConfigValidationError(
+                "Multiplayer configuration payload failed validation",
+                errors=formatted,
+            )
+E           kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidationError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/validators/config_validator.py:74: MultiplayerConfigValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integration__integration__v1.TestMultiplayerIntegration object at 0x7962c7709810>
+
+    @pytest.fixture
+    async def host_manager(self):
+        """Create a host multiplayer manager."""
+        manager = MultiplayerManager()
+        config = MultiplayerConfig.lan_optimized()
+        config_dict = config.to_dict()
+        config_dict["host"] = "127.0.0.1"
+        config_dict["port"] = 8000
+    
+>       await manager.initialize("HostPlayer", config_dict)
+
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
+    profile = self._normalize_profile(config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962947e2850>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+            profile, _ = validator.validate(config)
+            return profile
+        except MultiplayerConfigValidationError as exc:  # pragma: no cover
+>           raise NetworkError(str(exc)) from exc
+E           kaiju_guardians.multiplayer.interfaces.NetworkError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:322: NetworkError
+_______ ERROR at setup of TestMultiplayerIntegration.test_chat_messaging _______
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c01ebe10>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+>           profile, _ = validator.validate(config)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c01eafd0>
+payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+session_id = None, source_fixture = None
+
+    def validate(
+        self,
+        payload: Dict[str, Any],
+        *,
+        session_id: Optional[UUID] = None,
+        source_fixture: Optional[str] = None,
+    ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
+        """Validate payload and return a normalized profile plus payload."""
+    
+        normalized = self._normalize_payload(payload)
+        errors = sorted(
+            self._validator.iter_errors(normalized),
+            key=lambda err: err.path,
+        )
+    
+        if errors:
+            formatted = [self._format_error(error) for error in errors]
+            LOGGER.debug("Multiplayer config validation failed: %s", formatted)
+>           raise MultiplayerConfigValidationError(
+                "Multiplayer configuration payload failed validation",
+                errors=formatted,
+            )
+E           kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidationError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/validators/config_validator.py:74: MultiplayerConfigValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integration__integration__v1.TestMultiplayerIntegration object at 0x7962c770a3f0>
+
+    @pytest.fixture
+    async def host_manager(self):
+        """Create a host multiplayer manager."""
+        manager = MultiplayerManager()
+        config = MultiplayerConfig.lan_optimized()
+        config_dict = config.to_dict()
+        config_dict["host"] = "127.0.0.1"
+        config_dict["port"] = 8000
+    
+>       await manager.initialize("HostPlayer", config_dict)
+
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
+    profile = self._normalize_profile(config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c01ebe10>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+            profile, _ = validator.validate(config)
+            return profile
+        except MultiplayerConfigValidationError as exc:  # pragma: no cover
+>           raise NetworkError(str(exc)) from exc
+E           kaiju_guardians.multiplayer.interfaces.NetworkError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:322: NetworkError
+_______ ERROR at setup of TestMultiplayerIntegration.test_session_start ________
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c01ead70>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+>           profile, _ = validator.validate(config)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c01eb490>
+payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+session_id = None, source_fixture = None
+
+    def validate(
+        self,
+        payload: Dict[str, Any],
+        *,
+        session_id: Optional[UUID] = None,
+        source_fixture: Optional[str] = None,
+    ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
+        """Validate payload and return a normalized profile plus payload."""
+    
+        normalized = self._normalize_payload(payload)
+        errors = sorted(
+            self._validator.iter_errors(normalized),
+            key=lambda err: err.path,
+        )
+    
+        if errors:
+            formatted = [self._format_error(error) for error in errors]
+            LOGGER.debug("Multiplayer config validation failed: %s", formatted)
+>           raise MultiplayerConfigValidationError(
+                "Multiplayer configuration payload failed validation",
+                errors=formatted,
+            )
+E           kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidationError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/validators/config_validator.py:74: MultiplayerConfigValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integration__integration__v1.TestMultiplayerIntegration object at 0x7962c76b7410>
+
+    @pytest.fixture
+    async def host_manager(self):
+        """Create a host multiplayer manager."""
+        manager = MultiplayerManager()
+        config = MultiplayerConfig.lan_optimized()
+        config_dict = config.to_dict()
+        config_dict["host"] = "127.0.0.1"
+        config_dict["port"] = 8000
+    
+>       await manager.initialize("HostPlayer", config_dict)
+
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
+    profile = self._normalize_profile(config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c01ead70>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+            profile, _ = validator.validate(config)
+            return profile
+        except MultiplayerConfigValidationError as exc:  # pragma: no cover
+>           raise NetworkError(str(exc)) from exc
+E           kaiju_guardians.multiplayer.interfaces.NetworkError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:322: NetworkError
+_______ ERROR at setup of TestMultiplayerIntegration.test_session_leave ________
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c151fad0>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+>           profile, _ = validator.validate(config)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c151f1d0>
+payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+session_id = None, source_fixture = None
+
+    def validate(
+        self,
+        payload: Dict[str, Any],
+        *,
+        session_id: Optional[UUID] = None,
+        source_fixture: Optional[str] = None,
+    ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
+        """Validate payload and return a normalized profile plus payload."""
+    
+        normalized = self._normalize_payload(payload)
+        errors = sorted(
+            self._validator.iter_errors(normalized),
+            key=lambda err: err.path,
+        )
+    
+        if errors:
+            formatted = [self._format_error(error) for error in errors]
+            LOGGER.debug("Multiplayer config validation failed: %s", formatted)
+>           raise MultiplayerConfigValidationError(
+                "Multiplayer configuration payload failed validation",
+                errors=formatted,
+            )
+E           kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidationError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/validators/config_validator.py:74: MultiplayerConfigValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integration__integration__v1.TestMultiplayerIntegration object at 0x7962c763c160>
+
+    @pytest.fixture
+    async def host_manager(self):
+        """Create a host multiplayer manager."""
+        manager = MultiplayerManager()
+        config = MultiplayerConfig.lan_optimized()
+        config_dict = config.to_dict()
+        config_dict["host"] = "127.0.0.1"
+        config_dict["port"] = 8000
+    
+>       await manager.initialize("HostPlayer", config_dict)
+
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
+    profile = self._normalize_profile(config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c151fad0>
+config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
+
+    def _normalize_profile(
+        self,
+        config: Union[
+            Dict[str, Any],
+            MultiplayerConfig,
+            MultiplayerConfigurationProfile,
+        ],
+    ) -> MultiplayerConfigurationProfile:
+        """Normalize incoming configuration into a profile."""
+    
+        if isinstance(config, MultiplayerConfigurationProfile):
+            return config
+    
+        if isinstance(config, MultiplayerConfig):
+            return MultiplayerConfigurationProfile.from_config(config)
+    
+        validator = MultiplayerConfigValidator()
+    
+        try:
+            profile, _ = validator.validate(config)
+            return profile
+        except MultiplayerConfigValidationError as exc:  # pragma: no cover
+>           raise NetworkError(str(exc)) from exc
+E           kaiju_guardians.multiplayer.interfaces.NetworkError: Multiplayer configuration payload failed validation (root: Additional properties are not allowed ('host', 'port' were unexpected))
+
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:322: NetworkError
+=================================== FAILURES ===================================
+______ HybridEventSystemIntegrationTest.test_websocket_bridge_integration ______
+
+self = <tests.integration.p0.core.events.test_core_events_hybrid_integration__integration__v1.HybridEventSystemIntegrationTest testMethod=test_websocket_bridge_integration>
+
+    def tearDown(self):
+        """Clean up test environment."""
+>       asyncio.run(self._async_teardown())
+
+tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:150: in _async_teardown
+    await self.mock_client.disconnect()
+tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:67: in disconnect
+    await self.websocket.close()
+.venv/lib/python3.14/site-packages/websockets/asyncio/connection.py:636: in close
+    async with self.send_context():
+               ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/contextlib.py:221: in __aexit__
+    await anext(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <websockets.asyncio.client.ClientConnection object at 0x7962c0108ec0>
+expected_state = <State.OPEN: 1>
+
+    @contextlib.asynccontextmanager
+    async def send_context(
+        self,
+        *,
+        expected_state: State = OPEN,  # CONNECTING during the opening handshake
+    ) -> AsyncIterator[None]:
+        """
+        Create a context for writing to the connection from user code.
+    
+        On entry, :meth:`send_context` checks that the connection is open; on
+        exit, it writes outgoing data to the socket::
+    
+            async with self.send_context():
+                self.protocol.send_text(message.encode())
+    
+        When the connection isn't open on entry, when the connection is expected
+        to close on exit, or when an unexpected error happens, terminating the
+        connection, :meth:`send_context` waits until the connection is closed
+        then raises :exc:`~websockets.exceptions.ConnectionClosed`.
+    
+        """
+        # Should we wait until the connection is closed?
+        wait_for_close = False
+        # Should we close the transport and raise ConnectionClosed?
+        raise_close_exc = False
+        # What exception should we chain ConnectionClosed to?
+        original_exc: BaseException | None = None
+    
+        if self.protocol.state is expected_state:
+            # Let the caller interact with the protocol.
+            try:
+                yield
+            except (ProtocolError, ConcurrencyError):
+                # The protocol state wasn't changed. Exit immediately.
+                raise
+            except Exception as exc:
+                self.logger.error("unexpected internal error", exc_info=True)
+                # This branch should never run. It's a safety net in case of
+                # bugs. Since we don't know what happened, we will close the
+                # connection and raise the exception to the caller.
+                wait_for_close = False
+                raise_close_exc = True
+                original_exc = exc
+            else:
+                # Check if the connection is expected to close soon.
+                if self.protocol.close_expected():
+                    wait_for_close = True
+                    # Set the close deadline based on the close timeout.
+                    # Since we tested earlier that protocol.state is OPEN
+                    # (or CONNECTING), self.close_deadline is still None.
+                    assert self.close_deadline is None
+                    if self.close_timeout is not None:
+                        self.close_deadline = self.loop.time() + self.close_timeout
+                # Write outgoing data to the socket with flow control.
+                try:
+                    self.send_data()
+                    await self.drain()
+                except Exception as exc:
+                    if self.debug:
+                        self.logger.debug(
+                            "! error while sending data",
+                            exc_info=True,
+                        )
+                    # While the only expected exception here is OSError,
+                    # other exceptions would be treated identically.
+                    wait_for_close = False
+                    raise_close_exc = True
+                    original_exc = exc
+    
+        else:  # self.protocol.state is not expected_state
+            # Minor layering violation: we assume that the connection
+            # will be closing soon if it isn't in the expected state.
+            wait_for_close = True
+            # Calculate close_deadline if it wasn't set yet.
+            if self.close_deadline is None:
+                if self.close_timeout is not None:
+                    self.close_deadline = self.loop.time() + self.close_timeout
+            raise_close_exc = True
+    
+        # If the connection is expected to close soon and the close timeout
+        # elapses, close the socket to terminate the connection.
+        if wait_for_close:
+            try:
+                async with asyncio.timeout_at(self.close_deadline):
+>                   await asyncio.shield(self.connection_lost_waiter)
+E                   RuntimeError: Task <Task pending name='Task-40' coro=<HybridEventSystemIntegrationTest._async_teardown() running at /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:150> cb=[_run_until_complete_cb() at /usr/lib/python3.14/asyncio/base_events.py:181]> got Future <Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.14/asyncio/tasks.py:991]> attached to a different loop
+
+.venv/lib/python3.14/site-packages/websockets/asyncio/connection.py:943: RuntimeError
+_____________ TestCooperativeAdapterParity.test_1_player_solo_mode _____________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c779c910>
+temp_artifacts_dir = PosixPath('/tmp/tmp3g1nq0q9')
+
+    async def test_1_player_solo_mode(self, temp_artifacts_dir):
+        """Test 1-player (solo) mode with adapter-backed path."""
+        # Arrange
+        session = CooperativeSession(
+            player_count=1, seed="SOLO0001", temp_dir=temp_artifacts_dir
+        )
+    
+        # Act
+        await session.initialize_players()
+>       artifact_paths = session.emit_diagnostics()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962c010a270>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+____________ TestCooperativeAdapterParity.test_2_player_cooperative ____________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c779d810>
+temp_artifacts_dir = PosixPath('/tmp/tmp7tvtu_iq')
+
+    async def test_2_player_cooperative(self, temp_artifacts_dir):
+        """Test 2-player cooperative mode with synchronized state."""
+        # Arrange
+        session = CooperativeSession(
+            player_count=2, seed="COOP0002", temp_dir=temp_artifacts_dir
+        )
+    
+        # Act
+        await session.initialize_players()
+>       artifact_paths = session.emit_diagnostics()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x79629472a490>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+__________ TestCooperativeAdapterParity.test_3_player_cooperative_max __________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c77d9220>
+temp_artifacts_dir = PosixPath('/tmp/tmp0uhl_f19')
+
+    async def test_3_player_cooperative_max(self, temp_artifacts_dir):
+        """Test 3-player cooperative mode (maximum player count)."""
+        # Arrange
+        session = CooperativeSession(
+            player_count=3, seed="COOP0003", temp_dir=temp_artifacts_dir
+        )
+    
+        # Act
+        await session.initialize_players()
+>       artifact_paths = session.emit_diagnostics()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x79629472a210>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+________ TestCooperativeAdapterParity.test_deterministic_seed_behavior _________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c79168d0>
+temp_artifacts_dir = PosixPath('/tmp/tmp1bnm5p_s')
+
+    async def test_deterministic_seed_behavior(self, temp_artifacts_dir):
+        """Verify that identical seeds produce consistent behavior."""
+        seed = "DETERM01"
+    
+        # Create two sessions with same seed
+        session1 = CooperativeSession(
+            player_count=2, seed=seed, temp_dir=temp_artifacts_dir
+        )
+        session2 = CooperativeSession(
+            player_count=2, seed=seed, temp_dir=temp_artifacts_dir
+        )
+    
+        # Initialize both
+        await session1.initialize_players()
+        await session2.initialize_players()
+    
+        # Both should have same seed in diagnostics
+>       artifacts1 = session1.emit_diagnostics()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962947b5040>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+_________ TestCooperativeAdapterParity.test_performance_scalability[1] _________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c777e580>
+temp_artifacts_dir = PosixPath('/tmp/tmpvfh3bjue'), player_count = 1
+
+    @pytest.mark.parametrize("player_count", [1, 2, 3])
+    async def test_performance_scalability(self, temp_artifacts_dir, player_count):
+        """Verify performance scales linearly with player count."""
+        import time
+    
+        # Arrange
+        session = CooperativeSession(
+            player_count=player_count,
+            seed=f"PERF{player_count:04d}",
+            temp_dir=temp_artifacts_dir,
+        )
+    
+        # Act - Measure initialization time
+        start_time = time.perf_counter()
+        await session.initialize_players()
+        init_time = time.perf_counter() - start_time
+    
+        # Measure diagnostic emission time
+        start_time = time.perf_counter()
+>       artifact_paths = session.emit_diagnostics()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962c01f6450>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+_________ TestCooperativeAdapterParity.test_performance_scalability[2] _________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c777f680>
+temp_artifacts_dir = PosixPath('/tmp/tmp3qzrm1jh'), player_count = 2
+
+    @pytest.mark.parametrize("player_count", [1, 2, 3])
+    async def test_performance_scalability(self, temp_artifacts_dir, player_count):
+        """Verify performance scales linearly with player count."""
+        import time
+    
+        # Arrange
+        session = CooperativeSession(
+            player_count=player_count,
+            seed=f"PERF{player_count:04d}",
+            temp_dir=temp_artifacts_dir,
+        )
+    
+        # Act - Measure initialization time
+        start_time = time.perf_counter()
+        await session.initialize_players()
+        init_time = time.perf_counter() - start_time
+    
+        # Measure diagnostic emission time
+        start_time = time.perf_counter()
+>       artifact_paths = session.emit_diagnostics()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962c01f6d50>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+_________ TestCooperativeAdapterParity.test_performance_scalability[3] _________
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.TestCooperativeAdapterParity object at 0x7962c77d2850>
+temp_artifacts_dir = PosixPath('/tmp/tmpihnp0wnz'), player_count = 3
+
+    @pytest.mark.parametrize("player_count", [1, 2, 3])
+    async def test_performance_scalability(self, temp_artifacts_dir, player_count):
+        """Verify performance scales linearly with player count."""
+        import time
+    
+        # Arrange
+        session = CooperativeSession(
+            player_count=player_count,
+            seed=f"PERF{player_count:04d}",
+            temp_dir=temp_artifacts_dir,
+        )
+    
+        # Act - Measure initialization time
+        start_time = time.perf_counter()
+        await session.initialize_players()
+        init_time = time.perf_counter() - start_time
+    
+        # Measure diagnostic emission time
+        start_time = time.perf_counter()
+>       artifact_paths = session.emit_diagnostics()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962947aee40>
+
+    def emit_diagnostics(self) -> List[Path]:
+        """Emit diagnostic artifacts for all players."""
+        artifact_paths = []
+    
+        for idx, adapter in enumerate(self.adapters):
+            artifact_path = (
+                self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
+            )
+    
+            diagnostics = adapter.get_diagnostics()
+            with open(artifact_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "adapter_id": diagnostics.adapter_id,
+                        "seed": self.seed,
+                        "player_id": idx,
+                        "player_count": self.player_count,
+                        "session_id": self.session_id,
+                        "diagnostics_enabled": diagnostics.diagnostics_enabled,
+>                       "service_count": len(adapter._container._services),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    },
+                    f,
+                    indent=2,
+                )
+E               AttributeError: 'MasterContainer' object has no attribute '_services'
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:124: AttributeError
+______ TestCooperativeDropInOutFallback.test_multiple_drop_in_out_cycles _______
+
+self = <tests.integration.p0.core.test_cooperative_drop_in_out_fallback__integration__v1.TestCooperativeDropInOutFallback object at 0x7962c777fdf0>
+temp_artifacts_dir = PosixPath('/tmp/tmp1lahcl8_')
+
+    async def test_multiple_drop_in_out_cycles(self, temp_artifacts_dir):
+        """Test multiple drop-in/out cycles maintain stability."""
+        # Arrange
+        session = CooperativeSessionWithTransitions(
+            seed="CYCLES01", temp_dir=temp_artifacts_dir
+        )
+    
+        # Act - Multiple cycles
+        # Cycle 1: 0 -> 1 -> 2 -> 1 -> 0
+        await session.add_player(0)
+        await session.add_player(1)
+        await session.remove_player(1)
+        await session.remove_player(0)
+    
+        # Cycle 2: 0 -> 1 -> 2 -> 3 -> 2 -> 1
+        await session.add_player(0)
+        await session.add_player(1)
+        await session.add_player(2)
+        await session.remove_player(2)
+        await session.remove_player(1)
+    
+        # Assert
+        assert session.get_player_count() == 1
+>       assert (
+            len(session.transition_tracker.transitions) == 10
+        )  # 6 drop-ins + 4 drop-outs
+E       AssertionError: assert 9 == 10
+E        +  where 9 = len([{'timestamp': 1790967711.2007046, 'event_type': 'drop_in', 'player_id': 0, 'player_count_before': 0, ...}, {'timestam..., ...}, {'timestamp': 1790967711.2010744, 'event_type': 'drop_in', 'player_id': 1, 'player_count_before': 1, ...}, ...])
+E        +    where [{'timestamp': 1790967711.2007046, 'event_type': 'drop_in', 'player_id': 0, 'player_count_before': 0, ...}, {'timestam..., ...}, {'timestamp': 1790967711.2010744, 'event_type': 'drop_in', 'player_id': 1, 'player_count_before': 1, ...}, ...] = <tests.integration.p0.core.test_cooperative_drop_in_out_fallback__integration__v1.ParticipantTransitionTracker object at 0x7962947a1910>.transitions
+E        +      where <tests.integration.p0.core.test_cooperative_drop_in_out_fallback__integration__v1.ParticipantTransitionTracker object at 0x7962947a1910> = <tests.integration.p0.core.test_cooperative_drop_in_out_fallback__integration__v1.CooperativeSessionWithTransitions object at 0x7962947a16d0>.transition_tracker
+
+tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py:441: AssertionError
+=============================== warnings summary ===============================
+src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestEventDispatcherIntegration::test_dispatch_character_event
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestEventDispatcherIntegration::test_dispatch_combat_event
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestEventDispatcherIntegration::test_multiple_handlers
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestEventDispatcherIntegration::test_multiple_handlers
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestEventDispatcherIntegration::test_error_handling
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestEventDispatcherIntegration::test_error_handling
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestCrossLanguageIntegration::test_typescript_event_simulation
+tests/integration/p0/core/events/test_core_events_integration__integration__v1.py::TestPerformanceIntegration::test_high_volume_events
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/core/events/implementations/event_dispatcher.py:421: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    inferred_async = asyncio.iscoroutinefunction(handler_func)
+
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py: 22 warnings
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:81: PendingDeprecationWarning: LegacyServiceRegistryAdapter will be removed once the game ships. Migrate to MasterContainer APIs when possible.
+    adapter = LegacyServiceRegistryAdapter(
+
+tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py: 27 warnings
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py:141: PendingDeprecationWarning: LegacyServiceRegistryAdapter will be removed once the game ships. Migrate to MasterContainer APIs when possible.
+    adapter = LegacyServiceRegistryAdapter(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py::HybridEventSystemIntegrationTest::test_websocket_bridge_integration
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_1_player_solo_mode
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_2_player_cooperative
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_3_player_cooperative_max
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_deterministic_seed_behavior
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_performance_scalability[1]
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_performance_scalability[2]
+FAILED tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py::TestCooperativeAdapterParity::test_performance_scalability[3]
+FAILED tests/integration/p0/core/test_cooperative_drop_in_out_fallback__integration__v1.py::TestCooperativeDropInOutFallback::test_multiple_drop_in_out_cycles
+ERROR tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py::TestMultiplayerIntegration::test_create_and_host_session
+ERROR tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py::TestMultiplayerIntegration::test_lobby_ready_status
+ERROR tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py::TestMultiplayerIntegration::test_character_selection
+ERROR tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py::TestMultiplayerIntegration::test_chat_messaging
+ERROR tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py::TestMultiplayerIntegration::test_session_start
+ERROR tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py::TestMultiplayerIntegration::test_session_leave
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 15 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+============= 9 failed, 78 passed, 59 warnings, 6 errors in 4.18s ==============

@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 150 items
+
+tests/unit/p0/gameplay/test_campaign_expansion.py ...................... [ 14%]
+.................                                                        [ 26%]
+tests/unit/p0/gameplay/test_combat_audio.py ......                       [ 30%]
+tests/unit/p0/gameplay/test_cutscenes.py .......                         [ 34%]
+tests/unit/p0/gameplay/test_first_playable.py ..........                 [ 41%]
+tests/unit/p0/gameplay/test_guardian_combat.py ......................... [ 58%]
+.........                                                                [ 64%]
+tests/unit/p0/gameplay/test_guardian_sprites.py ....                     [ 66%]
+tests/unit/p0/gameplay/test_level_map.py ......                          [ 70%]
+tests/unit/p0/gameplay/test_profile_store.py ..................          [ 82%]
+tests/unit/p0/gameplay/test_splash_screen.py ....                        [ 85%]
+tests/unit/p0/gameplay/test_training_nexus.py ............               [ 93%]
+tests/unit/p0/gameplay/test_window_scaling.py ......                     [ 97%]
+tests/unit/p0/gameplay/test_world_sprites.py ....                        [100%]
+
+============================= 150 passed in 1.07s ==============================

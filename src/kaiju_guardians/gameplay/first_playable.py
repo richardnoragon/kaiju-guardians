@@ -57,11 +57,13 @@ from kaiju_guardians.gameplay.guardian_sprites import draw_guardian
 from kaiju_guardians.gameplay.world_sprites import draw_asset, draw_beam
 from kaiju_guardians.gameplay.combat_audio import CombatAudio, SoundEvent, cue_name
 from kaiju_guardians.gameplay.health_feedback import draw_health, health_ratio
+from kaiju_guardians.gameplay.player_markers import PLAYER_COLORS, draw_player_marker
 from kaiju_guardians.gameplay.level_map import CampaignMap
 from kaiju_guardians.gameplay.rift_sovereign import Sovereign
 from kaiju_guardians.gameplay.upgrade_trees import TREES, UpgradeMenu, Upgrades
 from kaiju_guardians.gameplay.zone_npcs import NpcVisit, ZoneNpcs
 from kaiju_guardians.gameplay.zone_objectives import ZoneObjective, draw_zone_decor
+from kaiju_guardians.gameplay.level_transitions import LevelTransition, TransitionAudio
 
 SAVE_BUTTON_RECT = (330, 365, 300, 55)
 NEXT_BUTTON_RECT = (660, 365, 230, 55)
@@ -552,14 +554,48 @@ class FirstPlayableSession:
     npc_visit: NpcVisit | None = None
     campaign_map: CampaignMap = field(default_factory=CampaignMap)
 
+    transition: LevelTransition | None = None
+    transition_audio: TransitionAudio = field(default_factory=TransitionAudio)
+    next_encounter: Encounter | None = None
+
+    def _begin_transition(self, kind: str, next_game: Encounter | None = None) -> None:
+        self.next_encounter = next_game
+        destination = LEVELS[next_game.level - 1].name if next_game else ""
+        self.transition = LevelTransition(kind, destination)
+        self.phase = "transition"
+        self.cutscene_audio.stop()
+        self.combat_audio.stop()
+        self.encounter.sound_events.clear()
+        self.transition_audio.play(pygame, kind, muted=self.combat_audio.muted)
+
+    def _finish_transition(self) -> None:
+        self.transition_audio.stop(pygame)
+        if self.next_encounter is not None:
+            self.encounter = self.next_encounter
+            self.notice = ""
+        self.next_encounter = None
+        self.transition = None
+        self.phase = "playing"
+
+    def _advance_level(self) -> None:
+        next_game = self.encounter.advance()
+        if next_game is not None:
+            self._begin_transition("advance", next_game)
+
     def handle_event(self, event: Any, screen: Any) -> None:
         if event.type == pygame.QUIT or (
             event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
         ):
             self.running = False
+            self.transition_audio.stop(pygame)
             self.cutscene_audio.stop()
             self.combat_audio.stop()
-        elif event.type == pygame.KEYDOWN and event.key == getattr(pygame, "K_v", None):
+        elif (
+            event.type == pygame.KEYDOWN
+            and event.key == getattr(pygame, "K_v", None)
+            and self.phase != "profile"
+        ):
+            self.transition_audio.stop(pygame)
             self.combat_audio.muted = not self.combat_audio.muted
             self.cutscene_audio.muted = self.combat_audio.muted
             self.combat_audio.stop()
@@ -567,6 +603,14 @@ class FirstPlayableSession:
             if self.phase == "cutscene" and self.cutscene is not None:
                 self.cutscene_audio.play(pygame, self.cutscene.scene, self.cutscene.line)
             self.notice = "Sound off" if self.combat_audio.muted else "Sound on"
+            if self.phase == "playing":
+                self.encounter.combat.announce(self.notice)
+        elif self.phase == "transition":
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_F6:
+                    self._finish_transition()
+                elif event.key == pygame.K_h:
+                    self.reduced_motion = not self.reduced_motion
         elif self.phase == "upgrades":
             self._upgrade_event(event)
         elif self.phase == "npc":
@@ -697,6 +741,9 @@ class FirstPlayableSession:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             point = _canvas_point(screen, event.pos)
             if point and self.encounter.status == "won":
+                if _rect_contains(NEXT_BUTTON_RECT, point):
+                    self._advance_level()
+                    return
                 self.encounter, self.notice = _handle_won_click(
                     self.store,
                     self.username,
@@ -735,6 +782,7 @@ class FirstPlayableSession:
             for previous, new in zip(old.players, self.encounter.players):
                 new.active = previous.active
             self.encounter.upgrades = old.upgrades
+            self.encounter.unlocked_level = old.unlocked_level
             self.encounter.rewards = old.rewards.copy()
             self.encounter.apply_upgrades()
             for player in self.encounter.players:
@@ -745,10 +793,7 @@ class FirstPlayableSession:
                 self.store, self.username, self.encounter, self.developer
             )
         elif key in (pygame.K_n, pygame.K_RETURN):
-            next_game = self.encounter.advance()
-            if next_game is not None:
-                self.encounter = next_game
-                self.notice = ""
+            self._advance_level()
         elif key == pygame.K_TAB:
             self.encounter.switch_solo()
         elif key == pygame.K_f:
@@ -1013,7 +1058,15 @@ class FirstPlayableSession:
             else:
                 self.combat_audio.stop()
             self.encounter.sound_events.clear()
-        if self.phase == "profile":
+        if self.phase == "transition" and self.transition is not None:
+            _draw(canvas, self.encounter, pg, title, body, show_end=False)
+            self.transition.draw(canvas, pg, title, body,
+                                 reduced_motion=self.reduced_motion,
+                                 muted=self.combat_audio.muted,
+                                 players=self.encounter.players)
+            if self.transition.update(dt):
+                self._finish_transition()
+        elif self.phase == "profile":
             draw_profile(canvas, self.profile, pg, title, body)
         elif self.phase == "upgrades":
             self.upgrade_menu.draw(canvas, pg, title, body, self.encounter.upgrades)
@@ -1035,6 +1088,7 @@ class FirstPlayableSession:
                 title,
                 body,
                 unlocked=self.encounter.unlocked_level,
+                current_level=self.encounter.level,
                 cleared=self.encounter.upgrades.cleared,
                 rewards=self.encounter.rewards,
                 roles=self.lobby.roles,
@@ -1062,7 +1116,7 @@ class FirstPlayableSession:
                 muted=self.cutscene_audio.muted,
             )
         else:
-            if self.phase == "playing":
+            if self.phase == "playing" and self.encounter.status == "playing":
                 self._queue_zone_entry()
                 if self._start_pending_cutscene():
                     self.draw(canvas, pg, title, body, 0)
@@ -1082,6 +1136,7 @@ class FirstPlayableSession:
                     notice=self.notice,
                 )
                 return
+            previous_status = self.encounter.status
             self.encounter.update(dt, controls)
             self.combat_audio.play_pending(pg, self.encounter.sound_events)
             if self.trial_return is not None:
@@ -1092,7 +1147,11 @@ class FirstPlayableSession:
                     or all(not e.alive for e in self.encounter.enemies)
                 ):
                     self._leave_trial()
-            if self._start_pending_cutscene():
+            if previous_status == "playing" and self.encounter.status == "lost":
+                self._begin_transition("defeat")
+                self.draw(canvas, pg, title, body, 0)
+                return
+            if self.encounter.status == "playing" and self._start_pending_cutscene():
                 self.draw(canvas, pg, title, body, 0)
                 return
             _draw(
@@ -1195,6 +1254,9 @@ def _restore_progress(progress: Progress) -> tuple[Lobby, Encounter]:
         if progress.upgrades
         else game.upgrades
     )
+    if progress.completed and not progress.upgrades:
+        # Older completed profiles predate the per-zone upgrade ledger.
+        game.upgrades.cleared.add(len(LEVELS))
     game.rewards = set(progress.rewards)
     game.unlocked_level = progress.highest_unlocked
     game.apply_upgrades()
@@ -1219,7 +1281,7 @@ def _save_checkpoint(
         next_level,
         roles,
         active,
-        completed=game.level == len(LEVELS),
+        completed=len(LEVELS) in game.upgrades.cleared,
         upgrades=game.upgrades.to_dict(),
         rewards=tuple(sorted(game.rewards)),
         unlocked_level=game.unlocked_level,
@@ -1308,14 +1370,18 @@ def _read_controls(
 
 def _canvas_point(screen: Any, position: tuple[int, int]) -> tuple[int, int] | None:
     width, height = screen.get_size()
+    if width <= 0 or height <= 0:
+        return None
     scale = min(width / WIDTH, height / HEIGHT)
-    left = (width - WIDTH * scale) / 2
-    top = (height - HEIGHT * scale) / 2
-    x = int((position[0] - left) / scale)
-    y = int((position[1] - top) / scale)
-    if 0 <= x < WIDTH and 0 <= y < HEIGHT:
-        return x, y
-    return None
+    image_width = max(1, int(WIDTH * scale))
+    image_height = max(1, int(HEIGHT * scale))
+    # Match the integer Rect.center used to place the rendered image.
+    left = width // 2 - image_width // 2
+    top = height // 2 - image_height // 2
+    x, y = position[0] - left, position[1] - top
+    if not (0 <= x < image_width and 0 <= y < image_height):
+        return None
+    return int(x * WIDTH / image_width), int(y * HEIGHT / image_height)
 
 
 def _draw(
@@ -1327,6 +1393,7 @@ def _draw(
     *,
     notice: str = "",
     can_save: bool = True,
+    show_end: bool = True,
 ) -> None:
     """Draw original graphics using small, independent scene layers."""
     _draw_background(surface, game, pg)
@@ -1337,7 +1404,7 @@ def _draw(
     _draw_guardian_effects(surface, game, pg, body)
     _draw_players(surface, game, pg, body)
     _draw_hud(surface, game, body)
-    if game.status != "playing":
+    if show_end and game.status != "playing":
         _draw_end_screen(
             surface, game, pg, title, body, notice=notice, can_save=can_save
         )
@@ -1473,6 +1540,14 @@ def _draw_zone_objective(surface: Any, game: Encounter, pg: Any, body: Any) -> N
     else:
         game.objective.draw(surface, pg, body)
         hint = game.objective.hint
+    if game.objective.complete and not any(e.alive and e.boss for e in game.enemies):
+        remaining = sum(e.alive for e in game.enemies)
+        if remaining:
+            hint = f"Chambers cleared. Defeat the remaining foes: {remaining}."
+        elif game.crystals:
+            hint = f"Foes cleared. Collect the remaining crystals: {len(game.crystals)}."
+        else:
+            hint = "All objectives cleared. Move any living guardian into the exit beacon."
     from kaiju_guardians.gameplay.cutscenes import wrapped_lines
 
     for i, line in enumerate(wrapped_lines(hint, body, 900)[:2]):
@@ -1507,9 +1582,11 @@ def _draw_players(surface: Any, game: Encounter, pg: Any, body: Any) -> None:
                 pg.draw.circle(
                     surface, (233, 212, 143), (int(player.x), int(player.y)), 35, 2
                 )
-            center = (int(player.x), int(player.y) - 43)
-            label = body.render(str(index + 1), True, COLORS[role_index])
-            surface.blit(label, label.get_rect(center=center))
+    # Draw badges after every guardian so another sprite cannot cover a label.
+    for index, player in enumerate(game.players):
+        if player.active:
+            draw_player_marker(surface, pg, body, index, (player.x, player.y),
+                               fallen=not player.alive)
 
 
 def _draw_player(
@@ -1639,7 +1716,7 @@ def _draw_guardian_effects(surface: Any, game: Encounter, pg: Any, body: Any) ->
                 surface,
                 body,
                 f"P{index + 1} {'/'.join(slots)}  E:{state.energy:.0f}",
-                colors[player.role],
+                PLAYER_COLORS[index],
                 (26 + index * 310, 485),
             )
 
@@ -1689,17 +1766,17 @@ def _draw_end_screen(
     overlay.fill((7, 23, 34, 205))
     surface.blit(overlay, (0, 0))
     if game.status == "won" and game.level < len(LEVELS):
-        message = f"{LEVELS[game.level - 1].name} SAVED!"
+        message = f"{LEVELS[game.level - 1].name} CLEARED!"
         subtitle = f"Beacon restored. {LEVELS[game.level].name.title()} awaits."
-        action = "N / ENTER: next   U: upgrades   R: replay   M: menu"
+        action = "N / ENTER: next   U: upgrades   R: replay   M: map"
     elif game.status == "won":
         message = "EARTH'S GUARDIANS UNITED!"
         subtitle = "The Sovereign has fallen. All seven beacons are restored."
-        action = "R replay   M menu   ESC quit"
+        action = "R replay   M map   ESC quit"
     else:
         message = "GUARDIANS DOWN"
         subtitle = "The shadows overwhelmed you."
-        action = "R replay   M menu   ESC quit"
+        action = "R replay   M map   ESC quit"
     lines = ((title, message, 220), (body, subtitle, 275), (body, action, 315))
     for font, line, y in lines:
         image = font.render(line, True, (162, 244, 205))

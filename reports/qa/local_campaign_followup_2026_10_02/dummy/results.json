@@ -1,0 +1,365 @@
+{
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "pygame": "2.5.8",
+  "package_path": "/tmp/kaiju-followup-9odxxnc0/venv/lib/python3.14/site-packages/kaiju_guardians/__init__.py",
+  "video_driver": "dummy",
+  "method": "60 warmup frames; uncapped update + draw + smoothscale + flip; selected SDL driver; no sleep",
+  "frames_per_case": 180,
+  "timings": [
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 1,
+      "players": 3,
+      "median_ms": 1.441,
+      "p95_ms": 2.474,
+      "max_ms": 3.975,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 2,
+      "players": 3,
+      "median_ms": 1.437,
+      "p95_ms": 2.181,
+      "max_ms": 2.947,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 3,
+      "players": 3,
+      "median_ms": 1.437,
+      "p95_ms": 2.293,
+      "max_ms": 2.734,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 4,
+      "players": 3,
+      "median_ms": 1.436,
+      "p95_ms": 2.197,
+      "max_ms": 2.393,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 5,
+      "players": 3,
+      "median_ms": 1.453,
+      "p95_ms": 2.135,
+      "max_ms": 2.396,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 6,
+      "players": 3,
+      "median_ms": 1.309,
+      "p95_ms": 1.508,
+      "max_ms": 1.888,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "level": 7,
+      "players": 3,
+      "median_ms": 1.313,
+      "p95_ms": 1.52,
+      "max_ms": 1.638,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 1,
+      "players": 3,
+      "median_ms": 2.078,
+      "p95_ms": 2.414,
+      "max_ms": 2.881,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 2,
+      "players": 3,
+      "median_ms": 2.124,
+      "p95_ms": 2.556,
+      "max_ms": 2.836,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 3,
+      "players": 3,
+      "median_ms": 2.837,
+      "p95_ms": 3.667,
+      "max_ms": 4.118,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 4,
+      "players": 3,
+      "median_ms": 2.502,
+      "p95_ms": 3.522,
+      "max_ms": 4.086,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 5,
+      "players": 3,
+      "median_ms": 2.731,
+      "p95_ms": 3.706,
+      "max_ms": 4.633,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 6,
+      "players": 3,
+      "median_ms": 2.629,
+      "p95_ms": 3.354,
+      "max_ms": 3.978,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 7,
+      "players": 3,
+      "median_ms": 2.174,
+      "p95_ms": 3.141,
+      "max_ms": 3.52,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 1,
+      "players": 3,
+      "median_ms": 3.635,
+      "p95_ms": 3.933,
+      "max_ms": 4.931,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 2,
+      "players": 3,
+      "median_ms": 3.72,
+      "p95_ms": 4.941,
+      "max_ms": 5.515,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 3,
+      "players": 3,
+      "median_ms": 4.992,
+      "p95_ms": 5.809,
+      "max_ms": 6.731,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 4,
+      "players": 3,
+      "median_ms": 4.993,
+      "p95_ms": 5.757,
+      "max_ms": 7.619,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 5,
+      "players": 3,
+      "median_ms": 3.834,
+      "p95_ms": 5.15,
+      "max_ms": 5.351,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 6,
+      "players": 3,
+      "median_ms": 3.743,
+      "p95_ms": 4.448,
+      "max_ms": 5.523,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 7,
+      "players": 3,
+      "median_ms": 3.997,
+      "p95_ms": 5.368,
+      "max_ms": 5.512,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 1,
+      "players": 3,
+      "median_ms": 2.044,
+      "p95_ms": 3.075,
+      "max_ms": 3.398,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 2,
+      "players": 3,
+      "median_ms": 2.245,
+      "p95_ms": 3.278,
+      "max_ms": 3.825,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 3,
+      "players": 3,
+      "median_ms": 2.055,
+      "p95_ms": 3.027,
+      "max_ms": 3.835,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 4,
+      "players": 3,
+      "median_ms": 2.05,
+      "p95_ms": 3.088,
+      "max_ms": 3.464,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 5,
+      "players": 3,
+      "median_ms": 1.986,
+      "p95_ms": 2.904,
+      "max_ms": 3.452,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 6,
+      "players": 3,
+      "median_ms": 1.957,
+      "p95_ms": 2.378,
+      "max_ms": 2.746,
+      "over_16_67_ms": 0
+    },
+    {
+      "resolution": [
+        1001,
+        701
+      ],
+      "level": 7,
+      "players": 3,
+      "median_ms": 1.814,
+      "p95_ms": 2.155,
+      "max_ms": 2.783,
+      "over_16_67_ms": 0
+    }
+  ],
+  "decoded_combat_sounds": 235,
+  "checkpoint_roundtrips": 7,
+  "launcher_smoke": "passed: render then clean quit",
+  "screenshots": {
+    "journal.png": "900818c52a3542a94aa76f8c9476308a550cb5bc7115db67354c7343fce22e16",
+    "map.png": "cd9aab450d194c4ad0b678d985c43773097859b5052958d1f35aefa26c51178f",
+    "profile.png": "ac50d25a1f94e4e4bcfd97090a5d37bdaf7ee233ca4fce7914824d14248a1df8",
+    "splash.png": "e2f1dd73df8de116a5ed84586c65f220776e4802b00634da17ade39a0981b902",
+    "training.png": "56a691e9c8fcb5a3115615b514f4cc13b2ebc07bf0eeef07fa589f8585065350",
+    "upgrades.png": "5c153b85d98bd5015fc2d89375311edb52b08236118457e0b509767611d48827",
+    "zone_1.png": "26d94ba2a583e8cc88844628483df5025d2636981a0b1fdf43c32b794200390c",
+    "zone_2.png": "4dc55319d1f873a15a52558667d4db55dd904ea2cb5a2adbabc443850b4ac724",
+    "zone_3.png": "030fa235c18802b9bbcf5e1fa4bd18027239a3283684615f7fb46dab9f1ecdee",
+    "zone_4.png": "81bef78e0be57c67152b3455aade23d09f144168fe8a610360bd77df178ff639",
+    "zone_5.png": "91881885c11f506fa250a9c2e217877c1c0f95f6cda8e3e38251b55fab22188f",
+    "zone_6.png": "163208a51a8e5fe6be18f09c1663df59064f0a8660f57966a68ded5c50ac851e",
+    "zone_7.png": "6627d496099a744ee82a7ef648f3c4f4fd5ea49e595e1bafc8fc6a3eda5581fa"
+  }
+}

@@ -48,6 +48,7 @@ _PREREQUISITE_KEYWORDS = {
     "test": "tests-ready",
     "pytest": "tests-ready",
     "document": "docs-templates",
+    "docs": "docs-templates",
     "guide": "docs-templates",
     "script": "automation-permissions",
     "workflow": "automation-permissions",

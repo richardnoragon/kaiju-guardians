@@ -37,48 +37,12 @@ import argparse
 import json
 import os
 import sys
-import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import companion_config as cc  # noqa: E402
 
 CONFIG_REL = cc.LIVING_SPECS_REL
 LEGACY_CONFIG_REL = cc.LEGACY_CONFIG_REL
-
-
-def _read_if_exists(path: str) -> str | None:
-    if not os.path.isfile(path):
-        return None
-    with open(path, encoding="utf-8") as fh:
-        return fh.read()
-
-
-def _write_text_atomic(path: str, text: str) -> None:
-    parent = os.path.dirname(path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    fd = None
-    tmp = None
-    try:
-        fd, tmp = tempfile.mkstemp(prefix=os.path.basename(path) + ".", suffix=".tmp", dir=parent or ".")
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fd = None
-            fh.write(text)
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp, path)
-    except OSError:
-        if fd is not None:
-            try:
-                os.close(fd)
-            except OSError:
-                pass
-        if tmp is not None:
-            try:
-                os.unlink(tmp)
-            except OSError:
-                pass
-        raise
 
 
 def _default_spec(name: str) -> str:
@@ -99,36 +63,8 @@ def _normalize_existing(living: dict) -> list[dict]:
     return out
 
 
-def _validate_values(name, spec, match, exclude):
-    for val in [name, spec or "", *match, *(exclude or [])]:
-        if val and ('"' in val or "\n" in val or "\r" in val):
-            raise ValueError(
-                f"unsupported character (quote/newline) in value: {val!r}"
-            )
-
-
-def _migrate_legacy(meta, config_path, legacy_path, registry_before, legacy_before):
-    migrated = False
-    if cc.should_drop_legacy(meta):
-        try:
-            migrated = _drop_legacy_block(legacy_path)
-        except OSError:
-            # Roll back the registry if the paired legacy update fails.
-            if registry_before is None:
-                try:
-                    os.unlink(config_path)
-                except OSError:
-                    pass
-            else:
-                _write_text_atomic(config_path, registry_before)
-            if legacy_before is not None and os.path.isfile(legacy_path):
-                _write_text_atomic(legacy_path, legacy_before)
-            raise
-    return migrated
-
-
 def register(root: str, name: str, match: list[str], exclude: list[str],
-             spec: str | None) -> dict:
+             spec: str | None, replaces: list[str] | None = None) -> dict:
     """Append one capability idempotently. Returns the result object.
 
     Raises ValueError on a malformed existing config (the CLI maps it to exit 2)
@@ -139,7 +75,11 @@ def register(root: str, name: str, match: list[str], exclude: list[str],
     # The constrained YAML emitter double-quotes scalars and the reader can't
     # unescape; a value with a quote/newline would emit invalid YAML and risk
     # corrupting the file. Reject up-front (CLI maps ValueError to exit 2).
-    _validate_values(name, spec, match, exclude)
+    for val in [name, spec or "", *match, *(exclude or [])]:
+        if val and ('"' in val or "\n" in val or "\r" in val):
+            raise ValueError(
+                f"unsupported character (quote/newline) in value: {val!r}"
+            )
 
     living, meta = cc.resolve_living_specs(root)
     # Refuse rather than overwrite a file we couldn't parse (would drop the user's content).
@@ -153,6 +93,15 @@ def register(root: str, name: str, match: list[str], exclude: list[str],
     capabilities = _normalize_existing(living)
     spec_path = spec or _default_spec(name)
 
+    # A capability that was split into granular specs leaves an entry pointing at
+    # a file that is gone. The helper only ever appended, so every re-adoption had
+    # to hand-edit the registry; naming what this supersedes closes that.
+    superseded = []
+    if replaces:
+        wanted = set(replaces)
+        superseded = [c["name"] for c in capabilities if c["name"] in wanted]
+        capabilities = [c for c in capabilities if c["name"] not in wanted]
+
     existing = next((c for c in capabilities if c["name"] == name), None)
     if existing is not None:
         # Idempotent: report what's ACTUALLY on disk, not the requested inputs
@@ -160,6 +109,7 @@ def register(root: str, name: str, match: list[str], exclude: list[str],
         return {
             "name": name,
             "action": "already-registered",
+            "superseded": superseded,
             "spec": existing.get("spec") or _default_spec(name),
             "match": existing.get("match", []),
             "configPath": CONFIG_REL,
@@ -176,15 +126,14 @@ def register(root: str, name: str, match: list[str], exclude: list[str],
     # time is born enabled so the registered capability actually resolves — that is
     # the whole point of the adoption wizard.
     enabled = living["enabled"] if meta["origin"] != "none" else True
-    registry_before = _read_if_exists(config_path)
-    legacy_before = _read_if_exists(legacy_path)
-
-    _write_registry(config_path, enabled, capabilities, living.get("exempt"))
-    migrated = _migrate_legacy(meta, config_path, legacy_path, registry_before, legacy_before)
+    _write_registry(config_path, enabled, capabilities, living.get("exempt"),
+                    living.get("rules"))
+    migrated = cc.should_drop_legacy(meta) and _drop_legacy_block(legacy_path)
 
     result = {
         "name": name,
         "action": "created" if not existed else "appended",
+        "superseded": superseded,
         "spec": spec_path,
         "match": match,
         "configPath": CONFIG_REL,
@@ -197,13 +146,14 @@ def register(root: str, name: str, match: list[str], exclude: list[str],
 
 
 def _write_registry(config_path: str, enabled: bool, capabilities: list[dict],
-                    exempt=None) -> None:
+                    exempt=None, rules=None) -> None:
     """Write the registry, splicing into an existing file so its comments survive."""
-    rendered = cc.render_registry(enabled, capabilities, exempt)
+    rendered = cc.render_registry(enabled, capabilities, exempt, rules)
     if os.path.isfile(config_path):
         with open(config_path, encoding="utf-8") as fh:
             rendered = cc.splice_registry(fh.read(), rendered)
-    _write_text_atomic(config_path, rendered)
+    # A crash mid-write must not truncate the registry.
+    cc.atomic_write_text(config_path, rendered)
 
 
 def _drop_legacy_block(legacy_path: str) -> bool:
@@ -221,7 +171,9 @@ def _drop_legacy_block(legacy_path: str) -> bool:
     if start is None:
         return False
     remaining = "".join(lines[:start]) + "".join(lines[cc.block_end(lines, start):])
-    _write_text_atomic(legacy_path, remaining)
+    # Same guarantee as the registry write above: this file carries the user's
+    # other companion settings, so a half-written rewrite loses those too.
+    cc.atomic_write_text(legacy_path, remaining)
     return True
 
 
@@ -230,8 +182,10 @@ def main(argv=None) -> int:
     ap.add_argument("--name", required=True, help="capability name (idempotency key)")
     ap.add_argument("--match", action="append", default=[], help="membership glob (repeatable)")
     ap.add_argument("--exclude", action="append", default=[], help="exclusion glob (repeatable)")
-    ap.add_argument("--spec", default=None, help="spec path (default: capabilities/<name>/spec.md)")
+    ap.add_argument("--spec", default=None, help="spec path (default: capabilities/<name>/<name>.spec.md)")
     ap.add_argument("--root", default=".", help="repo root (default: cwd)")
+    ap.add_argument("--replaces", action="append", default=[],
+                    help="a capability this one supersedes — its entry is removed (repeatable)")
     ap.add_argument("--json", action="store_true", help="emit the machine-readable result object")
     args = ap.parse_args(argv)
 
@@ -240,7 +194,7 @@ def main(argv=None) -> int:
         return 2
 
     try:
-        result = register(args.root, args.name, args.match, args.exclude, args.spec)
+        result = register(args.root, args.name, args.match, args.exclude, args.spec, args.replaces)
     except ValueError as exc:
         sys.stderr.write(f"register-capability: refusing to write — {exc}\n")
         return 2
@@ -252,6 +206,9 @@ def main(argv=None) -> int:
     else:
         print(f"[companion] {result['action']} capability '{result['name']}' "
               f"({result['spec']}) in {result['configPath']}")
+        if result.get("superseded"):
+            print(f"[companion] removed the entry it supersedes: "
+                  f"{', '.join(result['superseded'])}")
         if result.get("migratedFrom"):
             print(f"[companion] moved your capability registrations out of "
                   f"{result['migratedFrom']} into {result['configPath']} — commit it; "

@@ -1,3 +1,5 @@
+Current playable reference: [zone 3 map](maps/03-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Let’s blaze into the fiery depths of **Suko’s Tunnel Run**—a high-speed, high-stakes zone designed to test reflexes, coordination, and timing. This zone shifts the gameplay into a more kinetic mode, with lava hazards, collapsing tunnels, and chase sequences. It’s the perfect midpoint to ramp up intensity and push players out of their comfort zone.
 
 ---

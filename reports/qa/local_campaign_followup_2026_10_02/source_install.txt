@@ -1,0 +1,47 @@
+Processing /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/dist/local-campaign-followup/kaiju_guardians-0.1.0.tar.gz
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pygame-ce>=2.5.0 (from kaiju-guardians==0.1.0)
+  Using cached pygame_ce-2.5.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Collecting pygame-gui>=0.6.0 (from kaiju-guardians==0.1.0)
+  Using cached pygame_gui-0.6.14-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting numpy>=2.0.0 (from kaiju-guardians==0.1.0)
+  Using cached numpy-2.5.3-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pillow>=11.0.0 (from kaiju-guardians==0.1.0)
+  Using cached pillow-12.3.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting python-i18n>=0.3.9 (from kaiju-guardians==0.1.0)
+  Using cached python_i18n-0.3.9-py3-none-any.whl.metadata (5.5 kB)
+Collecting jsonschema>=4.23.0 (from kaiju-guardians==0.1.0)
+  Using cached jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=4.23.0->kaiju-guardians==0.1.0)
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.23.0->kaiju-guardians==0.1.0)
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=4.23.0->kaiju-guardians==0.1.0)
+  Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=4.23.0->kaiju-guardians==0.1.0)
+  Using cached rpds_py-2026.6.3-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Using cached jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Using cached numpy-2.5.3-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+Using cached pillow-12.3.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+Using cached pygame_ce-2.5.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (12.1 MB)
+Using cached pygame_gui-0.6.14-py2.py3-none-any.whl (30.9 MB)
+Using cached python_i18n-0.3.9-py3-none-any.whl (13 kB)
+Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Using cached rpds_py-2026.6.3-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (367 kB)
+Building wheels for collected packages: kaiju-guardians
+  Building wheel for kaiju-guardians (pyproject.toml): started
+  Building wheel for kaiju-guardians (pyproject.toml): finished with status 'done'
+  Created wheel for kaiju-guardians: filename=kaiju_guardians-0.1.0-py3-none-any.whl size=53933063 sha256=3c0f85009e3c226a97ecc2c6434849ee8b4ee5ab24c2ce45b0b6b248866311f6
+  Stored in directory: /home/sproket01/.cache/pip/wheels/ae/08/7d/6c67346b1592a21be76442329ed20136e1ee51ee43cc8927aa
+Successfully built kaiju-guardians
+Installing collected packages: python-i18n, rpds-py, pygame-ce, pillow, numpy, attrs, referencing, pygame-gui, jsonschema-specifications, jsonschema, kaiju-guardians
+
+Successfully installed attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kaiju-guardians-0.1.0 numpy-2.5.3 pillow-12.3.0 pygame-ce-2.5.8 pygame-gui-0.6.14 python-i18n-0.3.9 referencing-0.37.0 rpds-py-2026.6.3
+No broken requirements found.

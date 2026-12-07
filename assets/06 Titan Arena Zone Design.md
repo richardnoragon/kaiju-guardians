@@ -1,3 +1,5 @@
+Current playable reference: [zone 6 map](maps/06-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Absolutely! The **Titan Arena** is the penultimate proving ground—a sacred battleground suspended above the world, where ancient Kaiju once clashed. This zone should feel mythic, intense, and ceremonial. It’s where players face elite challenges and prepare for the final confrontation.
 
 ---

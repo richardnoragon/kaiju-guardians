@@ -25,6 +25,7 @@ Stdlib only.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 TRACE_NAME = ".trace.jsonl"
@@ -45,6 +46,8 @@ OPS = (
     "mark-complete",
     "fold-living-spec",
     "drift-compute",
+    "dispatch-checkin",
+    "dispatch-offer",
     "unknown",
 )
 
@@ -103,12 +106,9 @@ def _ensure_ignored(feature_dir: Path) -> None:
     ignore = Path(feature_dir) / IGNORE_NAME
     try:
         if ignore.is_file():
-            text = ignore.read_text(encoding="utf-8")
-            if any(line.strip() == TRACE_NAME for line in text.splitlines()):
+            if any(line.strip() == TRACE_NAME for line in ignore.read_text(encoding="utf-8").splitlines()):
                 return
             with ignore.open("a", encoding="utf-8") as fh:
-                if text and not text.endswith(("\n", "\r")):
-                    fh.write("\n")
                 fh.write(f"{TRACE_NAME}\n")
             return
         ignore.write_text(
@@ -146,9 +146,14 @@ def _enforce_cap(path: Path) -> None:
         keep.reverse()
         dropped = dropped_before + (len(lines) - len(keep))
         header = json.dumps({"truncated": dropped}, separators=(",", ":")) + "\n"
-        tmp = path.with_suffix(path.suffix + ".tmp")
-        tmp.write_text(header + "".join(keep), encoding="utf-8")
-        tmp.replace(path)
+        try:
+            import companion_config as cc
+
+            cc.atomic_write_text(str(path), header + "".join(keep))
+        except ImportError:
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(header + "".join(keep), encoding="utf-8")
+            tmp.replace(path)
     except (OSError, ValueError):
         pass
 
@@ -181,8 +186,46 @@ def record(tool: str, op: str, ok: bool, *, ms: int, feature_dir=None,
         with path.open("a", encoding="utf-8") as fh:
             fh.write(event.line())
         _enforce_cap(path)
-    except Exception:  # noqa: BLE001 — a tracer that can raise is worse than no tracer
+    except Exception as exc:  # noqa: BLE001 — a tracer that can raise is worse than no tracer
+        # ...but a tracer that fails in total silence is barely better. A capture
+        # can succeed while its trace entry cannot be written — the publish renames
+        # into the directory, the trace appends to a file — and the run then has a
+        # write nothing recorded, with the reader reporting its short count as a
+        # total. Say it once, on stderr, and leave a marker the reader can find.
+        _note_trace_failure(feature_dir, exc)
+
+
+#: Written beside the trace when the trace itself could not be appended, so a
+#: reader can say "this count is short" instead of presenting it as complete.
+LOST_NAME = ".trace-lost"
+
+
+def _note_trace_failure(feature_dir, exc: Exception) -> None:
+    try:
+        print(f"[companion] Warning: this call was not recorded in the run trace "
+              f"({type(exc).__name__}: {exc}). The trace is incomplete for this run.",
+              file=sys.stderr)
+    except Exception:  # noqa: BLE001
         pass
+    try:
+        from spec_context import _now_iso
+
+        stamp = _now_iso()
+    except Exception:  # noqa: BLE001 — a timestamp is nice, evidence is the point
+        stamp = "unknown-time"
+    # The shared file is one spec's last resort, but it is every spec's neighbour.
+    # A line there with no spec on it cannot be told apart from a sibling's failure,
+    # and a reader that merges it into each spec's verdict turns one real problem
+    # into a false alarm on every spec in the repo. So the fallback names its spec.
+    own = Path(feature_dir) / LOST_NAME
+    for target in (own, Path(feature_dir).parent / LOST_NAME):
+        tag = "" if target == own else f" spec={Path(feature_dir).name}"
+        try:
+            with target.open("a", encoding="utf-8") as fh:
+                fh.write(f"{stamp}{tag} {type(exc).__name__}: {exc}\n")
+            return
+        except Exception:  # noqa: BLE001 — nowhere writable; stderr was the last resort
+            continue
 
 
 class Read:
@@ -217,22 +260,6 @@ class Read:
         return sum(int(e.get("in_bytes") or 0) for e in self.events)
 
 
-def _collect_trace_record(out, obj):
-    if not isinstance(obj, dict):
-        out.unparseable += 1
-    elif "truncated" in obj:
-        try:
-            out.truncated += int(obj["truncated"])
-        except (TypeError, ValueError):
-            out.unparseable += 1
-    elif "verdict" in obj:
-        out.verdicts.append(obj)
-    elif "op" in obj:
-        out.events.append(obj)
-    else:
-        out.unparseable += 1
-
-
 def read(feature_dir) -> Read | None:
     """Parse a spec's trace, or None when there is no trace to read."""
     path = trace_path(feature_dir)
@@ -252,5 +279,17 @@ def read(feature_dir) -> Read | None:
         except ValueError:
             out.unparseable += 1
             continue
-        _collect_trace_record(out, obj)
+        if not isinstance(obj, dict):
+            out.unparseable += 1
+        elif "truncated" in obj:
+            try:
+                out.truncated += int(obj["truncated"])
+            except (TypeError, ValueError):
+                out.unparseable += 1
+        elif "verdict" in obj:
+            out.verdicts.append(obj)
+        elif "op" in obj:
+            out.events.append(obj)
+        else:
+            out.unparseable += 1
     return out

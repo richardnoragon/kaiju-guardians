@@ -1,0 +1,1058 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+testpaths: tests
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 4344 items
+
+tests/accounts/test_account_creation_screen.py ......................... [  0%]
+...................................................                      [  1%]
+tests/accounts/test_account_service.py ..............F.................. [  2%]
+........F..........F...............................................      [  4%]
+tests/accounts/test_achievement_model.py ............................... [  4%]
+........................................................................ [  6%]
+                                                                         [  6%]
+tests/accounts/test_achievement_service.py ............................. [  7%]
+.............................................................            [  8%]
+tests/accounts/test_admin_panel.py ..................................... [  9%]
+........................................................................ [ 11%]
+.                                                                        [ 11%]
+tests/accounts/test_audit_model.py ..................................... [ 11%]
+...........F..F..F.....................                                  [ 12%]
+tests/accounts/test_audit_service.py ................................... [ 13%]
+........F......................F.........                                [ 14%]
+tests/accounts/test_base_repository.py ................................. [ 15%]
+............................................................             [ 16%]
+tests/accounts/test_config.py .............................              [ 17%]
+tests/accounts/test_debug_commands.py .................................. [ 18%]
+................................................................         [ 19%]
+tests/accounts/test_debug_overlays.py .................................. [ 20%]
+........................................................................ [ 22%]
+........                                                                 [ 22%]
+tests/accounts/test_developer_console.py ............................... [ 22%]
+........................................................................ [ 24%]
+.................                                                        [ 24%]
+tests/accounts/test_factory.py ...............................ss........ [ 25%]
+...................sss...                                                [ 26%]
+tests/accounts/test_feature_flag_model.py .............................. [ 27%]
+......................................                                   [ 28%]
+tests/accounts/test_feature_flag_service.py ............................ [ 28%]
+...............................................                          [ 29%]
+tests/accounts/test_json_achievement_repository.py ..................... [ 30%]
+...........................................                              [ 31%]
+tests/accounts/test_json_audit_repository.py ........................... [ 31%]
+...............................F........FF..F........................... [ 33%]
+..........F.                                                             [ 33%]
+tests/accounts/test_json_feature_flag_repository.py .................... [ 34%]
+.....................................................................    [ 35%]
+tests/accounts/test_json_role_repository.py ............................ [ 36%]
+............................................................             [ 37%]
+tests/accounts/test_json_session_repository.py ......................... [ 38%]
+.....................................................................    [ 40%]
+tests/accounts/test_json_user_achievement_repository.py ................ [ 40%]
+..............................................                           [ 41%]
+tests/accounts/test_json_user_repository.py ............................ [ 42%]
+...........................................                              [ 43%]
+tests/accounts/test_json_user_role_repository.py ....................... [ 43%]
+................................................................         [ 45%]
+tests/accounts/test_login_screen.py .................................... [ 45%]
+................                                                         [ 46%]
+tests/accounts/test_menus.py ........................................... [ 47%]
+.....................................                                    [ 48%]
+tests/accounts/test_permission_service.py .............................. [ 48%]
+.............................                                            [ 49%]
+tests/accounts/test_repository_interfaces.py ........................... [ 50%]
+.............................................................            [ 51%]
+tests/accounts/test_role_model.py ...................................... [ 52%]
+..                                                                       [ 52%]
+tests/accounts/test_sandbox.py ......................................... [ 53%]
+............................                                             [ 54%]
+tests/accounts/test_session_manager.py ................................. [ 54%]
+...................................................................      [ 56%]
+tests/accounts/test_session_model.py ................................... [ 57%]
+.................................                                        [ 57%]
+tests/accounts/test_session_repository_integration.py .................. [ 58%]
+.....                                                                    [ 58%]
+tests/accounts/test_system.py .......................................... [ 59%]
+.......................................................                  [ 60%]
+tests/accounts/test_user_model.py ...................................... [ 61%]
+.........                                                                [ 61%]
+tests/accounts/test_user_repository_integration.py ..................... [ 62%]
+..                                                                       [ 62%]
+tests/accounts/test_user_role_model.py ................................. [ 63%]
+................                                                         [ 63%]
+tests/accounts/test_user_role_repository_integration.py ................ [ 63%]
+..........                                                               [ 64%]
+tests/accounts/test_validators.py .......F.F
+
+=================================== FAILURES ===================================
+_______________ TestCreateAccount.test_create_account_logs_audit _______________
+
+self = <tests.accounts.test_account_service.TestCreateAccount object at 0x775447139f30>
+account_service = <kaiju_guardians.accounts.services.account_service.AccountService object at 0x775442539370>
+mock_audit_repository = <AsyncMock id='131202936527840'>
+
+    @pytest.mark.asyncio
+    async def test_create_account_logs_audit(
+        self,
+        account_service,
+        mock_audit_repository,
+    ):
+        """Should log audit event on account creation."""
+        actor_id = str(uuid.uuid4())
+        result = await account_service.create_account(
+            username="audituser",
+            actor_id=actor_id,
+        )
+    
+        mock_audit_repository.log_event.assert_called_once()
+        call_args = mock_audit_repository.log_event.call_args[0][0]
+>       assert call_args.event_type == AuditEventType.USER_CREATED
+E       AssertionError: assert 'AuditEventType.USER_CREATED' == <AuditEventTy...USER_CREATED'>
+E         
+E         - USER_CREATED
+E         + AuditEventType.USER_CREATED
+
+tests/accounts/test_account_service.py:335: AssertionError
+___________________ TestUpdateAccount.test_update_logs_audit ___________________
+
+self = <tests.accounts.test_account_service.TestUpdateAccount object at 0x775447177750>
+account_service = <kaiju_guardians.accounts.services.account_service.AccountService object at 0x7754469d64d0>
+mock_user_repository = <AsyncMock id='131202936248640'>
+mock_audit_repository = <AsyncMock id='131202969577392'>
+sample_user = User(id='7a5c699d-1390-4c83-a68f-4ea6bcff56a0', username='testuser', level=5, last_login=None, created_at=datetime.dat...None, profile_data={}, is_guest=False, is_active=True, is_developer=False, session_count=0, total_playtime_seconds=0.0)
+
+    @pytest.mark.asyncio
+    async def test_update_logs_audit(
+        self,
+        account_service,
+        mock_user_repository,
+        mock_audit_repository,
+        sample_user,
+    ):
+        """Should log audit event on update."""
+        mock_user_repository.get_by_id.return_value = sample_user
+        actor_id = str(uuid.uuid4())
+    
+        await account_service.update_account(
+            sample_user.id,
+            level=5,
+            actor_id=actor_id,
+        )
+    
+        mock_audit_repository.log_event.assert_called_once()
+        call_args = mock_audit_repository.log_event.call_args[0][0]
+>       assert call_args.event_type == AuditEventType.USER_UPDATED
+E       AssertionError: assert 'AuditEventType.USER_UPDATED' == <AuditEventTy...USER_UPDATED'>
+E         
+E         - USER_UPDATED
+E         + AuditEventType.USER_UPDATED
+
+tests/accounts/test_account_service.py:712: AssertionError
+___________________ TestDeleteAccount.test_delete_logs_audit ___________________
+
+self = <tests.accounts.test_account_service.TestDeleteAccount object at 0x77544713a650>
+account_service = <kaiju_guardians.accounts.services.account_service.AccountService object at 0x77544179de50>
+mock_user_repository = <AsyncMock id='131202927206352'>
+mock_audit_repository = <AsyncMock id='131202927213072'>
+sample_user = User(id='49259147-d24d-4ddb-ad4c-1f7335eb4951', username='testuser', level=1, last_login=None, created_at=datetime.dat...None, profile_data={}, is_guest=False, is_active=True, is_developer=False, session_count=0, total_playtime_seconds=0.0)
+
+    @pytest.mark.asyncio
+    async def test_delete_logs_audit(
+        self,
+        account_service,
+        mock_user_repository,
+        mock_audit_repository,
+        sample_user,
+    ):
+        """Should log audit event on deletion."""
+        mock_user_repository.get_by_id.return_value = sample_user
+        actor_id = str(uuid.uuid4())
+    
+        await account_service.delete_account(sample_user.id, actor_id=actor_id)
+    
+        mock_audit_repository.log_event.assert_called_once()
+        call_args = mock_audit_repository.log_event.call_args[0][0]
+>       assert call_args.event_type == AuditEventType.USER_DELETED
+E       AssertionError: assert 'AuditEventType.USER_DELETED' == <AuditEventTy...USER_DELETED'>
+E         
+E         - USER_DELETED
+E         + AuditEventType.USER_DELETED
+
+tests/accounts/test_account_service.py:900: AssertionError
+____________ TestAuditEntryValidate.test_validate_invalid_id_length ____________
+
+self = <tests.accounts.test_audit_model.TestAuditEntryValidate object at 0x775446dafa80>
+
+    def test_validate_invalid_id_length(self) -> None:
+        """Should return False for invalid id length."""
+        entry = AuditEntry(
+            id="short",
+            event_type=AuditEventType.USER_LOGIN.value,
+            action=AuditAction.LOGIN.value,
+        )
+>       assert entry.validate() is False
+E       AssertionError: assert True is False
+E        +  where True = validate()
+E        +    where validate = AuditEntry(id='short', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 53, 518857, tzinfo=datetime.timezone.utc), even...ER_LOGIN', action='login', actor_id=None, target_id=None, target_type=None, details={}, old_value=None, new_value=None).validate
+
+tests/accounts/test_audit_model.py:566: AssertionError
+_________ TestAuditEntryValidate.test_validate_invalid_actor_id_length _________
+
+self = <tests.accounts.test_audit_model.TestAuditEntryValidate object at 0x775446d8d480>
+sample_entry_id = '11111111-2222-3333-4444-555555555555'
+
+    def test_validate_invalid_actor_id_length(self, sample_entry_id: str) -> None:
+        """Should return False for invalid actor_id length."""
+        entry = AuditEntry(
+            id=sample_entry_id,
+            event_type=AuditEventType.USER_LOGIN.value,
+            action=AuditAction.LOGIN.value,
+            actor_id="short",
+        )
+>       assert entry.validate() is False
+E       AssertionError: assert True is False
+E        +  where True = validate()
+E        +    where validate = AuditEntry(id='11111111-2222-3333-4444-555555555555', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 53, 530758, tzin...LOGIN', action='login', actor_id='short', target_id=None, target_type=None, details={}, old_value=None, new_value=None).validate
+
+tests/accounts/test_audit_model.py:594: AssertionError
+________ TestAuditEntryValidate.test_validate_invalid_target_id_length _________
+
+self = <tests.accounts.test_audit_model.TestAuditEntryValidate object at 0x775446ccab50>
+sample_entry_id = '11111111-2222-3333-4444-555555555555'
+
+    def test_validate_invalid_target_id_length(self, sample_entry_id: str) -> None:
+        """Should return False for invalid target_id length."""
+        entry = AuditEntry(
+            id=sample_entry_id,
+            event_type=AuditEventType.USER_LOGIN.value,
+            action=AuditAction.LOGIN.value,
+            target_id="short",
+        )
+>       assert entry.validate() is False
+E       AssertionError: assert True is False
+E        +  where True = validate()
+E        +    where validate = AuditEntry(id='11111111-2222-3333-4444-555555555555', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 53, 540029, tzin...LOGIN', action='login', actor_id=None, target_id='short', target_type=None, details={}, old_value=None, new_value=None).validate
+
+tests/accounts/test_audit_model.py:626: AssertionError
+______________ TestGetByEventType.test_get_by_event_type_success _______________
+
+self = <tests.accounts.test_audit_service.TestGetByEventType object at 0x775446d0a350>
+service = <kaiju_guardians.accounts.services.audit_service.AuditService object at 0x77543bff7ac0>
+mock_repository = <MagicMock id='131202959066512'>
+sample_entries = [AuditEntry(id='c8973e54-92d4-42ba-97aa-c785135dfbd6', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 53, 768263, tzi...00', target_type='user_role', details={'role_id': 'role0-00-00-00-00-00-00-00-00-00'}, old_value=None, new_value=None)]
+
+    def test_get_by_event_type_success(self, service, mock_repository, sample_entries):
+        """Test retrieving entries by event type."""
+        user_created_entries = [
+            e
+            for e in sample_entries
+            if e.event_type == AuditEventType.USER_CREATED.value
+        ]
+        mock_repository.find_by_event_type.return_value = user_created_entries
+    
+        result = service.get_by_event_type(AuditEventType.USER_CREATED)
+    
+>       assert len(result) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/accounts/test_audit_service.py:885: AssertionError
+________________ TestGetStatistics.test_get_statistics_success _________________
+
+self = <tests.accounts.test_audit_service.TestGetStatistics object at 0x775446d0b250>
+service = <kaiju_guardians.accounts.services.audit_service.AuditService object at 0x775411d556d0>
+mock_repository = <MagicMock id='131202921136880'>
+sample_entries = [AuditEntry(id='b78c6fad-de17-4bee-addf-cc27078999b1', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 53, 876652, tzi...00', target_type='user_role', details={'role_id': 'role0-00-00-00-00-00-00-00-00-00'}, old_value=None, new_value=None)]
+
+    def test_get_statistics_success(self, service, mock_repository, sample_entries):
+        """Test retrieving audit statistics."""
+        mock_repository.find_all.return_value = sample_entries
+    
+        result = service.get_statistics()
+    
+        assert result.total_entries == 3
+>       assert "USER_CREATED" in result.by_event_type
+E       AssertionError: assert 'USER_CREATED' in {'AuditEventType.USER_CREATED': 1, 'AuditEventType.USER_LOGIN': 1, 'AuditEventType.ROLE_ASSIGNED': 1}
+E        +  where {'AuditEventType.USER_CREATED': 1, 'AuditEventType.USER_LOGIN': 1, 'AuditEventType.ROLE_ASSIGNED': 1} = AuditStatistics(total_entries=3, by_event_type={'AuditEventType.USER_CREATED': 1, 'AuditEventType.USER_LOGIN': 1, 'Aud...tion.LOGIN': 1, 'AuditAction.ASSIGN': 1}, by_target_type={'user': 2, 'user_role': 1}, user_actions=3, system_actions=0).by_event_type
+
+tests/accounts/test_audit_service.py:1132: AssertionError
+__________ TestJSONAuditRepositoryIndexes.test_indexes_update_on_log ___________
+
+self = <tests.accounts.test_json_audit_repository.TestJSONAuditRepositoryIndexes object at 0x775446ea10f0>
+repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmptvv9opz0/audit_log.json'), schema_name=None, items=0)
+
+    @pytest.mark.asyncio
+    async def test_indexes_update_on_log(self, repository):
+        """Indexes should update when logging new entries."""
+        await repository.ensure_file_exists()
+        # Use valid UUIDs for validation to pass
+        test_actor_id = str(uuid.uuid4())
+        test_target_id = str(uuid.uuid4())
+        entry = create_test_entry(
+            actor_id=test_actor_id,
+            target_id=test_target_id,
+            event_type="NEW_EVENT",
+        )
+>       await repository.log_event(entry)
+
+tests/accounts/test_json_audit_repository.py:772: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = JSONAuditRepository(file_path=PosixPath('/tmp/tmptvv9opz0/audit_log.json'), schema_name=None, items=0)
+entry = AuditEntry(id='6bbbf36c-5a25-47ff-9ba3-c1a2bd26ea11', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 56, 783850, tzin...36a', target_id='952d33f4-5561-4d3e-a455-469a8812d9c3', target_type='user', details={}, old_value=None, new_value=None)
+
+    async def log_event(self, entry: AuditEntry) -> AuditEntry:
+        """Log an audit event.
+    
+        Validates the entry, adds it to the repository, and updates indexes.
+        May trigger log rotation if max_entries is exceeded.
+    
+        Args:
+            entry: Audit entry to log.
+    
+        Returns:
+            The logged AuditEntry with generated ID and timestamp.
+    
+        Raises:
+            InvalidAuditEntryError: If entry validation fails.
+        """
+        await self._ensure_cache()
+    
+        # Ensure entry has an ID
+        if not entry.id:
+            entry.id = str(uuid.uuid4())
+    
+        # Ensure timestamp is set
+        if not entry.timestamp:
+            entry.timestamp = _utcnow()
+    
+        # Validate the entry
+        if not entry.validate():
+>           raise InvalidAuditEntryError("Entry failed validation")
+E           kaiju_guardians.accounts.repositories.json_audit_repository.InvalidAuditEntryError: Invalid audit entry: Entry failed validation
+
+src/kaiju_guardians/accounts/repositories/json_audit_repository.py:336: InvalidAuditEntryError
+____________ TestJSONAuditRepositoryArchival.test_get_archive_files ____________
+
+self = <tests.accounts.test_json_audit_repository.TestJSONAuditRepositoryArchival object at 0x7754468c5e50>
+repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmp2ptf5_ub/audit_log.json'), schema_name=None, items=0)
+temp_dir = PosixPath('/tmp/tmp2ptf5_ub')
+
+    @pytest.mark.asyncio
+    async def test_get_archive_files(self, repository, temp_dir):
+        """Should return list of archive files."""
+        await repository.ensure_file_exists()
+        # Create some archives with small delays to avoid same-second timestamps
+        import time
+    
+        for i in range(3):
+            entry = create_test_entry(event_type=f"EVENT_{i}")
+>           await repository.log_event(entry)
+
+tests/accounts/test_json_audit_repository.py:913: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = JSONAuditRepository(file_path=PosixPath('/tmp/tmp2ptf5_ub/audit_log.json'), schema_name=None, items=0)
+entry = AuditEntry(id='7131ec25-e2ff-4e9a-a10c-c761434c2fb2', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 56, 887001, tzin...ENT_0', action='create', actor_id=None, target_id=None, target_type='user', details={}, old_value=None, new_value=None)
+
+    async def log_event(self, entry: AuditEntry) -> AuditEntry:
+        """Log an audit event.
+    
+        Validates the entry, adds it to the repository, and updates indexes.
+        May trigger log rotation if max_entries is exceeded.
+    
+        Args:
+            entry: Audit entry to log.
+    
+        Returns:
+            The logged AuditEntry with generated ID and timestamp.
+    
+        Raises:
+            InvalidAuditEntryError: If entry validation fails.
+        """
+        await self._ensure_cache()
+    
+        # Ensure entry has an ID
+        if not entry.id:
+            entry.id = str(uuid.uuid4())
+    
+        # Ensure timestamp is set
+        if not entry.timestamp:
+            entry.timestamp = _utcnow()
+    
+        # Validate the entry
+        if not entry.validate():
+>           raise InvalidAuditEntryError("Entry failed validation")
+E           kaiju_guardians.accounts.repositories.json_audit_repository.InvalidAuditEntryError: Invalid audit entry: Entry failed validation
+
+src/kaiju_guardians/accounts/repositories/json_audit_repository.py:336: InvalidAuditEntryError
+____________ TestJSONAuditRepositoryArchival.test_get_archive_count ____________
+
+self = <tests.accounts.test_json_audit_repository.TestJSONAuditRepositoryArchival object at 0x7754468c5f90>
+repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmpp64njqtz/audit_log.json'), schema_name=None, items=0)
+
+    @pytest.mark.asyncio
+    async def test_get_archive_count(self, repository):
+        """Should return number of archive files."""
+        await repository.ensure_file_exists()
+        import time
+    
+        for i in range(2):
+            entry = create_test_entry(event_type=f"EVENT_{i}")
+>           await repository.log_event(entry)
+
+tests/accounts/test_json_audit_repository.py:929: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = JSONAuditRepository(file_path=PosixPath('/tmp/tmpp64njqtz/audit_log.json'), schema_name=None, items=0)
+entry = AuditEntry(id='79851842-5a6b-4278-a17a-3da9222ccaec', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 56, 906610, tzin...ENT_0', action='create', actor_id=None, target_id=None, target_type='user', details={}, old_value=None, new_value=None)
+
+    async def log_event(self, entry: AuditEntry) -> AuditEntry:
+        """Log an audit event.
+    
+        Validates the entry, adds it to the repository, and updates indexes.
+        May trigger log rotation if max_entries is exceeded.
+    
+        Args:
+            entry: Audit entry to log.
+    
+        Returns:
+            The logged AuditEntry with generated ID and timestamp.
+    
+        Raises:
+            InvalidAuditEntryError: If entry validation fails.
+        """
+        await self._ensure_cache()
+    
+        # Ensure entry has an ID
+        if not entry.id:
+            entry.id = str(uuid.uuid4())
+    
+        # Ensure timestamp is set
+        if not entry.timestamp:
+            entry.timestamp = _utcnow()
+    
+        # Validate the entry
+        if not entry.validate():
+>           raise InvalidAuditEntryError("Entry failed validation")
+E           kaiju_guardians.accounts.repositories.json_audit_repository.InvalidAuditEntryError: Invalid audit entry: Entry failed validation
+
+src/kaiju_guardians/accounts/repositories/json_audit_repository.py:336: InvalidAuditEntryError
+_________ TestJSONAuditRepositoryBulkOperations.test_delete_older_than _________
+
+self = <tests.accounts.test_json_audit_repository.TestJSONAuditRepositoryBulkOperations object at 0x775446ea15b0>
+repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmpk4iknyw7/audit_log.json'), schema_name=None, items=0)
+
+    @pytest.mark.asyncio
+    async def test_delete_older_than(self, repository):
+        """Should delete entries older than specified days."""
+        await repository.ensure_file_exists()
+        # Create old entries
+        old_time = _utcnow() - timedelta(days=10)
+        for i in range(3):
+            entry = create_test_entry(event_type=f"OLD_EVENT_{i}")
+            entry.timestamp = old_time
+>           await repository.log_event(entry)
+
+tests/accounts/test_json_audit_repository.py:977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = JSONAuditRepository(file_path=PosixPath('/tmp/tmpk4iknyw7/audit_log.json'), schema_name=None, items=0)
+entry = AuditEntry(id='7a87baff-c179-4e0c-a71b-157eb5f29c89', timestamp=datetime.datetime(2026, 9, 22, 19, 0, 56, 930634, tzin...ENT_0', action='create', actor_id=None, target_id=None, target_type='user', details={}, old_value=None, new_value=None)
+
+    async def log_event(self, entry: AuditEntry) -> AuditEntry:
+        """Log an audit event.
+    
+        Validates the entry, adds it to the repository, and updates indexes.
+        May trigger log rotation if max_entries is exceeded.
+    
+        Args:
+            entry: Audit entry to log.
+    
+        Returns:
+            The logged AuditEntry with generated ID and timestamp.
+    
+        Raises:
+            InvalidAuditEntryError: If entry validation fails.
+        """
+        await self._ensure_cache()
+    
+        # Ensure entry has an ID
+        if not entry.id:
+            entry.id = str(uuid.uuid4())
+    
+        # Ensure timestamp is set
+        if not entry.timestamp:
+            entry.timestamp = _utcnow()
+    
+        # Validate the entry
+        if not entry.validate():
+>           raise InvalidAuditEntryError("Entry failed validation")
+E           kaiju_guardians.accounts.repositories.json_audit_repository.InvalidAuditEntryError: Invalid audit entry: Entry failed validation
+
+src/kaiju_guardians/accounts/repositories/json_audit_repository.py:336: InvalidAuditEntryError
+_______ TestJSONAuditRepositoryUseCases.test_multi_instance_consistency ________
+
+self = <tests.accounts.test_json_audit_repository.TestJSONAuditRepositoryUseCases object at 0x775446ea22c0>
+populated_file = PosixPath('/tmp/tmpcfqco8g_/audit_log.json')
+
+    @pytest.mark.asyncio
+    async def test_multi_instance_consistency(self, populated_file):
+        """Multiple instances should see same data."""
+        repo1 = JSONAuditRepository(file_path=populated_file, schema_name=None)
+        repo2 = JSONAuditRepository(file_path=populated_file, schema_name=None)
+    
+        await repo1.ensure_file_exists()
+        await repo2.ensure_file_exists()
+    
+        # Log in repo1 with valid UUID for actor_id
+        actor_id = str(uuid.uuid4())
+        entry = create_test_entry(event_type="CONSISTENCY_TEST", actor_id=actor_id)
+>       await repo1.log_event(entry)
+
+tests/accounts/test_json_audit_repository.py:1441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = JSONAuditRepository(file_path=PosixPath('/tmp/tmpcfqco8g_/audit_log.json'), schema_name=None, items=5)
+entry = AuditEntry(id='b3459111-c636-41ac-a729-4e21c88749ee', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 57, 11511, tzinf...'bb620798-c7f5-40ec-99b2-f40bad1cfa53', target_id=None, target_type='user', details={}, old_value=None, new_value=None)
+
+    async def log_event(self, entry: AuditEntry) -> AuditEntry:
+        """Log an audit event.
+    
+        Validates the entry, adds it to the repository, and updates indexes.
+        May trigger log rotation if max_entries is exceeded.
+    
+        Args:
+            entry: Audit entry to log.
+    
+        Returns:
+            The logged AuditEntry with generated ID and timestamp.
+    
+        Raises:
+            InvalidAuditEntryError: If entry validation fails.
+        """
+        await self._ensure_cache()
+    
+        # Ensure entry has an ID
+        if not entry.id:
+            entry.id = str(uuid.uuid4())
+    
+        # Ensure timestamp is set
+        if not entry.timestamp:
+            entry.timestamp = _utcnow()
+    
+        # Validate the entry
+        if not entry.validate():
+>           raise InvalidAuditEntryError("Entry failed validation")
+E           kaiju_guardians.accounts.repositories.json_audit_repository.InvalidAuditEntryError: Invalid audit entry: Entry failed validation
+
+src/kaiju_guardians/accounts/repositories/json_audit_repository.py:336: InvalidAuditEntryError
+____________ TestSchemaValidator.test_validate_role_with_valid_data ____________
+
+self = <kaiju_guardians.accounts.schemas.validators.SchemaValidator object at 0x7754115d25d0>
+schema_name = 'role'
+data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'description': 'Regular player role', 'is_protected': False, ...}
+
+    def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
+        """Internal method to validate data against a schema.
+    
+        Args:
+            schema_name: Name of the schema to validate against.
+            data: Dictionary containing the data to validate.
+    
+        Raises:
+            SchemaValidationError: If the schema is not found or
+                validation fails.
+        """
+        if schema_name not in self.schemas:
+            raise SchemaValidationError(
+                f"Schema '{schema_name}' not found. "
+                f"Available schemas: {list(self.schemas.keys())}"
+            )
+    
+        schema = self.schemas[schema_name]
+    
+        try:
+>           jsonschema.validate(instance=data, schema=schema)
+
+src/kaiju_guardians/accounts/schemas/validators.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+instance = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'description': 'Regular player role', 'is_protected': False, ...}
+schema = {'$schema': 'http://json-schema.org/draft-07/schema#', 'title': 'Role', 'description': 'Role schema defining user roles and permissions in the Kaiju Guardians system', 'type': 'object', ...}
+cls = <class 'jsonschema.validators.Draft7Validator'>, args = (), kwargs = {}
+
+    def validate(instance, schema, cls=None, *args, **kwargs):  # noqa: D417
+        """
+        Validate an instance under the given schema.
+    
+            >>> validate([2, 3, 4], {"maxItems": 2})
+            Traceback (most recent call last):
+                ...
+            ValidationError: [2, 3, 4] is too long
+    
+        :func:`~jsonschema.validators.validate` will first verify that the
+        provided schema is itself valid, since not doing so can lead to less
+        obvious error messages and fail in less obvious or consistent ways.
+    
+        If you know you have a valid schema already, especially
+        if you intend to validate multiple instances with
+        the same schema, you likely would prefer using the
+        `jsonschema.protocols.Validator.validate` method directly on a
+        specific validator (e.g. ``Draft202012Validator.validate``).
+    
+    
+        Arguments:
+    
+            instance:
+    
+                The instance to validate
+    
+            schema:
+    
+                The schema to validate with
+    
+            cls (jsonschema.protocols.Validator):
+    
+                The class that will be used to validate the instance.
+    
+        If the ``cls`` argument is not provided, two things will happen
+        in accordance with the specification. First, if the schema has a
+        :kw:`$schema` keyword containing a known meta-schema [#]_ then the
+        proper validator will be used. The specification recommends that
+        all schemas contain :kw:`$schema` properties for this reason. If no
+        :kw:`$schema` property is found, the default validator class is the
+        latest released draft.
+    
+        Any other provided positional and keyword arguments will be passed
+        on when instantiating the ``cls``.
+    
+        Raises:
+    
+            `jsonschema.exceptions.ValidationError`:
+    
+                if the instance is invalid
+    
+            `jsonschema.exceptions.SchemaError`:
+    
+                if the schema itself is invalid
+    
+        .. rubric:: Footnotes
+        .. [#] known by a validator registered with
+            `jsonschema.validators.validates`
+    
+        """
+        if cls is None:
+            cls = validator_for(schema)
+    
+        cls.check_schema(schema)
+        validator = cls(schema, *args, **kwargs)
+        error = exceptions.best_match(validator.iter_errors(instance))
+        if error is not None:
+>           raise error
+E           jsonschema.exceptions.ValidationError: Additional properties are not allowed ('is_protected' was unexpected)
+E           
+E           Failed validating 'additionalProperties' in schema:
+E               {'$schema': 'http://json-schema.org/draft-07/schema#',
+E                'title': 'Role',
+E                'description': 'Role schema defining user roles and permissions in '
+E                               'the Kaiju Guardians system',
+E                'type': 'object',
+E                'required': ['id', 'name', 'created_at'],
+E                'properties': {'id': {'type': 'string',
+E                                      'pattern': '^[a-z][a-z0-9_]{0,49}$',
+E                                      'description': 'Unique identifier for the role '
+E                                                     '(lowercase, underscores '
+E                                                     'allowed)'},
+E                               'name': {'type': 'string',
+E                                        'minLength': 1,
+E                                        'maxLength': 100,
+E                                        'description': 'Display name for the role'},
+E                               'description': {'type': 'string',
+E                                               'default': '',
+E                                               'description': 'Human-readable '
+E                                                              'description of the '
+E                                                              'role and its '
+E                                                              'permissions'},
+E                               'permissions': {'type': 'array',
+E                                               'items': {'type': 'string',
+E                                                         'pattern': '^[a-z][a-z0-9_]*$'},
+E                                               'default': [],
+E                                               'description': 'List of permission '
+E                                                              'identifiers granted by '
+E                                                              'this role'},
+E                               'is_system_role': {'type': 'boolean',
+E                                                  'default': False,
+E                                                  'description': 'Flag indicating '
+E                                                                 'whether this is a '
+E                                                                 'system role (cannot '
+E                                                                 'be deleted)'},
+E                               'priority': {'type': 'integer',
+E                                            'minimum': 0,
+E                                            'maximum': 1000,
+E                                            'default': 0,
+E                                            'description': 'Role priority (higher '
+E                                                           'values = more authority)'},
+E                               'created_at': {'type': 'string',
+E                                              'format': 'date-time',
+E                                              'description': 'Timestamp when the role '
+E                                                             'was created'}},
+E                'additionalProperties': False}
+E           
+E           On instance:
+E               {'id': '550e8400-e29b-41d4-a716-4466554400000',
+E                'name': 'player',
+E                'description': 'Regular player role',
+E                'is_protected': False,
+E                'created_at': '2024-01-01T00:00:00Z'}
+
+.venv/lib/python3.14/site-packages/jsonschema/validators.py:1332: ValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.accounts.test_validators.TestSchemaValidator object at 0x775445ffcc50>
+tmp_path = PosixPath('/tmp/tmpeo_vblp1')
+
+    def test_validate_role_with_valid_data(self, tmp_path: Path) -> None:
+        """Test validating valid role data."""
+        validator = self._create_validator(tmp_path)
+    
+        valid_role = {
+            "id": "550e8400-e29b-41d4-a716-4466554400000",
+            "name": "player",
+            "description": "Regular player role",
+            "is_protected": False,
+            "created_at": "2024-01-01T00:00:00Z",
+        }
+    
+        # Should not raise any exception
+>       validator.validate_role(valid_role)
+
+tests/accounts/test_validators.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/accounts/schemas/validators.py:140: in validate_role
+    self._validate("role", data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.accounts.schemas.validators.SchemaValidator object at 0x7754115d25d0>
+schema_name = 'role'
+data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'description': 'Regular player role', 'is_protected': False, ...}
+
+    def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
+        """Internal method to validate data against a schema.
+    
+        Args:
+            schema_name: Name of the schema to validate against.
+            data: Dictionary containing the data to validate.
+    
+        Raises:
+            SchemaValidationError: If the schema is not found or
+                validation fails.
+        """
+        if schema_name not in self.schemas:
+            raise SchemaValidationError(
+                f"Schema '{schema_name}' not found. "
+                f"Available schemas: {list(self.schemas.keys())}"
+            )
+    
+        schema = self.schemas[schema_name]
+    
+        try:
+            jsonschema.validate(instance=data, schema=schema)
+        except jsonschema.ValidationError as e:
+            # Build a detailed error message
+            error_path = " -> ".join(str(p) for p in e.path) if e.path else "root"
+            error_message = (
+                f"Schema validation failed for '{schema_name}':\n"
+                f"  Path: {error_path}\n"
+                f"  Message: {e.message}\n"
+                f"  Validator: {e.validator}\n"
+            )
+>           raise SchemaValidationError(error_message) from e
+E           kaiju_guardians.accounts.exceptions.SchemaValidationError: Schema validation failed for 'role':
+E             Path: root
+E             Message: Additional properties are not allowed ('is_protected' was unexpected)
+E             Validator: additionalProperties
+
+src/kaiju_guardians/accounts/schemas/validators.py:114: SchemaValidationError
+________ TestSchemaValidator.test_validate_achievement_with_valid_data _________
+
+self = <kaiju_guardians.accounts.schemas.validators.SchemaValidator object at 0x775410696570>
+schema_name = 'achievement'
+data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 'description': 'Win your first battle', 'category': 'combat', ...}
+
+    def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
+        """Internal method to validate data against a schema.
+    
+        Args:
+            schema_name: Name of the schema to validate against.
+            data: Dictionary containing the data to validate.
+    
+        Raises:
+            SchemaValidationError: If the schema is not found or
+                validation fails.
+        """
+        if schema_name not in self.schemas:
+            raise SchemaValidationError(
+                f"Schema '{schema_name}' not found. "
+                f"Available schemas: {list(self.schemas.keys())}"
+            )
+    
+        schema = self.schemas[schema_name]
+    
+        try:
+>           jsonschema.validate(instance=data, schema=schema)
+
+src/kaiju_guardians/accounts/schemas/validators.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+instance = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 'description': 'Win your first battle', 'category': 'combat', ...}
+schema = {'$schema': 'http://json-schema.org/draft-07/schema#', 'title': 'Achievement', 'description': 'Achievement schema defining accomplishments and milestones in the Kaiju Guardians system', 'type': 'object', ...}
+cls = <class 'jsonschema.validators.Draft7Validator'>, args = (), kwargs = {}
+
+    def validate(instance, schema, cls=None, *args, **kwargs):  # noqa: D417
+        """
+        Validate an instance under the given schema.
+    
+            >>> validate([2, 3, 4], {"maxItems": 2})
+            Traceback (most recent call last):
+                ...
+            ValidationError: [2, 3, 4] is too long
+    
+        :func:`~jsonschema.validators.validate` will first verify that the
+        provided schema is itself valid, since not doing so can lead to less
+        obvious error messages and fail in less obvious or consistent ways.
+    
+        If you know you have a valid schema already, especially
+        if you intend to validate multiple instances with
+        the same schema, you likely would prefer using the
+        `jsonschema.protocols.Validator.validate` method directly on a
+        specific validator (e.g. ``Draft202012Validator.validate``).
+    
+    
+        Arguments:
+    
+            instance:
+    
+                The instance to validate
+    
+            schema:
+    
+                The schema to validate with
+    
+            cls (jsonschema.protocols.Validator):
+    
+                The class that will be used to validate the instance.
+    
+        If the ``cls`` argument is not provided, two things will happen
+        in accordance with the specification. First, if the schema has a
+        :kw:`$schema` keyword containing a known meta-schema [#]_ then the
+        proper validator will be used. The specification recommends that
+        all schemas contain :kw:`$schema` properties for this reason. If no
+        :kw:`$schema` property is found, the default validator class is the
+        latest released draft.
+    
+        Any other provided positional and keyword arguments will be passed
+        on when instantiating the ``cls``.
+    
+        Raises:
+    
+            `jsonschema.exceptions.ValidationError`:
+    
+                if the instance is invalid
+    
+            `jsonschema.exceptions.SchemaError`:
+    
+                if the schema itself is invalid
+    
+        .. rubric:: Footnotes
+        .. [#] known by a validator registered with
+            `jsonschema.validators.validates`
+    
+        """
+        if cls is None:
+            cls = validator_for(schema)
+    
+        cls.check_schema(schema)
+        validator = cls(schema, *args, **kwargs)
+        error = exceptions.best_match(validator.iter_errors(instance))
+        if error is not None:
+>           raise error
+E           jsonschema.exceptions.ValidationError: '550e8400-e29b-41d4-a716-4466554400000' does not match '^[a-z][a-z0-9_]*$'
+E           
+E           Failed validating 'pattern' in schema['properties']['id']:
+E               {'type': 'string',
+E                'pattern': '^[a-z][a-z0-9_]*$',
+E                'description': 'Unique identifier for the achievement (snake_case)'}
+E           
+E           On instance['id']:
+E               '550e8400-e29b-41d4-a716-4466554400000'
+
+.venv/lib/python3.14/site-packages/jsonschema/validators.py:1332: ValidationError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.accounts.test_validators.TestSchemaValidator object at 0x775445f72990>
+tmp_path = PosixPath('/tmp/tmpbs66yp0l')
+
+    def test_validate_achievement_with_valid_data(self, tmp_path: Path) -> None:
+        """Test validating valid achievement data."""
+        validator = self._create_validator(tmp_path)
+    
+        valid_achievement = {
+            "id": "550e8400-e29b-41d4-a716-4466554400000",
+            "name": "First Victory",
+            "description": "Win your first battle",
+            "category": "combat",
+            "points": 100,
+            "is_hidden": False,
+            "created_at": "2024-01-01T00:00:00Z",
+        }
+    
+        # Should not raise any exception
+>       validator.validate_achievement(valid_achievement)
+
+tests/accounts/test_validators.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/accounts/schemas/validators.py:151: in validate_achievement
+    self._validate("achievement", data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kaiju_guardians.accounts.schemas.validators.SchemaValidator object at 0x775410696570>
+schema_name = 'achievement'
+data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 'description': 'Win your first battle', 'category': 'combat', ...}
+
+    def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
+        """Internal method to validate data against a schema.
+    
+        Args:
+            schema_name: Name of the schema to validate against.
+            data: Dictionary containing the data to validate.
+    
+        Raises:
+            SchemaValidationError: If the schema is not found or
+                validation fails.
+        """
+        if schema_name not in self.schemas:
+            raise SchemaValidationError(
+                f"Schema '{schema_name}' not found. "
+                f"Available schemas: {list(self.schemas.keys())}"
+            )
+    
+        schema = self.schemas[schema_name]
+    
+        try:
+            jsonschema.validate(instance=data, schema=schema)
+        except jsonschema.ValidationError as e:
+            # Build a detailed error message
+            error_path = " -> ".join(str(p) for p in e.path) if e.path else "root"
+            error_message = (
+                f"Schema validation failed for '{schema_name}':\n"
+                f"  Path: {error_path}\n"
+                f"  Message: {e.message}\n"
+                f"  Validator: {e.validator}\n"
+            )
+>           raise SchemaValidationError(error_message) from e
+E           kaiju_guardians.accounts.exceptions.SchemaValidationError: Schema validation failed for 'achievement':
+E             Path: id
+E             Message: '550e8400-e29b-41d4-a716-4466554400000' does not match '^[a-z][a-z0-9_]*$'
+E             Validator: pattern
+
+src/kaiju_guardians/accounts/schemas/validators.py:114: SchemaValidationError
+=============================== warnings summary ===============================
+src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/accounts/test_feature_flag_service.py::TestRequireFeatureDecorator::test_decorator_allows_when_enabled
+tests/accounts/test_feature_flag_service.py::TestRequireFeatureDecorator::test_decorator_blocks_when_disabled
+tests/accounts/test_feature_flag_service.py::TestRequireFeatureDecorator::test_decorator_with_role_bypass
+tests/accounts/test_feature_flag_service.py::TestRequireFeatureDecorator::test_decorator_custom_param
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/accounts/services/feature_flag_service.py:1066: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryInterfaceCompliance::test_interface_methods_are_async
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_json_audit_repository.py:1328: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(repository.log_event)
+
+tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryInterfaceCompliance::test_interface_methods_are_async
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_json_audit_repository.py:1329: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(repository.get_entries)
+
+tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryInterfaceCompliance::test_interface_methods_are_async
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_json_audit_repository.py:1330: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(repository.get_by_actor)
+
+tests/accounts/test_json_feature_flag_repository.py::TestJSONFeatureFlagRepositoryInterfaceCompliance::test_interface_methods_are_async
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_json_feature_flag_repository.py:1067: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(repository.get_by_id)
+
+tests/accounts/test_json_feature_flag_repository.py::TestJSONFeatureFlagRepositoryInterfaceCompliance::test_interface_methods_are_async
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_json_feature_flag_repository.py:1068: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(repository.create)
+
+tests/accounts/test_json_feature_flag_repository.py::TestJSONFeatureFlagRepositoryInterfaceCompliance::test_interface_methods_are_async
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_json_feature_flag_repository.py:1069: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(repository.toggle)
+
+tests/accounts/test_json_role_repository.py: 80 warnings
+tests/accounts/test_role_model.py: 4 warnings
+tests/accounts/test_user_role_repository_integration.py: 1 warning
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/accounts/models/role.py:91: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created_at = datetime.utcnow()
+
+tests/accounts/test_json_user_role_repository.py: 3 warnings
+tests/accounts/test_menus.py: 2 warnings
+tests/accounts/test_permission_service.py: 43 warnings
+tests/accounts/test_role_model.py: 40 warnings
+tests/accounts/test_user_role_repository_integration.py: 1 warning
+  <string>:9: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+
+tests/accounts/test_permission_service.py::TestRequirePermissionDecorator::test_require_permission_allows_access
+tests/accounts/test_permission_service.py::TestRequirePermissionDecorator::test_require_permission_denies_access
+tests/accounts/test_permission_service.py::TestRequirePermissionDecorator::test_require_permission_custom_param_name
+tests/accounts/test_permission_service.py::TestRequirePermissionDecorator::test_require_permission_positional_arg
+tests/accounts/test_permission_service.py::TestRequirePermissionDecorator::test_require_permission_missing_param_raises_error
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/accounts/services/permission_service.py:375: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+tests/accounts/test_permission_service.py::TestRequireAnyPermissionDecorator::test_require_any_permission_allows_with_one
+tests/accounts/test_permission_service.py::TestRequireAnyPermissionDecorator::test_require_any_permission_denies_with_none
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/accounts/services/permission_service.py:430: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+tests/accounts/test_role_model.py::TestRoleCreation::test_created_at_default_is_utcnow
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_role_model.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    before = datetime.utcnow()
+
+tests/accounts/test_role_model.py::TestRoleCreation::test_created_at_default_is_utcnow
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/accounts/test_role_model.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    after = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/accounts/test_account_service.py::TestCreateAccount::test_create_account_logs_audit
+FAILED tests/accounts/test_account_service.py::TestUpdateAccount::test_update_logs_audit
+FAILED tests/accounts/test_account_service.py::TestDeleteAccount::test_delete_logs_audit
+FAILED tests/accounts/test_audit_model.py::TestAuditEntryValidate::test_validate_invalid_id_length
+FAILED tests/accounts/test_audit_model.py::TestAuditEntryValidate::test_validate_invalid_actor_id_length
+FAILED tests/accounts/test_audit_model.py::TestAuditEntryValidate::test_validate_invalid_target_id_length
+FAILED tests/accounts/test_audit_service.py::TestGetByEventType::test_get_by_event_type_success
+FAILED tests/accounts/test_audit_service.py::TestGetStatistics::test_get_statistics_success
+FAILED tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryIndexes::test_indexes_update_on_log
+FAILED tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryArchival::test_get_archive_files
+FAILED tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryArchival::test_get_archive_count
+FAILED tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryBulkOperations::test_delete_older_than
+FAILED tests/accounts/test_json_audit_repository.py::TestJSONAuditRepositoryUseCases::test_multi_instance_consistency
+FAILED tests/accounts/test_validators.py::TestSchemaValidator::test_validate_role_with_valid_data
+FAILED tests/accounts/test_validators.py::TestSchemaValidator::test_validate_achievement_with_valid_data
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 15 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+========== 15 failed, 2771 passed, 5 skipped, 195 warnings in 12.42s ===========

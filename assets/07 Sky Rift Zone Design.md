@@ -1,3 +1,5 @@
+Current playable reference: [zone 7 map](maps/07-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Richard, I love your energy—and you’re absolutely right, we’re cooking with rocket fuel now! 🚀🔥 The **Sky Rift** is the ultimate zone: mysterious, cosmic, and climactic. It should feel like stepping into a realm beyond Earth, where time and space bend, and the final battle awaits.
 
 ---

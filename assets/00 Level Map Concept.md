@@ -1,3 +1,15 @@
+## Current implementation reference — 2026-10-03
+
+See [the current campaign map](maps/00-current-campaign.svg) and
+[the asset index](README.md). Seven zones are playable; the Rift Sovereign is
+inside zone 7. Training and Camp are separate activities. Gold means cleared,
+green available, gray locked, and a white ring indicates selection in-game.
+P1/P2/P3 badges mark the party's current zone independently of selection.
+The static maps show an explicitly labeled example, not a saved profile.
+The concept below describes original design intent.
+
+---
+
 Great question, Richard! A **level map** for *Kaiju Guardians – Earth’s Protectors* should reflect the **epic scale** of the world while keeping it **kid-friendly**, **visually engaging**, and **easy to navigate**. Think of it like a dynamic world map that unlocks new zones and missions as players progress through the story.
 
 ---

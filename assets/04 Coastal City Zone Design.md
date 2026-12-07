@@ -1,3 +1,5 @@
+Current playable reference: [zone 4 map](maps/04-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Absolutely! Let’s shift gears into the sleek, chaotic battleground of **Coastal City**—a zone that blends urban decay with Kaiju-scale action. This area introduces verticality, environmental hazards, and a mix of tech-based puzzles and tactical combat. It’s a turning point in the game’s tone: modern, tense, and brimming with cinematic flair.
 
 ---

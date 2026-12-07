@@ -1,0 +1,59 @@
+{
+  "driver": "x11",
+  "package_path": "/tmp/kaiju-followup-9odxxnc0/venv/lib/python3.14/site-packages/kaiju_guardians/__init__.py",
+  "method": "Three stationary damage-protected guardians; tick(60); 60 warmup frames; software display flip; no compositor presentation timestamps",
+  "measurements": [
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 1,
+      "frames": 360,
+      "mean_fps": 62.219388559125726,
+      "median_interval_ms": 16.13766246009618,
+      "p95_interval_ms": 17.606873996555805,
+      "max_interval_ms": 19.232920021750033,
+      "intervals_over_33_33_ms": 0
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "level": 7,
+      "frames": 360,
+      "mean_fps": 62.23171616510693,
+      "median_interval_ms": 16.140924009960145,
+      "p95_interval_ms": 17.347297980450094,
+      "max_interval_ms": 18.74318195041269,
+      "intervals_over_33_33_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 1,
+      "frames": 360,
+      "mean_fps": 62.32069459861968,
+      "median_interval_ms": 16.071949969045818,
+      "p95_interval_ms": 17.55937491543591,
+      "max_interval_ms": 19.972794922068715,
+      "intervals_over_33_33_ms": 0
+    },
+    {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "level": 7,
+      "frames": 360,
+      "mean_fps": 62.19617136785993,
+      "median_interval_ms": 16.083196504041553,
+      "p95_interval_ms": 17.88597705308348,
+      "max_interval_ms": 20.89789800811559,
+      "intervals_over_33_33_ms": 0
+    }
+  ]
+}

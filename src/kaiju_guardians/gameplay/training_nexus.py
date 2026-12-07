@@ -133,6 +133,10 @@ def draw_training(
     surface.blit(body.render(action, True, (247, 220, 150)), (24, 506))
     if notice:
         surface.blit(
-            body.render("Training save failed. F: retry", True, (255, 190, 150)),
+            body.render(
+                "Training save failed. F: retry"
+                if notice.startswith("Could not save training:") else notice,
+                True, (255, 190, 150),
+            ),
             (24, 170),
         )

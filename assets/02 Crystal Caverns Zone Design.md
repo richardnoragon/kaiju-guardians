@@ -1,3 +1,5 @@
+Current playable reference: [zone 2 map](maps/02-current-zone.svg) (2026-10-03). Progress and positions are labeled examples.
+
 Let’s delve into the shimmering depths of the **Crystal Caverns**—a dazzling, mysterious zone that challenges players with light-based puzzles and introduces new enemy behaviors. This zone should feel like a shift in tone: more ethereal, slightly eerie, and full of secrets waiting to be uncovered.
 
 ---

@@ -1,0 +1,14 @@
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.14.4)
+{
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "pygame": "2.5.8",
+  "package_path": "/tmp/kaiju-followup-9odxxnc0/venv/lib/python3.14/site-packages/kaiju_guardians/__init__.py",
+  "video_driver": "x11",
+  "method": "60 warmup frames; uncapped update + draw + smoothscale + flip; selected SDL driver; no sleep",
+  "frames_per_case": 180,
+  "decoded_combat_sounds": 235,
+  "checkpoint_roundtrips": 7,
+  "launcher_smoke": "passed: render then clean quit"
+}
+Worst p95 frame work (ms): 11.847

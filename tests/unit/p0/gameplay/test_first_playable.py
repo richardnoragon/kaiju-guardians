@@ -1,5 +1,7 @@
 """Acceptance coverage for deterministic local cooperative play."""
 
+import pygame
+
 from collections import defaultdict
 from types import SimpleNamespace
 
@@ -8,6 +10,9 @@ from kaiju_guardians.gameplay.first_playable import Encounter, _draw
 
 
 class DummySurface:
+    def get_rect(self):
+        return pygame.Rect(0, 0, 960, 540)
+
     def fill(self, *_args, **_kwargs):
         pass
 
@@ -31,8 +36,11 @@ class DummyImage:
     def __init__(self, text):
         self.text = text
 
-    def get_rect(self, **_kwargs):
-        return SimpleNamespace()
+    def get_rect(self, **kwargs):
+        rect = pygame.Rect(0, 0, len(self.text) * 10, 24)
+        for name, value in kwargs.items():
+            setattr(rect, name, value)
+        return rect
 
 
 class DummyDraw:
@@ -210,7 +218,7 @@ def test_beacon_is_visible_and_opens_playable_second_level():
     assert game.status == "won"
     victory_text = DummyFont()
     _draw(DummySurface(), game, pg, title, victory_text)
-    assert "N / ENTER: next   U: upgrades   R: replay   M: menu" in (
+    assert "N / ENTER: next   U: upgrades   R: replay   M: map" in (
         victory_text.rendered
     )
 

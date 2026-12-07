@@ -1,0 +1,8 @@
+Processing /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/dist/local-campaign-followup/kaiju_guardians-0.1.0-py3-none-any.whl
+Installing collected packages: kaiju-guardians
+  Attempting uninstall: kaiju-guardians
+    Found existing installation: kaiju-guardians 0.1.0
+    Uninstalling kaiju-guardians-0.1.0:
+      Successfully uninstalled kaiju-guardians-0.1.0
+Successfully installed kaiju-guardians-0.1.0
+No broken requirements found.

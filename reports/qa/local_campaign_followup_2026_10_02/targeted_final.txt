@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0, platformdirs-4.12.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 540 items
+
+tests/scripts/maintenance/test_convert_tasks__unit__v1.py ....           [  0%]
+tests/scripts/maintenance/test_task_records__unit__v1.py ..              [  1%]
+tests/scripts/ux/test_update_ux_checklist__unit__v1.py .                 [  1%]
+tests/accounts/test_account_creation_screen.py ......................... [  5%]
+...................................................                      [ 15%]
+tests/unit/p0/beta/test_beta_enrollment_service__unit__v1.py ........... [ 17%]
+.                                                                        [ 17%]
+tests/unit/p0/character_system/test_character_system_character_controller__unit__v1.py . [ 17%]
+...................                                                      [ 21%]
+tests/unit/p0/character_system/test_character_system_kong_implementation__unit__v1.py . [ 21%]
+....                                                                     [ 22%]
+tests/unit/p0/combat/test_combat_combat_complete__unit__v1.py .......... [ 24%]
+........................                                                 [ 28%]
+tests/unit/p0/core/events/test_core_events_event_dispatcher__unit__v1.py . [ 28%]
+..............................                                           [ 34%]
+tests/unit/p0/core/events/test_core_events_event_queue__unit__v1.py .... [ 35%]
+......................                                                   [ 39%]
+tests/unit/p0/core/gameloop/test_core_gameloop_game_loop__unit__v1.py .. [ 39%]
+.......................                                                  [ 43%]
+tests/unit/p0/core/gameloop/test_core_gameloop_input_handler__unit__v1.py . [ 43%]
+...................                                                      [ 47%]
+tests/unit/p0/core/gameloop/test_core_gameloop_performance_monitor__unit__v1.py . [ 47%]
+..............                                                           [ 50%]
+tests/unit/p0/core/test_core_artifacts__unit__v1.py ....                 [ 50%]
+tests/unit/p0/core/test_core_configuration_provider__unit__v1.py ....... [ 52%]
+...........................                                              [ 57%]
+tests/unit/p0/core/test_core_service_registry__unit__v1.py ............. [ 59%]
+....................                                                     [ 63%]
+tests/unit/p0/core/test_core_telemetry_ux_metrics_collector__unit__v1.py . [ 63%]
+..                                                                       [ 63%]
+tests/unit/p0/gameplay/test_campaign_expansion.py ...................... [ 67%]
+.................                                                        [ 71%]
+tests/unit/p0/gameplay/test_combat_audio.py ......                       [ 72%]
+tests/unit/p0/gameplay/test_cutscenes.py .......                         [ 73%]
+tests/unit/p0/gameplay/test_first_playable.py ..........                 [ 75%]
+tests/unit/p0/gameplay/test_guardian_combat.py ......................... [ 80%]
+.........                                                                [ 81%]
+tests/unit/p0/gameplay/test_guardian_sprites.py ....                     [ 82%]
+tests/unit/p0/gameplay/test_level_map.py ......                          [ 83%]
+tests/unit/p0/gameplay/test_profile_store.py ...................         [ 87%]
+tests/unit/p0/gameplay/test_splash_screen.py ....                        [ 87%]
+tests/unit/p0/gameplay/test_training_nexus.py ............               [ 90%]
+tests/unit/p0/gameplay/test_window_scaling.py ......                     [ 91%]
+tests/unit/p0/gameplay/test_world_sprites.py ....                        [ 91%]
+tests/unit/p0/save_system/test_save_system_save_manager__unit__v1.py ... [ 92%]
+..............                                                           [ 95%]
+tests/unit/p0/save_system/test_save_system_save_models__unit__v1.py .... [ 95%]
+...................                                                      [ 99%]
+tests/unit/p0/save_system/test_save_system_settings_manager__unit__v1.py . [ 99%]
+...                                                                      [100%]
+
+============================= 540 passed in 4.59s ==============================

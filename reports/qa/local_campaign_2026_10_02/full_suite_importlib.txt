@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians
+configfile: pyproject.toml
+testpaths: tests
+plugins: benchmark-5.3.0, asyncio-1.4.0, datadir-1.8.0, regressions-2.11.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 4336 items / 3 errors
+
+==================================== ERRORS ====================================
+__ ERROR collecting tests/scripts/maintenance/test_convert_tasks__unit__v1.py __
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/scripts/maintenance/test_convert_tasks__unit__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/scripts/maintenance/test_convert_tasks__unit__v1.py:8: in <module>
+    from scripts._shared.logging import TaskConversionError
+E   ModuleNotFoundError: No module named 'scripts._shared'
+__ ERROR collecting tests/scripts/maintenance/test_task_records__unit__v1.py ___
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/scripts/maintenance/test_task_records__unit__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/scripts/maintenance/test_task_records__unit__v1.py:3: in <module>
+    from scripts.common.task_records import parse_markdown_tasks
+E   ModuleNotFoundError: No module named 'scripts.common'
+___ ERROR collecting tests/scripts/ux/test_update_ux_checklist__unit__v1.py ____
+ImportError while importing test module '/run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/tests/scripts/ux/test_update_ux_checklist__unit__v1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/scripts/ux/test_update_ux_checklist__unit__v1.py:3: in <module>
+    from scripts.ux.update_ux_checklist import resolve_specify_feature
+E   ModuleNotFoundError: No module named 'scripts.ux.update_ux_checklist'
+=============================== warnings summary ===============================
+src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/src/kaiju_guardians/core/events/bridge/websocket_bridge.py:19: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6
+  /run/media/sproket01/10d68e7c-8147-49ad-a503-3949560ffcbe/sproket01/Projects/kaiju-guardians/.venv/lib/python3.14/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/scripts/maintenance/test_convert_tasks__unit__v1.py
+ERROR tests/scripts/maintenance/test_task_records__unit__v1.py
+ERROR tests/scripts/ux/test_update_ux_checklist__unit__v1.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 2 warnings, 3 errors in 1.59s =========================
