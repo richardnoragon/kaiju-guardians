@@ -11,10 +11,10 @@ This document defines the **versioning rules** for all software projects to ensu
 
 ## 2. Scope
 Applies to:
-- Source code repositories  
-- APIs and SDKs  
-- Infrastructure artifacts (containers, images, schemas)  
-- Documentation releases  
+- Source code repositories
+- APIs and SDKs
+- Infrastructure artifacts (containers, images, schemas)
+- Documentation releases
 
 ---
 
@@ -81,6 +81,6 @@ Applies to:
 
 ---
 
-⚡ With this in place, you’ll have a **uniform versioning discipline** across all projects, reducing confusion and ensuring smooth dependency management.  
+⚡ With this in place, you’ll have a **uniform versioning discipline** across all projects, reducing confusion and ensuring smooth dependency management.
 
 Would you like me to also draft a **migration plan template** so teams can adopt this policy across existing projects without disruption?

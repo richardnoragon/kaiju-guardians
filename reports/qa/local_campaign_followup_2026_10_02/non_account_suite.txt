@@ -50,21 +50,21 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
 >           profile, _ = validator.validate(config)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c010ba10>
 payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -78,13 +78,13 @@ session_id = None, source_fixture = None
         source_fixture: Optional[str] = None,
     ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
         """Validate payload and return a normalized profile plus payload."""
-    
+
         normalized = self._normalize_payload(payload)
         errors = sorted(
             self._validator.iter_errors(normalized),
             key=lambda err: err.path,
         )
-    
+
         if errors:
             formatted = [self._format_error(error) for error in errors]
             LOGGER.debug("Multiplayer config validation failed: %s", formatted)
@@ -108,15 +108,15 @@ self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integratio
         config_dict = config.to_dict()
         config_dict["host"] = "127.0.0.1"
         config_dict["port"] = 8000
-    
+
 >       await manager.initialize("HostPlayer", config_dict)
 
-tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
     profile = self._normalize_profile(config)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c010a510>
 config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -130,15 +130,15 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
             profile, _ = validator.validate(config)
             return profile
@@ -161,21 +161,21 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
 >           profile, _ = validator.validate(config)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962947e20d0>
 payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -189,13 +189,13 @@ session_id = None, source_fixture = None
         source_fixture: Optional[str] = None,
     ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
         """Validate payload and return a normalized profile plus payload."""
-    
+
         normalized = self._normalize_payload(payload)
         errors = sorted(
             self._validator.iter_errors(normalized),
             key=lambda err: err.path,
         )
-    
+
         if errors:
             formatted = [self._format_error(error) for error in errors]
             LOGGER.debug("Multiplayer config validation failed: %s", formatted)
@@ -219,15 +219,15 @@ self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integratio
         config_dict = config.to_dict()
         config_dict["host"] = "127.0.0.1"
         config_dict["port"] = 8000
-    
+
 >       await manager.initialize("HostPlayer", config_dict)
 
-tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
     profile = self._normalize_profile(config)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962947e1810>
 config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -241,15 +241,15 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
             profile, _ = validator.validate(config)
             return profile
@@ -272,21 +272,21 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
 >           profile, _ = validator.validate(config)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962947e3110>
 payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -300,13 +300,13 @@ session_id = None, source_fixture = None
         source_fixture: Optional[str] = None,
     ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
         """Validate payload and return a normalized profile plus payload."""
-    
+
         normalized = self._normalize_payload(payload)
         errors = sorted(
             self._validator.iter_errors(normalized),
             key=lambda err: err.path,
         )
-    
+
         if errors:
             formatted = [self._format_error(error) for error in errors]
             LOGGER.debug("Multiplayer config validation failed: %s", formatted)
@@ -330,15 +330,15 @@ self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integratio
         config_dict = config.to_dict()
         config_dict["host"] = "127.0.0.1"
         config_dict["port"] = 8000
-    
+
 >       await manager.initialize("HostPlayer", config_dict)
 
-tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
     profile = self._normalize_profile(config)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962947e2850>
 config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -352,15 +352,15 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
             profile, _ = validator.validate(config)
             return profile
@@ -383,21 +383,21 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
 >           profile, _ = validator.validate(config)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c01eafd0>
 payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -411,13 +411,13 @@ session_id = None, source_fixture = None
         source_fixture: Optional[str] = None,
     ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
         """Validate payload and return a normalized profile plus payload."""
-    
+
         normalized = self._normalize_payload(payload)
         errors = sorted(
             self._validator.iter_errors(normalized),
             key=lambda err: err.path,
         )
-    
+
         if errors:
             formatted = [self._format_error(error) for error in errors]
             LOGGER.debug("Multiplayer config validation failed: %s", formatted)
@@ -441,15 +441,15 @@ self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integratio
         config_dict = config.to_dict()
         config_dict["host"] = "127.0.0.1"
         config_dict["port"] = 8000
-    
+
 >       await manager.initialize("HostPlayer", config_dict)
 
-tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
     profile = self._normalize_profile(config)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c01ebe10>
 config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -463,15 +463,15 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
             profile, _ = validator.validate(config)
             return profile
@@ -494,21 +494,21 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
 >           profile, _ = validator.validate(config)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c01eb490>
 payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -522,13 +522,13 @@ session_id = None, source_fixture = None
         source_fixture: Optional[str] = None,
     ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
         """Validate payload and return a normalized profile plus payload."""
-    
+
         normalized = self._normalize_payload(payload)
         errors = sorted(
             self._validator.iter_errors(normalized),
             key=lambda err: err.path,
         )
-    
+
         if errors:
             formatted = [self._format_error(error) for error in errors]
             LOGGER.debug("Multiplayer config validation failed: %s", formatted)
@@ -552,15 +552,15 @@ self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integratio
         config_dict = config.to_dict()
         config_dict["host"] = "127.0.0.1"
         config_dict["port"] = 8000
-    
+
 >       await manager.initialize("HostPlayer", config_dict)
 
-tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
     profile = self._normalize_profile(config)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c01ead70>
 config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -574,15 +574,15 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
             profile, _ = validator.validate(config)
             return profile
@@ -605,21 +605,21 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
 >           profile, _ = validator.validate(config)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-src/kaiju_guardians/multiplayer/multiplayer_manager.py:319: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/multiplayer/multiplayer_manager.py:319:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.validators.config_validator.MultiplayerConfigValidator object at 0x7962c151f1d0>
 payload = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -633,13 +633,13 @@ session_id = None, source_fixture = None
         source_fixture: Optional[str] = None,
     ) -> Tuple[MultiplayerConfigurationProfile, Dict[str, Any]]:
         """Validate payload and return a normalized profile plus payload."""
-    
+
         normalized = self._normalize_payload(payload)
         errors = sorted(
             self._validator.iter_errors(normalized),
             key=lambda err: err.path,
         )
-    
+
         if errors:
             formatted = [self._format_error(error) for error in errors]
             LOGGER.debug("Multiplayer config validation failed: %s", formatted)
@@ -663,15 +663,15 @@ self = <tests.integration.p0.multiplayer.test_multiplayer_multiplayer_integratio
         config_dict = config.to_dict()
         config_dict["host"] = "127.0.0.1"
         config_dict["port"] = 8000
-    
+
 >       await manager.initialize("HostPlayer", config_dict)
 
-tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/multiplayer/test_multiplayer_multiplayer_integration__integration__v1.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/multiplayer/multiplayer_manager.py:83: in initialize
     profile = self._normalize_profile(config)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.multiplayer.multiplayer_manager.MultiplayerManager object at 0x7962c151fad0>
 config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 'heartbeat_interval_seconds': 2.0, 'heartbeat_t...chat_history_size': 100, 'chat_spam_threshold_messages_per_minute': 20, 'allow_duplicate_characters': False, ...}, ...}
@@ -685,15 +685,15 @@ config = {'network': {'default_port': 7777, 'connection_timeout_seconds': 10.0, 
         ],
     ) -> MultiplayerConfigurationProfile:
         """Normalize incoming configuration into a profile."""
-    
+
         if isinstance(config, MultiplayerConfigurationProfile):
             return config
-    
+
         if isinstance(config, MultiplayerConfig):
             return MultiplayerConfigurationProfile.from_config(config)
-    
+
         validator = MultiplayerConfigValidator()
-    
+
         try:
             profile, _ = validator.validate(config)
             return profile
@@ -711,8 +711,8 @@ self = <tests.integration.p0.core.events.test_core_events_hybrid_integration__in
         """Clean up test environment."""
 >       asyncio.run(self._async_teardown())
 
-tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:146: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/events/test_core_events_hybrid_integration__integration__v1.py:146:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/lib/python3.14/asyncio/runners.py:204: in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
@@ -731,7 +731,7 @@ tests/integration/p0/core/events/test_core_events_hybrid_integration__integratio
                ^^^^^^^^^^^^^^^^^^^
 /usr/lib/python3.14/contextlib.py:221: in __aexit__
     await anext(self.gen)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <websockets.asyncio.client.ClientConnection object at 0x7962c0108ec0>
 expected_state = <State.OPEN: 1>
@@ -744,18 +744,18 @@ expected_state = <State.OPEN: 1>
     ) -> AsyncIterator[None]:
         """
         Create a context for writing to the connection from user code.
-    
+
         On entry, :meth:`send_context` checks that the connection is open; on
         exit, it writes outgoing data to the socket::
-    
+
             async with self.send_context():
                 self.protocol.send_text(message.encode())
-    
+
         When the connection isn't open on entry, when the connection is expected
         to close on exit, or when an unexpected error happens, terminating the
         connection, :meth:`send_context` waits until the connection is closed
         then raises :exc:`~websockets.exceptions.ConnectionClosed`.
-    
+
         """
         # Should we wait until the connection is closed?
         wait_for_close = False
@@ -763,7 +763,7 @@ expected_state = <State.OPEN: 1>
         raise_close_exc = False
         # What exception should we chain ConnectionClosed to?
         original_exc: BaseException | None = None
-    
+
         if self.protocol.state is expected_state:
             # Let the caller interact with the protocol.
             try:
@@ -804,7 +804,7 @@ expected_state = <State.OPEN: 1>
                     wait_for_close = False
                     raise_close_exc = True
                     original_exc = exc
-    
+
         else:  # self.protocol.state is not expected_state
             # Minor layering violation: we assume that the connection
             # will be closing soon if it isn't in the expected state.
@@ -814,7 +814,7 @@ expected_state = <State.OPEN: 1>
                 if self.close_timeout is not None:
                     self.close_deadline = self.loop.time() + self.close_timeout
             raise_close_exc = True
-    
+
         # If the connection is expected to close soon and the close timeout
         # elapses, close the socket to terminate the connection.
         if wait_for_close:
@@ -835,26 +835,26 @@ temp_artifacts_dir = PosixPath('/tmp/tmp3g1nq0q9')
         session = CooperativeSession(
             player_count=1, seed="SOLO0001", temp_dir=temp_artifacts_dir
         )
-    
+
         # Act
         await session.initialize_players()
 >       artifact_paths = session.emit_diagnostics()
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:179: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:179:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962c010a270>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -885,26 +885,26 @@ temp_artifacts_dir = PosixPath('/tmp/tmp7tvtu_iq')
         session = CooperativeSession(
             player_count=2, seed="COOP0002", temp_dir=temp_artifacts_dir
         )
-    
+
         # Act
         await session.initialize_players()
 >       artifact_paths = session.emit_diagnostics()
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:206: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:206:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x79629472a490>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -935,26 +935,26 @@ temp_artifacts_dir = PosixPath('/tmp/tmp0uhl_f19')
         session = CooperativeSession(
             player_count=3, seed="COOP0003", temp_dir=temp_artifacts_dir
         )
-    
+
         # Act
         await session.initialize_players()
 >       artifact_paths = session.emit_diagnostics()
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:234: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:234:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x79629472a210>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -982,7 +982,7 @@ temp_artifacts_dir = PosixPath('/tmp/tmp1bnm5p_s')
     async def test_deterministic_seed_behavior(self, temp_artifacts_dir):
         """Verify that identical seeds produce consistent behavior."""
         seed = "DETERM01"
-    
+
         # Create two sessions with same seed
         session1 = CooperativeSession(
             player_count=2, seed=seed, temp_dir=temp_artifacts_dir
@@ -990,29 +990,29 @@ temp_artifacts_dir = PosixPath('/tmp/tmp1bnm5p_s')
         session2 = CooperativeSession(
             player_count=2, seed=seed, temp_dir=temp_artifacts_dir
         )
-    
+
         # Initialize both
         await session1.initialize_players()
         await session2.initialize_players()
-    
+
         # Both should have same seed in diagnostics
 >       artifacts1 = session1.emit_diagnostics()
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:302: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:302:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962947b5040>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -1041,38 +1041,38 @@ temp_artifacts_dir = PosixPath('/tmp/tmpvfh3bjue'), player_count = 1
     async def test_performance_scalability(self, temp_artifacts_dir, player_count):
         """Verify performance scales linearly with player count."""
         import time
-    
+
         # Arrange
         session = CooperativeSession(
             player_count=player_count,
             seed=f"PERF{player_count:04d}",
             temp_dir=temp_artifacts_dir,
         )
-    
+
         # Act - Measure initialization time
         start_time = time.perf_counter()
         await session.initialize_players()
         init_time = time.perf_counter() - start_time
-    
+
         # Measure diagnostic emission time
         start_time = time.perf_counter()
 >       artifact_paths = session.emit_diagnostics()
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962c01f6450>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -1101,38 +1101,38 @@ temp_artifacts_dir = PosixPath('/tmp/tmp3qzrm1jh'), player_count = 2
     async def test_performance_scalability(self, temp_artifacts_dir, player_count):
         """Verify performance scales linearly with player count."""
         import time
-    
+
         # Arrange
         session = CooperativeSession(
             player_count=player_count,
             seed=f"PERF{player_count:04d}",
             temp_dir=temp_artifacts_dir,
         )
-    
+
         # Act - Measure initialization time
         start_time = time.perf_counter()
         await session.initialize_players()
         init_time = time.perf_counter() - start_time
-    
+
         # Measure diagnostic emission time
         start_time = time.perf_counter()
 >       artifact_paths = session.emit_diagnostics()
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962c01f6d50>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -1161,38 +1161,38 @@ temp_artifacts_dir = PosixPath('/tmp/tmpihnp0wnz'), player_count = 3
     async def test_performance_scalability(self, temp_artifacts_dir, player_count):
         """Verify performance scales linearly with player count."""
         import time
-    
+
         # Arrange
         session = CooperativeSession(
             player_count=player_count,
             seed=f"PERF{player_count:04d}",
             temp_dir=temp_artifacts_dir,
         )
-    
+
         # Act - Measure initialization time
         start_time = time.perf_counter()
         await session.initialize_players()
         init_time = time.perf_counter() - start_time
-    
+
         # Measure diagnostic emission time
         start_time = time.perf_counter()
 >       artifact_paths = session.emit_diagnostics()
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/p0/core/test_cooperative_adapter_parity__integration__v1.py:331:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <tests.integration.p0.core.test_cooperative_adapter_parity__integration__v1.CooperativeSession object at 0x7962947aee40>
 
     def emit_diagnostics(self) -> List[Path]:
         """Emit diagnostic artifacts for all players."""
         artifact_paths = []
-    
+
         for idx, adapter in enumerate(self.adapters):
             artifact_path = (
                 self.temp_dir / f"service_graph_coop_{self.seed}_player{idx}.json"
             )
-    
+
             diagnostics = adapter.get_diagnostics()
             with open(artifact_path, "w", encoding="utf-8") as f:
                 json.dump(
@@ -1223,21 +1223,21 @@ temp_artifacts_dir = PosixPath('/tmp/tmp1lahcl8_')
         session = CooperativeSessionWithTransitions(
             seed="CYCLES01", temp_dir=temp_artifacts_dir
         )
-    
+
         # Act - Multiple cycles
         # Cycle 1: 0 -> 1 -> 2 -> 1 -> 0
         await session.add_player(0)
         await session.add_player(1)
         await session.remove_player(1)
         await session.remove_player(0)
-    
+
         # Cycle 2: 0 -> 1 -> 2 -> 3 -> 2 -> 1
         await session.add_player(0)
         await session.add_player(1)
         await session.add_player(2)
         await session.remove_player(2)
         await session.remove_player(1)
-    
+
         # Assert
         assert session.get_player_count() == 1
 >       assert (

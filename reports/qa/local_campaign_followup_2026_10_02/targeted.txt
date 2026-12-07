@@ -20,11 +20,11 @@ _______________ test_parse_markdown_tasks_extracts_rich_metadata _______________
 
     def test_parse_markdown_tasks_extracts_rich_metadata() -> None:
         records = parse_markdown_tasks(SAMPLE_MARKDOWN)
-    
+
         assert len(records) == 3
-    
+
         first, second, third = records
-    
+
         assert first.id == "T001"
         assert first.phase == "Phase 1: Setup"
         assert first.story == "SHARED"
@@ -37,7 +37,7 @@ _______________ test_parse_markdown_tasks_extracts_rich_metadata _______________
         assert first.estimate_hours == 1.0
         assert first.risk == "high"
         assert first.dependencies == []
-    
+
         assert second.id == "T002"
         assert second.story == "US1"
         assert second.status == "pending"
@@ -47,7 +47,7 @@ _______________ test_parse_markdown_tasks_extracts_rich_metadata _______________
         assert second.estimate_hours == 4.0
         assert second.risk == "medium"
         assert second.dependencies == ["T001"]
-    
+
         assert third.id == "T003"
         assert third.story == "US1"
         assert third.parallel is False

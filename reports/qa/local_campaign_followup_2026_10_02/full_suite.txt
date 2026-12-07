@@ -107,12 +107,12 @@ mock_audit_repository = <AsyncMock id='131202936527840'>
             username="audituser",
             actor_id=actor_id,
         )
-    
+
         mock_audit_repository.log_event.assert_called_once()
         call_args = mock_audit_repository.log_event.call_args[0][0]
 >       assert call_args.event_type == AuditEventType.USER_CREATED
 E       AssertionError: assert 'AuditEventType.USER_CREATED' == <AuditEventTy...USER_CREATED'>
-E         
+E
 E         - USER_CREATED
 E         + AuditEventType.USER_CREATED
 
@@ -136,18 +136,18 @@ sample_user = User(id='7a5c699d-1390-4c83-a68f-4ea6bcff56a0', username='testuser
         """Should log audit event on update."""
         mock_user_repository.get_by_id.return_value = sample_user
         actor_id = str(uuid.uuid4())
-    
+
         await account_service.update_account(
             sample_user.id,
             level=5,
             actor_id=actor_id,
         )
-    
+
         mock_audit_repository.log_event.assert_called_once()
         call_args = mock_audit_repository.log_event.call_args[0][0]
 >       assert call_args.event_type == AuditEventType.USER_UPDATED
 E       AssertionError: assert 'AuditEventType.USER_UPDATED' == <AuditEventTy...USER_UPDATED'>
-E         
+E
 E         - USER_UPDATED
 E         + AuditEventType.USER_UPDATED
 
@@ -171,14 +171,14 @@ sample_user = User(id='49259147-d24d-4ddb-ad4c-1f7335eb4951', username='testuser
         """Should log audit event on deletion."""
         mock_user_repository.get_by_id.return_value = sample_user
         actor_id = str(uuid.uuid4())
-    
+
         await account_service.delete_account(sample_user.id, actor_id=actor_id)
-    
+
         mock_audit_repository.log_event.assert_called_once()
         call_args = mock_audit_repository.log_event.call_args[0][0]
 >       assert call_args.event_type == AuditEventType.USER_DELETED
 E       AssertionError: assert 'AuditEventType.USER_DELETED' == <AuditEventTy...USER_DELETED'>
-E         
+E
 E         - USER_DELETED
 E         + AuditEventType.USER_DELETED
 
@@ -253,9 +253,9 @@ sample_entries = [AuditEntry(id='c8973e54-92d4-42ba-97aa-c785135dfbd6', timestam
             if e.event_type == AuditEventType.USER_CREATED.value
         ]
         mock_repository.find_by_event_type.return_value = user_created_entries
-    
+
         result = service.get_by_event_type(AuditEventType.USER_CREATED)
-    
+
 >       assert len(result) == 1
 E       assert 0 == 1
 E        +  where 0 = len([])
@@ -271,9 +271,9 @@ sample_entries = [AuditEntry(id='b78c6fad-de17-4bee-addf-cc27078999b1', timestam
     def test_get_statistics_success(self, service, mock_repository, sample_entries):
         """Test retrieving audit statistics."""
         mock_repository.find_all.return_value = sample_entries
-    
+
         result = service.get_statistics()
-    
+
         assert result.total_entries == 3
 >       assert "USER_CREATED" in result.by_event_type
 E       AssertionError: assert 'USER_CREATED' in {'AuditEventType.USER_CREATED': 1, 'AuditEventType.USER_LOGIN': 1, 'AuditEventType.ROLE_ASSIGNED': 1}
@@ -299,37 +299,37 @@ repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmptvv9opz0/audit_log
         )
 >       await repository.log_event(entry)
 
-tests/accounts/test_json_audit_repository.py:772: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_json_audit_repository.py:772:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = JSONAuditRepository(file_path=PosixPath('/tmp/tmptvv9opz0/audit_log.json'), schema_name=None, items=0)
 entry = AuditEntry(id='6bbbf36c-5a25-47ff-9ba3-c1a2bd26ea11', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 56, 783850, tzin...36a', target_id='952d33f4-5561-4d3e-a455-469a8812d9c3', target_type='user', details={}, old_value=None, new_value=None)
 
     async def log_event(self, entry: AuditEntry) -> AuditEntry:
         """Log an audit event.
-    
+
         Validates the entry, adds it to the repository, and updates indexes.
         May trigger log rotation if max_entries is exceeded.
-    
+
         Args:
             entry: Audit entry to log.
-    
+
         Returns:
             The logged AuditEntry with generated ID and timestamp.
-    
+
         Raises:
             InvalidAuditEntryError: If entry validation fails.
         """
         await self._ensure_cache()
-    
+
         # Ensure entry has an ID
         if not entry.id:
             entry.id = str(uuid.uuid4())
-    
+
         # Ensure timestamp is set
         if not entry.timestamp:
             entry.timestamp = _utcnow()
-    
+
         # Validate the entry
         if not entry.validate():
 >           raise InvalidAuditEntryError("Entry failed validation")
@@ -348,42 +348,42 @@ temp_dir = PosixPath('/tmp/tmp2ptf5_ub')
         await repository.ensure_file_exists()
         # Create some archives with small delays to avoid same-second timestamps
         import time
-    
+
         for i in range(3):
             entry = create_test_entry(event_type=f"EVENT_{i}")
 >           await repository.log_event(entry)
 
-tests/accounts/test_json_audit_repository.py:913: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_json_audit_repository.py:913:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = JSONAuditRepository(file_path=PosixPath('/tmp/tmp2ptf5_ub/audit_log.json'), schema_name=None, items=0)
 entry = AuditEntry(id='7131ec25-e2ff-4e9a-a10c-c761434c2fb2', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 56, 887001, tzin...ENT_0', action='create', actor_id=None, target_id=None, target_type='user', details={}, old_value=None, new_value=None)
 
     async def log_event(self, entry: AuditEntry) -> AuditEntry:
         """Log an audit event.
-    
+
         Validates the entry, adds it to the repository, and updates indexes.
         May trigger log rotation if max_entries is exceeded.
-    
+
         Args:
             entry: Audit entry to log.
-    
+
         Returns:
             The logged AuditEntry with generated ID and timestamp.
-    
+
         Raises:
             InvalidAuditEntryError: If entry validation fails.
         """
         await self._ensure_cache()
-    
+
         # Ensure entry has an ID
         if not entry.id:
             entry.id = str(uuid.uuid4())
-    
+
         # Ensure timestamp is set
         if not entry.timestamp:
             entry.timestamp = _utcnow()
-    
+
         # Validate the entry
         if not entry.validate():
 >           raise InvalidAuditEntryError("Entry failed validation")
@@ -400,42 +400,42 @@ repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmpp64njqtz/audit_log
         """Should return number of archive files."""
         await repository.ensure_file_exists()
         import time
-    
+
         for i in range(2):
             entry = create_test_entry(event_type=f"EVENT_{i}")
 >           await repository.log_event(entry)
 
-tests/accounts/test_json_audit_repository.py:929: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_json_audit_repository.py:929:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = JSONAuditRepository(file_path=PosixPath('/tmp/tmpp64njqtz/audit_log.json'), schema_name=None, items=0)
 entry = AuditEntry(id='79851842-5a6b-4278-a17a-3da9222ccaec', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 56, 906610, tzin...ENT_0', action='create', actor_id=None, target_id=None, target_type='user', details={}, old_value=None, new_value=None)
 
     async def log_event(self, entry: AuditEntry) -> AuditEntry:
         """Log an audit event.
-    
+
         Validates the entry, adds it to the repository, and updates indexes.
         May trigger log rotation if max_entries is exceeded.
-    
+
         Args:
             entry: Audit entry to log.
-    
+
         Returns:
             The logged AuditEntry with generated ID and timestamp.
-    
+
         Raises:
             InvalidAuditEntryError: If entry validation fails.
         """
         await self._ensure_cache()
-    
+
         # Ensure entry has an ID
         if not entry.id:
             entry.id = str(uuid.uuid4())
-    
+
         # Ensure timestamp is set
         if not entry.timestamp:
             entry.timestamp = _utcnow()
-    
+
         # Validate the entry
         if not entry.validate():
 >           raise InvalidAuditEntryError("Entry failed validation")
@@ -458,37 +458,37 @@ repository = JSONAuditRepository(file_path=PosixPath('/tmp/tmpk4iknyw7/audit_log
             entry.timestamp = old_time
 >           await repository.log_event(entry)
 
-tests/accounts/test_json_audit_repository.py:977: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_json_audit_repository.py:977:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = JSONAuditRepository(file_path=PosixPath('/tmp/tmpk4iknyw7/audit_log.json'), schema_name=None, items=0)
 entry = AuditEntry(id='7a87baff-c179-4e0c-a71b-157eb5f29c89', timestamp=datetime.datetime(2026, 9, 22, 19, 0, 56, 930634, tzin...ENT_0', action='create', actor_id=None, target_id=None, target_type='user', details={}, old_value=None, new_value=None)
 
     async def log_event(self, entry: AuditEntry) -> AuditEntry:
         """Log an audit event.
-    
+
         Validates the entry, adds it to the repository, and updates indexes.
         May trigger log rotation if max_entries is exceeded.
-    
+
         Args:
             entry: Audit entry to log.
-    
+
         Returns:
             The logged AuditEntry with generated ID and timestamp.
-    
+
         Raises:
             InvalidAuditEntryError: If entry validation fails.
         """
         await self._ensure_cache()
-    
+
         # Ensure entry has an ID
         if not entry.id:
             entry.id = str(uuid.uuid4())
-    
+
         # Ensure timestamp is set
         if not entry.timestamp:
             entry.timestamp = _utcnow()
-    
+
         # Validate the entry
         if not entry.validate():
 >           raise InvalidAuditEntryError("Entry failed validation")
@@ -505,46 +505,46 @@ populated_file = PosixPath('/tmp/tmpcfqco8g_/audit_log.json')
         """Multiple instances should see same data."""
         repo1 = JSONAuditRepository(file_path=populated_file, schema_name=None)
         repo2 = JSONAuditRepository(file_path=populated_file, schema_name=None)
-    
+
         await repo1.ensure_file_exists()
         await repo2.ensure_file_exists()
-    
+
         # Log in repo1 with valid UUID for actor_id
         actor_id = str(uuid.uuid4())
         entry = create_test_entry(event_type="CONSISTENCY_TEST", actor_id=actor_id)
 >       await repo1.log_event(entry)
 
-tests/accounts/test_json_audit_repository.py:1441: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_json_audit_repository.py:1441:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = JSONAuditRepository(file_path=PosixPath('/tmp/tmpcfqco8g_/audit_log.json'), schema_name=None, items=5)
 entry = AuditEntry(id='b3459111-c636-41ac-a729-4e21c88749ee', timestamp=datetime.datetime(2026, 10, 2, 19, 0, 57, 11511, tzinf...'bb620798-c7f5-40ec-99b2-f40bad1cfa53', target_id=None, target_type='user', details={}, old_value=None, new_value=None)
 
     async def log_event(self, entry: AuditEntry) -> AuditEntry:
         """Log an audit event.
-    
+
         Validates the entry, adds it to the repository, and updates indexes.
         May trigger log rotation if max_entries is exceeded.
-    
+
         Args:
             entry: Audit entry to log.
-    
+
         Returns:
             The logged AuditEntry with generated ID and timestamp.
-    
+
         Raises:
             InvalidAuditEntryError: If entry validation fails.
         """
         await self._ensure_cache()
-    
+
         # Ensure entry has an ID
         if not entry.id:
             entry.id = str(uuid.uuid4())
-    
+
         # Ensure timestamp is set
         if not entry.timestamp:
             entry.timestamp = _utcnow()
-    
+
         # Validate the entry
         if not entry.validate():
 >           raise InvalidAuditEntryError("Entry failed validation")
@@ -559,11 +559,11 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'descri
 
     def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
         """Internal method to validate data against a schema.
-    
+
         Args:
             schema_name: Name of the schema to validate against.
             data: Dictionary containing the data to validate.
-    
+
         Raises:
             SchemaValidationError: If the schema is not found or
                 validation fails.
@@ -573,14 +573,14 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'descri
                 f"Schema '{schema_name}' not found. "
                 f"Available schemas: {list(self.schemas.keys())}"
             )
-    
+
         schema = self.schemas[schema_name]
-    
+
         try:
 >           jsonschema.validate(instance=data, schema=schema)
 
-src/kaiju_guardians/accounts/schemas/validators.py:104: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/accounts/schemas/validators.py:104:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 instance = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'description': 'Regular player role', 'is_protected': False, ...}
 schema = {'$schema': 'http://json-schema.org/draft-07/schema#', 'title': 'Role', 'description': 'Role schema defining user roles and permissions in the Kaiju Guardians system', 'type': 'object', ...}
@@ -589,37 +589,37 @@ cls = <class 'jsonschema.validators.Draft7Validator'>, args = (), kwargs = {}
     def validate(instance, schema, cls=None, *args, **kwargs):  # noqa: D417
         """
         Validate an instance under the given schema.
-    
+
             >>> validate([2, 3, 4], {"maxItems": 2})
             Traceback (most recent call last):
                 ...
             ValidationError: [2, 3, 4] is too long
-    
+
         :func:`~jsonschema.validators.validate` will first verify that the
         provided schema is itself valid, since not doing so can lead to less
         obvious error messages and fail in less obvious or consistent ways.
-    
+
         If you know you have a valid schema already, especially
         if you intend to validate multiple instances with
         the same schema, you likely would prefer using the
         `jsonschema.protocols.Validator.validate` method directly on a
         specific validator (e.g. ``Draft202012Validator.validate``).
-    
-    
+
+
         Arguments:
-    
+
             instance:
-    
+
                 The instance to validate
-    
+
             schema:
-    
+
                 The schema to validate with
-    
+
             cls (jsonschema.protocols.Validator):
-    
+
                 The class that will be used to validate the instance.
-    
+
         If the ``cls`` argument is not provided, two things will happen
         in accordance with the specification. First, if the schema has a
         :kw:`$schema` keyword containing a known meta-schema [#]_ then the
@@ -627,35 +627,35 @@ cls = <class 'jsonschema.validators.Draft7Validator'>, args = (), kwargs = {}
         all schemas contain :kw:`$schema` properties for this reason. If no
         :kw:`$schema` property is found, the default validator class is the
         latest released draft.
-    
+
         Any other provided positional and keyword arguments will be passed
         on when instantiating the ``cls``.
-    
+
         Raises:
-    
+
             `jsonschema.exceptions.ValidationError`:
-    
+
                 if the instance is invalid
-    
+
             `jsonschema.exceptions.SchemaError`:
-    
+
                 if the schema itself is invalid
-    
+
         .. rubric:: Footnotes
         .. [#] known by a validator registered with
             `jsonschema.validators.validates`
-    
+
         """
         if cls is None:
             cls = validator_for(schema)
-    
+
         cls.check_schema(schema)
         validator = cls(schema, *args, **kwargs)
         error = exceptions.best_match(validator.iter_errors(instance))
         if error is not None:
 >           raise error
 E           jsonschema.exceptions.ValidationError: Additional properties are not allowed ('is_protected' was unexpected)
-E           
+E
 E           Failed validating 'additionalProperties' in schema:
 E               {'$schema': 'http://json-schema.org/draft-07/schema#',
 E                'title': 'Role',
@@ -702,7 +702,7 @@ E                                              'format': 'date-time',
 E                                              'description': 'Timestamp when the role '
 E                                                             'was created'}},
 E                'additionalProperties': False}
-E           
+E
 E           On instance:
 E               {'id': '550e8400-e29b-41d4-a716-4466554400000',
 E                'name': 'player',
@@ -720,7 +720,7 @@ tmp_path = PosixPath('/tmp/tmpeo_vblp1')
     def test_validate_role_with_valid_data(self, tmp_path: Path) -> None:
         """Test validating valid role data."""
         validator = self._create_validator(tmp_path)
-    
+
         valid_role = {
             "id": "550e8400-e29b-41d4-a716-4466554400000",
             "name": "player",
@@ -728,15 +728,15 @@ tmp_path = PosixPath('/tmp/tmpeo_vblp1')
             "is_protected": False,
             "created_at": "2024-01-01T00:00:00Z",
         }
-    
+
         # Should not raise any exception
 >       validator.validate_role(valid_role)
 
-tests/accounts/test_validators.py:147: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_validators.py:147:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/accounts/schemas/validators.py:140: in validate_role
     self._validate("role", data)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.accounts.schemas.validators.SchemaValidator object at 0x7754115d25d0>
 schema_name = 'role'
@@ -744,11 +744,11 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'descri
 
     def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
         """Internal method to validate data against a schema.
-    
+
         Args:
             schema_name: Name of the schema to validate against.
             data: Dictionary containing the data to validate.
-    
+
         Raises:
             SchemaValidationError: If the schema is not found or
                 validation fails.
@@ -758,9 +758,9 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'player', 'descri
                 f"Schema '{schema_name}' not found. "
                 f"Available schemas: {list(self.schemas.keys())}"
             )
-    
+
         schema = self.schemas[schema_name]
-    
+
         try:
             jsonschema.validate(instance=data, schema=schema)
         except jsonschema.ValidationError as e:
@@ -787,11 +787,11 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 
 
     def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
         """Internal method to validate data against a schema.
-    
+
         Args:
             schema_name: Name of the schema to validate against.
             data: Dictionary containing the data to validate.
-    
+
         Raises:
             SchemaValidationError: If the schema is not found or
                 validation fails.
@@ -801,14 +801,14 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 
                 f"Schema '{schema_name}' not found. "
                 f"Available schemas: {list(self.schemas.keys())}"
             )
-    
+
         schema = self.schemas[schema_name]
-    
+
         try:
 >           jsonschema.validate(instance=data, schema=schema)
 
-src/kaiju_guardians/accounts/schemas/validators.py:104: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/kaiju_guardians/accounts/schemas/validators.py:104:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 instance = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 'description': 'Win your first battle', 'category': 'combat', ...}
 schema = {'$schema': 'http://json-schema.org/draft-07/schema#', 'title': 'Achievement', 'description': 'Achievement schema defining accomplishments and milestones in the Kaiju Guardians system', 'type': 'object', ...}
@@ -817,37 +817,37 @@ cls = <class 'jsonschema.validators.Draft7Validator'>, args = (), kwargs = {}
     def validate(instance, schema, cls=None, *args, **kwargs):  # noqa: D417
         """
         Validate an instance under the given schema.
-    
+
             >>> validate([2, 3, 4], {"maxItems": 2})
             Traceback (most recent call last):
                 ...
             ValidationError: [2, 3, 4] is too long
-    
+
         :func:`~jsonschema.validators.validate` will first verify that the
         provided schema is itself valid, since not doing so can lead to less
         obvious error messages and fail in less obvious or consistent ways.
-    
+
         If you know you have a valid schema already, especially
         if you intend to validate multiple instances with
         the same schema, you likely would prefer using the
         `jsonschema.protocols.Validator.validate` method directly on a
         specific validator (e.g. ``Draft202012Validator.validate``).
-    
-    
+
+
         Arguments:
-    
+
             instance:
-    
+
                 The instance to validate
-    
+
             schema:
-    
+
                 The schema to validate with
-    
+
             cls (jsonschema.protocols.Validator):
-    
+
                 The class that will be used to validate the instance.
-    
+
         If the ``cls`` argument is not provided, two things will happen
         in accordance with the specification. First, if the schema has a
         :kw:`$schema` keyword containing a known meta-schema [#]_ then the
@@ -855,40 +855,40 @@ cls = <class 'jsonschema.validators.Draft7Validator'>, args = (), kwargs = {}
         all schemas contain :kw:`$schema` properties for this reason. If no
         :kw:`$schema` property is found, the default validator class is the
         latest released draft.
-    
+
         Any other provided positional and keyword arguments will be passed
         on when instantiating the ``cls``.
-    
+
         Raises:
-    
+
             `jsonschema.exceptions.ValidationError`:
-    
+
                 if the instance is invalid
-    
+
             `jsonschema.exceptions.SchemaError`:
-    
+
                 if the schema itself is invalid
-    
+
         .. rubric:: Footnotes
         .. [#] known by a validator registered with
             `jsonschema.validators.validates`
-    
+
         """
         if cls is None:
             cls = validator_for(schema)
-    
+
         cls.check_schema(schema)
         validator = cls(schema, *args, **kwargs)
         error = exceptions.best_match(validator.iter_errors(instance))
         if error is not None:
 >           raise error
 E           jsonschema.exceptions.ValidationError: '550e8400-e29b-41d4-a716-4466554400000' does not match '^[a-z][a-z0-9_]*$'
-E           
+E
 E           Failed validating 'pattern' in schema['properties']['id']:
 E               {'type': 'string',
 E                'pattern': '^[a-z][a-z0-9_]*$',
 E                'description': 'Unique identifier for the achievement (snake_case)'}
-E           
+E
 E           On instance['id']:
 E               '550e8400-e29b-41d4-a716-4466554400000'
 
@@ -902,7 +902,7 @@ tmp_path = PosixPath('/tmp/tmpbs66yp0l')
     def test_validate_achievement_with_valid_data(self, tmp_path: Path) -> None:
         """Test validating valid achievement data."""
         validator = self._create_validator(tmp_path)
-    
+
         valid_achievement = {
             "id": "550e8400-e29b-41d4-a716-4466554400000",
             "name": "First Victory",
@@ -912,15 +912,15 @@ tmp_path = PosixPath('/tmp/tmpbs66yp0l')
             "is_hidden": False,
             "created_at": "2024-01-01T00:00:00Z",
         }
-    
+
         # Should not raise any exception
 >       validator.validate_achievement(valid_achievement)
 
-tests/accounts/test_validators.py:181: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/accounts/test_validators.py:181:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 src/kaiju_guardians/accounts/schemas/validators.py:151: in validate_achievement
     self._validate("achievement", data)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.accounts.schemas.validators.SchemaValidator object at 0x775410696570>
 schema_name = 'achievement'
@@ -928,11 +928,11 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 
 
     def _validate(self, schema_name: str, data: Dict[str, Any]) -> None:
         """Internal method to validate data against a schema.
-    
+
         Args:
             schema_name: Name of the schema to validate against.
             data: Dictionary containing the data to validate.
-    
+
         Raises:
             SchemaValidationError: If the schema is not found or
                 validation fails.
@@ -942,9 +942,9 @@ data = {'id': '550e8400-e29b-41d4-a716-4466554400000', 'name': 'First Victory', 
                 f"Schema '{schema_name}' not found. "
                 f"Available schemas: {list(self.schemas.keys())}"
             )
-    
+
         schema = self.schemas[schema_name]
-    
+
         try:
             jsonschema.validate(instance=data, schema=schema)
         except jsonschema.ValidationError as e:

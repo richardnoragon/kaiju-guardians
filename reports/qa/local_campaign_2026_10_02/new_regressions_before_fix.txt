@@ -11,7 +11,7 @@ players = 2
     def test_training_campaign_checkpoints_and_replay(tmp_path, players):
         """Deterministic rules journey; positioning and damage are accelerated."""
         from test_training_nexus import finish_lessons
-    
+
         store = ProfileStore(tmp_path)
         store.create("Journey")
         session = FirstPlayableSession(store, ProfileScreen(), username="Journey", phase="splash")
@@ -26,11 +26,11 @@ players = 2
             assert sum(p.active for p in game.players) == players
 >           finish_zone(game)
 
-tests/unit/p0/gameplay/test_campaign_expansion.py:578: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/p0/gameplay/test_campaign_expansion.py:578:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/unit/p0/gameplay/test_campaign_expansion.py:115: in finish_zone
     solve_cosmic(game)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 game = Encounter(players=[Player(role='Godzilla', x=720, y=400, health=4.3, active=True, attack_cooldown=0.55, attack_flash=0...3, health_ratio=1.0), SoundEvent(cue='eliminated:Mirror Sentinel', x=600.0, priority=3, health_ratio=1.0)], maxlen=64))
 
@@ -87,7 +87,7 @@ players = 3
     def test_training_campaign_checkpoints_and_replay(tmp_path, players):
         """Deterministic rules journey; positioning and damage are accelerated."""
         from test_training_nexus import finish_lessons
-    
+
         store = ProfileStore(tmp_path)
         store.create("Journey")
         session = FirstPlayableSession(store, ProfileScreen(), username="Journey", phase="splash")
@@ -102,11 +102,11 @@ players = 3
             assert sum(p.active for p in game.players) == players
 >           finish_zone(game)
 
-tests/unit/p0/gameplay/test_campaign_expansion.py:578: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/p0/gameplay/test_campaign_expansion.py:578:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/unit/p0/gameplay/test_campaign_expansion.py:115: in finish_zone
     solve_cosmic(game)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 game = Encounter(players=[Player(role='Godzilla', x=720, y=400, health=4.3, active=True, attack_cooldown=0.55, attack_flash=0...3, health_ratio=1.0), SoundEvent(cue='eliminated:Mirror Sentinel', x=600.0, priority=3, health_ratio=1.0)], maxlen=64))
 
@@ -162,7 +162,7 @@ rewards = 'Titan Relic'
     @pytest.mark.parametrize("rewards", ["Titan Relic", {"Titan Relic": True}])
     def test_malformed_reward_container_rejected_without_write(tmp_path, rewards):
         import json
-    
+
         store = ProfileStore(tmp_path)
         store.create("Alice")
         store.save("Alice", Progress(2, ("Godzilla", "Kong", "Suko"), (True, False, False)))
@@ -184,7 +184,7 @@ rewards = {'Titan Relic': True}
     @pytest.mark.parametrize("rewards", ["Titan Relic", {"Titan Relic": True}])
     def test_malformed_reward_container_rejected_without_write(tmp_path, rewards):
         import json
-    
+
         store = ProfileStore(tmp_path)
         store.create("Alice")
         store.save("Alice", Progress(2, ("Godzilla", "Kong", "Suko"), (True, False, False)))
@@ -206,14 +206,14 @@ version = True
     @pytest.mark.parametrize("version", [True, 1.0, "1", 2])
     def test_invalid_profile_version_is_rejected(tmp_path, version):
         import json
-    
+
         path = tmp_path / "alice.json"
         path.write_text(json.dumps({"version": version, "username": "Alice", "save": None}))
         with pytest.raises(ValueError, match="format is unsupported"):
 >           ProfileStore(tmp_path).load("Alice")
 
-tests/unit/p0/gameplay/test_profile_store.py:160: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/p0/gameplay/test_profile_store.py:160:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.gameplay.profile_store.ProfileStore object at 0x7a1823ba7430>
 username = 'Alice'
@@ -236,14 +236,14 @@ version = 1.0
     @pytest.mark.parametrize("version", [True, 1.0, "1", 2])
     def test_invalid_profile_version_is_rejected(tmp_path, version):
         import json
-    
+
         path = tmp_path / "alice.json"
         path.write_text(json.dumps({"version": version, "username": "Alice", "save": None}))
         with pytest.raises(ValueError, match="format is unsupported"):
 >           ProfileStore(tmp_path).load("Alice")
 
-tests/unit/p0/gameplay/test_profile_store.py:160: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/p0/gameplay/test_profile_store.py:160:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <kaiju_guardians.gameplay.profile_store.ProfileStore object at 0x7a1823ba7b10>
 username = 'Alice'

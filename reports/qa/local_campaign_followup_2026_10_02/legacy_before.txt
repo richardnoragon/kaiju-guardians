@@ -16,7 +16,7 @@ tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-125/test_completed_legacy_
 
     def test_completed_legacy_campaign_restores_final_zone_credit(tmp_path):
         import json
-    
+
         path = tmp_path / "alice.json"
         path.write_text(json.dumps({"version": 1, "username": "Alice", "save": {
             "level": 5, "roles": ["Godzilla", "Kong", "Suko"],
@@ -28,7 +28,7 @@ tmp_path = PosixPath('/tmp/pytest-of-sproket01/pytest-125/test_completed_legacy_
         assert game.level == 7
 >       assert game.upgrades.cleared == set(range(1, 8))
 E       assert {1, 2, 3, 4, 5, 6} == {1, 2, 3, 4, 5, 6, ...}
-E         
+E
 E         Extra items in the right set:
 E         7
 E         Use -v to get more diff
